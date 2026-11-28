@@ -8452,7 +8452,7 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
   const LFIG = {"1b":[1,0],"1c":[1,1],"1d":[1,2],"2a":[2,0],"2b":[2,0],"3a":[3,0],"3b":[3,0],"4a":[4,0],"4c":[4,0],"5a":[5,0],"5b":[5,0],"5c":[5,0],"6a":[6,1],"6c":[6,0],"7a":[7,0],"7b":[7,0],"7d":[7,0],"8a":[8,0],"8b":[8,0],"9a":[9,0],"9b":[9,0],"10a":[10,0],"10c":[10,0]};
   let lnCur = null, lnGl = -1;
   { const room = $("v-room"), now = el("div","card lnow"), kc = $("k-list").closest(".card"); now.id = "c-now"; room.insertBefore(now, room.firstChild); room.appendChild(kc); }
-  const lnSplit = t => { const out = []; (String(t || "").match(/[^.!?]+[.!?]+(?:\s+|$)|[^.!?]+$/g) || []).forEach(q => { const s = q.trim(); if (!s) return; if (out.length && /^[a-zá-ž0-9(]/.test(s)) out[out.length - 1] += " " + s; else out.push(s); }); return out; };
+  const lnSplit = t => { const out = []; String(t || "").replace(/([.!?])\s+/g, "$1\u0001").split("\u0001").forEach(q => { const s = q.trim(); if (!s) return; if (out.length && /^[a-zá-ž0-9(]/.test(s)) out[out.length - 1] += " " + s; else out.push(s); }); return out; };
   const lnTerms = (w, l) => { const txt = " " + (l.title + " " + l.text).toLowerCase() + " ", hit = [];
     glossary.forEach(g => { const names = [g.term, g.en].filter(x => x && String(x).length >= 3); if (names.some(nm => { const i = txt.indexOf(String(nm).toLowerCase()); if (i < 0) return false; const a = txt.charAt(i - 1), b = txt.charAt(i + String(nm).length); return !/[a-zá-ž0-9]/.test(a) && !/[a-zá-ž0-9]/.test(b); })) hit.push(g); });
     return hit.sort((a, b) => (b.week === w.n) - (a.week === w.n) || String(b.term).length - String(a.term).length).slice(0, 4); };
