@@ -3200,6 +3200,7 @@ a.brand:hover .cd{height:.8em;margin-top:.04em;transform:rotate(-6deg) scale(1.0
 .gate-price .gp-h{display:block;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .gate-price .gp-row{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:8px}
 .gate-price .gp-p{display:flex;flex-direction:column;font-size:.86rem;color:var(--muted)}.gate-price .gp-p b{font-size:.95rem;color:var(--ink)}
+.gate-price .gp-yr{margin-top:2px;font-size:.78rem;color:var(--muted)}.gate-price .gp-yr em{font-style:normal;font-weight:700;color:var(--good)}.gate-price .gp-yr[hidden]{display:none}
 .gate-price .gp-n{margin:10px 0 0;font-size:.8rem;line-height:1.45;color:var(--muted)}
 .gate-price .gp-more{margin-top:10px;font-size:.84rem}
 .gate-price .gp-more summary{display:inline-flex;align-items:center;gap:6px;min-height:36px;cursor:pointer;color:var(--accent);font-weight:600;list-style:none}
@@ -11042,7 +11043,10 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
     more.appendChild(pts);
     // what the plans cost, said before the account is made, so nobody signs up to find a price later
     { const gp = el("div", "gate-price"), row = el("div", "gp-row"); gp.appendChild(gT("span", "gp-h", "Ceník", "Pricing"));
-      PLANS.forEach(p => { const c = el("span", "gp-p"), nm = el("b", null, p.name), pr = el("span", null, p.price ? p.price + LT(" Kč měsíčně", " CZK a month") : LT("zdarma napořád", "free forever")); nm.firstChild.__en = p.name; pr.firstChild.__en = pr.textContent; c.appendChild(nm); c.appendChild(pr); row.appendChild(c); });
+      PLANS.forEach(p => { const c = el("span", "gp-p"), nm = el("b", null, p.name), pr = el("span", null, p.price ? p.price + LT(" Kč měsíčně", " CZK a month") : LT("zdarma napořád", "free forever")); nm.firstChild.__en = p.name; pr.firstChild.__en = pr.textContent; c.appendChild(nm); c.appendChild(pr);
+        // the yearly price and the months it saves, as in the plan picker, so the cheaper way to pay is visible before sign-up
+        if (p.price && p.year && p.year < p.price * 12){ const mo = Math.round((p.price * 12 - p.year) / p.price), yr = el("span", "gp-yr", LT("nebo " + p.year.toLocaleString("cs-CZ") + " Kč ročně · ", "or " + p.year.toLocaleString("en-GB") + " CZK a year · ")), em = el("em", null, LT(mo === 1 ? "1 měsíc zdarma" : mo + (mo < 5 ? " měsíce zdarma" : " měsíců zdarma"), mo === 1 ? "1 month free" : mo + " months free")); if (yr.firstChild) yr.firstChild.__en = yr.firstChild.nodeValue; if (em.firstChild) em.firstChild.__en = em.textContent; yr.appendChild(em); yr.dataset.plan = p.id; c.appendChild(yr); }
+        row.appendChild(c); });
       gp.appendChild(row);
       // what each plan holds, folded under the prices, so the difference is clear before the account is made
       { const dt = el("details", "gp-more"), sm = gT("summary", null, "Co který plán obsahuje", "What each plan includes"), lst = el("div", "gp-list"); dt.appendChild(sm);
@@ -11066,7 +11070,10 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
     inn.appendChild(head); inn.appendChild(card); inn.appendChild(more); g.appendChild(inn); g.setAttribute("role", "dialog"); g.setAttribute("aria-modal", "true"); g.setAttribute("aria-label", LT("Přihlášení do Tape", "Sign in to Tape"));
     document.body.appendChild(g); return g;
   }
-  function gatePrice(g){ const n = g && g._gp && g._gp.querySelector(".gp-n"); if (!n) return; n.textContent = planLock ? LT("Placený plán zrušíš kdykoli a první platbu ti do 14 dnů na požádání vrátíme.", "You can cancel a paid plan at any time and we refund the first payment within 14 days on request.") : LT("Placené plány spouštíme postupně. Do té doby máš s účtem odemčené všechno.", "We are launching the paid plans step by step. Until then your account has everything unlocked."); if (n.firstChild) n.firstChild.__en = n.textContent; }
+  function gatePrice(g){ const n = g && g._gp && g._gp.querySelector(".gp-n"); if (!n) return;
+    // hide the yearly line when a plan can be bought monthly but has no yearly payment
+    try { const pay = (site && site.pay) || {}, ok = v => /^https:\/\//.test(v || ""); g._gp.querySelectorAll(".gp-yr").forEach(y => { const id = y.dataset.plan; y.hidden = ok(pay[id]) && !ok(pay[id + "_year"]); }); } catch(e){}
+    n.textContent = planLock ? LT("Placený plán zrušíš kdykoli a první platbu ti do 14 dnů na požádání vrátíme.", "You can cancel a paid plan at any time and we refund the first payment within 14 days on request.") : LT("Placené plány spouštíme postupně. Do té doby máš s účtem odemčené všechno.", "We are launching the paid plans step by step. Until then your account has everything unlocked."); if (n.firstChild) n.firstChild.__en = n.textContent; }
   function gateClose(){ const g = gateEl; if (!g) return; gateEl = null; gatePeek = false; if (gateBackBtn) gateBackBtn.remove();
     const box = $("set"); if (box && accBox.parentNode !== box) box.insertBefore(accBox, box.firstChild);
     g.classList.add("out"); setTimeout(() => { g.remove(); gateLock(false); }, 320);
