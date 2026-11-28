@@ -3189,6 +3189,11 @@ a.brand:hover .cd{height:.8em;margin-top:.04em;transform:rotate(-6deg) scale(1.0
 .gate-pts .gi{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--surface);border:1px solid var(--line);color:var(--accent)}
 .gate-pts .gi svg{width:19px;height:19px}
 .gate-pts b{display:block;font-size:.98rem;color:var(--ink)}.gate-pts span{display:block;font-size:.9rem;line-height:1.4;color:var(--muted)}
+.gate-price{margin:22px 0 0;max-width:34em;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.gate-price .gp-h{display:block;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.gate-price .gp-row{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:8px}
+.gate-price .gp-p{display:flex;flex-direction:column;font-size:.86rem;color:var(--muted)}.gate-price .gp-p b{font-size:.95rem;color:var(--ink)}
+.gate-price .gp-n{margin:10px 0 0;font-size:.8rem;line-height:1.45;color:var(--muted)}
 .gate-note{margin:22px 0 0;max-width:38em;font-size:.8rem;line-height:1.45;color:var(--muted)}
 .gate-note a{color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .gate-card{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:26px 24px 20px;box-shadow:0 34px 90px -46px rgba(0,0,0,.7)}
@@ -10981,6 +10986,10 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
      ["replay", "Replay a zkouška", "Replay and exam", "Projdi si den svíčku po svíčce a otestuj svoji disciplínu.", "Walk through a day candle by candle and test your discipline."]
     ].forEach(p => { const li = el("li"), ic = el("span", "gi"), tx = el("div"); ic.innerHTML = '<svg class="ia" viewBox="0 0 24 24" aria-hidden="true">' + (TICO[p[0]] || "") + "</svg>"; tx.appendChild(gT("b", null, p[1], p[2])); tx.appendChild(gT("span", null, p[3], p[4])); li.appendChild(ic); li.appendChild(tx); pts.appendChild(li); });
     more.appendChild(pts);
+    // what the plans cost, said before the account is made, so nobody signs up to find a price later
+    { const gp = el("div", "gate-price"), row = el("div", "gp-row"); gp.appendChild(gT("span", "gp-h", "Ceník", "Pricing"));
+      PLANS.forEach(p => { const c = el("span", "gp-p"), nm = el("b", null, p.name), pr = el("span", null, p.price ? p.price + LT(" Kč měsíčně", " CZK a month") : LT("zdarma napořád", "free forever")); nm.firstChild.__en = p.name; pr.firstChild.__en = pr.textContent; c.appendChild(nm); c.appendChild(pr); row.appendChild(c); });
+      gp.appendChild(row); gp.appendChild(el("p", "gp-n")); more.appendChild(gp); g._gp = gp; gatePrice(g); }
     const note = el("p", "gate-note"), lk = (cz, en, tab) => { const a = gT("a", null, cz, en); a.setAttribute("role", "button"); a.tabIndex = 0; const go = ev => { ev.preventDefault(); gateLegal(tab); }; a.addEventListener("click", go); a.addEventListener("keydown", ev => { if (ev.key === "Enter") go(ev); }); return a; };
     const nt = document.createTextNode(LT("Tape je vzdělávací aplikace. Není to investiční poradenství a neslibuje zisk. Obchodování futures je rizikové. ", "Tape is an educational app. It is not investment advice and promises no profit. Trading futures is risky. ")); nt.__en = nt.nodeValue; note.appendChild(nt);
     note.appendChild(lk("Rizika", "Risks", "rizika")); note.appendChild(document.createTextNode(" · ")); note.appendChild(lk("Podmínky", "Terms", "podminky")); note.appendChild(document.createTextNode(" · ")); note.appendChild(lk("Soukromí", "Privacy", "gdpr")); more.appendChild(note);
@@ -10998,6 +11007,7 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
     inn.appendChild(head); inn.appendChild(card); inn.appendChild(more); g.appendChild(inn); g.setAttribute("role", "dialog"); g.setAttribute("aria-modal", "true"); g.setAttribute("aria-label", LT("Přihlášení do Tape", "Sign in to Tape"));
     document.body.appendChild(g); return g;
   }
+  function gatePrice(g){ const n = g && g._gp && g._gp.querySelector(".gp-n"); if (!n) return; n.textContent = planLock ? LT("Placený plán zrušíš kdykoli a první platbu ti do 14 dnů na požádání vrátíme.", "You can cancel a paid plan at any time and we refund the first payment within 14 days on request.") : LT("Placené plány spouštíme postupně. Do té doby máš s účtem odemčené všechno.", "We are launching the paid plans step by step. Until then your account has everything unlocked."); if (n.firstChild) n.firstChild.__en = n.textContent; }
   function gateClose(){ const g = gateEl; if (!g) return; gateEl = null; gatePeek = false; if (gateBackBtn) gateBackBtn.remove();
     const box = $("set"); if (box && accBox.parentNode !== box) box.insertBefore(accBox, box.firstChild);
     g.classList.add("out"); setTimeout(() => { g.remove(); gateLock(false); }, 320);
@@ -11114,7 +11124,7 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
     const tick = async () => { n++; try { if (auth){ const was = planNow(); await accessLoad(true); const now = planNow(); if (now !== "beginner" && now !== was || (now !== "beginner" && n === 1)){ toast(LT("Díky! Plán ", "Thank you! The ") + planOf(now).name + LT(" je aktivní.", " plan is active.")); try { accRender(); } catch(e){} return; } } } catch(e){}
       if (n < 20) setTimeout(tick, 3000); else toast(LT("Platbu zatím nevidíme. Zkus to za chvíli v profilu, nebo nám napiš.", "We do not see the payment yet. Check again in your profile shortly, or write to us.")); };
     setTimeout(() => { toast(LT("Díky za platbu. Zapínáme plán…", "Thanks for paying. Switching your plan on…")); tick(); }, 1500); })();
-  function planSite(){ planLock = !!(site && site.lock); try { localStorage.setItem("tape-lock", planLock ? "1" : "0"); } catch(e){} planApply(); }
+  function planSite(){ planLock = !!(site && site.lock); try { localStorage.setItem("tape-lock", planLock ? "1" : "0"); } catch(e){} try { gatePrice(gateEl); } catch(e){} planApply(); }
   async function accessLoad(force){ if (!auth || GATE_OFF || accLoading) return; if (!force && Date.now() - accAt < 600000) return; accLoading = true; const uid = auth.id;
     try { const t = await accToken(); if (t && auth && auth.id === uid){ const r = await fetch(SB.url + "/rest/v1/tape_access?select=plan,valid_until&user_id=eq." + encodeURIComponent(uid), {headers: {"apikey": SB.key, "Authorization": "Bearer " + t}});
         if (r.status === 404) accTable = false; else if (r.ok){ accTable = true; const rows = await r.json(), x = rows && rows[0]; accRow = x && x.plan in RANK ? {uid: uid, plan: x.plan, until: x.valid_until || ""} : {uid: uid, plan: "beginner", until: ""}; try { localStorage.setItem(ACC_K, JSON.stringify(accRow)); } catch(e){} }
