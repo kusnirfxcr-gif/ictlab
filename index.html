@@ -5908,6 +5908,20 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
     return box;
   }
 
+  // trades per day: are days with many trades (overtrading) worse than quiet days?
+  function cntTable(tr, unit){
+    const cnt = {}; jSorted().forEach(t => { const d = tDay(t); if (d) cnt[d] = (cnt[d] || 0) + 1; });
+    const L = [LT("1 obchod", "1 trade"), LT("2 obchody", "2 trades"), LT("3 obchody", "3 trades"), LT("4 a více", "4 or more")];
+    const lab = t => { const c = cnt[tDay(t)]; return c ? L[Math.min(c, 4) - 1] : null; }, seen = {}; tr.forEach(t => { const k = lab(t); if (k) seen[k] = 1; }); if (Object.keys(seen).length < 2) return null;
+    const box = groupTable(LT("Obchodů v dni", "Trades that day"), tr, lab, L, unit); if (!box) return null;
+    const dM = {}; tr.forEach(t => { const d = tDay(t), v = unit === "$" ? tNet(t) : Number(t.r) || 0; if (!d || v == null) return; dM[d] = (dM[d] || 0) + v; });
+    const few = [], many = [], av = a => a.reduce((x, y) => x + y, 0) / a.length; Object.keys(dM).forEach(d => { (cnt[d] >= 3 ? many : few).push(dM[d]); });
+    if (few.length >= 3 && many.length >= 3){ const fa = av(few), ma = av(many), worse = ma < fa;
+      const p = el("p","small muted", LT("Den se 3 a více obchody ti v průměru vynese " + fmtU(ma, unit) + ", den s 1 až 2 obchody " + fmtU(fa, unit) + "." + (worse ? " Víc obchodů za den výsledek nezlepšuje, pomoct může pevný denní limit počtu obchodů." : ""), "A day with 3 or more trades averages " + fmtU(ma, unit) + ", a day with 1 to 2 trades " + fmtU(fa, unit) + "." + (worse ? " More trades per day are not improving the result, a fixed daily limit on the number of trades can help." : "")));
+      p.style.marginTop = "8px"; box.appendChild(p); }
+    return box;
+  }
+
   // result of the previous trade that day: does a loss drag the next trade down?
   function prevTable(tr, unit){
     const pv = new Map(), last = {}, val = t => unit === "$" ? tNet(t) : Number(t.r) || 0; jSorted().forEach(t => { const d = tDay(t); if (d in last) pv.set(t, last[d]); last[d] = val(t); });
@@ -7139,7 +7153,7 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
     if (tr.length){ const D = DAYS7(), hold = t => { if (!t.tsx) return null; const m = (new Date(t.tsx) - new Date(t.ts)) / 60000; return m < 0 ? null : m < 5 ? "do 5 min" : m < 15 ? "5–15 min" : m < 60 ? "15–60 min" : "přes hodinu"; };
       const bias = t => { const p = jr.plans[tDay(t)]; if (!p || !p.bias || p.bias === "none") return "Bez plánu"; return (p.bias === "long") === (t.dir !== "short") ? "Ve směru plánu" : "Proti plánu"; };
       [groupTable("Setup", tr, t => t.setup || "Jiný", null, unit), symsOf(tr) > 1 ? groupTable("Trh", tr, t => t.sym || "–", null, unit) : null, monthTable(tr, unit), groupTable("Den", tr, t => D[(new Date(t.ts).getDay() + 6) % 7], D, unit),
-       groupTable("Hodina", tr, t => { const h = new Date(t.ts).getHours(); return isNaN(h) ? null : String(h).padStart(2, "0") + ":00"; }, Array.from({length: 24}, (x, i) => String(i).padStart(2, "0") + ":00"), unit), rankTable(tr, unit), prevTable(tr, unit), tgtTable(tr, unit),
+       groupTable("Hodina", tr, t => { const h = new Date(t.ts).getHours(); return isNaN(h) ? null : String(h).padStart(2, "0") + ":00"; }, Array.from({length: 24}, (x, i) => String(i).padStart(2, "0") + ":00"), unit), rankTable(tr, unit), cntTable(tr, unit), prevTable(tr, unit), tgtTable(tr, unit),
        premOn() ? groupTable("Cyklus (New York)", tr, tradeCycle, CYCN.concat(["Londýn", "Asie", "Mimo cykly"]), unit) : null, groupTable("Směr", tr, t => t.dir === "short" ? "Short" : "Long", null, unit), groupTable("Plán dne", tr, bias, ["Ve směru plánu","Proti plánu","Bez plánu"], unit),
        groupTable("Seznam", tr, t => t.ck ? (t.ck.k === t.ck.n ? "Splněný" : "Nesplněný") : null, null, unit), groupTable("Chyba", tr, t => (t.tags && t.tags.length) ? t.tags : null, null, unit),
        groupTable("Před vstupem", tr, t => t.emo || null, EMO, unit), groupTable("Hodnocení", tr, t => t.grade ? gradeName(t.grade) : null, GRADES.map(x => x[1]), unit),
