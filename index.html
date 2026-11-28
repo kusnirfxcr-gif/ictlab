@@ -204,6 +204,7 @@ button:disabled{opacity:.45;cursor:default}
 button.primary{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 button.chip{background:var(--surface2);color:var(--muted)}
 button.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.l-rev{display:grid;gap:6px;margin:0 0 14px;padding:0 0 12px;border-bottom:1px solid var(--line)} .l-rev .chips button.chip{min-height:36px} .l-rev p{margin:0}
 .box{border-radius:14px;background:var(--surface2);padding:12px 14px}
 .pill{border-radius:999px;padding:4px 11px;background:rgba(255,255,255,.04)}
 pre,input,textarea,select{border-radius:12px;background:#0d0d10}
@@ -5313,6 +5314,12 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
     });
     pick.value = curLesson;
     const l = lessons.find(x => x.id === curLesson);
+    // lessons whose saved quiz score is not full, weakest first, so the gaps can be revisited in one tap
+    { const en = cfg.lang === "en", rate = x => Number(lp.quiz[x.id].score) / Number(lp.quiz[x.id].total), weak = lessons.filter(x => { const s = lp.quiz[x.id]; return s && Number(s.total) > 0 && Number(s.score) < Number(s.total); }).sort((a, b) => rate(a) - rate(b) || (Number(a.n) || 0) - (Number(b.n) || 0)).slice(0, 6);
+      if (weak.length){ const rv = el("div","l-rev"), k = el("span","kick", en ? "Worth another look" : "K zopakování"), ch = el("div","chips"), nt = el("p","small muted", en ? "Quizzes where something slipped. Retaking the whole quiz updates the score." : "Kvízy, kde ti něco uteklo. Celý kvíz znovu přepíše skóre."); rv.setAttribute("aria-label", en ? "Lessons to review" : "Lekce k zopakování");
+        weak.forEach(x => { const s = lp.quiz[x.id], b = el("button","chip", (en ? "Lesson " : "Lekce ") + (x.n || "?") + " · " + s.score + "/" + s.total); b.type = "button"; b.title = x.title || ""; b.setAttribute("aria-pressed", String(x.id === curLesson)); if (en && b.firstChild) b.firstChild.__en = b.firstChild.nodeValue;
+          b.addEventListener("click", () => { curLesson = x.id; renderLesson(); }); ch.appendChild(b); });
+        [k, nt].forEach(n => { if (en && n.firstChild) n.firstChild.__en = n.firstChild.nodeValue; }); rv.appendChild(k); rv.appendChild(ch); rv.appendChild(nt); box.appendChild(rv); } }
     box.appendChild(el("h3", null, (l.n ? "Lekce " + l.n + ": " : "") + (l.title || "")));
     const meta = el("div","meta");
     meta.appendChild(el("span", null, fmtDate(l.date || l.ts)));
