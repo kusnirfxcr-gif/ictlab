@@ -2474,5 +2474,11 @@
  "Vyber obrázek, GIF nebo video.": "Pick an image, GIF or video.",
  "Video": "Video",
  "Když se aplikace na telefonu seká, nech Úsporné nebo zvol Vypnuté. Na telefonu je Úsporné výchozí: lišta bez rozmazaného pozadí, rámečky a tlačítka bez stálých animací, méně padajících lístků. Platí jen pro tohle zařízení.": "If the app stutters on your phone, keep Economy or choose Off. Economy is the default on phones: no blurred background under the bars, frames and buttons without endless animations, fewer falling petals. Applies to this device only.",
- "Aspoň 8 znaků": "At least 8 characters"
+ "Aspoň 8 znaků": "At least 8 characters",
+ "Trh": "Market",
+ "Co pomohlo": "What helped",
+ "Typ": "Type",
+ "Typ drawdownu": "Drawdown type",
+ "Seance (New York)": "Session (New York)",
+ "Hodina vstupu (New York)": "Entry hour (New York)"
 }
