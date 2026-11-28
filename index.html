@@ -124,6 +124,11 @@ details.week.done>summary .cnt{color:var(--good)}
 .box{border-radius:8px;padding:10px 12px;background:var(--accent-soft);font-size:14.5px;display:flex;flex-direction:column;gap:4px}
 .box b{font-size:12.5px;color:var(--accent);letter-spacing:.04em;text-transform:uppercase}
 details.ans summary{cursor:pointer;color:var(--accent);font-size:14px;font-weight:500}
+.wsum ol{margin:6px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:10px}
+.wsum li{font-size:15px;line-height:1.55;color:var(--ink)}
+.wsum li::marker{color:var(--muted)}
+.wsum li i{display:block;font-style:normal;font-size:12.5px;color:var(--muted)}
+.wsum li span{display:block}
 
 .strip.four{grid-template-columns:repeat(3,1fr)}
 select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;min-width:0}
@@ -5188,6 +5193,8 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
         lb.appendChild(el("b", null, l.title)); lb.appendChild(el("span", null, l.text));
         row.appendChild(cb); row.appendChild(lb); body.appendChild(row);
       });
+      { const ks = w.lessons.filter(l => l.key); if (ks.length){ const en = cfg.lang === "en", sum = el("div","box wsum"), ol = el("ol"); sum.appendChild(el("b", null, en ? "Week in " + ks.length + " sentences" : "Týden v " + ks.length + " větách"));
+        ks.forEach(l => { const li = el("li"); li.appendChild(el("i", null, l.title)); li.appendChild(el("span", null, l.key)); ol.appendChild(li); }); sum.appendChild(ol); body.appendChild(sum); } }
       const task = el("div","box"); task.appendChild(el("b", null, "Úkol týdne")); task.appendChild(el("span", null, w.task)); body.appendChild(task);
       if (w.check){
         const q = el("div","box"); q.appendChild(el("b", null, "Kontrolní otázka")); q.appendChild(el("span", null, w.check.q));
