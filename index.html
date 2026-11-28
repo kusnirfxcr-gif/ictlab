@@ -5873,7 +5873,9 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
   function equityFig(tr, unit){
     const vals = unit === "$" ? tr.map(tNet).filter(v => v != null) : tr.map(t => Number(t.r) || 0);
     if (vals.length < 2) return null;
-    const H = 150, x0 = 10, x1 = FW - (unit === "$" ? 62 : 44), pts = [0]; vals.forEach(v => pts.push(pts[pts.length - 1] + v));
+    const pts = [0]; vals.forEach(v => pts.push(pts[pts.length - 1] + v));
+    // leave room on the right for the end label, so a long total (e.g. +52,39 R) is not cut off
+    const lbl = fmtU(pts[pts.length - 1], unit), H = 150, x0 = 10, x1 = FW - Math.max(unit === "$" ? 62 : 44, Math.ceil(lbl.length * 7.2) + 12);
     let lo = Math.min.apply(null, pts), hi = Math.max.apply(null, pts); if (hi === lo) hi = lo + 1;
     const X = i => x0 + i / (pts.length - 1) * (x1 - x0), Y = v => 14 + (hi - v) / (hi - lo) * (H - 30);
     const d = pts.map((v, i) => (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1)).join(" "), last = pts[pts.length - 1], c = last >= 0 ? "good" : "bad";
@@ -5881,7 +5883,7 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
     s += '<path d="' + d + " L" + X(pts.length - 1).toFixed(1) + " " + (H - 8) + " L" + x0 + " " + (H - 8) + ' Z" class="eqa f-' + c + '"/>';
     s += '<g class="mk aw" style="--d:150"><path d="' + d + '" pathLength="1" class="ar eq s-' + c + '"/></g>';
     s += '<circle cx="' + X(pts.length - 1).toFixed(1) + '" cy="' + Y(last).toFixed(1) + '" r="3.5" class="f-' + c + '"/>';
-    s += '<text x="' + (x1 + 8) + '" y="' + (Y(last) + 4).toFixed(1) + '" class="brv f-' + c + '">' + esc(fmtU(last, unit)) + '</text>';
+    s += '<text x="' + (x1 + 8) + '" y="' + (Y(last) + 4).toFixed(1) + '" class="brv f-' + c + '">' + esc(lbl) + '</text>';
     return figEl(svgWrap(H, s), unit === "$" ? "Vývoj čistého výsledku v dolarech, obchod po obchodu." : "Vývoj výsledku v R, obchod po obchodu.");
   }
   function tile(label, value, cls){ const d = el("div","tile"); d.appendChild(el("span", null, label)); d.appendChild(el("b", cls || null, value)); return d; }
