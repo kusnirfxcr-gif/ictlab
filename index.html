@@ -3200,6 +3200,16 @@ a.brand:hover .cd{height:.8em;margin-top:.04em;transform:rotate(-6deg) scale(1.0
 .gate-price .gp-row{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:8px}
 .gate-price .gp-p{display:flex;flex-direction:column;font-size:.86rem;color:var(--muted)}.gate-price .gp-p b{font-size:.95rem;color:var(--ink)}
 .gate-price .gp-n{margin:10px 0 0;font-size:.8rem;line-height:1.45;color:var(--muted)}
+.gate-price .gp-more{margin-top:10px;font-size:.84rem}
+.gate-price .gp-more summary{display:inline-flex;align-items:center;gap:6px;min-height:36px;cursor:pointer;color:var(--accent);font-weight:600;list-style:none}
+.gate-price .gp-more summary::-webkit-details-marker{display:none}
+.gate-price .gp-more summary::after{content:"";width:6px;height:6px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+.gate-price .gp-more[open] summary::after{transform:translateY(1px) rotate(-135deg)}
+.gate-price .gp-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 18px;margin-top:4px}
+@media (max-width:560px){.gate-price .gp-list{grid-template-columns:1fr}}
+.gate-price .gp-pl b{display:block;font-size:.9rem;color:var(--ink)}
+.gate-price .gp-pl ul{margin:4px 0 0;padding:0 0 0 16px;color:var(--muted);line-height:1.4}
+.gate-price .gp-pl li{margin:2px 0}
 .gate-note{margin:22px 0 0;max-width:38em;font-size:.8rem;line-height:1.45;color:var(--muted)}
 .gate-note a{color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .gate-card{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:26px 24px 20px;box-shadow:0 34px 90px -46px rgba(0,0,0,.7)}
@@ -11011,7 +11021,12 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
     // what the plans cost, said before the account is made, so nobody signs up to find a price later
     { const gp = el("div", "gate-price"), row = el("div", "gp-row"); gp.appendChild(gT("span", "gp-h", "Ceník", "Pricing"));
       PLANS.forEach(p => { const c = el("span", "gp-p"), nm = el("b", null, p.name), pr = el("span", null, p.price ? p.price + LT(" Kč měsíčně", " CZK a month") : LT("zdarma napořád", "free forever")); nm.firstChild.__en = p.name; pr.firstChild.__en = pr.textContent; c.appendChild(nm); c.appendChild(pr); row.appendChild(c); });
-      gp.appendChild(row); gp.appendChild(el("p", "gp-n")); more.appendChild(gp); g._gp = gp; gatePrice(g); }
+      gp.appendChild(row);
+      // what each plan holds, folded under the prices, so the difference is clear before the account is made
+      { const dt = el("details", "gp-more"), sm = gT("summary", null, "Co který plán obsahuje", "What each plan includes"), lst = el("div", "gp-list"); dt.appendChild(sm);
+        PLANS.forEach(p => { const b = el("div", "gp-pl"), nm = el("b", null, p.name), ul = el("ul"); nm.firstChild.__en = p.name; b.appendChild(nm); p.items.forEach(it => ul.appendChild(gT("li", null, it[0], it[1]))); b.appendChild(ul); lst.appendChild(b); });
+        dt.appendChild(lst); gp.appendChild(dt); }
+      gp.appendChild(el("p", "gp-n")); more.appendChild(gp); g._gp = gp; gatePrice(g); }
     const note = el("p", "gate-note"), lk = (cz, en, tab) => { const a = gT("a", null, cz, en); a.setAttribute("role", "button"); a.tabIndex = 0; const go = ev => { ev.preventDefault(); gateLegal(tab); }; a.addEventListener("click", go); a.addEventListener("keydown", ev => { if (ev.key === "Enter") go(ev); }); return a; };
     const nt = document.createTextNode(LT("Tape je vzdělávací aplikace. Není to investiční poradenství a neslibuje zisk. Obchodování futures je rizikové. ", "Tape is an educational app. It is not investment advice and promises no profit. Trading futures is risky. ")); nt.__en = nt.nodeValue; note.appendChild(nt);
     note.appendChild(lk("Rizika", "Risks", "rizika")); note.appendChild(document.createTextNode(" · ")); note.appendChild(lk("Podmínky", "Terms", "podminky")); note.appendChild(document.createTextNode(" · ")); note.appendChild(lk("Soukromí", "Privacy", "gdpr")); more.appendChild(note);
