@@ -8087,7 +8087,10 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
       b.addEventListener("click", () => { if (done) return; done = true; const ok = o === t.check.ok; weakNote("t-" + t.id, t.check.q, t.check.opts, t.check.ok, t.check.why, t.title, ok); btns.forEach((x, j) => { x.disabled = true; if (opts[j] === t.check.ok) x.classList.add("ok"); }); if (!ok) b.classList.add("no");
         body.appendChild(el("span","small", (ok ? "Správně. " : "Tohle ne. ") + t.check.why));
         if (ok){ if (!lp.seen[t.id]){ lp.seen[t.id] = true; persistLaura(); paChips(); } const i = pa.findIndex(x => x.id === t.id), nx = pa[i + 1]; if (nx){ const nb = el("button","primary","Další téma: " + nx.title); nb.type = "button"; nb.addEventListener("click", () => { paCur = nx.id; paStep = 0; paBuild(); $("pa-card").scrollIntoView({block: "start"}); }); body.appendChild(nb); } }
-        else { const rb = el("button", null, "Zkusit znovu"); rb.type = "button"; rb.addEventListener("click", renderPaExtra); body.appendChild(rb); } });
+        else { const rb = el("button", null, "Zkusit znovu"); rb.type = "button"; rb.addEventListener("click", renderPaExtra); body.appendChild(rb);
+          // a wrong answer: offer to go through the chart steps again before retrying
+          const sb = el("button","pa-restudy", LT("Projít kroky znovu od 1. kroku", "Go through the steps again from step 1")); sb.type = "button"; if (cfg.lang === "en" && sb.firstChild) sb.firstChild.__en = sb.firstChild.nodeValue;
+          sb.addEventListener("click", () => { paStep = 0; paBuild(); const c = $("pa-card"); if (c && c.scrollIntoView) c.scrollIntoView({block: "start"}); }); body.appendChild(sb); } });
       body.appendChild(b); return b; });
     q.appendChild(body); box.appendChild(q);
   }
