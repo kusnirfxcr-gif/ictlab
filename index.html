@@ -4360,6 +4360,11 @@ html body .tb-up.t-smart .rim{padding:1.2px;box-shadow:none;background:linear-gr
 html body .tb-up.t-pro{box-shadow:0 12px 26px -10px rgba(124,58,237,.75),0 0 22px -8px rgba(167,139,250,.6)!important}
 html body .tb-up.t-smart{box-shadow:0 12px 26px -10px rgba(224,164,58,.7),0 0 22px -8px rgba(247,215,116,.6)!important}
 
+
+.hl-tv{display:flex;align-items:center;justify-content:center;gap:9px;min-height:46px;margin:6px 0 14px;padding:0 18px;border-radius:14px;background:var(--th-pri,var(--accent));color:var(--th-priink,#fff)!important;font-weight:700;text-decoration:none;box-shadow:0 10px 24px -14px var(--accent);transition:transform .2s,filter .2s}
+.hl-tv:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.hl-tv svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+html[data-tk="l"] .hl-tv{background:linear-gradient(135deg,#6d28d9,#9b6dff);color:#fff!important}
 </style>
 </head>
 <body>
@@ -12337,7 +12342,9 @@ html body .tb-up.t-smart{box-shadow:0 12px 26px -10px rgba(224,164,58,.7),0 0 22
       box.appendChild(setc);
       // connection
       const con = el("details","card hl-con"), sm = el("summary", null, LT("Připojení k TradingView", "Connecting TradingView")); con.appendChild(sm); if (!hl.last) con.open = true;
-      const ol = el("ol","hl-how"); [[LT("Do grafu v TradingView si přidej indikátor Hlídač. V betě ho dostaneš soukromě.", "Add the Watcher indicator to your TradingView chart. In the beta you get it privately.")], [LT("V jeho nastavení si vyplň vlastní pravidla.", "Fill in your own rules in its settings.")], [LT("Vytvoř upozornění: podmínka je indikátor a volba „Any alert() function call“. Do pole Webhook URL vlož adresu níž.", "Create an alert: the condition is the indicator with “Any alert() function call”. Paste the address below into the Webhook URL field.")], [LT("Nech Tape otevřený. Zprávy sem chodí samy, obvykle do pár vteřin.", "Keep Tape open. Messages arrive by themselves, usually within seconds.")]].forEach(x => ol.appendChild(el("li", null, x[0]))); con.appendChild(ol);
+      const ol = el("ol","hl-how"); [[LT("Do grafu v TradingView si přidej indikátor Tape Watcher. Otevři ho tlačítkem níž, dej Přidat k oblíbeným a pak ho najdeš v Indikátorech. Graf 30 s nebo 1 min, režim ETH.", "Add the Tape Watcher indicator to your TradingView chart. Open it with the button below, add it to favourites and you will find it under Indicators. Chart 30 s or 1 min, ETH session.")], [LT("V jeho nastavení si vyplň vlastní pravidla.", "Fill in your own rules in its settings.")], [LT("Vytvoř upozornění: podmínka je indikátor a volba „Any alert() function call“. Do pole Webhook URL vlož adresu níž.", "Create an alert: the condition is the indicator with “Any alert() function call”. Paste the address below into the Webhook URL field.")], [LT("Nech Tape otevřený. Zprávy sem chodí samy, obvykle do pár vteřin.", "Keep Tape open. Messages arrive by themselves, usually within seconds.")]].forEach(x => ol.appendChild(el("li", null, x[0]))); con.appendChild(ol);
+      { const tv = el("a","hl-tv"); tv.href = "https://www.tradingview.com/script/OH6gwuxI-Tape-Watcher-beta/"; tv.target = "_blank"; tv.rel = "noopener";
+        tv.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-6 4 4 5-7 4 5"/><path d="M14 3h7v7"/></svg>'; tv.appendChild(el("span", null, LT("Otevřít indikátor v TradingView", "Open the indicator in TradingView"))); con.insertBefore(tv, ol.nextSibling); }
       const ur = el("div","hl-url"), code = el("code", null, hlUrl()), cp = el("button", null, LT("Kopírovat", "Copy")); cp.type = "button"; cp.addEventListener("click", async () => { try { await navigator.clipboard.writeText(hlUrl()); cp.textContent = LT("Zkopírováno", "Copied"); } catch(e){} }); ur.appendChild(code); ur.appendChild(cp); con.appendChild(ur);
       con.appendChild(el("p","small muted", LT("Adresa je tvůj tajný klíč, nikomu ji neposílej. Webhooky vyžadují placený tarif TradingView a zapnuté dvoufázové ověření. Bez živých dat CME jsou ceny o 10 minut zpožděné.", "The address is your secret key, do not send it to anyone. Webhooks need a paid TradingView plan and two-factor authentication. Without live CME data prices are 10 minutes delayed.")));
       const tb = el("button", null, LT("Poslat zkušební zprávu", "Send a test message")), nk = el("button","ck-del", LT("Nový klíč", "New key")); tb.type = nk.type = "button";
