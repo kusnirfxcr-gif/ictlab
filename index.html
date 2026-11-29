@@ -11555,7 +11555,7 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
   let gateEl = null, gatePeek = false, gateInert = [], gateBackBtn = null, planSeen = "", planBusy = false;
   const gateModalOff = () => { if (!document.querySelector(".plans,.gate:not([hidden])")) document.body.classList.remove("gated"); };
   function gateLock(on){
-    if (on){ document.body.classList.add("gated"); Array.prototype.forEach.call(document.body.children, n => { if (n !== gateEl && n.id !== "toast" && n.tagName !== "SCRIPT" && !n.inert){ n.inert = true; gateInert.push(n); } }); }
+    if (on){ document.body.classList.add("gated"); Array.prototype.forEach.call(document.body.children, n => { if (n !== gateEl && n.id !== "toast" && n.tagName !== "SCRIPT" && !n.classList.contains("wel") && !n.inert){ n.inert = true; gateInert.push(n); } }); }
     else { gateInert.forEach(n => { n.inert = false; }); gateInert = []; gateModalOff(); } }
   function gatePaint(){ if (!gateEl) return; const h = gateEl._h, s = gateEl._s, m = accMode;
     if (gateEl._seg){ gateEl._seg.hidden = m === "reset" || m === "newpass"; Array.prototype.forEach.call(gateEl._seg.children, b => { const on = b.dataset.m === m; b.classList.toggle("on", on); b.setAttribute("aria-selected", String(on)); }); }
@@ -11708,7 +11708,7 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
     return w;
   }
   function welOpen(){
-    if (welEl || welOff()) return; const w = welBuild(); welEl = w; document.body.appendChild(w); document.body.classList.add("wel-on");
+    if (welEl || welOff()) return; const w = welBuild(); welEl = w; document.body.appendChild(w); w.inert = false; gateInert = gateInert.filter(n => n !== w); document.body.classList.add("wel-on");
     const rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const reveal = n => { n.classList.add("on"); setTimeout(() => n.classList.add("done"), 1400); };
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ reveal(e.target); io.unobserve(e.target); } }), {root: w, threshold: .12, rootMargin: "0px 0px -6% 0px"});
