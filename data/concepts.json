@@ -15,7 +15,7 @@
  },
  {
   "id": "fvg",
-  "order": 2,
+  "order": 3,
   "title": "Fair value gap",
   "en": "FVG",
   "fig": "fvg",
@@ -29,7 +29,7 @@
  },
  {
   "id": "mss",
-  "order": 3,
+  "order": 5,
   "title": "Změna struktury",
   "en": "MSS",
   "fig": "mss",
@@ -43,7 +43,7 @@
  },
  {
   "id": "model",
-  "order": 4,
+  "order": 6,
   "title": "Model: sweep, MSS, FVG",
   "en": "model 2022",
   "fig": "model",
@@ -57,7 +57,7 @@
  },
  {
   "id": "cas",
-  "order": 5,
+  "order": 7,
   "title": "Čas a Silver Bullet",
   "en": "killzones",
   "fig": "cas",
@@ -71,7 +71,7 @@
  },
  {
   "id": "bias",
-  "order": 6,
+  "order": 8,
   "title": "Denní bias",
   "en": "draw on liquidity",
   "fig": "bias",
@@ -85,7 +85,7 @@
  },
  {
   "id": "premium-discount",
-  "order": 7,
+  "order": 10,
   "title": "Premium a discount",
   "en": "premium / discount",
   "fig": "premium-discount",
@@ -99,7 +99,7 @@
  },
  {
   "id": "riziko",
-  "order": 8,
+  "order": 11,
   "title": "Riziko, stop a cíl",
   "en": "R",
   "fig": "riziko",
@@ -113,7 +113,7 @@
  },
  {
   "id": "backtest",
-  "order": 9,
+  "order": 12,
   "title": "Backtest",
   "en": "trénink a test",
   "fig": "split",
@@ -127,7 +127,7 @@
  },
  {
   "id": "nahoda",
-  "order": 10,
+  "order": 13,
   "title": "Výhoda, nebo náhoda",
   "en": "edge",
   "fig": "nahoda",
@@ -141,7 +141,7 @@
  },
  {
   "id": "volatilita",
-  "order": 11,
+  "order": 14,
   "title": "Volatilita",
   "en": "range",
   "fig": "volatilita",
@@ -152,5 +152,261 @@
    "V klidném trhu jsou pohyby malé a cíle se dosahují hůř. V rozhýbaném trhu jsou stopy i cíle dál. Stejný setup se proto v různé dny chová jinak."
   ],
   "remember": "Před seancí se podívej, jak velké bylo noční rozpětí. Napoví, jak velké pohyby čekat."
+ },
+ {
+  "id": "struktura",
+  "order": 2,
+  "title": "Struktura trhu",
+  "en": "structure",
+  "fig": "struktura",
+  "week": 2,
+  "caption": "Trend nahoru: každý vrchol je výš než předchozí a každé dno taky.",
+  "explain": [
+   "Struktura je pořadí vrcholů (swing high) a den (swing low). Řada vyšších vrcholů a vyšších den je trend nahoru, řada nižších vrcholů a nižších den trend dolů.",
+   "Když svíčka zavře nad posledním vrcholem ve směru trendu, je to BOS a trend pokračuje. První zavření proti trendu je MSS, o tom je samostatný pojem."
+  ],
+  "remember": "Než budeš hledat vstup, řekni si nahlas, jestli je poslední vrchol a dno vyšší, nebo nižší."
+ },
+ {
+  "id": "ifvg",
+  "order": 4,
+  "title": "Inverzní FVG",
+  "en": "IFVG",
+  "chart": {
+   "h": 190,
+   "candles": [
+    [
+     100,
+     101,
+     99.5,
+     100.5
+    ],
+    [
+     100.5,
+     101.5,
+     100,
+     101
+    ],
+    [
+     101,
+     105,
+     100.8,
+     104.6
+    ],
+    [
+     104.6,
+     105.5,
+     103,
+     104
+    ],
+    [
+     104,
+     104.5,
+     102.5,
+     103
+    ],
+    [
+     103,
+     103.3,
+     100.6,
+     101
+    ],
+    [
+     101,
+     102.8,
+     100.8,
+     102.6
+    ],
+    [
+     102.6,
+     102.9,
+     100.5,
+     100.8
+    ],
+    [
+     100.8,
+     101,
+     99,
+     99.3
+    ]
+   ],
+   "marks": [
+    {
+     "t": "box",
+     "x1": 1,
+     "x2": 8,
+     "y1": 101.5,
+     "y2": 103,
+     "c": "accent"
+    },
+    {
+     "t": "text",
+     "x": -0.3,
+     "y": 103,
+     "s": "mezera (FVG)",
+     "c": "accent",
+     "a": "start",
+     "dy": -8
+    },
+    {
+     "t": "text",
+     "x": 5,
+     "y": 100.6,
+     "s": "zavření pod mezerou",
+     "c": "bad",
+     "dy": 14
+    },
+    {
+     "t": "text",
+     "x": 6.2,
+     "y": 104,
+     "s": "návrat zespodu",
+     "c": "amber",
+     "dy": -4
+    }
+   ]
+  },
+  "week": 5,
+  "caption": "Mezera po prudkém růstu. Když ji svíčka prorazí tělem dolů, při návratu zespodu funguje jako odpor.",
+  "explain": [
+   "Inverzní FVG je obyčejná mezera (fair value gap), kterou cena prorazila a zavřela za ní. Tím se mezera obrátí: z býčí mezery, která měla držet cenu nahoře, je odpor, a z medvědí mezery je podpora.",
+   "Počítá se zavření těla svíčky za celou mezerou, samotný knot nestačí. Bez prudkého pohybu, který mezeru prorazil, je inverze slabá."
+  ],
+  "remember": "Proražená mezera mění roli. Čekej na návrat do ní z druhé strany, ne na samotný průraz."
+ },
+ {
+  "id": "smt",
+  "order": 9,
+  "title": "SMT divergence",
+  "en": "SMT",
+  "chart": {
+   "h": 200,
+   "candles": [
+    [
+     104,
+     104.5,
+     102,
+     102.5
+    ],
+    [
+     102.5,
+     103,
+     100,
+     100.6
+    ],
+    [
+     100.6,
+     102.8,
+     100.4,
+     102.4
+    ],
+    [
+     102.4,
+     103.2,
+     101.8,
+     102.2
+    ],
+    [
+     102.2,
+     102.5,
+     99.2,
+     99.6
+    ],
+    [
+     99.6,
+     102.6,
+     99.4,
+     102.3
+    ],
+    [
+     102.3,
+     104,
+     102,
+     103.8
+    ]
+   ],
+   "marks": [
+    {
+     "t": "path",
+     "pts": [
+      [
+       0,
+       111
+      ],
+      [
+       1,
+       108.6
+      ],
+      [
+       2,
+       110.6
+      ],
+      [
+       3,
+       110.4
+      ],
+      [
+       4,
+       109.6
+      ],
+      [
+       5,
+       111.2
+      ],
+      [
+       6,
+       112.4
+      ]
+     ],
+     "c": "accent"
+    },
+    {
+     "t": "text",
+     "x": 0,
+     "y": 111,
+     "s": "ES",
+     "c": "accent",
+     "dy": -8
+    },
+    {
+     "t": "text",
+     "x": 0,
+     "y": 104.5,
+     "s": "NQ",
+     "dy": -8
+    },
+    {
+     "t": "line",
+     "y": 100,
+     "x1": 1,
+     "x2": 4,
+     "c": "amber",
+     "dash": true
+    },
+    {
+     "t": "text",
+     "x": 4,
+     "y": 99.2,
+     "s": "NQ: nižší low",
+     "c": "bad",
+     "dy": 14
+    },
+    {
+     "t": "text",
+     "x": 4,
+     "y": 109.6,
+     "s": "ES: vyšší low",
+     "c": "good",
+     "dy": 14
+    }
+   ]
+  },
+  "week": 8,
+  "caption": "NQ (svíčky) udělá nižší low, ES (čára) ho nepotvrdí a udělá vyšší low. To je býčí SMT.",
+  "explain": [
+   "SMT divergence je nesoulad mezi dvěma trhy, které se obvykle hýbou spolu, u nás NQ a ES. Jeden udělá nový low (nebo high) a druhý ho ve stejnou chvíli nepotvrdí.",
+   "Býčí SMT: jeden index vybere předchozí low, druhý zůstane nad ním. Medvědí SMT: jeden vybere předchozí high, druhý zůstane pod ním. Nejvíc se sleduje u míst s likviditou, kde cena dělá sweep."
+  ],
+  "remember": "SMT je jen potvrzení k tomu, co už vidíš na grafu. Samo o sobě není důvod ke vstupu."
  }
 ]

@@ -12341,6 +12341,7 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
       renderVersions((core.versions || []).slice().sort(byTs));
       renderBacktests((core.backtests || []).slice().sort(byTs));
       concepts = {}; (con || []).forEach(c => { concepts[c.id] = c; }); conceptsLoaded = true;
+      (ins || []).forEach(i => { if (i && i.concept === "risk") i.concept = "riziko"; }); // older bot notes used an English key
       insights = (ins || []).slice().sort(byTs); renderInsights(); renderConcepts();
       lessons = (les || []).slice().sort(byTs); lessonsLoaded = true; renderLesson();
       glossary = glo || []; renderGlossary(); afterData();
