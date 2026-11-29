@@ -3411,6 +3411,7 @@ html body .wel h2{font-size:clamp(34px,7.4vw,58px)!important;line-height:1.04!im
 html body .wel .wel-man h2{font-size:clamp(40px,9vw,78px)!important}
 html body .wel .wel-end h2{font-size:clamp(44px,10vw,96px)!important}
 html body .wel h3{font-size:19px!important;line-height:1.25!important}
+html body .wel{padding:0!important}
 html body .wel .wel-nav{position:sticky!important;top:0!important;left:auto!important;right:auto!important;margin:0!important;width:auto!important;max-width:none!important;border-radius:0!important;box-shadow:none!important;background:rgba(7,7,10,.92)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;border-bottom:1px solid transparent!important;transform:none!important}
 html body .wel.scrolled .wel-nav{border-bottom-color:rgba(255,255,255,.09)!important}
 html body .wel .wel-sub{color:#c9c9d1!important}
@@ -3434,9 +3435,10 @@ html body .wel .wel-ins h4{font-size:16.5px}
 .gate-blob.b3{background:radial-gradient(circle,var(--w3,#3ddc97),transparent 62%);left:4vmax;bottom:-54vmax;opacity:.16}
 .lt>.gate-blob{opacity:.36}
 .gate-in{position:relative;box-sizing:border-box;min-height:100%;max-width:1080px;margin:0 auto;padding:clamp(22px,5vw,56px) clamp(18px,4vw,40px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);grid-template-areas:"head card" "more card";column-gap:clamp(28px,6vw,72px);row-gap:26px;align-content:center}
-.gate-back{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;width:auto!important;min-height:34px!important;margin:0 0 14px -4px;padding:0 12px 0 8px!important;border-radius:999px!important;border:1px solid var(--line)!important;background:transparent!important;color:var(--muted)!important;font-size:13px;font-weight:600;box-shadow:none!important;cursor:pointer;transition:color .2s,border-color .2s}
-.gate-back:hover{color:var(--ink)!important;border-color:var(--accent)!important}
-.gate-back svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.gate-intro{position:absolute;z-index:2;top:clamp(18px,4.6vw,52px);left:clamp(14px,4vw,40px);display:inline-flex;align-items:center;gap:6px;width:auto!important;min-height:44px!important;margin:0;padding:0 16px 0 12px!important;backdrop-filter:blur(8px);border-radius:999px!important;border:1px solid var(--line)!important;background:transparent!important;color:var(--muted)!important;font-size:13px;font-weight:600;box-shadow:none!important;cursor:pointer;transition:color .2s,border-color .2s}
+@media (max-width:860px){.gate.has-intro .gate-in{padding-top:78px}}
+.gate-intro:hover{color:var(--ink)!important;border-color:var(--accent)!important}
+.gate-intro svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .gate-lang{position:absolute;z-index:2;top:clamp(18px,4.6vw,52px);right:clamp(14px,4vw,40px);display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px!important;border-radius:999px!important;border:1px solid var(--line)!important;background:color-mix(in srgb,var(--surface) 80%,transparent)!important;color:var(--ink)!important;font-size:13px;font-weight:700;box-shadow:none!important;cursor:pointer}
 .gate-lang svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:var(--muted)}
 .gate-lang:hover{border-color:var(--accent)!important}
@@ -11623,7 +11625,7 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
     try { if (accMode === "in" && !localStorage.getItem("tape-had-acct") && !localStorage.getItem("tape-last-email")) accMode = "up"; } catch(e){}
     const g = el("div", "gate"), inn = el("div", "gate-in"), head = el("div", "gate-head"), more = el("div", "gate-more"), card = el("div", "gate-card"), slot = el("div", "gate-slot");
     ["b1", "b2", "b3"].forEach(k => g.appendChild(el("i", "gate-blob " + k))); try { welTone(g); } catch(e){}
-    if (!GATE_OFF){ const bk = el("button", "gate-back"); bk.type = "button"; bk.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>'; bk.appendChild(gT("span", null, "Zpět na úvod", "Back to intro")); const bkGo = e => { if (e && e.preventDefault) e.preventDefault(); try { welOpen(true); } catch(er){} }; bk.addEventListener("click", bkGo); bk.addEventListener("touchend", bkGo); head.appendChild(bk); }
+    if (!GATE_OFF){ const bk = el("button", "gate-intro"); bk.type = "button"; bk.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>'; bk.appendChild(gT("span", null, "Zpět na úvod", "Back to intro")); const bkGo = e => { if (e && e.preventDefault) e.preventDefault(); try { welOpen(true); } catch(er){} }; bk.addEventListener("click", bkGo); bk.addEventListener("touchend", bkGo); g.appendChild(bk); g.classList.add("has-intro"); }
     const lg = el("span", "brand gl"), lw = el("span", null, "tape"); lw.firstChild.__en = "tape"; lg.setAttribute("aria-label", "Tape"); lg.appendChild(lw); lg.appendChild(el("i", "cd")); head.appendChild(lg);
     head.appendChild(gT("span", "gate-kick", "ICT price action · NQ · ES", "ICT price action · NQ · ES"));
     const h1 = el("h1"); h1.appendChild(document.createTextNode(LT("Nauč se číst graf. ", "Learn to read the chart. "))); h1.appendChild(el("em", null, LT("Poznej svoje chyby.", "Know your mistakes."))); h1.firstChild.__en = h1.firstChild.nodeValue; h1.lastChild.firstChild.__en = h1.lastChild.textContent; head.appendChild(h1);
