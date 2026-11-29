@@ -4310,6 +4310,38 @@ body:not(.sakura) #ak-body>.kick,body:not(.sakura) #kr-body>.kick{margin-top:cal
 body.fs-s .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:.92}
 body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
 @media(max-width:699px){body.fs-s:not(.sakura) .view input,body.fs-s:not(.sakura) .view select,body.fs-s:not(.sakura) .view textarea{font-size:17.5px}}
+
+/* ---------- plan button (design A): a piece of card with grooves, holo on hover ---------- */
+html body .tb-up.tb-pb{--px:50%;--py:50%;--hh:0;position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px 0 11px;border:0!important;border-radius:999px;font:800 12.5px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;animation:none!important;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .3s;-webkit-tap-highlight-color:transparent}
+html body .tb-up.tb-pb::before,html body .tb-up.tb-pb::after{display:none!important;content:none!important}
+html body .tb-up.tb-pb:hover,html body .tb-up.tb-pb.hv{--hh:1;transform:translateY(-1px)}
+html body .tb-up.tb-pb:active{transform:scale(.97)}
+html body .tb-up.tb-pb>i{position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+html body .tb-up.tb-pb .gv{z-index:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,var(--ga,.12)) 0 1px,transparent 1px 4px)}
+html body .tb-up.tb-pb .ho{z-index:1;opacity:var(--hh);transition:opacity .35s;background:radial-gradient(circle 60px at var(--px) var(--py),rgba(255,255,255,.35),transparent 70%),conic-gradient(from var(--phx,0deg) at var(--px) var(--py),#ff6ad5,#ffd36a,#7dffb0,#6ad7ff,#b48bff,#ff6ad5);-webkit-mask:repeating-linear-gradient(115deg,#000 0 1.6px,transparent 1.6px 4px);mask:repeating-linear-gradient(115deg,#000 0 1.6px,transparent 1.6px 4px);filter:saturate(1.5)}
+html body .tb-up.tb-pb .sh{z-index:1;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%) -150% 0/260% 100% no-repeat;opacity:var(--hh)}
+html body .tb-up.tb-pb:hover .sh,html body .tb-up.tb-pb.hv .sh{animation:pbSh 1.1s ease-out}
+@keyframes pbSh{from{background-position:-150% 0}to{background-position:150% 0}}
+html body .tb-up.tb-pb .rim{z-index:3;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.25)}
+html body .tb-up.tb-pb .ic,html body .tb-up.tb-pb .nm{position:relative;z-index:2;display:grid;place-items:center}
+html body .tb-up.tb-pb svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;animation:none!important;color:inherit}
+html body .tb-up.tb-pb svg.fl{fill:currentColor;stroke:none}
+html body .tb-up.t-free{background:linear-gradient(135deg,#2a2a31,#17171b)!important;color:#ececf1!important;box-shadow:0 8px 20px -12px rgba(0,0,0,.8)}
+html body .tb-up.t-free .ic{color:#c4b5fd}
+html[data-tk="l"] body .tb-up.t-free{background:linear-gradient(135deg,#ffffff,#efe9fb)!important;color:#241643!important;box-shadow:0 8px 20px -12px rgba(109,40,217,.45),inset 0 0 0 1px rgba(149,118,198,.3)}
+html[data-tk="l"] body .tb-up.t-free .ic{color:#7c3aed}
+html[data-tk="l"] body .tb-up.t-free .gv{background:repeating-linear-gradient(115deg,rgba(124,58,237,.08) 0 1px,transparent 1px 4px)}
+html body .tb-up.t-pro .ho,html body .tb-up.t-free .ho{opacity:calc(var(--hh)*.7)}
+html body .tb-up.t-pro .nm,html body .tb-up.t-free .nm{text-shadow:0 1px 3px rgba(0,0,0,.45)}
+html[data-tk="l"] body .tb-up.t-free .nm{text-shadow:none}
+html body .tb-up.t-pro{background:linear-gradient(135deg,#9b6dff,#5b21b6)!important;color:#fff!important;--ga:.14;box-shadow:0 10px 24px -12px rgba(124,58,237,.9)}
+html body .tb-up.t-smart{background:linear-gradient(135deg,#fff3c4,#f2c14e 40%,#c98a1c)!important;color:#2a1d05!important;box-shadow:0 10px 24px -12px rgba(224,164,58,.9)}
+html body .tb-up.t-ultra{background:linear-gradient(135deg,#f6f7f9,#c3c7cd 45%,#eceef1 70%,#a2a6ad)!important;color:#141518!important;letter-spacing:.2em;box-shadow:0 10px 26px -12px rgba(160,166,176,.95)}
+html body .tb-up.t-ultra .gv,html body .tb-up.t-smart .gv{background:repeating-linear-gradient(115deg,rgba(0,0,0,.07) 0 1px,rgba(255,255,255,.35) 1px 2px,transparent 2px 4px)}
+html body .topbar .tb-up.tb-pb{height:34px;padding:0 12px 0 10px;font-size:12px}
+@media (max-width:420px){html body .topbar .tb-up.tb-pb{padding:0 10px 0 9px;font-size:11px;letter-spacing:.04em}html body .topbar .tb-up.t-ultra{letter-spacing:.14em}}
+@media (max-width:389px){html body .topbar .tb-up.tb-pb{width:34px!important;padding:0;justify-content:center}}
+@media (prefers-reduced-motion:reduce){html body .tb-up.tb-pb .sh{animation:none!important}}
 </style>
 </head>
 <body>
@@ -9109,7 +9141,7 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
     document.body.appendChild(h); setTimeout(() => h.remove(), 1100); } }
   const CG_SEL = "button,.abtn,.chip,a.go,.tb-acc,.prem-btn,.subnav a,.nav1 a,.bottombar a,.vgrid a,summary";
   // the light lives in a layer above the page, so no container can crop it; it is cut out where the button is, so it only shows around it, as if it came from behind
-  const cgTarget = t => t && t.matches(".lv-av,.lv-lnk,.sr-clr") ? null : ((t && t.closest(".tb-trade,.logrow")) || t);
+  const cgTarget = t => t && t.matches(".lv-av,.lv-lnk,.sr-clr,.tb-pb") ? null : ((t && t.closest(".tb-trade,.logrow")) || t);
   const cgKind = t => document.body.classList.contains("sakura") ? (t.matches(".primary,.prem-btn,.tb-trade,.logrow") ? " pink rbw" : " pink") : (t.matches(".primary,.prem-btn,.mo-gold,.tb-trade,.logrow") ? " rbw" : "");
   const cgStar = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5 14.2 9.8 22.5 12l-8.3 2.2L12 22.5l-2.2-8.3L1.5 12l8.3-2.2z"/></svg>';
   let cgTop = null;
@@ -12295,17 +12327,24 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
   // ---------- plan on the profile button, and an upgrade button while a higher plan exists ----------
   const UP_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6 11.5L12 5.5l6 6"/></svg>';
   function planShown(){ return planOf(planNow()) || PLANS[0]; }
-  function upBtn(){ const cur = planNow(), to = cur === "beginner" ? "pro" : "smart", b = el("button", "tb-up"); b.type = "button"; b.innerHTML = UP_IC;
-    const t = el("span", null, "Upgrade"); t.firstChild.__en = "Upgrade"; b.appendChild(t);
-    b.setAttribute("aria-label", LT("Upgrade na plán ", "Upgrade to the ") + planOf(to).name + LT("", " plan")); b.title = b.getAttribute("aria-label");
-    b.addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); planOpen(true, to, true); }); return b; }
+  // the plan button: a small piece of card with fine grooves; on hover a rainbow lights the grooves and follows the pointer
+  const PB_IC = {free: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l4 4 4-7 4 7 4-4-2 10H6z"/></svg>', pro: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg>', smart: '<svg viewBox="0 0 24 24" aria-hidden="true" class="fl"><path d="M4 8l4 4 4-7 4 7 4-4-2 10H6z"/></svg>', ultra: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.900 5.900 6.500.900-4.700 4.600 1.100 6.400L12 17.300l-5.800 3 1.100-6.400-4.700-4.600 6.500-.900z"/></svg>'};
+  function upBtn(){ const cur = planNow(), p = planShown(), top = PLAN_TOP(p.id), to = cur === "beginner" ? "pro" : "smart", tier = p.id === "beginner" ? "free" : p.id;
+    const b = el("button", "tb-up tb-pb t-" + tier); b.type = "button"; b.innerHTML = '<i class="gv"></i><i class="ho"></i><i class="sh"></i><i class="rim"></i><span class="ic">' + PB_IC[tier] + "</span>";
+    const nm = tier === "free" ? LT("Plány", "Plans") : p.name, t = el("span", "nm", nm); if (t.firstChild) t.firstChild.__en = tier === "free" ? "Plans" : nm; b.appendChild(t);
+    b.setAttribute("aria-label", tier === "free" ? LT("Plány a upgrade", "Plans and upgrade") : LT("Máš " + p.name + ". Zobrazit plány", "You have " + p.name + ". See the plans")); b.title = b.getAttribute("aria-label");
+    b.addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); if (top) planOpen(true); else planOpen(true, to, true); });
+    let raf = 0, tx = 50, ty = 50, cx = 50, cy = 50, hx = 0;
+    const paint = () => { raf = 0; cx += (tx - cx) * .2; cy += (ty - cy) * .2; hx += 1.4; b.style.setProperty("--px", cx.toFixed(1) + "%"); b.style.setProperty("--py", cy.toFixed(1) + "%"); b.style.setProperty("--phx", hx.toFixed(0) + "deg"); if (b.matches(":hover") || b.classList.contains("hv")) raf = requestAnimationFrame(paint); };
+    const mv = e => { const r = b.getBoundingClientRect(); if (!r.width) return; tx = (e.clientX - r.left) / r.width * 100; ty = (e.clientY - r.top) / r.height * 100; if (!raf) raf = requestAnimationFrame(paint); };
+    b.addEventListener("pointermove", mv); b.addEventListener("pointerenter", mv);
+    b.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse"){ b.classList.add("hv"); mv(e); setTimeout(() => b.classList.remove("hv"), 900); } });
+    return b; }
   function tbPlanPaint(){ const a = $("tb-acc"); if (!a) return; const old = a.querySelector(".pl-b"); if (old) old.remove(); a.classList.remove("pl-beginner", "pl-pro", "pl-smart", "pl-ultra");
     const act = a.parentNode, ub = act && act.querySelector(":scope > .tb-up"); if (ub) ub.remove();
     if (!auth || GATE_OFF) return; const p = planShown(), b = el("i", "pl-b", p.id === "beginner" ? LT("Free", "Free") : p.id === "pro" ? "Pro" : p.id === "ultra" ? "Ultra" : "Smart"); b.setAttribute("aria-hidden", "true"); if (b.firstChild) b.firstChild.__en = b.textContent;
     a.classList.add("pl-" + p.id); a.appendChild(b); a.setAttribute("aria-label", LT("Účet, plán ", "Account, plan ") + p.name); a.title = a.getAttribute("aria-label");
-    if (act){ if (!PLAN_TOP(p.id)) act.insertBefore(upBtn(), a); else { // top plan: the button stays in the bar, as a gold way to the plans
-      const b2 = el("button","tb-up tb-top"); b2.type = "button"; b2.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l4 4 4-7 4 7 4-4-2 10H6z"/></svg>'; const t2 = el("span", null, LT("Plány", "Plans")); if (t2.firstChild) t2.firstChild.__en = t2.textContent; b2.appendChild(t2);
-      if (p.id === "ultra") b2.classList.add("tb-ultra"); b2.setAttribute("aria-label", LT("Máš " + p.name + ". Zobrazit plány", "You have " + p.name + ". See the plans")); b2.title = b2.getAttribute("aria-label"); b2.addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); planOpen(true); }); act.insertBefore(b2, a); } } }
+    if (act) act.insertBefore(upBtn(), a); }
   { const _rab2 = renderAccBtn; renderAccBtn = function(){ _rab2(); try { tbPlanPaint(); } catch(e){ if (window.console) console.error(e); } }; }
   planRow = function(){ const old = accBox.querySelector(".pf-plan"); if (old) old.remove(); try { tbPlanPaint(); } catch(e){} if (!auth || GATE_OFF || accMode === "newpass") return;
     const p = planShown(), r = el("div", "pf-plan"), nm = el("b", "pl-name " + p.id, p.name); if (nm.firstChild) nm.firstChild.__en = nm.textContent;
