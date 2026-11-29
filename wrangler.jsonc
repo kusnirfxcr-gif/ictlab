@@ -1,7 +1,9 @@
 {
-  // Static site served by Cloudflare, plus one small Worker for /api/bars (price candles for the trade chart).
+  // Static site served by Cloudflare, plus one small Worker: /api/bars (price candles) and /api/hook (setup watcher).
   "name": "ictlab",
   "main": "worker.js",
   "compatibility_date": "2026-11-26",
-  "assets": { "directory": "./", "binding": "ASSETS", "run_worker_first": ["/api/*"] }
+  "assets": { "directory": "./", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "durable_objects": { "bindings": [{ "name": "HOOK", "class_name": "HookRoom" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["HookRoom"] }]
 }

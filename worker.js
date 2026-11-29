@@ -1,3 +1,4 @@
+import { DurableObject } from "cloudflare:workers";
 // Tape: static site plus one small API.
 // GET /api/bars?s=NQ&d=2026-11-25 -> {d, s, tf, b: [[minuteOfNewYorkDay, open, high, low, close], ...]}
 // Minute candles of the CME front-month future for one New York calendar day, fetched from Yahoo's public chart
@@ -65,9 +66,69 @@ async function bars(url, ctx) {
   return res;
 }
 
+// ---------- Setup watcher: TradingView alert webhooks, kept per user in a small Durable Object ----------
+// POST /api/hook/open   {k}  + Authorization: Bearer <Supabase session>   opens the room for a Smart Money / Ultra account
+// POST /api/hook?k=KEY  body = the alert message (JSON or text)           what TradingView calls
+// GET  /api/hook/events?k=KEY&after=ID                                    the app reads new events
+// KEY is 32 hex characters made on the user's device; whoever holds it can post and read, nobody else.
+const SB_URL = "https://eqzcsmqfykihipzppdih.supabase.co", SB_KEY = "sb_publishable_lYAf4dK6PbTx0aZ4W-8hNQ_FnoS7nhZ";   // publishable key, the same one the page uses
+const KEY_RE = /^[a-f0-9]{32}$/, HOOK_PLANS = { smart: 1, ultra: 1 };
+
+export class HookRoom extends DurableObject {
+  async open(uid) { await this.ctx.storage.put("uid", String(uid)); return true; }
+  async push(d) {
+    const uid = await this.ctx.storage.get("uid"); if (!uid) return "closed";
+    const now = Date.now(); let list = (await this.ctx.storage.get("ev")) || [], n = (await this.ctx.storage.get("n")) || 0;
+    if (list.filter(e => now - e.ts < 60000).length >= 30) return "busy";   // a runaway alert cannot flood the room
+    n++; list.push({ id: n, ts: now, d }); if (list.length > 40) list = list.slice(-40);
+    await this.ctx.storage.put({ ev: list, n }); return "ok";
+  }
+  async list(after) {
+    const uid = await this.ctx.storage.get("uid"); if (!uid) return null;
+    const list = (await this.ctx.storage.get("ev")) || []; return list.filter(e => e.id > after);
+  }
+}
+
+function hjson(body, status) {
+  return new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
+}
+async function hookOpen(request, env) {
+  const tok = (request.headers.get("authorization") || "").replace(/^Bearer\s+/i, ""); let k = "";
+  try { k = String((await request.json()).k || ""); } catch (e) {}
+  if (!tok || !KEY_RE.test(k)) return hjson({ error: "bad request" }, 400);
+  const sb = (env && env.SB_URL) || SB_URL, h = { apikey: SB_KEY, authorization: "Bearer " + tok };
+  const ur = await fetch(sb + "/auth/v1/user", { headers: h }); if (!ur.ok) return hjson({ error: "sign in" }, 401);
+  const user = await ur.json(), uid = user && user.id; if (!uid) return hjson({ error: "sign in" }, 401);
+  const ar = await fetch(sb + "/rest/v1/tape_access?select=plan,valid_until&user_id=eq." + encodeURIComponent(uid), { headers: h });
+  const rows = ar.ok ? await ar.json() : [], row = Array.isArray(rows) ? rows[0] : null;
+  if (!row || !HOOK_PLANS[row.plan] || (row.valid_until && Date.parse(row.valid_until) < Date.now())) return hjson({ error: "plan" }, 403);
+  await env.HOOK.get(env.HOOK.idFromName(k)).open(uid);
+  return hjson({ ok: true }, 200);
+}
+async function hookPost(request, env, url) {
+  const k = url.searchParams.get("k") || ""; if (!KEY_RE.test(k)) return hjson({ error: "bad key" }, 400);
+  const raw = (await request.text()).slice(0, 2000); let d;
+  try { d = JSON.parse(raw); if (!d || typeof d !== "object" || Array.isArray(d)) d = { text: String(raw) }; } catch (e) { d = { text: raw }; }
+  const res = await env.HOOK.get(env.HOOK.idFromName(k)).push(d);
+  return res === "ok" ? hjson({ ok: true }, 200) : res === "busy" ? hjson({ error: "too many" }, 429) : hjson({ error: "unknown key" }, 404);
+}
+async function hookEvents(env, url) {
+  const k = url.searchParams.get("k") || ""; if (!KEY_RE.test(k)) return hjson({ error: "bad key" }, 400);
+  const list = await env.HOOK.get(env.HOOK.idFromName(k)).list(Math.max(0, parseInt(url.searchParams.get("after") || "0", 10) || 0));
+  return list ? hjson({ ev: list, now: Date.now() }, 200) : hjson({ error: "unknown key" }, 404);
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname.startsWith("/api/hook")) {
+      try {
+        if (url.pathname === "/api/hook/open" && request.method === "POST") return await hookOpen(request, env);
+        if (url.pathname === "/api/hook" && request.method === "POST") return await hookPost(request, env, url);
+        if (url.pathname === "/api/hook/events" && request.method === "GET") return await hookEvents(env, url);
+        return hjson({ error: "not found" }, 404);
+      } catch (e) { return hjson({ error: "server" }, 500); }
+    }
     if (url.pathname === "/api/bars") {
       if (request.method !== "GET") return json({ error: "method" }, 405, 0);
       try { return await bars(url, ctx); } catch (e) { return json({ error: "server" }, 500, 0); }

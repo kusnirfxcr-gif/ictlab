@@ -3333,6 +3333,50 @@ a.brand:hover .cd{height:.8em;margin-top:.04em;transform:rotate(-6deg) scale(1.0
 .plans-faq details[open] summary::after{transform:rotate(45deg)}
 .plans-faq p{margin:0;padding:0 14px 13px;font-size:.88rem;line-height:1.5;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.plans-faq summary::after{transition:none}}
+/* Ultra: brushed graphite with a silver edge and silver lettering */
+@media (min-width:1181px){.plans-in:has(.pl-ultra){max-width:1320px}.plans-grid:has(.pl-ultra){grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:821px) and (max-width:1180px){.plans-grid:has(.pl-ultra){grid-template-columns:repeat(2,minmax(0,1fr))}}
+.plan.pl-ultra{--ink:#f1f2f4;--muted:#a3a7af;--line:rgba(255,255,255,.14);--sil:linear-gradient(100deg,#8e9299 0%,#f4f5f7 30%,#aeb2b9 50%,#ffffff 68%,#8e9299 100%);isolation:isolate;border:0!important;color:var(--ink);
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.075) 0 1px,transparent 1px 4px),linear-gradient(100deg,transparent 22%,rgba(255,255,255,.11) 44%,rgba(255,255,255,.02) 56%,transparent 76%),linear-gradient(160deg,#222328,#0b0c0e 72%);
+  box-shadow:0 30px 80px -42px rgba(210,215,225,.55)}
+.plan.pl-ultra::before{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;padding:1.5px;pointer-events:none;background:linear-gradient(135deg,#f4f5f7,#7d8188 28%,#d9dce1 52%,#5f6268 76%,#eceef1);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.plan.pl-ultra .pl-metal{position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none;background:linear-gradient(100deg,transparent 40%,rgba(255,255,255,.13) 50%,transparent 60%);background-size:260% 100%;animation:ulSheen 6.5s ease-in-out infinite}
+@keyframes ulSheen{0%,55%{background-position:130% 0}100%{background-position:-60% 0}}
+.plan.pl-ultra>*:not(.pl-metal){position:relative;z-index:1}
+.plan.pl-ultra>.pl-badge{position:absolute;z-index:3;background:#1b1c20;color:#e3e5e9;border:1px solid rgba(255,255,255,.38)}
+.plan.pl-ultra h3{font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.plan.pl-ultra h3,.plan.pl-ultra .pl-price b{background:var(--sil);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.plan.pl-ultra li svg{stroke:#d5d8dd}
+.plan.pl-ultra li span{color:#dcdee3}
+.plan.pl-ultra .pl-yr em{color:#eceef1}
+.plan.pl-ultra>button.primary{background:linear-gradient(135deg,#f6f7f9,#b4b8bf 55%,#e2e4e8)!important;color:#141518!important;border:0!important;box-shadow:0 10px 28px -12px rgba(220,225,235,.7)}
+/* setup watcher */
+.hl-head{position:relative}.hl-beta,.hl-demo{justify-self:start;align-self:start;width:fit-content}.hl-beta{display:inline-block;margin-bottom:6px;padding:2px 8px;border-radius:999px;font:800 10.5px/1.4 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 45%,transparent)}
+.hl-warn{margin:10px 0 0;padding:9px 12px;border-radius:10px;font-size:12.5px;line-height:1.45;color:var(--ink);background:color-mix(in srgb,var(--amber) 12%,transparent);border-left:3px solid var(--amber)}
+.hl-ck{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;margin:10px 0;font-size:13px;line-height:1.5}.hl-ck input{width:20px;height:20px;min-height:0;margin:1px 0 0;padding:0}
+.hl-sw{width:auto;min-height:0;padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:700}.hl-sw.on{background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good);border-color:color-mix(in srgb,var(--good) 40%,transparent)}
+.hl-demo{display:inline-block;margin:8px 0 0;padding:2px 8px;border-radius:6px;font:800 10.5px/1.4 var(--body);letter-spacing:.08em;text-transform:uppercase;background:var(--surface2);color:var(--muted)}
+.hl-steps{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px;counter-reset:hl}
+.hl-steps li{counter-increment:hl;position:relative;padding:12px 12px 12px 48px;border-radius:12px;border:1px solid var(--line);display:grid;gap:2px;opacity:.55}
+.hl-steps li::before{content:counter(hl);position:absolute;left:12px;top:11px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 12px/1 var(--body);border:1.5px solid var(--line);color:var(--muted)}
+.hl-steps li.now{opacity:1;border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}.hl-steps li.now::before{border-color:var(--accent);color:var(--accent)}
+.hl-steps li.done{opacity:1}.hl-steps li.done::before{content:"✓";background:var(--good);border-color:var(--good);color:var(--bg)}
+.hl-steps li b{font-size:14px}.hl-steps li span{font-size:12.5px;color:var(--muted)}
+.hl-q{display:flex;gap:8px;margin-top:8px}.hl-q button{flex:1;min-height:40px}
+.hl-res{margin-top:12px;padding:14px;border-radius:14px;border:1px solid color-mix(in srgb,var(--good) 40%,transparent);background:color-mix(in srgb,var(--good) 7%,transparent);display:grid;gap:10px}
+.hl-nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hl-nums div{display:grid;gap:1px}.hl-nums span{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.hl-nums b{font-size:16px;font-variant-numeric:tabular-nums}.hl-nums .neg b{color:var(--bad)}.hl-nums .pos b{color:var(--good)}
+.hl-f{display:grid;gap:6px;font-size:13px;color:var(--muted)}.hl-f input{max-width:160px}
+.hl-con summary{cursor:pointer;font-weight:600;font-size:15px}.hl-how{margin:10px 0;padding-left:20px;display:grid;gap:6px;font-size:13px;line-height:1.5}
+.hl-url{display:flex;gap:8px;align-items:center}.hl-url code{flex:1;min-width:0;padding:9px 10px;border-radius:10px;background:var(--surface2);font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hl-url button{width:auto;min-height:0;padding:8px 12px;font-size:12.5px}
+.hl-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.hl-btns button{width:auto}
+.hl-lg span{color:var(--muted);font-variant-numeric:tabular-nums}
+.pl-note{margin:0;font-size:11.5px;line-height:1.45;color:var(--muted)}
+.plan.pl-ultra .pl-note{padding:9px 11px;border-radius:10px;background:rgba(255,255,255,.05)!important;border:0!important;color:#b9bcc3}
+.pl-chip.ultra,.pf-plan .pl-name.ultra{background:linear-gradient(110deg,#9a9ea6,#f4f5f7 40%,#b4b8bf 60%,#e9ebee)!important;color:#141518!important;border-color:transparent!important;letter-spacing:.08em;text-transform:uppercase}
+.pl-ultra .pl-b{background:linear-gradient(135deg,#f4f5f7,#a9adb5);color:#141518}
+.tb-ultra{color:#141518!important}.tb-ultra::before{background:conic-gradient(from 0deg,#8e9299,#fff,#b4b8bf,#f4f5f7,#8e9299)!important}.tb-ultra::after{background:linear-gradient(135deg,#f4f5f7,#b4b8bf)!important}.tb-ultra svg{color:#141518}
+body.fx-lite .plan.pl-ultra .pl-metal,body.fx-off .plan.pl-ultra .pl-metal{animation:none;background-position:40% 0}
+@media (prefers-reduced-motion:reduce){.plan.pl-ultra .pl-metal{animation:none;background-position:40% 0}}
 .plans-ft{text-align:center;max-width:620px;margin:0 auto;font-size:.8rem;line-height:1.45;color:var(--muted)}
 .pf-plan{display:flex;align-items:center;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;font-weight:600;color:var(--muted)}
 .pf-plan b{color:var(--ink);font-weight:800;margin-right:auto}.pf-plan button{width:auto!important;min-height:0;padding:7px 12px;font-size:13px}
@@ -4123,6 +4167,7 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
     <div class="card"><h2>Více</h2><div class="vgrid">
       <a class="go" href="#lide" id="pp-link" hidden><div><b>Lidé a postup</b><span>Jak jsou na tom v učení a zprávy pro ně</span></div><i>›</i></a>
       <a class="go" href="#premium"><div><b>Premium</b><span>Čas v doručování ceny, na heslo</span></div><i>›</i></a>
+      <a class="go" href="#hlidac"><div><b>Hlídač setupu</b><span>Beta: hlídá tvoje vlastní pravidla z TradingView</span></div><i>›</i></a>
       <a class="go" href="#komunita"><div><b>Komunita</b><span>Sdílej analýzu a obchod odkazem</span></div><i>›</i></a>
       <a class="go" href="#nastroje"><div><b>Nástroje</b><span>Kalkulačka pozice a hodiny seancí</span></div><i>›</i></a>
       <a class="go" href="#poznatky"><div><b>Poznatky botů</b><span>Co boti našli v ICT materiálech</span></div><i>›</i></a>
@@ -4571,6 +4616,7 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
 
   <section class="view" id="v-akcie"><div class="list" id="ak-body"></div></section>
   <section class="view" id="v-krypto"><div class="list" id="kr-body"></div></section>
+  <section class="view" id="v-hlidac"><div class="list" id="hl-body"></div></section>
   <section class="view" id="v-moros"><div id="mo"></div></section>
 
   <section class="view" id="v-laura">
@@ -4723,10 +4769,10 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
   });
 
   // Views
-  const VIEWS = ["prehled","denik","kouc","laura","room","studium","moros","akcie","krypto","vice","nastroje","poznatky","model","strategie","backtest","napady","komunita","premium","nastaveni","napoveda","novinky","soukromi","pravni","uvod","lide"];
+  const VIEWS = ["prehled","denik","kouc","laura","room","studium","moros","akcie","krypto","hlidac","vice","nastroje","poznatky","model","strategie","backtest","napady","komunita","premium","nastaveni","napoveda","novinky","soukromi","pravni","uvod","lide"];
   const GROUP = {prehled: "prehled", denik: "denik", kouc: "kouc", laura: "uceni", room: "uceni", studium: "uceni", moros: "uceni", akcie: "uceni", krypto: "uceni"};
   const SUBNAV = {uceni: [["laura","Obrázky a lekce"],["room","Kurz 12 týdnů"],["studium","Studium ICT"],["moros","MOROS"]]};
-  const VTITLE = {lide: "Lidé a postup", premium: "Premium", komunita: "Komunita", nastroje: "Nástroje", poznatky: "Poznatky botů", model: "Model", strategie: "Pine Script", backtest: "Backtest a replay", napady: "Nápady", nastaveni: "Nastavení", napoveda: "Nápověda", novinky: "Co je nového", soukromi: "Soukromí a data", pravni: "Právní informace", uvod: "O aplikaci"};
+  const VTITLE = {lide: "Lidé a postup", hlidac: "Hlídač setupu", premium: "Premium", komunita: "Komunita", nastroje: "Nástroje", poznatky: "Poznatky botů", model: "Model", strategie: "Pine Script", backtest: "Backtest a replay", napady: "Nápady", nastaveni: "Nastavení", napoveda: "Nápověda", novinky: "Co je nového", soukromi: "Soukromí a data", pravni: "Právní informace", uvod: "O aplikaci"};
   function route(){
     const h = (location.hash || "").replace("#",""), v = VIEWS.includes(h) ? h : "prehled", g = GROUP[v] || "vice";
     document.body.dataset.view = v; document.body.dataset.group = g; try { pheadPaint(v, g); } catch(e){}
@@ -7881,7 +7927,7 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
   ["calc-acct","calc-pct","calc-stop"].forEach(id => { const k = id.slice(5); if (cfg.calc[k] != null) $(id).value = cfg.calc[k]; $(id).addEventListener("input", () => { cfg.calc[k] = $(id).value; cfgStore(); renderCalc(); }); });
 
   // ---------- backup, restore, wipe ----------
-  const LS_KEYS = ["tape-posts","knot-journal","knot-checklist","ictlab-laura","ictlab-course-done","knot-activity","knot-profile","knot-minutes","tape-settings","tape-learn-last","tape-coach-chat","tape-music-mine","tape-invest"];
+  const LS_KEYS = ["tape-posts","knot-journal","knot-checklist","ictlab-laura","ictlab-course-done","knot-activity","knot-profile","knot-minutes","tape-settings","tape-learn-last","tape-coach-chat","tape-music-mine","tape-invest","tape-hlidac"];
   function download(blob, name){ const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
   async function exportAll(){
     const ls = {}; LS_KEYS.forEach(k => { let v = null; try { v = localStorage.getItem(k); } catch(e){} if (v != null) ls[k] = v; });
@@ -10693,7 +10739,7 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
   const RW_FR = {theme: {n: ["Podle motivu", "Theme"], lv: 1}, none: {n: ["Bez rámečku", "No frame"], lv: 1}}, RW_BN = {theme: {n: ["Podle motivu", "Theme"], lv: 1}};
   RW_MAT.forEach((m, i) => { RW_BN[m[0]] = Object.assign({n: [m[1], m[2]]}, m[3]); if (m[0] !== "graphite") RW_FR[m[0]] = Object.assign({n: [m[1], m[2]]}, m[3]); if (i < 10) RW_AV[m[0]] = Object.assign({n: [m[1], m[2]], img: i + 1}, m[3]); });
   function rwHave(it, L, m){ try { if (it.plan) return RW_PLAN_RANK[planNowSafe()] >= RW_PLAN_RANK[it.plan]; if (it.ach === "streak7") return (m && m.best >= 7); if (it.ach === "replay10") return (m && m.rpN >= 10); return L.n >= (it.lv || 1); } catch(e){ return false; } }
-  const RW_PLAN_RANK = {beginner: 0, pro: 1, smart: 2};
+  const RW_PLAN_RANK = {beginner: 0, pro: 1, smart: 2, ultra: 3};
   function planNowSafe(){ try { return window.TapePlan && window.TapePlan.now ? window.TapePlan.now() : "beginner"; } catch(e){ return "beginner"; } }
   function rwNeed(it){ return it.plan ? LT("V plánu ", "In ") + (it.plan === "smart" ? "Smart Money" : "Pro") : it.ach === "streak7" ? LT("Série 7 dní", "7-day streak") : it.ach === "replay10" ? LT("10 dní v replayi", "10 days in replay") : "Level " + (it.lv || 1); }
   const rwSvg = k => RW_AV[k] && RW_AV[k].img ? '<img class="av-gem" src="assets/rw/lv-' + RW_AV[k].img + '.webp" alt="" draggable="false">' : RW_AV[k] && RW_AV[k].svg ? '<svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' + RW_AV[k].svg.replace(/ID_/g, k + "-") + "</svg>" : "";
@@ -11281,13 +11327,15 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
   const PLANS = [
     {id: "beginner", name: "Beginner", price: 0, year: 0, tag: ["Na rozjezd, zdarma napořád", "To get started, free forever"], items: [["První 4 týdny kurzu a prvních 6 obrázkových témat", "The first 4 weeks of the course and the first 6 picture topics"], ["Čtení grafu každý den", "Daily chart read"], ["Deník bez limitu obchodů, statistiky za 30 dní", "Journal with no trade limit, statistics for 30 days"], ["Replay na cvičných datech", "Replay on practice data"]]},
     {id: "pro", name: "Pro", price: 390, year: 3900, tag: ["Pro každodenní práci", "For daily work"], items: [["Celý kurz, všechna témata a Studium ICT s Modelem 2022", "The whole course, all topics and ICT Study with Model 2022"], ["Statistiky za celou historii a import z Tradovate", "Statistics for your whole history and Tradovate import"], ["Zrcadlo chyb z tvých obchodů", "Mirror of mistakes from your trades"], ["Replay s vlastními daty a Replay zkouška", "Replay with your own data and the Replay exam"]]},
-    {id: "smart", name: "Smart Money", price: 790, year: 7900, best: true, tag: ["Všechno, co Tape umí", "Everything Tape can do"], items: [["Všechno z plánu Pro", "Everything in Pro"], ["Premium: pokročilé rozbory a modely", "Premium: advanced breakdowns and models"], ["AI kouč nad tvým deníkem (s vlastním klíčem)", "AI coach over your journal (with your own key)"], ["Novinky jako první", "New features first"]]}];
+    {id: "smart", name: "Smart Money", price: 790, year: 7900, best: true, tag: ["Všechno, co Tape umí", "Everything Tape can do"], items: [["Všechno z plánu Pro", "Everything in Pro"], ["Premium: pokročilé rozbory a modely", "Premium: advanced breakdowns and models"], ["AI kouč nad tvým deníkem (s vlastním klíčem)", "AI coach over your journal (with your own key)"], ["Novinky jako první", "New features first"]]},
+    {id: "ultra", name: "Ultra", price: 2000, year: 20000, soon: true, tag: ["Pro ty, kdo obchodují každý den", "For those who trade every day"], items: [["Všechno ze Smart Money", "Everything in Smart Money"], ["Hlídač setupu: hlídá tvoje vlastní pravidla na tvém grafu v TradingView", "Setup watcher: watches your own rules on your TradingView chart"], ["Postup krok za krokem v Tape, cíl a stop spočítané z tvých čísel", "Step-by-step progress in Tape, target and stop calculated from your numbers"]],
+     note: ["Hlídač není investiční doporučení ani signál. Obchodování je rizikové a můžeš přijít o peníze.", "The watcher is not investment advice or a signal. Trading is risky and you can lose money."]}];
   const planOf = id => PLANS.find(p => p.id === id) || null;
   function planGet(){ try { const v = JSON.parse(localStorage.getItem(PLAN_KEY) || "null"); return v && auth && v.uid === auth.id && planOf(v.id) ? v : null; } catch(e){ return null; } }
   function planSet(id){ if (!auth || !planOf(id)) return; const at = new Date().toISOString(); try { localStorage.setItem(PLAN_KEY, JSON.stringify({id: id, at: at, uid: auth.id})); } catch(e){}
     accToken().then(t => t && sbAuth("user", {data: {tape_plan: id, tape_plan_at: at}}, t, "PUT")).catch(() => {}); }
   // what the account may open: a row in the account database that only the operator can write
-  const ACC_K = "tape-access", RANK = {beginner: 0, pro: 1, smart: 2}, FREE_WEEKS = 4, FREE_PA = 6;
+  const ACC_K = "tape-access", RANK = {beginner: 0, pro: 1, smart: 2, ultra: 3}, PLAN_TOP = id => id === "smart" || id === "ultra", FREE_WEEKS = 4, FREE_PA = 6;
   let planLock = false, accRow = null, accTable = true, accAt = 0, accLoading = false, planSig = "";
   try { planLock = localStorage.getItem("tape-lock") === "1"; accRow = JSON.parse(localStorage.getItem(ACC_K) || "null"); } catch(e){}
   function planNow(){ if (!auth || !accRow || accRow.uid !== auth.id || !(accRow.plan in RANK)) return "beginner"; if (accRow.until && new Date(accRow.until).getTime() < Date.now()) return "beginner"; return accRow.plan; }
@@ -11409,15 +11457,16 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
       if (link || yl) anyLink = true;
       // opened from a locked feature: point at the cheapest plan that unlocks it and quiet the ones that do not
       const needIt = !!(np && !mine && p.id === np.id); if (np && !mine && RANK[p.id] < RANK[np.id]) c.classList.add("pl-short"); if (needIt){ c.classList.add("pl-need"); needCard = c; }
-      if (mine) c.appendChild(on ? gT("span", "pl-badge", "Tvůj plán", "Your plan") : gT("span", "pl-badge", "Tvůj výběr", "Your choice")); else if (needIt) c.appendChild(fromUp ? gT("span", "pl-badge", "Další krok", "Next step") : gT("span", "pl-badge", "Odemkne tohle", "Unlocks this")); else if (p.best) c.appendChild(gT("span", "pl-badge", "Doporučujeme", "Recommended"));
+      if (mine) c.appendChild(on ? gT("span", "pl-badge", "Tvůj plán", "Your plan") : gT("span", "pl-badge", "Tvůj výběr", "Your choice")); else if (needIt) c.appendChild(fromUp ? gT("span", "pl-badge", "Další krok", "Next step") : gT("span", "pl-badge", "Odemkne tohle", "Unlocks this")); else if (p.soon) c.appendChild(gT("span", "pl-badge", "Připravujeme", "Coming soon")); else if (p.best) c.appendChild(gT("span", "pl-badge", "Doporučujeme", "Recommended"));
       if (p.id === "smart"){ c.appendChild(el("i", "pl-glow")); ["s1", "s2", "s3", "s4"].forEach(k => c.appendChild(el("i", "pl-spk " + k))); }
+      if (p.id === "ultra") c.appendChild(el("i", "pl-metal"));
       const nm = el("h3", null, p.name); nm.firstChild.__en = p.name; c.appendChild(nm); c.appendChild(gT("p", "pl-tag", p.tag[0], p.tag[1]));
-      if (p.price){ const pb = el("b", null, p.price + LT(" Kč", " CZK")); pb.firstChild.__en = pb.textContent; pr.appendChild(pb); pr.appendChild(gT("span", null, "měsíčně", "a month")); } else pr.appendChild(gT("b", null, "Zdarma", "Free"));
+      if (p.price){ const pb = el("b", null, (p.price >= 1000 ? p.price.toLocaleString(LT("cs-CZ", "en-GB")) : p.price) + LT(" Kč", " CZK")); pb.firstChild.__en = pb.textContent; pr.appendChild(pb); pr.appendChild(gT("span", null, "měsíčně", "a month")); } else pr.appendChild(gT("b", null, "Zdarma", "Free"));
       c.appendChild(pr);
       // the yearly price and what it saves, next to the monthly one, while it can be bought or is still only planned
       if (p.price && p.year && p.year < p.price * 12 && (yl || !link)){ const mo = Math.round((p.price * 12 - p.year) / p.price), yr = el("p", "pl-yr", LT("nebo " + p.year.toLocaleString("cs-CZ") + " Kč ročně · ", "or " + p.year.toLocaleString("en-GB") + " CZK a year · ")), em = el("em", null, LT(mo === 1 ? "1 měsíc zdarma" : mo + (mo < 5 ? " měsíce zdarma" : " měsíců zdarma"), mo === 1 ? "1 month free" : mo + " months free")); if (yr.firstChild) yr.firstChild.__en = yr.firstChild.nodeValue; if (em.firstChild) em.firstChild.__en = em.textContent; yr.appendChild(em); c.appendChild(yr); }
       let sub = el("p", "pl-plan"); if (mine && on && p.price && accRow && accRow.until){ sub.textContent = LT("Aktivní do ", "Active until ") + fmtDate(accRow.until); if (sub.firstChild) sub.firstChild.__en = sub.textContent; } else if (p.price && !link) sub = gT("p", "pl-plan", "Plánovaná cena", "Planned price"); c.appendChild(sub);
-      p.items.forEach(it => { const li = el("li"); li.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7.5"/></svg>'; li.appendChild(gT("span", null, it[0], it[1])); ul.appendChild(li); }); c.appendChild(ul);
+      p.items.forEach(it => { const li = el("li"); li.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7.5"/></svg>'; li.appendChild(gT("span", null, it[0], it[1])); ul.appendChild(li); }); c.appendChild(ul); if (p.note) c.appendChild(gT("p", "pl-note", p.note[0], p.note[1]));
       b.type = "button"; b.textContent = mine && on ? LT("Tvůj plán", "Your plan") : !p.price ? (on ? LT("Zůstat u Beginner", "Stay on Beginner") : LT("Začít zdarma", "Start free")) : link ? LT("Předplatit", "Subscribe") : LT("Mám zájem, dejte mi vědět", "I'm interested, let me know"); if (b.firstChild) b.firstChild.__en = b.textContent; if (mine && on) b.disabled = true;
       const buy = url => payConsent(p, () => { planSet(p.id); try { sessionStorage.setItem("tape-pay", p.id); } catch(e){} window.open(payUrl(url), "_blank", "noopener"); toast(site && site.auto ? LT("Platba se otevřela v novém okně. Po zaplacení se plán zapne sám během pár vteřin.", "The payment opened in a new window. Once paid, the plan switches on by itself within seconds.") : LT("Platba se otevřela v novém okně. Přístup zapínáme po připsání platby, zpravidla do 24 hodin.", "The payment opened in a new window. We switch access on once the payment arrives, usually within 24 hours.")); });
       b.addEventListener("click", () => { if (!p.price){ if (!on) { planSet(p.id); toast(LT("Plán Beginner je nastavený. Vítej v Tape.", "The Beginner plan is set. Welcome to Tape.")); } close(); return; }
@@ -11736,6 +11785,98 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
   { const _ra = refreshAll; refreshAll = function(){ _ra(); try { invHome(); } catch(e){ if (window.console) console.error(e); } }; try { invHome(); } catch(e){} }
   try { navUceni(); trackPaint(document.body.dataset.view); mcViews(); } catch(e){ if (window.console) console.error(e); }
 
+  // ---------- Setup watcher (beta, Smart Money and Ultra): the user's own TradingView alerts arrive through /api/hook ----------
+  // Tape only reports which of the user's own conditions have been met and does the arithmetic. It is not advice and says so everywhere.
+  { const HK = "tape-hlidac", HL_OLD = 25 * 60000; let hl = {};   // k, ok, r and snd travel with the account; on, last and run stay on this device
+    const HKD = HK + "-run", hlLoad = () => { let a = {}, d = {}; try { a = JSON.parse(localStorage.getItem(HK) || "{}") || {}; d = JSON.parse(localStorage.getItem(HKD) || "{}") || {}; } catch(e){} hl = {k: a.k, ok: a.ok, r: a.r, snd: a.snd, on: d.k === a.k ? d.on : !!a.ok, last: d.k === a.k ? d.last : 0, run: d.k === a.k ? d.run : null}; };
+    hlLoad(); const hlSave = () => { try { const a = JSON.stringify({k: hl.k, ok: hl.ok, r: hl.r, snd: hl.snd}); if (localStorage.getItem(HK) !== a) localStorage.setItem(HK, a); localStorage.setItem(HKD, JSON.stringify({k: hl.k, on: hl.on, last: hl.last, run: hl.run})); } catch(e){} };
+    const hlOk = () => { try { return !!auth && RANK[planNow()] >= RANK.smart; } catch(e){ return false; } };
+    const hlKey = () => { if (!/^[a-f0-9]{32}$/.test(hl.k || "")){ const a = new Uint8Array(16); crypto.getRandomValues(a); hl.k = [...a].map(x => x.toString(16).padStart(2, "0")).join(""); hlSave(); } return hl.k; };
+    const hlUrl = () => location.origin + "/api/hook?k=" + hlKey(), hlNum = v => v == null || !isFinite(v) ? "–" : Number(v).toLocaleString(LT("cs-CZ", "en-GB"), {maximumFractionDigits: 2});
+    const HL_WARN = () => LT("Není to investiční doporučení ani signál. Hlídač jen kontroluje pravidla, která sis nastavil sám. Obchodování futures je rizikové a můžeš přijít o peníze.", "This is not investment advice or a signal. The watcher only checks the rules you set yourself. Trading futures is risky and you can lose money.");
+    let hlErr = "", hlLog = [], hlTimer = 0, hlBusy = false, hlOpened = false, hlFirst = true;
+    async function hlOpen(){ const t = await accToken(); if (!t){ hlErr = LT("Přihlas se.", "Sign in."); return false; }
+      const r = await fetch("/api/hook/open", {method: "POST", headers: {"Authorization": "Bearer " + t, "Content-Type": "application/json"}, body: JSON.stringify({k: hlKey()})});
+      if (r.ok){ hlOpened = true; hlErr = ""; return true; } hlErr = r.status === 403 ? LT("Hlídač je v betě jen pro plán Smart Money.", "The watcher is in beta for the Smart Money plan only.") : r.status === 401 ? LT("Přihlas se znovu.", "Sign in again.") : LT("Server Hlídače teď neodpovídá.", "The watcher server is not responding right now."); return false; }
+    function hlApply(e){ const d = e.d || {}, st = String(d.s || "");
+      if (st === "tap") hl.run = {stage: 1, dir: d.dir === "short" ? "short" : "long", lvl: String(d.lvl || "").slice(0, 24), px: Number(d.px), sym: String(d.sym || "").slice(0, 16), ts: e.ts, demo: !!d.demo};
+      else if (st === "cisd"){ const b = hl.run && hl.run.stage === 1 ? hl.run : {dir: d.dir === "short" ? "short" : "long", lvl: String(d.lvl || "").slice(0, 24), sym: String(d.sym || "").slice(0, 16), demo: !!d.demo};
+        hl.run = Object.assign({}, b, {stage: 2, entry: Number(d.entry), stop: Number(d.stop), smt: d.smt === true || d.smt === "true" ? true : d.smt === false || d.smt === "false" ? false : null, tick: Number(d.tick) > 0 ? Number(d.tick) : null, ts: e.ts}); }
+      else if (st === "x") hl.run = {stage: 0, why: String(d.why || "").slice(0, 80), ts: e.ts, demo: !!d.demo};
+      hlLog.unshift({ts: e.ts, t: st === "tap" ? LT("Dotek levelu ", "Level tap ") + (d.lvl || "") : st === "cisd" ? "CISD" : st === "x" ? LT("Zrušeno", "Cancelled") : String(d.text || JSON.stringify(d)).slice(0, 90)}); hlLog = hlLog.slice(0, 8); }
+    function hlStageText(){ const r = hl.run; if (!r) return ""; return r.stage === 1 ? LT("Dotek levelu. Podle tvých pravidel teď čekáš na CISD.", "Level tap. By your rules you now wait for a CISD.") : r.stage === 2 ? LT("CISD je tu. Zkontroluj SMT s ES.", "CISD is here. Check the SMT with ES.") : ""; }
+    function hlPing(){ const txt = hlStageText(); if (!txt) return; try { toast(LT("Hlídač: ", "Watcher: ") + txt); } catch(e){} try { navigator.vibrate && navigator.vibrate([60, 40, 60]); } catch(e){}
+      try { if (hl.snd !== false){ const C = window.AudioContext || window.webkitAudioContext, c = new C(), o = c.createOscillator(), g = c.createGain(); o.frequency.value = 880; g.gain.value = .05; o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + .18); setTimeout(() => c.close(), 400); } } catch(e){}
+      try { if (window.Notification && Notification.permission === "granted" && document.hidden && navigator.serviceWorker) navigator.serviceWorker.ready.then(reg => reg.showNotification(LT("Tape Hlídač", "Tape Watcher"), {body: txt + " " + LT("Není investiční doporučení. Hrozí ztráta peněz.", "Not investment advice. You can lose money."), tag: "tape-hlidac", icon: "icon-192.png"})).catch(() => {}); } catch(e){} }
+    async function hlPoll(){ if (hlBusy || !hl.on || !hl.ok || !hlOk() || document.hidden) return; hlBusy = true;
+      try { if (!hlOpened && !(await hlOpen())){ hlBusy = false; hlRender(); return; }
+        let r = await fetch("/api/hook/events?k=" + hlKey() + "&after=" + (hl.last || 0), {cache: "no-store"});
+        if (r.status === 404){ hlOpened = false; if (await hlOpen()) r = await fetch("/api/hook/events?k=" + hlKey() + "&after=0", {cache: "no-store"}); }
+        if (r.ok){ const j = await r.json(), ev = (j.ev || []).filter(e => e.id > (hl.last || 0)); hlErr = "";
+          if (ev.length){ const fresh = ev.filter(e => (j.now || Date.now()) - e.ts < HL_OLD); (fresh.length ? fresh : []).forEach(hlApply); hl.last = ev[ev.length - 1].id; hlSave(); if (fresh.length && !hlFirst) hlPing(); hlRender(); }
+          hlFirst = false; }
+        else if (r.status !== 404) hlErr = LT("Server Hlídače teď neodpovídá.", "The watcher server is not responding right now."); }
+      catch(e){ hlErr = LT("Nejde se připojit. Zkontroluj internet.", "Cannot connect. Check your internet."); }
+      hlBusy = false; }
+    function hlLoop(){ clearInterval(hlTimer); if (hl.on && hl.ok && hlOk()){ hlTimer = setInterval(hlPoll, 4000); hlPoll(); } }
+    async function hlSend(d){ if (!hlOpened && !(await hlOpen())){ hlRender(); return false; } const r = await fetch("/api/hook?k=" + hlKey(), {method: "POST", body: JSON.stringify(d)}); return r.ok; }
+    function hlRender(){ const box = $("hl-body"); if (!box || !$("v-hlidac").classList.contains("on")) return; clear(box);
+      const head = el("div","card hl-head"); head.appendChild(el("span","hl-beta","Beta")); head.appendChild(el("h2", null, LT("Hlídač setupu", "Setup watcher")));
+      head.appendChild(el("p", null, LT("Tvůj indikátor v TradingView pošle do Tape zprávu, kdykoli je splněná další z tvých podmínek. Tape ti ukáže, kde v checklistu jsi, a spočítá stop a cíl z tvých čísel.", "Your indicator in TradingView sends Tape a message whenever the next of your conditions is met. Tape shows where you are in your checklist and calculates the stop and target from your numbers.")));
+      head.appendChild(el("p","hl-warn", HL_WARN())); box.appendChild(head);
+      if (!hlOk()){ const c = el("div","card"); c.appendChild(el("p", null, LT("Hlídač je teď v betě pro plán Smart Money. Později bude součástí plánu Ultra.", "The watcher is now in beta for the Smart Money plan. Later it will be part of the Ultra plan."))); const b = el("button","primary", LT("Zobrazit plány", "See the plans")); b.type = "button"; b.addEventListener("click", () => { try { planOpen(true, "smart"); } catch(e){} }); c.appendChild(b); box.appendChild(c); return; }
+      if (!hl.ok){ const c = el("div","card"), lb = el("label","hl-ck"), ck = el("input"), go = el("button","primary", LT("Zapnout Hlídač", "Turn the watcher on")); ck.type = "checkbox"; go.type = "button"; go.disabled = true;
+        lb.appendChild(ck); lb.appendChild(el("span", null, LT("Rozumím, že Hlídač není investiční doporučení ani signál. Jen kontroluje pravidla, která jsem si nastavil sám, a rozhodnutí o obchodu je vždy moje. Vím, že u futures můžu přijít o peníze a že zprávy můžou přijít pozdě nebo vůbec.", "I understand that the watcher is not investment advice or a signal. It only checks rules I set myself, and the decision to trade is always mine. I know I can lose money with futures and that messages may arrive late or not at all.")));
+        ck.addEventListener("change", () => { go.disabled = !ck.checked; }); go.addEventListener("click", () => { hl.ok = new Date().toISOString(); hl.on = true; hlSave(); hlLoop(); hlRender(); });
+        c.appendChild(el("h2", null, LT("Než začneš", "Before you start"))); c.appendChild(lb); c.appendChild(go); box.appendChild(c); return; }
+      // live card
+      const live = el("div","card hl-live"), row = el("div","row"), sw = el("button","hl-sw" + (hl.on ? " on" : ""), hl.on ? LT("Zapnuto", "On") : LT("Vypnuto", "Off")); sw.type = "button"; sw.setAttribute("aria-pressed", String(!!hl.on));
+      sw.addEventListener("click", () => { hl.on = !hl.on; hlSave(); hlLoop(); hlRender(); }); row.appendChild(el("h2", null, LT("Teď", "Now"))); row.appendChild(sw); live.appendChild(row);
+      if (hlErr) live.appendChild(el("p","small neg", hlErr));
+      const r = hl.run && Date.now() - hl.run.ts < HL_OLD ? hl.run : null, long = !r || r.dir !== "short";
+      const steps = el("ol","hl-steps"), step = (n, t, sub) => { const li = el("li", r && r.stage > n ? "done" : r && r.stage === n ? "now" : ""); li.appendChild(el("b", null, t)); if (sub) li.appendChild(el("span", null, sub)); steps.appendChild(li); return li; };
+      if (r && r.demo) live.appendChild(el("span","hl-demo", LT("Zkouška", "Test")));
+      if (r && r.stage === 0) live.appendChild(el("p","small muted", LT("Poslední pokus skončil", "The last attempt ended") + (r.why ? ": " + r.why : ".")));
+      const s0 = r && r.stage >= 1 ? r : null;
+      step(0, LT("Dotek levelu", "Level tap"), s0 ? (s0.sym ? s0.sym + " · " : "") + (long ? "Long" : "Short") + (s0.lvl ? " · level " + s0.lvl : "") + (isFinite(s0.px) ? " · " + hlNum(s0.px) : "") : LT("Čeká se na zprávu z TradingView.", "Waiting for a message from TradingView."));
+      step(1, "CISD", r && r.stage === 1 ? LT("Podle tvých pravidel teď čekáš na CISD.", "By your rules you now wait for a CISD.") : r && r.stage >= 2 ? LT("Zavření ", "Close ") + hlNum(r.entry) : "");
+      const s3 = step(2, LT("SMT s ES", "SMT with ES"), r && r.stage === 2 ? LT("Podívej se do grafu, jestli tam SMT je.", "Look at your chart to see whether the SMT is there.") + (r.smt === true ? " " + LT("Indikátor ho vidí.", "The indicator sees one.") : r.smt === false ? " " + LT("Indikátor ho nevidí.", "The indicator does not see one.") : "") : "");
+      if (r && r.stage === 2){ const q = el("div","hl-q"), y = el("button","primary", LT("SMT tam je", "The SMT is there")), n = el("button", null, LT("Není", "It is not")); y.type = n.type = "button";
+        y.addEventListener("click", () => { hl.run.stage = 3; hlSave(); hlRender(); }); n.addEventListener("click", () => { hl.run = {stage: 0, why: LT("SMT nebylo", "no SMT"), ts: Date.now()}; hlSave(); hlRender(); }); q.appendChild(y); q.appendChild(n); s3.appendChild(q); }
+      live.appendChild(steps);
+      if (r && r.stage === 3){ const e = r.entry, st = r.stop, risk = Math.abs(e - st), rm = Number(hl.r), res = el("div","hl-res"), ok = isFinite(e) && isFinite(st) && risk > 0;
+        res.appendChild(el("b", null, LT("Tvoje podmínky jsou splněné (3 ze 3).", "Your conditions are met (3 of 3).")));
+        const g = el("div","hl-nums"), cell = (k, v, c) => { const d = el("div", c || ""); d.appendChild(el("span", null, k)); d.appendChild(el("b", null, v)); g.appendChild(d); };
+        cell(LT("Zavření CISD", "CISD close"), hlNum(e)); cell(LT("Stop (SMT " + (long ? "low" : "high") + ")", "Stop (SMT " + (long ? "low" : "high") + ")"), hlNum(st), "neg"); cell(LT("Riziko", "Risk"), ok ? hlNum(risk) + " b." : "–");
+        cell(rm > 0 ? LT("Cíl ", "Target ") + hlNum(rm) + " R" : LT("Cíl", "Target"), ok && rm > 0 ? hlNum((v => r.tick ? Math.round(v / r.tick) * r.tick : v)(e + (long ? 1 : -1) * rm * risk)) : LT("nastav si násobek R níž", "set your R multiple below"), "pos"); res.appendChild(g);
+        res.appendChild(el("p","hl-warn", LT("Jestli a jak obchodovat, rozhoduješ jen ty. Splněná pravidla neznamenají zisk. Není to investiční doporučení a hrozí ztráta peněz.", "Whether and how to trade is only your decision. Met rules do not mean profit. This is not investment advice and you can lose money.")));
+        const cl = el("button", null, LT("Hotovo, vyčistit", "Done, clear")); cl.type = "button"; cl.addEventListener("click", () => { hl.run = null; hlSave(); hlRender(); }); res.appendChild(cl); live.appendChild(res); }
+      box.appendChild(live);
+      // the user's own numbers
+      const setc = el("div","card"), rIn = inp("text", hl.r || "", LT("tvoje hodnota", "your value"), "decimal"), rl = el("label","hl-f"); setc.appendChild(el("h2", null, LT("Moje čísla", "My numbers")));
+      rl.appendChild(el("span", null, LT("Cíl jako násobek rizika (R)", "Target as a multiple of risk (R)"))); rl.appendChild(rIn); setc.appendChild(rl);
+      rIn.addEventListener("change", () => { const v = parseFloat(String(rIn.value).replace(",", ".")); hl.r = v > 0 && v <= 20 ? v : null; hlSave(); hlRender(); });
+      const sl = el("label","hl-ck"), sc = el("input"); sc.type = "checkbox"; sc.checked = hl.snd !== false; sc.addEventListener("change", () => { hl.snd = sc.checked; hlSave(); }); sl.appendChild(sc); sl.appendChild(el("span", null, LT("Pípnout při nové zprávě", "Beep on a new message"))); setc.appendChild(sl);
+      if (window.Notification && Notification.permission === "default"){ const nb = el("button", null, LT("Povolit oznámení", "Allow notifications")); nb.type = "button"; nb.addEventListener("click", () => { try { Notification.requestPermission().then(hlRender); } catch(e){} }); setc.appendChild(nb); }
+      box.appendChild(setc);
+      // connection
+      const con = el("details","card hl-con"), sm = el("summary", null, LT("Připojení k TradingView", "Connecting TradingView")); con.appendChild(sm); if (!hl.last) con.open = true;
+      const ol = el("ol","hl-how"); [[LT("Do grafu v TradingView si přidej indikátor Hlídač. V betě ho dostaneš soukromě.", "Add the Watcher indicator to your TradingView chart. In the beta you get it privately.")], [LT("V jeho nastavení si vyplň vlastní pravidla.", "Fill in your own rules in its settings.")], [LT("Vytvoř upozornění: podmínka je indikátor a volba „Any alert() function call“. Do pole Webhook URL vlož adresu níž.", "Create an alert: the condition is the indicator with “Any alert() function call”. Paste the address below into the Webhook URL field.")], [LT("Nech Tape otevřený. Zprávy sem chodí samy, obvykle do pár vteřin.", "Keep Tape open. Messages arrive by themselves, usually within seconds.")]].forEach(x => ol.appendChild(el("li", null, x[0]))); con.appendChild(ol);
+      const ur = el("div","hl-url"), code = el("code", null, hlUrl()), cp = el("button", null, LT("Kopírovat", "Copy")); cp.type = "button"; cp.addEventListener("click", async () => { try { await navigator.clipboard.writeText(hlUrl()); cp.textContent = LT("Zkopírováno", "Copied"); } catch(e){} }); ur.appendChild(code); ur.appendChild(cp); con.appendChild(ur);
+      con.appendChild(el("p","small muted", LT("Adresa je tvůj tajný klíč, nikomu ji neposílej. Webhooky vyžadují placený tarif TradingView a zapnuté dvoufázové ověření. Bez živých dat CME jsou ceny o 10 minut zpožděné.", "The address is your secret key, do not send it to anyone. Webhooks need a paid TradingView plan and two-factor authentication. Without live CME data prices are 10 minutes delayed.")));
+      const tb = el("button", null, LT("Poslat zkušební zprávu", "Send a test message")), nk = el("button","ck-del", LT("Nový klíč", "New key")); tb.type = nk.type = "button";
+      tb.addEventListener("click", async () => { tb.disabled = true; const ok = await hlSend({s: "tap", dir: "long", lvl: "-1", px: 21000, sym: "TEST", demo: true}); if (!ok){ toast(hlErr || LT("Zkouška se nepovedla.", "The test failed.")); tb.disabled = false; return; } hl.on = true; hlSave(); hlLoop();
+        setTimeout(async () => { await hlSend({s: "cisd", dir: "long", lvl: "-1", sym: "TEST", entry: 21012.5, stop: 20994.25, smt: true, tick: 0.25, demo: true}); tb.disabled = false; }, 6000); toast(LT("Zkouška odeslaná. Za chvíli přijde dotek a po něm CISD.", "Test sent. A tap arrives shortly, then a CISD.")); });
+      nk.addEventListener("click", () => { if (!window.confirm(LT("Vytvořit nový klíč? Stará adresa přestane fungovat a v TradingView ji budeš muset vyměnit.", "Create a new key? The old address stops working and you will have to replace it in TradingView."))) return; hl.k = ""; hl.last = 0; hl.run = null; hlOpened = false; hlKey(); hlLoop(); hlRender(); });
+      const br = el("div","hl-btns"); br.appendChild(tb); br.appendChild(nk); con.appendChild(br); box.appendChild(con);
+      if (hlLog.length){ const lg = el("div","card"); lg.appendChild(el("h2", null, LT("Poslední zprávy", "Latest messages"))); hlLog.forEach(x => { const pz = el("p","small hl-lg"); pz.appendChild(el("span", null, new Date(x.ts).toLocaleTimeString(LOCD, {hour: "2-digit", minute: "2-digit", second: "2-digit"}))); pz.appendChild(document.createTextNode(" " + x.t)); lg.appendChild(pz); }); box.appendChild(lg); }
+    }
+    window.addEventListener("hashchange", () => { if (document.body.dataset.view === "hlidac") setTimeout(hlRender, 0); });
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) hlPoll(); });
+    window.addEventListener("storage", ev => { if (ev.key === HK){ hlLoad(); hlRender(); } });
+    setTimeout(() => { hlLoad(); hlLoop(); hlRender(); }, 2500);
+  }
+
   // ---------- plan on the profile button, and an upgrade button while a higher plan exists ----------
   const UP_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6 11.5L12 5.5l6 6"/></svg>';
   function planShown(){ return planOf(planNow()) || PLANS[0]; }
@@ -11743,19 +11884,19 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
     const t = el("span", null, "Upgrade"); t.firstChild.__en = "Upgrade"; b.appendChild(t);
     b.setAttribute("aria-label", LT("Upgrade na plán ", "Upgrade to the ") + planOf(to).name + LT("", " plan")); b.title = b.getAttribute("aria-label");
     b.addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); planOpen(true, to, true); }); return b; }
-  function tbPlanPaint(){ const a = $("tb-acc"); if (!a) return; const old = a.querySelector(".pl-b"); if (old) old.remove(); a.classList.remove("pl-beginner", "pl-pro", "pl-smart");
+  function tbPlanPaint(){ const a = $("tb-acc"); if (!a) return; const old = a.querySelector(".pl-b"); if (old) old.remove(); a.classList.remove("pl-beginner", "pl-pro", "pl-smart", "pl-ultra");
     const act = a.parentNode, ub = act && act.querySelector(":scope > .tb-up"); if (ub) ub.remove();
-    if (!auth || GATE_OFF) return; const p = planShown(), b = el("i", "pl-b", p.id === "beginner" ? LT("Free", "Free") : p.id === "pro" ? "Pro" : "Smart"); b.setAttribute("aria-hidden", "true"); if (b.firstChild) b.firstChild.__en = b.textContent;
+    if (!auth || GATE_OFF) return; const p = planShown(), b = el("i", "pl-b", p.id === "beginner" ? LT("Free", "Free") : p.id === "pro" ? "Pro" : p.id === "ultra" ? "Ultra" : "Smart"); b.setAttribute("aria-hidden", "true"); if (b.firstChild) b.firstChild.__en = b.textContent;
     a.classList.add("pl-" + p.id); a.appendChild(b); a.setAttribute("aria-label", LT("Účet, plán ", "Account, plan ") + p.name); a.title = a.getAttribute("aria-label");
-    if (act){ if (p.id !== "smart") act.insertBefore(upBtn(), a); else { // top plan: the button stays in the bar, as a gold way to the plans
+    if (act){ if (!PLAN_TOP(p.id)) act.insertBefore(upBtn(), a); else { // top plan: the button stays in the bar, as a gold way to the plans
       const b2 = el("button","tb-up tb-top"); b2.type = "button"; b2.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l4 4 4-7 4 7 4-4-2 10H6z"/></svg>'; const t2 = el("span", null, LT("Plány", "Plans")); if (t2.firstChild) t2.firstChild.__en = t2.textContent; b2.appendChild(t2);
-      b2.setAttribute("aria-label", LT("Máš Smart Money. Zobrazit plány", "You have Smart Money. See the plans")); b2.title = b2.getAttribute("aria-label"); b2.addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); planOpen(true); }); act.insertBefore(b2, a); } } }
+      if (p.id === "ultra") b2.classList.add("tb-ultra"); b2.setAttribute("aria-label", LT("Máš " + p.name + ". Zobrazit plány", "You have " + p.name + ". See the plans")); b2.title = b2.getAttribute("aria-label"); b2.addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); planOpen(true); }); act.insertBefore(b2, a); } } }
   { const _rab2 = renderAccBtn; renderAccBtn = function(){ _rab2(); try { tbPlanPaint(); } catch(e){ if (window.console) console.error(e); } }; }
   planRow = function(){ const old = accBox.querySelector(".pf-plan"); if (old) old.remove(); try { tbPlanPaint(); } catch(e){} if (!auth || GATE_OFF || accMode === "newpass") return;
     const p = planShown(), r = el("div", "pf-plan"), nm = el("b", "pl-name " + p.id, p.name); if (nm.firstChild) nm.firstChild.__en = nm.textContent;
     r.appendChild(gT("span", null, "Plán", "Plan")); r.appendChild(nm);
     if (p.id !== "beginner" && accRow && accRow.until){ const d = new Date(accRow.until); if (!isNaN(d)){ const u = el("span", "pl-until", LT("do ", "until ") + d.toLocaleDateString(LT("cs-CZ", "en-GB"))); if (u.firstChild) u.firstChild.__en = u.textContent; r.appendChild(u); } }
-    if (p.id !== "smart") r.appendChild(upBtn()); else { r.classList.add("is-smart"); const b = el("button", "pl-plans"); b.type = "button"; b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>'; b.appendChild(gT("span", null, "Plány", "Plans")); b.addEventListener("click", () => planOpen(true)); r.appendChild(b); }
+    if (!PLAN_TOP(p.id)) r.appendChild(upBtn()); else { r.classList.add(p.id === "ultra" ? "is-ultra" : "is-smart"); const b = el("button", "pl-plans"); b.type = "button"; b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>'; b.appendChild(gT("span", null, "Plány", "Plans")); b.addEventListener("click", () => planOpen(true)); r.appendChild(b); }
     { const nmRow = accBox.querySelector(".pf-nm"); if (nmRow){ const o = nmRow.querySelector(".pl-chip"); if (o) o.remove(); const c = el("span", "pl-chip " + p.id, p.id === "smart" ? "Smart Money" : p.name); if (c.firstChild) c.firstChild.__en = c.textContent; nmRow.appendChild(c); } }
     const lv = accBox.querySelector(".pf-lv"); if (lv && lv.parentNode === accBox){ accBox.insertBefore(r, lv.nextSibling); r.classList.add("pf-plan-top"); return; }
     const th = accBox.querySelector(".pf-th") || accBox.querySelector(".lang-row"); if (th) accBox.insertBefore(r, th); else accBox.appendChild(r); };

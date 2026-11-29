@@ -4,13 +4,14 @@
 //   STRIPE_SECRET_KEY        sk_live_... (or sk_test_... while testing)
 //   STRIPE_WEBHOOK_SECRET    whsec_...   (from the webhook endpoint in Stripe)
 //   PRICE_PRO, PRICE_PRO_YEAR, PRICE_SMART, PRICE_SMART_YEAR   price_... ids of the four prices
+//   PRICE_ULTRA, PRICE_ULTRA_YEAR                             optional, once the Ultra plan is sold
 // SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are provided to Edge Functions by Supabase itself.
 // Deploy with JWT verification OFF (Stripe does not send a Supabase token); the Stripe signature is checked below instead.
 
 const env = (k: string) => Deno.env.get(k) ?? "";
 const SB = env("SUPABASE_URL"), SRK = env("SUPABASE_SERVICE_ROLE_KEY"), SK = env("STRIPE_SECRET_KEY"), WH = env("STRIPE_WEBHOOK_SECRET");
 const PLAN_OF: Record<string, string> = {};
-for (const [k, p] of [["PRICE_PRO", "pro"], ["PRICE_PRO_YEAR", "pro"], ["PRICE_SMART", "smart"], ["PRICE_SMART_YEAR", "smart"]]) { const id = env(k); if (id) PLAN_OF[id] = p; }
+for (const [k, p] of [["PRICE_PRO", "pro"], ["PRICE_PRO_YEAR", "pro"], ["PRICE_SMART", "smart"], ["PRICE_SMART_YEAR", "smart"], ["PRICE_ULTRA", "ultra"], ["PRICE_ULTRA_YEAR", "ultra"]]) { const id = env(k); if (id) PLAN_OF[id] = p; }
 const GRACE = 2 * 86400; // two days on top of the paid period, so a renewal a few hours late does not lock anyone out
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
