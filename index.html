@@ -12207,10 +12207,12 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
     const hlKey = () => { if (!/^[a-f0-9]{32}$/.test(hl.k || "")){ const a = new Uint8Array(16); crypto.getRandomValues(a); hl.k = [...a].map(x => x.toString(16).padStart(2, "0")).join(""); hlSave(); } return hl.k; };
     const hlUrl = () => location.origin + "/api/hook?k=" + hlKey(), hlNum = v => v == null || !isFinite(v) ? "–" : Number(v).toLocaleString(LT("cs-CZ", "en-GB"), {maximumFractionDigits: 2});
     const HL_WARN = () => LT("Není to investiční doporučení ani signál. Hlídač jen kontroluje pravidla, která sis nastavil sám. Obchodování futures je rizikové a můžeš přijít o peníze.", "This is not investment advice or a signal. The watcher only checks the rules you set yourself. Trading futures is risky and you can lose money.");
-    let hlErr = "", hlLog = [], hlTimer = 0, hlBusy = false, hlOpened = false, hlFirst = true;
-    async function hlOpen(){ const t = await accToken(); if (!t){ hlErr = LT("Přihlas se.", "Sign in."); return false; }
+    let hlCode = "", hlErr = "", hlLog = [], hlTimer = 0, hlBusy = false, hlOpened = false, hlFirst = true;
+    async function hlOpen(again){ const t = await accToken(); if (!t){ hlErr = LT("Přihlas se.", "Sign in."); return false; }
       const r = await fetch("/api/hook/open", {method: "POST", headers: {"Authorization": "Bearer " + t, "Content-Type": "application/json"}, body: JSON.stringify({k: hlKey()})});
-      if (r.ok){ hlOpened = true; hlErr = ""; return true; } hlErr = r.status === 403 ? LT("Hlídač je jen v plánu Ultra.", "The watcher is in the Ultra plan only.") : r.status === 401 ? LT("Přihlas se znovu.", "Sign in again.") : LT("Server Hlídače teď neodpovídá.", "The watcher server is not responding right now."); return false; }
+      if (r.status === 401 && !again){ try { auth.exp = 0; } catch(e){} return hlOpen(true); }   // a stale token: refresh it once and try again
+      if (r.status === 401){ let j = {}; try { j = await r.clone().json(); } catch(e){} hlCode = " (" + (j.a || 0) + "/" + (j.r || 0) + ")"; } else hlCode = "";
+      if (r.ok){ hlOpened = true; hlErr = ""; return true; } hlErr = r.status === 403 ? LT("Hlídač je jen v plánu Ultra.", "The watcher is in the Ultra plan only.") : r.status === 401 ? LT("Hlídač tě nepoznal. Odhlas se a znovu přihlas.", "The watcher did not recognise you. Sign out and in again.") + hlCode : LT("Server Hlídače teď neodpovídá.", "The watcher server is not responding right now."); return false; }
     function hlApply(e){ const d = e.d || {}, st = String(d.s || "");
       if (st === "tap") hl.run = {stage: 1, dir: d.dir === "short" ? "short" : "long", lvl: String(d.lvl || "").slice(0, 24), px: Number(d.px), sym: String(d.sym || "").slice(0, 16), ts: e.ts, demo: !!d.demo};
       else if (st === "cisd"){ const b = hl.run && hl.run.stage === 1 ? hl.run : {dir: d.dir === "short" ? "short" : "long", lvl: String(d.lvl || "").slice(0, 24), sym: String(d.sym || "").slice(0, 16), demo: !!d.demo};

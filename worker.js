@@ -97,10 +97,14 @@ async function hookOpen(request, env) {
   try { k = String((await request.json()).k || ""); } catch (e) {}
   if (!tok || !KEY_RE.test(k)) return hjson({ error: "bad request" }, 400);
   const sb = (env && env.SB_URL) || SB_URL, h = { apikey: SB_KEY, authorization: "Bearer " + tok };
-  const ur = await fetch(sb + "/auth/v1/user", { headers: h }); if (!ur.ok) return hjson({ error: "sign in" }, 401);
-  const user = await ur.json(), uid = user && user.id; if (!uid) return hjson({ error: "sign in" }, 401);
-  const ar = await fetch(sb + "/rest/v1/tape_access?select=plan,valid_until&user_id=eq." + encodeURIComponent(uid), { headers: h });
-  const rows = ar.ok ? await ar.json() : [], row = Array.isArray(rows) ? rows[0] : null;
+  // who is this: the auth server first; if it says no, the database itself checks the token and row-level security returns only the caller's own row
+  let uid = null, ust = 0;
+  try { const ur = await fetch(sb + "/auth/v1/user", { headers: h }); ust = ur.status; if (ur.ok){ const user = await ur.json(); uid = user && user.id; } } catch (e) { ust = -1; }
+  const ar = await fetch(sb + "/rest/v1/tape_access?select=user_id,plan,valid_until" + (uid ? "&user_id=eq." + encodeURIComponent(uid) : ""), { headers: h });
+  if (!ar.ok) return hjson({ error: "sign in", a: ust, r: ar.status }, 401);
+  const rows = await ar.json(), row = Array.isArray(rows) ? rows.find(x => !uid || x.user_id === uid) : null;
+  if (!uid && row) uid = row.user_id;
+  if (!uid) return hjson({ error: "sign in", a: ust, r: ar.status }, 401);
   if (!row || !HOOK_PLANS[row.plan] || (row.valid_until && Date.parse(row.valid_until) < Date.now())) return hjson({ error: "plan" }, 403);
   await env.HOOK.get(env.HOOK.idFromName(k)).open(uid);
   return hjson({ ok: true }, 200);
