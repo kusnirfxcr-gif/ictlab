@@ -2985,7 +2985,7 @@ button.td-share svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-
 .td-exs{font-size:11.5px;color:var(--muted)}
 @media (max-width:420px){.td-hl{grid-template-columns:1fr}.td-grade{flex-direction:row;justify-content:flex-start;gap:12px}}
 .td-fig{margin:0;padding:10px 10px 8px;border-radius:18px;background:color-mix(in srgb,var(--ink) 3%,transparent);border:1px solid var(--line)}
-.td-fig svg{display:block;width:100%;height:190px}.td-fig figcaption{font-size:11px;color:var(--muted);margin-top:4px}
+.td-fig svg{display:block;width:100%;height:auto}.td-fig figcaption{font-size:11px;color:var(--muted);margin-top:4px}
 .td-z.bad{fill:var(--bad,#ff6b6b);fill-opacity:.09}.td-z.good{fill:var(--good,#3ddc97);fill-opacity:.09}
 .td-l{stroke-width:1.2;vector-effect:non-scaling-stroke}.td-l.bad{stroke:var(--bad,#ff6b6b);stroke-dasharray:4 4}.td-l.good{stroke:var(--good,#3ddc97)}.td-l.acc{stroke:var(--accent)}.td-l.good:last-of-type{stroke-dasharray:none}
 .td-t{font-size:11px;font-weight:700}.td-t.bad{fill:var(--bad,#ff6b6b)}.td-t.good{fill:var(--good,#3ddc97)}.td-t.acc{fill:var(--accent)}
@@ -7069,7 +7069,7 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
     const ys = [e, x].concat(st != null ? [st] : [], tp != null ? [tp] : [], bars ? bars.reduce((a, q) => a.concat([q[2], q[3]]), []) : pts.map(p => p[1]));
     let lo = Math.min.apply(null, ys), hi = Math.max.apply(null, ys); const pad = (hi - lo) * .08 || 1; lo -= pad; hi += pad;
     const Y = v => P.t + (hi - v) / (hi - lo) * (H - P.t - P.b), cw = W - P.l - P.r;
-    let svg = '<svg viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="none" role="img" aria-label="Průběh obchodu">';
+    let svg = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Průběh obchodu">';
     const zone = (a, b2, c) => { const y1 = Math.min(Y(a), Y(b2)), y2 = Math.max(Y(a), Y(b2)); svg += '<rect class="td-z ' + c + '" x="' + P.l + '" y="' + y1.toFixed(1) + '" width="' + cw + '" height="' + Math.max(1, y2 - y1).toFixed(1) + '"/>'; };
     if (st != null) zone(e, st, "bad"); if (tp != null) zone(e, tp, "good");
     const line = (v, c, lab) => { const y = Y(v).toFixed(1); svg += '<line class="td-l ' + c + '" x1="' + P.l + '" x2="' + (W - P.r + 4) + '" y1="' + y + '" y2="' + y + '"/><text class="td-t ' + c + '" x="' + (W - P.r + 10) + '" y="' + (+y + 4) + '">' + lab + "</text>"; };
@@ -7081,9 +7081,9 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
     pts.forEach((p, i) => { svg += '<circle class="td-dot ' + (i ? "x" : "e") + '" cx="' + (P.l + p[0] * cw).toFixed(1) + '" cy="' + Y(p[1]).toFixed(1) + '" r="4.500"/>'; });
     svg += "</svg>"; const w = el("figure","td-fig"); w.innerHTML = svg; w.appendChild(el("figcaption", null, bars ? "Svíčky z cenových dat toho dne." : "Náčrt podle vstupu, stopu, MAE, MFE a výstupu, ne skutečný průběh.")); return w; }
   // the trade's real chart drawn exactly like on the share card, in the app's own colours
-  async function tdPxCanvas(t, px, wCss){ const dpr = Math.min(2, window.devicePixelRatio || 1), W = Math.round(Math.max(560, Math.min(1400, wCss * 2))), H = Math.round(W * .66), r = Number(t.r) || 0, col = r >= 0 ? "#3ddc97" : "#ff6b6b", fm = v => v == null || !isFinite(v) ? "–" : v.toLocaleString(LOCD, {maximumFractionDigits: 2});
+  async function tdPxCanvas(t, px, wCss){ const dpr = Math.min(2, window.devicePixelRatio || 1), W = Math.round(Math.max(760, Math.min(1400, wCss * 2))), H = Math.round(W * .66), r = Number(t.r) || 0, col = r >= 0 ? "#3ddc97" : "#ff6b6b", fm = v => v == null || !isFinite(v) ? "–" : v.toLocaleString(LOCD, {maximumFractionDigits: 2});
     cfg.card = cfg.card || {}; const prev = cfg.card.look; cfg.card.look = "app"; let note = "";
-    try { const c = await cardThemed(async () => { const cv = document.createElement("canvas"); cv.width = W; cv.height = H; const g = cv.getContext("2d"); note = pxChart(g, t, px, -2, -2, W + 4, H + 4, (cfg.card.chart === "cara") ? "line" : "candles", col, fm); return cv; }); c.className = "td-pxc"; return {c: c, note: note}; }
+    try { const c = await cardThemed(async () => { const cv = document.createElement("canvas"); cv.width = W; cv.height = H; const g = cv.getContext("2d"); pxColCandles = true; try { note = pxChart(g, t, px, -2, -2, W + 4, H + 4, (cfg.card.chart === "cara") ? "line" : "candles", col, fm); } finally { pxColCandles = false; } return cv; }); c.className = "td-pxc"; return {c: c, note: note}; }
     finally { cfg.card.look = prev; } }
   function openTrade(t){
     const o = overlay("tdetail"), card = o.card, r = Number(t.r) || 0, net = tNet(t);
@@ -7510,7 +7510,7 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
   // the whole day on one chart: real candles from your bar data with every trade marked; without bar data an honest running total in R
   async function cardDayChart(g, trs, cx, cy, cw, ch, style, unit, val){ const F = cardFont, fm = v => v == null || !isFinite(v) ? "–" : v.toLocaleString("cs-CZ", {maximumFractionDigits: 2});
     const own = trs.filter(t => isFinite(Date.parse(t.ts))).slice().sort((a, b) => Date.parse(a.ts) - Date.parse(b.ts)); if (!own.length) return false;
-    const day = pxWall(Date.parse(own[0].ts)).day; let bars = null; try { bars = await pxDayBars(day); } catch(e){}
+    const day = pxWall(Date.parse(own[0].ts)).day; let bars = null; try { bars = await pxDayBars(day, own[0].sym); } catch(e){}
     const marks = []; for (const t of own){ let px = null; try { px = await cardBars(t); } catch(e){} const w = pxWall(Date.parse(t.ts)); marks.push({t: t, em: px ? px.em : w.mn, xm: px && px.xm != null ? px.xm : null, off: px ? px.off || 0 : 0, ok: !!px}); }
     if (bars && bars.b && bars.b.length && marks.some(m => m.ok)){
       const a0 = Math.min.apply(null, marks.map(m => m.em)) - 45, a1 = Math.max.apply(null, marks.map(m => (m.xm != null ? m.xm : m.em + 20))) + 40, off = (marks.find(m => m.ok) || {}).off || 0;
@@ -7523,7 +7523,7 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
       marks.forEach(m => { const t = m.t, e = +t.entry, x = +t.exit; if (!isFinite(e) || !isFinite(x)) return; const xE = X(Math.floor(m.em / tf) * tf), xX = m.xm != null ? X(Math.floor(m.xm / tf) * tf) : xE + sl * 4, good = (Number(t.r) || 0) >= 0;
         g.fillStyle = good ? "rgba(61,220,151,.15)" : "rgba(255,107,107,.14)"; const y1 = Y(Math.max(e, x)), y2 = Y(Math.min(e, x)); g.fillRect(xE - sl * .5, y1, Math.max(sl, xX - xE + sl), Math.max(3, y2 - y1)); });
       if (style === "line"){ const pts = cs.map(c => [X(c[0]), Y(c[4])]); g.lineJoin = "round"; g.lineWidth = 4; g.strokeStyle = "#c9c9d2"; g.beginPath(); pts.forEach((p, i) => { if (i) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]); }); g.stroke(); }
-      else { const bwid = Math.max(3, Math.min(sl * .66, 20)); cs.forEach(c => { const xc = X(c[0]), up = c[4] >= c[1], y1 = Y(Math.max(c[1], c[4])), y2 = Y(Math.min(c[1], c[4])); g.strokeStyle = g.fillStyle = up ? "#e9e9ee" : "#6e6e7a"; g.lineWidth = Math.max(1.5, Math.min(3, sl * .12)); g.beginPath(); g.moveTo(xc, Y(c[2])); g.lineTo(xc, Y(c[3])); g.stroke(); g.fillRect(xc - bwid / 2, y1, bwid, Math.max(2, y2 - y1)); }); }
+      else { const bwid = Math.max(3, Math.min(sl * .66, 20)); cs.forEach(c => { const xc = X(c[0]), up = c[4] >= c[1], y1 = Y(Math.max(c[1], c[4])), y2 = Y(Math.min(c[1], c[4])); g.strokeStyle = g.fillStyle = pxColCandles ? (up ? "#3ddc97" : "#ff6b6b") : up ? "#e9e9ee" : "#6e6e7a"; g.lineWidth = Math.max(1.5, Math.min(3, sl * .12)); g.beginPath(); g.moveTo(xc, Y(c[2])); g.lineTo(xc, Y(c[3])); g.stroke(); g.fillRect(xc - bwid / 2, y1, bwid, Math.max(2, y2 - y1)); }); }
       marks.forEach((m, k) => { const t = m.t, e = +t.entry, x = +t.exit; if (!isFinite(e)) return; const d = t.dir === "short" ? -1 : 1, good = (Number(t.r) || 0) >= 0, col = good ? "#3ddc97" : "#ff6b6b", xE = X(Math.floor(m.em / tf) * tf), yE = Y(e);
         g.fillStyle = "#09090b"; g.beginPath(); g.arc(xE, yE, 15, 0, 6.3); g.fill(); g.fillStyle = "#f5f5f6"; g.beginPath(); if (d > 0){ g.moveTo(xE, yE - 9); g.lineTo(xE + 9, yE + 7); g.lineTo(xE - 9, yE + 7); } else { g.moveTo(xE, yE + 9); g.lineTo(xE + 9, yE - 7); g.lineTo(xE - 9, yE - 7); } g.closePath(); g.fill();
         if (isFinite(x) && m.xm != null){ const xX = X(Math.floor(m.xm / tf) * tf), yX = Y(x); g.strokeStyle = col; g.globalAlpha = .7; g.lineWidth = 2; g.setLineDash([6, 6]); g.beginPath(); g.moveTo(xE, yE); g.lineTo(xX, yX); g.stroke(); g.setLineDash([]); g.globalAlpha = 1; g.fillStyle = "#09090b"; g.beginPath(); g.arc(xX, yX, 14, 0, 6.3); g.fill(); g.fillStyle = col; g.beginPath(); g.arc(xX, yX, 9, 0, 6.3); g.fill(); }
@@ -9910,16 +9910,27 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
     if (keep.length){ const db = await pxDb(); await new Promise((res, rej) => { const tx = db.transaction("days", "readwrite"), st = tx.objectStore("days"); keep.forEach(d => st.put({day: d, b: days[d]})); tx.oncomplete = res; tx.onerror = () => rej(tx.error); }); db.close(); }
     return {kept: keep.length, all: keys.length, hit: keys.filter(d => want[d]).length};
   }
-  async function pxDayBars(day){
+  async function pxDayBars(day, sym){
     const a = await pxGetDay("tape-bars", day); if (a && a.b && a.b.length) return {b: a.b, src: "file"};
     const r = await pxGetDay("tape-replay", day); if (r && r.bars && r.bars.length) return {b: r.bars.map(x => { const hm = String(x[0]).slice(11, 16).split(":"); return [+hm[0] * 60 + +hm[1], x[1], x[2], x[3], x[4]]; }), src: "replay"};
-    return null;
+    return sym ? pxNetBars(day, sym) : null;
   }
+  // minute candles of the future for the trade's day from Tape's own /api/bars (Yahoo, about the last 2 months), kept on this device
+  const pxNetMiss = {}, PX_ROOT = {MNQ: "NQ", MES: "ES", MYM: "YM", M2K: "RTY", MGC: "GC", MCL: "CL"};
+  async function pxNetBars(day, sym){
+    const s = String(sym || "").toUpperCase().replace(/[^A-Z0-9]/g, ""), root = PX_ROOT[s] || s; if (!/^(NQ|ES|YM|RTY|GC|CL)$/.test(root)) return null;
+    const key = "y:" + root + ":" + day; const c = await pxGetDay("tape-bars", key); if (c && c.b && c.b.length) return {b: c.b, src: "yahoo"};
+    if (pxNetMiss[key] && Date.now() - pxNetMiss[key] < 6e5) return null; if (location.protocol === "file:" || (navigator.onLine === false)) return null;
+    try { const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 9000); const r = await fetch("/api/bars?s=" + root + "&d=" + day, {signal: ctl.signal}); clearTimeout(tm);
+      if (!r.ok){ pxNetMiss[key] = Date.now(); return null; } const j = await r.json(); if (!j || !Array.isArray(j.b) || j.b.length < 8){ pxNetMiss[key] = Date.now(); return null; }
+      const today = pxWall(Date.now()).day; if (day < today){ try { const db = await pxDb(); await new Promise(res => { const tx = db.transaction("days", "readwrite"); tx.objectStore("days").put({day: key, b: j.b, tf: j.tf}); tx.oncomplete = tx.onerror = res; }); db.close(); } catch(e){} }
+      return {b: j.b, src: "yahoo"}; }
+    catch(e){ pxNetMiss[key] = Date.now(); return null; } }
   const pxSig = t => [t.ts, t.tsx || "", t.entry, t.exit, t.stop, t.dir].join("|");
   async function cardBars(t){
     if (t.px && t.px.sig === pxSig(t) && t.px.b && t.px.b.length) return t.px;
     const e = Number(t.entry), x = Number(t.exit), ms = Date.parse(t.ts); if (t.entry == null || t.exit == null || !isFinite(e) || !isFinite(x) || !isFinite(ms)) return null;
-    const w = pxWall(ms), got = await pxDayBars(w.day); if (!got) return null; const b = got.b;
+    const w = pxWall(ms), got = await pxDayBars(w.day, t.sym); if (!got) return null; const b = got.b;
     let iE = -1; for (let i = 0; i < b.length; i++){ if (b[i][0] <= w.mn) iE = i; else break; } if (iE < 0 || w.mn - b[iE][0] > 30) return null;
     const tol = Math.abs(e) * .0006; let off = 0;
     if (!(e >= b[iE][3] - tol && e <= b[iE][2] + tol)){ off = e - b[iE][4]; if (Math.abs(off) > Math.abs(e) * .03) return null; }   // other instrument; a CFD a few points off is aligned to the entry price
@@ -9934,6 +9945,7 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
   }
   function pxAgg(b, tf){ if (tf <= 1) return b; const out = []; b.forEach(r => { const k = Math.floor(r[0] / tf) * tf, l = out[out.length - 1]; if (l && l[0] === k){ l[2] = Math.max(l[2], r[2]); l[3] = Math.min(l[3], r[3]); l[4] = r[4]; } else out.push([k, r[1], r[2], r[3], r[4]]); }); return out; }
   const pxHM = mn => Math.floor(mn / 60) + ":" + String(mn % 60).padStart(2, "0");
+  let pxColCandles = false;   // green and red candles in the trade detail; the share card keeps its two greys
   function pxChart(g, t, px, cx, cy, cw, ch, style, col, fm){
     const F = cardFont, span = px.b[px.b.length - 1][0] - px.b[0][0], step = px.b.length > 1 ? Math.max(1, px.b[1][0] - px.b[0][0]) : 1;
     const tf = [1, 2, 3, 5, 10, 15, 30, 60].find(v => v >= step && span / v <= 64) || 60, cs = pxAgg(px.b, tf), e = Number(t.entry), x = Number(t.exit), st = t.stop != null && isFinite(t.stop) ? Number(t.stop) : null, d = t.dir === "short" ? -1 : 1;
@@ -9954,7 +9966,7 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
       g.strokeStyle = col; g.lineWidth = 5; g.beginPath(); let on = false; pts.forEach(p => { if (p[0] < xE - .5 || p[0] > xX + .5) return; if (on) g.lineTo(p[0], p[1]); else { g.moveTo(p[0], p[1]); on = true; } }); g.stroke();
     } else {
       const bwid = Math.max(3, Math.min(sl * .68, 22));
-      cs.forEach(c => { const xc = X(c[0]), up = c[4] >= c[1], y1 = Y(Math.max(c[1], c[4])), y2 = Y(Math.min(c[1], c[4])); g.strokeStyle = g.fillStyle = up ? "#e9e9ee" : "#6e6e7a";
+      cs.forEach(c => { const xc = X(c[0]), up = c[4] >= c[1], y1 = Y(Math.max(c[1], c[4])), y2 = Y(Math.min(c[1], c[4])); g.strokeStyle = g.fillStyle = pxColCandles ? (up ? "#3ddc97" : "#ff6b6b") : up ? "#e9e9ee" : "#6e6e7a";
         g.lineWidth = Math.max(1.5, Math.min(3, sl * .12)); g.beginPath(); g.moveTo(xc, Y(c[2])); g.lineTo(xc, Y(c[3])); g.stroke(); g.fillRect(xc - bwid / 2, y1, bwid, Math.max(2, y2 - y1)); });
     }
     [[e, "#f5f5f6", [10, 8]], [x, col, [10, 8]]].concat(st != null ? [[st, "#ff6b6b", [6, 8]]] : []).forEach(it => { const y = Y(it[0]); g.strokeStyle = it[1]; g.globalAlpha = .55; g.lineWidth = 2; g.setLineDash(it[2]); g.beginPath(); g.moveTo(bx0, y); g.lineTo(R + 6, y); g.stroke(); g.setLineDash([]); g.globalAlpha = 1; });
@@ -9963,7 +9975,7 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
     g.restore();
     const items = lv.filter(l => { const y = Y(l.v); return y >= T - 4 && y <= B + 4; }).map(l => ({v: l.v, c: "#f2b560", t: l.name}));
     const same = st != null && Math.abs(st - x) < 1e-9; if (st != null && !same) items.push({v: st, c: "#ff6b6b", t: "Stop"}); items.push({v: e, c: "#f5f5f6", t: "Vstup"}); items.push({v: x, c: col, t: same ? "Stop" : "Výstup"});
-    items.sort((p, q) => Y(p.v) - Y(q.v)); let ly = -1e9; items.forEach(it => { ly = Math.max(Y(it.v) + 8, ly + 28); g.fillStyle = it.c; g.font = F(600, 22); g.fillText(it.t + " " + fm(it.v), R + 18, Math.min(ly, B + 4)); });
+    items.sort((p, q) => Y(p.v) - Y(q.v)); let ly = -1e9; items.forEach(it => { ly = Math.max(Y(it.v) + 8, ly + 28); g.fillStyle = it.c; g.font = F(600, pxColCandles ? 19 : 22); g.fillText(it.t + " " + fm(it.v), R + 14, Math.min(ly, B + 4)); });
     g.fillStyle = "#5c5c66"; g.font = F(500, 19); const ticks = 4; for (let i = 0; i <= ticks; i++){ const c = cs[Math.round(i * (n - 1) / ticks)]; if (!c) continue; g.textAlign = i === 0 ? "left" : i === ticks ? "right" : "center"; g.fillText(pxHM(c[0]), i === 0 ? L - 6 : i === ticks ? R : X(c[0]), B + 30); } g.textAlign = "left";
     return tf + "m " + (style === "line" ? "graf" : "svíčky") + " · čas New York" + (px.off ? " · srovnáno na cenu vstupu" : "");
   }

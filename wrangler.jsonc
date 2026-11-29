@@ -1,6 +1,7 @@
 {
-  // Static site: Cloudflare serves the files in this folder as they are.
+  // Static site served by Cloudflare, plus one small Worker for /api/bars (price candles for the trade chart).
   "name": "ictlab",
+  "main": "worker.js",
   "compatibility_date": "2026-11-26",
-  "assets": { "directory": "./" }
+  "assets": { "directory": "./", "binding": "ASSETS", "run_worker_first": ["/api/*"] }
 }
