@@ -3253,8 +3253,8 @@ html body .wel.wl2 .ww{max-width:1120px;margin:0 auto;padding:0 22px}
 html body .wel-nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:calc(12px + env(safe-area-inset-top)) 22px 12px;background:rgba(7,7,10,.9);border-bottom:1px solid transparent;transition:border-color .3s}
 html body .wel.wl2.scrolled .wel-nav{border-bottom-color:var(--wel)}
 html body .wel-br{display:flex;align-items:center;gap:8px;margin-right:auto;font:800 21px/1 Inter;letter-spacing:-.045em;color:#f4f4f6;text-decoration:none}
-html body .wel-br i{position:relative;width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,#b49cff,#5b21b6);box-shadow:0 4px 14px -4px rgba(167,139,250,.8)}
-html body .wel-br i::after{content:"";position:absolute;left:9.5px;top:4px;width:3px;height:14px;border-radius:2px;background:#fff}
+html body .wel-br i{position:relative;order:2;width:20px;height:20px;margin-left:-2px;border-radius:6px;background:url(icon.svg) center/cover no-repeat;box-shadow:0 3px 12px -3px rgba(168,85,247,.6)}
+html body .wel-br i::after{display:none}
 html body .wel-lg{display:inline-flex;height:36px;padding:3px;border-radius:999px;border:1px solid var(--wel);background:rgba(255,255,255,.03)}
 html body .wel-lg button{min-height:0;height:28px;width:38px;padding:0;border:0;border-radius:999px;background:none;color:var(--wem);font:700 12px/28px Inter;letter-spacing:.04em;cursor:pointer;transition:background .2s,color .2s}
 html body .wel-lg button[aria-pressed="true"]{background:#f4f4f6;color:#0a0a0d}
@@ -3439,7 +3439,8 @@ html body .wel.wl2 .wel-ins h4{font-size:16.5px}
 .lt>.gate-blob{opacity:.36}
 .gate-in{position:relative;box-sizing:border-box;min-height:100%;max-width:1080px;margin:0 auto;padding:clamp(22px,5vw,56px) clamp(18px,4vw,40px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);grid-template-areas:"head card" "more card";column-gap:clamp(28px,6vw,72px);row-gap:26px;align-content:center}
 .gate-intro{position:absolute;z-index:2;top:clamp(18px,4.6vw,52px);left:clamp(14px,4vw,40px);display:inline-flex;align-items:center;gap:6px;width:auto!important;min-height:44px!important;margin:0;padding:0 16px 0 12px!important;backdrop-filter:blur(8px);border-radius:999px!important;border:1px solid var(--line)!important;background:transparent!important;color:var(--muted)!important;font-size:13px;font-weight:600;box-shadow:none!important;cursor:pointer;transition:color .2s,border-color .2s}
-@media (max-width:860px){.gate.has-intro .gate-in{padding-top:78px}}
+.gate.has-intro .gate-head>.brand.gl{display:none}
+@media (max-width:860px){.gate.has-intro .gate-in{padding-top:64px}}
 .gate-intro:hover{color:var(--ink)!important;border-color:var(--accent)!important}
 .gate-intro svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .gate-lang{position:absolute;z-index:2;top:clamp(18px,4.6vw,52px);right:clamp(14px,4vw,40px);display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px!important;border-radius:999px!important;border:1px solid var(--line)!important;background:color-mix(in srgb,var(--surface) 80%,transparent)!important;color:var(--ink)!important;font-size:13px;font-weight:700;box-shadow:none!important;cursor:pointer}
