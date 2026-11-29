@@ -3218,6 +3218,186 @@ details.week.wk-lock>summary .cnt{font-weight:800;color:var(--accent)}
 .plans-act{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;font-size:.86rem;color:var(--muted)}
 .plans-act button{min-height:0;padding:8px 13px;font-size:.86rem}
 /* gate: intro with sign-in before the app, and the choice of a plan */
+/* ---------- welcome page for visitors (before the sign-in) ---------- */
+html body .wel{display:block!important;position:fixed;inset:0;z-index:240;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#07070a;color:#f4f4f6;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;--wem:#8d8d98;--wel:rgba(255,255,255,.09);--wea:#a78bfa;--weg:#3ddc97;--web:#ff6b6b;transition:opacity .38s ease,transform .38s cubic-bezier(.2,.8,.2,1)}
+html body.wel-on>.gate{visibility:hidden}
+html body.wel-on>.gate .gate-blob{animation-play-state:paused}
+html body .wel.out{opacity:0;transform:scale(.985);pointer-events:none}
+html body .wel *{box-sizing:border-box}
+html body .wel a{color:inherit}
+html body .wel .ww{max-width:1120px;margin:0 auto;padding:0 22px}
+html body .wel-nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:calc(12px + env(safe-area-inset-top)) 22px 12px;background:rgba(7,7,10,.9);border-bottom:1px solid transparent;transition:border-color .3s}
+html body .wel.scrolled .wel-nav{border-bottom-color:var(--wel)}
+html body .wel-br{display:flex;align-items:center;gap:8px;margin-right:auto;font:800 21px/1 Inter;letter-spacing:-.045em;color:#f4f4f6;text-decoration:none}
+html body .wel-br i{position:relative;width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,#b49cff,#5b21b6);box-shadow:0 4px 14px -4px rgba(167,139,250,.8)}
+html body .wel-br i::after{content:"";position:absolute;left:9.5px;top:4px;width:3px;height:14px;border-radius:2px;background:#fff}
+html body .wel-lg{display:inline-flex;height:36px;padding:3px;border-radius:999px;border:1px solid var(--wel);background:rgba(255,255,255,.03)}
+html body .wel-lg button{min-height:0;height:28px;width:38px;padding:0;border:0;border-radius:999px;background:none;color:var(--wem);font:700 12px/28px Inter;letter-spacing:.04em;cursor:pointer;transition:background .2s,color .2s}
+html body .wel-lg button[aria-pressed="true"]{background:#f4f4f6;color:#0a0a0d}
+html body .wel-nl{display:none;font:500 14px/36px Inter;color:#c9c9d1;text-decoration:none;padding:0 10px;border-radius:999px;transition:color .2s}
+html body .wel-nl:hover{color:#fff}
+html body .wel-b{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;min-height:0;padding:0 20px;border-radius:999px;border:1px solid var(--wel);background:rgba(255,255,255,.04);color:#f4f4f6;font:600 15px/1 Inter;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform .2s cubic-bezier(.2,.8,.2,1),background .2s,border-color .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent}
+html body .wel-b:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18)}
+html body .wel-b:active{transform:scale(.97)}
+html body .wel-b.pri{padding:0 7px 0 22px;background:#f4f4f6;color:#0a0a0d;border-color:transparent;box-shadow:0 12px 32px -14px rgba(167,139,250,.9)}
+html body .wel-b.pri:hover{background:#fff;box-shadow:0 16px 40px -14px rgba(167,139,250,1)}
+html body .wel-b.pri b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#0a0a0d;color:#fff;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+html body .wel-b.pri:hover b{transform:translateX(3px)}
+html body .wel-b.pri b svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+html body .wel-nav .wel-b{height:36px;padding:0 14px;font-size:13.5px}
+html body .wel-nav .wel-b.pri{padding:0 14px;box-shadow:0 8px 22px -12px rgba(167,139,250,.9)}
+html body .wel-hero{position:relative;overflow:hidden;padding:44px 0 56px}
+html body .wel-rib{position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none}
+html body .wel-hero .ww{position:relative;z-index:1}
+html body .wel-eb{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px 0 10px;border-radius:999px;border:1px solid var(--wel);background:rgba(255,255,255,.03);font:500 12.5px/1 Inter;color:#c9c9d1}
+html body .wel-eb i{width:7px;height:7px;border-radius:50%;background:var(--weg);box-shadow:0 0 0 4px rgba(61,220,151,.15)}
+html body .wel h1{margin:30px 0 0;font:700 clamp(46px,11.5vw,96px)/1 Inter;letter-spacing:-.055em;color:#f4f4f6}
+html body .wel h2{margin:0;font:700 clamp(34px,7.4vw,58px)/1.04 Inter;letter-spacing:-.045em;color:#f4f4f6}
+html body .wel h2 .m{color:#5f5f69}
+html body .wel-sel{position:relative;display:inline-block;padding:0 .07em;margin-right:.02em}
+html body .wel-sel>span{position:relative}
+html body .wel-sel>.sf{position:absolute;inset:.04em -.01em -.02em;border:1.5px solid var(--wea)!important;border-radius:3px;background:rgba(167,139,250,.1)!important;opacity:0;transform:scaleX(.6);transform-origin:left center;transition:opacity .45s ease .9s,transform .6s cubic-bezier(.2,.8,.2,1) .9s}
+html body .wel-sel>.sf>.h{position:absolute;width:7px!important;height:7px!important;background:#07070a!important;border:1.5px solid var(--wea)!important;border-radius:1.5px}
+html body .wel-sel>.sf>.h:nth-child(1){left:-4px;top:-4px}
+html body .wel-sel>.sf>.h:nth-child(2){right:-4px;top:-4px}
+html body .wel-sel>.sf>.h:nth-child(3){left:-4px;bottom:-4px}
+html body .wel-sel>.sf>.h:nth-child(4){right:-4px;bottom:-4px}
+html body .wel-sel>.sf>.st{position:absolute;left:-1.5px;bottom:100%;margin-bottom:6px;padding:4px 6px;border-radius:4px;background:var(--wea)!important;color:#140a2a!important;font:700 11px/1 Inter;letter-spacing:0;text-decoration:none;white-space:nowrap}
+html body .wel .on .wel-sel>.sf,html body .wel-sel.on>.sf{opacity:1;transform:none}
+html body .wel-sel.b>.sf{border-color:#60a5fa!important;background:rgba(96,165,250,.08)!important}
+html body .wel-sel.b>.sf>.h{border-color:#60a5fa!important}
+html body .wel-sel.b>span{font-style:italic;font-weight:500;color:#93c5fd}
+html body .wel-sub{display:block;margin-top:20px!important;font:500 clamp(19px,4.4vw,28px)/1.25 Inter;letter-spacing:-.03em;color:#c9c9d1;max-width:560px}
+html body .wel-lead{max-width:540px;margin:20px 0 0;font:400 16.5px/1.6 Inter;color:#a9a9b3}
+html body .wel-lead u{text-decoration-color:var(--wea);text-decoration-thickness:1.5px;text-underline-offset:4px;color:#f4f4f6}
+html body .wel-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+html body .wel-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:32px;max-width:500px}
+html body .wel-facts>div{padding:0 0 0 14px;border-left:1px solid var(--wel)}
+html body .wel-facts>div:first-child{padding-left:0;border-left:0}
+html body .wel-facts b{display:block;font:700 24px/1.1 Inter;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+html body .wel-facts span{display:block;margin-top:4px;font:400 12.5px/1.35 Inter;color:var(--wem)}
+html body .wel-fine{margin:14px 0 0;font:400 11.5px/1.5 Inter;color:#64646e}
+html body .wel-stack{position:relative;height:300px;margin-top:44px;max-width:400px}
+html body .wel-ins{position:absolute;width:min(300px,82%);padding:16px 18px;border-radius:20px;background:linear-gradient(180deg,rgba(28,28,35,.94),rgba(18,18,23,.94));border:1px solid rgba(255,255,255,.1);box-shadow:0 30px 60px -30px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.06)}
+html body .wel-ins h4{margin:0;font:600 16.5px/1.25 Inter;letter-spacing:-.02em;color:#f4f4f6}
+html body .wel-ins p{margin:6px 0 12px;font:400 13px/1.45 Inter;color:var(--wem)}
+html body .wel-ins .r{display:flex;align-items:center;gap:8px}
+html body .wel-ins.a{left:0;top:0}
+html body .wel-ins.b{right:0;top:132px}
+html body .wel-ins.c{display:none}
+html body .wel-fl{animation:welFl 7s ease-in-out infinite}
+html body .wel-ins.b.wel-fl{animation-duration:8s;animation-delay:-2.5s}
+
+@keyframes welFl{50%{transform:translate3d(0,-8px,0)}}
+html body .wel-ch{display:inline-flex;align-items:center;height:26px;padding:0 9px;border-radius:8px;font:700 12px/1 Inter;background:rgba(255,255,255,.07);color:#e4e4e9;font-variant-numeric:tabular-nums}
+html body .wel-ch.g{background:rgba(61,220,151,.13);color:var(--weg)}
+html body .wel-ch.r{background:rgba(255,107,107,.13);color:var(--web)}
+html body .wel-ic{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#f4f4f6;color:#0a0a0d;flex:none}
+html body .wel-ic svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+html body .wel-tagx{margin-left:auto;font:600 10.5px/1 Inter;letter-spacing:.08em;text-transform:uppercase;color:#5f5f69}
+html body .wel sec,html body .wel .wel-sec{display:block;position:relative;padding:clamp(64px,10vw,104px) 0}
+html body .wel-k{margin:0 0 14px;font:700 12px/1 Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--wea)}
+html body .wel-p{max-width:560px;margin:18px 0 0;font:400 17px/1.6 Inter;color:#a9a9b3}
+html body .wel-p span{color:#93c5fd}
+html body .wel-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:38px}
+html body .wel-tile{position:relative;display:flex;flex-direction:column;gap:10px;min-height:240px;padding:22px;border-radius:22px;border:1px solid var(--wel);background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.008));overflow:hidden}
+html body .wel-tile h3{margin:0;font:600 19px/1.25 Inter;letter-spacing:-.02em;color:#f4f4f6}
+html body .wel-tile p{margin:0;font:400 14px/1.5 Inter;color:var(--wem)}
+html body .wel-tile .v{margin-top:auto;padding-top:14px}
+html body .wel-bars{display:flex;align-items:flex-end;gap:6px;height:72px}
+html body .wel-bars i{flex:1;height:var(--h);border-radius:5px 5px 2px 2px;background:linear-gradient(#b49cff,#5b21b6);transform:scaleY(0);transform-origin:bottom;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+html body .wel-bars i.n{background:#2a2a33}
+html body .wel .on .wel-bars i{transform:none}
+html body .wel-bars i:nth-child(2){transition-delay:.06s}
+html body .wel-bars i:nth-child(3){transition-delay:.12s}
+html body .wel-bars i:nth-child(4){transition-delay:.18s}
+html body .wel-bars i:nth-child(5){transition-delay:.24s}
+html body .wel-bars i:nth-child(6){transition-delay:.3s}
+html body .wel-bars i:nth-child(7){transition-delay:.36s}
+html body .wel-cdl{display:block;width:100%;height:auto}
+html body .wel-pg{display:grid;gap:9px}
+html body .wel-pg div{display:grid;grid-template-columns:64px 1fr;align-items:center;gap:10px;font:500 12.5px/1 Inter;color:#c9c9d1}
+html body .wel-pg b{position:relative;height:6px;border-radius:4px;background:#24242c;overflow:hidden}
+html body .wel-pg b::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,#7c3aed,#c4b5fd);transform:scaleX(0);transform-origin:left;transition:transform 1.1s cubic-bezier(.2,.8,.2,1) .2s}
+html body .wel .on .wel-pg b::after{transform:scaleX(var(--w))}
+html body .wel-conn{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:center}
+html body .wel-sync{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:22px;border:1px solid var(--wel);background:rgba(20,20,26,.7);box-shadow:0 30px 70px -40px rgba(124,58,237,.8)}
+html body .wel-sync .lg{display:grid;place-items:center;width:52px;height:52px;flex:none;border-radius:15px;background:linear-gradient(135deg,#22222a,#0e0e12);border:1px solid var(--wel);font:800 13px/1 Inter;letter-spacing:.02em}
+html body .wel-sync b{display:block;font:600 16px/1.3 Inter}
+html body .wel-sync span{display:flex;align-items:center;gap:6px;margin-top:3px;font:400 12.5px/1.3 Inter;color:var(--wem)}
+html body .wel-sync span i{width:7px;height:7px;border-radius:50%;background:var(--weg);animation:welPulse 2.4s ease-in-out infinite}
+
+@keyframes welPulse{50%{opacity:.35}}
+html body .wel-soon{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+html body .wel-soon span{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;border:1px dashed rgba(255,255,255,.16);font:500 12.5px/1 Inter;color:var(--wem)}
+html body .wel-man h2{font-size:clamp(40px,9vw,78px)}
+html body .wel-rv{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:34px}
+html body .wel-rc{display:flex;flex-direction:column;gap:12px;min-height:196px;padding:20px;border-radius:22px;border:1px dashed rgba(255,255,255,.15);background:rgba(255,255,255,.012)}
+html body .wel-rc .who{display:flex;align-items:center;gap:10px}
+html body .wel-rc .av{width:38px;height:38px;flex:none;border-radius:50%;border:1px dashed rgba(255,255,255,.18);background:repeating-linear-gradient(45deg,#1b1b21 0 6px,#141419 6px 12px)}
+html body .wel-rc .ln{display:block;height:9px;border-radius:5px;background:#1b1b21}
+html body .wel-rc p{margin:auto 0 0;font:400 13px/1.4 Inter;color:var(--wem)}
+html body .wel-rc.cta{justify-content:center;border-style:solid;border-color:rgba(167,139,250,.35);background:radial-gradient(120% 90% at 100% 0%,rgba(167,139,250,.16),transparent 60%),rgba(20,20,26,.7)}
+html body .wel-rc.cta b{font:600 18px/1.25 Inter;letter-spacing:-.02em}
+html body .wel-rc.cta p{margin:0}
+html body .wel-rc.cta .wel-b{align-self:flex-start;margin-top:4px}
+html body .wel-end{position:relative;display:grid;place-items:center;min-height:620px;padding:80px 0;text-align:center;overflow:hidden}
+html body .wel-end>i{position:absolute;inset:-4% 0;background:url(assets/bg/nocni-hreben.webp) center 30%/cover;transform:translate3d(0,var(--py,0),0) scale(1.08);will-change:transform}
+html body .wel-end::after{content:"";position:absolute;inset:0;background:linear-gradient(#07070a,rgba(7,7,10,.15) 28%,rgba(7,7,10,.1) 62%,#07070a)}
+html body .wel-end .ww{position:relative;z-index:1}
+html body .wel-end h2{font-size:clamp(44px,10vw,96px);text-shadow:0 10px 40px rgba(0,0,0,.55)}
+html body .wel-end .wel-p{margin:18px auto 0;color:#c9c9d1}
+html body .wel-end .wel-cta{justify-content:center}
+html body .wel-ft{padding:28px 0 calc(40px + env(safe-area-inset-bottom));border-top:1px solid var(--wel);font:400 12.5px/1.6 Inter;color:#64646e}
+html body .wel-ft b{color:#a1a1aa}
+html body .wel-lk{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px}
+html body .wel-lk a{color:#8d8d98}
+/* reveal: blur to sharp, words one by one in headings */
+html body .wel .rv{opacity:0;filter:blur(12px);transform:translate3d(0,14px,0);transition:opacity 1s cubic-bezier(.2,.8,.2,1),filter 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
+html body .wel .rv.on{opacity:1;filter:blur(0);transform:none}
+html body .wel .rv.on.done{filter:none;will-change:auto}
+html body .wel .ws .w{display:inline-block;opacity:0;filter:blur(10px);transform:translate3d(0,.22em,0);transition:opacity .85s cubic-bezier(.2,.8,.2,1),filter .85s cubic-bezier(.2,.8,.2,1),transform .85s cubic-bezier(.2,.8,.2,1)}
+html body .wel .ws.rv{opacity:1;filter:none;transform:none}
+html body .wel .ws.on .w{opacity:1;filter:blur(0);transform:none}
+@media (min-width:700px){html body .wel-grid,html body .wel-rv{grid-template-columns:repeat(3,minmax(0,1fr))}
+html body .wel-nl{display:inline-block}}
+@media (min-width:960px){html body .wel-hero{padding:64px 0 80px}
+html body .wel-hero .ww{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:36px;align-items:center}
+html body .wel-stack{height:400px;margin:0;max-width:none}
+html body .wel-ins.b{top:170px;right:6%}
+html body .wel-ins.c{display:flex;align-items:center;gap:12px;left:38%;top:56px;width:250px;padding:12px 14px}
+html body .wel-conn{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}}
+@media (max-width:380px){html body .wel-cta .wel-b{flex:1 1 100%}
+html body .wel-nav .wel-b:not(.pri){display:none}}
+@media (prefers-reduced-motion:reduce){html body .wel .rv,html body .wel .ws .w,html body .wel-sel>.sf,html body .wel-bars i,html body .wel-pg b::after{opacity:1!important;filter:none!important;transform:none!important;transition:none!important}
+html body .wel-fl,html body .wel-sync span i{animation:none}
+html body .wel-pg b::after{transform:scaleX(var(--w))!important}}
+
+html body .wel button.wel-b,html body .wel a.wel-b{min-height:0!important;font-size:15px!important;border-radius:999px!important}
+html body .wel .wel-nav button.wel-b{font-size:13.5px!important}
+html body .wel .wel-b:not(.pri){background:rgba(255,255,255,.04)!important;color:#f4f4f6!important;border:1px solid rgba(255,255,255,.12)!important}
+html body .wel .wel-b:not(.pri):hover{background:rgba(255,255,255,.09)!important}
+html body .wel .wel-b.pri{background:#f4f4f6!important;color:#0a0a0d!important;border:0!important}
+html body .wel .wel-b.pri:hover{background:#fff!important}
+html body .wel .wel-lg button{min-height:0!important;height:28px!important;width:38px!important;padding:0!important;border:0!important;border-radius:999px!important;background:transparent!important;color:#8d8d98!important;font:700 12px/28px Inter,system-ui,sans-serif!important;box-shadow:none!important}
+html body .wel .wel-lg button[aria-pressed="true"]{background:#f4f4f6!important;color:#0a0a0d!important}
+html body .wel h1{font-size:clamp(46px,11.5vw,96px)!important;line-height:1!important;letter-spacing:-.055em!important}
+html body .wel h2{font-size:clamp(34px,7.4vw,58px)!important;line-height:1.04!important;letter-spacing:-.045em!important}
+html body .wel .wel-man h2{font-size:clamp(40px,9vw,78px)!important}
+html body .wel .wel-end h2{font-size:clamp(44px,10vw,96px)!important}
+html body .wel h3{font-size:19px!important;line-height:1.25!important}
+html body .wel .wel-nav{position:sticky!important;top:0!important;left:auto!important;right:auto!important;margin:0!important;width:auto!important;max-width:none!important;border-radius:0!important;box-shadow:none!important;background:rgba(7,7,10,.92)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;border-bottom:1px solid transparent!important;transform:none!important}
+html body .wel.scrolled .wel-nav{border-bottom-color:rgba(255,255,255,.09)!important}
+html body .wel .wel-sub{color:#c9c9d1!important}
+html body .wel .wel-p{font-size:17px!important;line-height:1.6!important}
+html body .wel .wel-lead{font-size:16.5px!important;line-height:1.6!important}
+html body .wel .wel-tile p{font-size:14px!important;line-height:1.5!important}
+html body .wel .wel-ins p{font-size:13px!important;line-height:1.45!important}
+html body .wel .wel-rc p{font-size:13px!important}
+html body .wel .wel-fine{font-size:11.5px!important}
+html body .wel .wel-k{font-size:12px!important}
+html body .wel .wel-sub{font-size:clamp(19px,4.4vw,28px)!important;line-height:1.25!important;letter-spacing:-.03em!important}
+html body .wel .wel-ins h4{font-size:16.5px}
 .gate,.plans{position:fixed;inset:0;z-index:200;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--bg);color:var(--ink);animation:gateIn .45s ease both}
 .gate[hidden]{display:none}
 .gate.out,.plans.out{animation:gateOut .3s ease both;pointer-events:none}
@@ -11429,14 +11609,136 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
     // hide the yearly line when a plan can be bought monthly but has no yearly payment
     try { const pay = (site && site.pay) || {}, ok = v => /^https:\/\//.test(v || ""); g._gp.querySelectorAll(".gp-yr").forEach(y => { const id = y.dataset.plan; y.hidden = ok(pay[id]) && !ok(pay[id + "_year"]); }); } catch(e){}
     n.textContent = planLock ? LT("Placený plán zrušíš kdykoli a první platbu ti do 14 dnů na požádání vrátíme.", "You can cancel a paid plan at any time and we refund the first payment within 14 days on request.") : LT("Placené plány spouštíme postupně. Do té doby máš s účtem odemčené všechno.", "We are launching the paid plans step by step. Until then your account has everything unlocked."); if (n.firstChild) n.firstChild.__en = n.textContent; }
-  function gateClose(){ const g = gateEl; if (!g) return; gateEl = null; gatePeek = false; if (gateBackBtn) gateBackBtn.remove();
+  // ---------- welcome page: what a visitor sees first, before the sign-in; CZ or EN right at the top ----------
+  const WEL_TX = {cs: {
+      eb: "Česky · NQ a ES futures · zdarma na začátek", login: "Přihlásit", start: "Začít", how: "Jak to funguje", plans: "Plány", go: "Začít zdarma",
+      h1a: "Přestaň", h1b: "být likviditou.", tag: "ty", sub: "Nauč se číst cenu. Zapisuj, co děláš. Uvidíš, proč vyhráváš a proč prohráváš.",
+      lead1: "Deník obchodů a škola ICT price action", lead2: " v jedné aplikaci. Kurz na 12 týdnů, deník, který si všimne tvých chyb, a replay na trénink bez rizika.",
+      f: [["týdnů kurzu"], ["témat price action"], ["pojmů ve slovníčku"]], fine: "Vzdělávací nástroj. Žádné signály ani investiční doporučení.",
+      c1: ["Tvůj nejlepší setup", "Sweep + MSS + FVG v NY AM"], c2: ["Tvůj nejdražší zvyk", "Obchody mimo plán dne. Deník ti je spočítá sám."], c3: ["Plán dne napsaný", "Bias, levely, kdy končíš"], demo: "ukázka",
+      k1: "Co v Tape najdeš", h2a: "Jedno místo na učení", h2b: " i na obchodování.",
+      t: [["Deník, který přemýšlí", "Zapíšeš obchod za pár vteřin. Tape spočítá R, najde tvoje nejdražší chyby a ukáže, co funguje."], ["Skutečné svíčky u obchodu", "Graf ukáže vstup, stop a výstup na 1m, 5m i 15m. Hned vidíš, kde jsi byl moc brzo."], ["Kurz na 12 týdnů", "Od struktury trhu po celý model. Krátké lekce, kvízy a procvičování na grafech."]], wk: "Týden",
+      k2: "Import", h3a: "Nahraj jednou.", h3b: " Obchody se doplní samy.", p3: "Import obchodů z Tradovate. Data zůstávají ve tvém účtu, nikdo jiný je nevidí.", sync: "Import obchodů · v plánu Pro", soon: "Připravujeme další brokery",
+      m1: "Nebudeš dělat, co tě", m2: "nudí.", mp: [["Když je zapsání obchodu jako ", "domácí úkol", ", přestaneš to dělat."], ["Týden bez zápisů a ", "stejná chyba", " se vrátí. A ty nevíš proč."], ["Deník, který neotevřeš, tě nic nenaučí. Tak jsme udělali takový, který otevřeš rád i po zavření trhu.", "", ""]],
+      k4: "Recenze", h4a: "Tady budou první recenze.", h4b: " Možná ta tvoje.", p4: "Tape je nový. Recenze sem dáváme jen skutečné, od lidí, kteří ho používají.", slot: "Volné místo pro recenzi",
+      rq: "Buď mezi prvními", rp: "Vyzkoušej Tape zdarma a pak nám napiš, co ti pomohlo a co ne. Klidně i kritiku.", rb: "Vyzkoušet zdarma",
+      e1: "Trh nikdy", e2: "nebyl tvůj soupeř.", ep: "Byl to tvůj plán. Nebo to, že žádný nebyl.",
+      ft: "je vzdělávací nástroj, ne investiční doporučení ani signální služba. Obchodování futures je rizikové, můžeš přijít o víc, než jsi vložil, a žádný model nezaručuje zisk. Čísla na kartách nahoře jsou ukázka, ne výsledky skutečných uživatelů.",
+      lk: [["Rizika", "rizika"], ["Podmínky", "podminky"], ["Soukromí", "gdpr"]], lang: "Jazyk"},
+    en: {
+      eb: "NQ and ES futures · free to start", login: "Sign in", start: "Start", how: "How it works", plans: "Plans", go: "Start for free",
+      h1a: "Stop", h1b: "being the liquidity.", tag: "you", sub: "Learn to read price. Log what you do. See why you win and why you lose.",
+      lead1: "A trading journal and an ICT price action school", lead2: " in one app. A 12-week course, a journal that notices your mistakes, and replay to practise without risk.",
+      f: [["course weeks"], ["price action topics"], ["glossary terms"]], fine: "An educational tool. No signals and no investment advice.",
+      c1: ["Your best setup", "Sweep + MSS + FVG in NY AM"], c2: ["Your costliest habit", "Trades outside your daily plan. The journal counts them for you."], c3: ["Daily plan written", "Bias, levels, when you stop"], demo: "example",
+      k1: "What's inside", h2a: "One place to learn", h2b: " and to trade.",
+      t: [["A journal that thinks", "Log a trade in seconds. Tape works out R, finds your costliest mistakes and shows what works."], ["Real candles on every trade", "The chart shows entry, stop and exit on 1m, 5m and 15m. You see at once where you were early."], ["A 12-week course", "From market structure to the full model. Short lessons, quizzes and chart practice."]], wk: "Week",
+      k2: "Import", h3a: "Upload once.", h3b: " Your trades fill in.", p3: "Trade import from Tradovate. Your data stays in your account and nobody else sees it.", sync: "Trade import · Pro plan", soon: "More brokers coming",
+      m1: "You won't do what", m2: "bores you.", mp: [["If logging a trade feels like ", "homework", ", you stop doing it."], ["A week of skipped entries later, ", "the same mistake", " comes back. And you can't say why."], ["A journal you never open teaches you nothing. So we made one you want to open after the bell.", "", ""]],
+      k4: "Reviews", h4a: "The first reviews go here.", h4b: " Maybe yours.", p4: "Tape is new. We only show real reviews from people who use it.", slot: "Space for a review",
+      rq: "Be one of the first", rp: "Try Tape for free, then tell us what helped and what didn't. Criticism welcome.", rb: "Try it free",
+      e1: "The market was", e2: "never your opponent.", ep: "Your plan was. Or not having one.",
+      ft: "is an educational tool, not investment advice or a signal service. Trading futures is risky, you can lose more than you put in, and no model guarantees profit. The numbers on the cards above are examples, not results of real users.",
+      lk: [["Risks", "rizika"], ["Terms", "podminky"], ["Privacy", "gdpr"]], lang: "Language"}};
+  let welEl = null, welRaf = 0;
+  const welOff = () => { try { return GATE_OFF || !!localStorage.getItem("tape-had-acct") || sessionStorage.getItem("tape-wel") === "done" || /[?&]nowel\b/.test(location.search); } catch(e){ return false; } };
+  function welBuild(){
+    const en = cfg.lang === "en", T = WEL_TX[en ? "en" : "cs"], esc = v => String(v).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"})[c]);
+    const arrow = '<b aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b>';
+    const sel = (w, tag, cls) => '<span class="wel-sel' + (cls ? " " + cls : "") + '"><span class="sf" aria-hidden="true"><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i>' + (tag ? '<span class="st">' + esc(tag) + "</span>" : "") + "</span><span>" + esc(w) + "</span></span>";
+    let nPa = 22, nGl = 164, nWk = 12; try { if (pa && pa.length) nPa = pa.length; if (glossary && glossary.length) nGl = glossary.length; if (course && course.weeks) nWk = course.weeks.length; } catch(e){}
+    const w = el("div", "wel"); w.setAttribute("role", "dialog"); w.setAttribute("aria-modal", "true"); w.setAttribute("aria-label", "Tape"); w.lang = en ? "en" : "cs";
+    w.innerHTML =
+      '<header class="wel-nav"><a class="wel-br" href="#" data-a="top" aria-label="Tape"><i aria-hidden="true"></i>tape</a>'
+      + '<a class="wel-nl" href="#" data-a="how">' + esc(T.how) + '</a>'
+      + '<div class="wel-lg" role="group" aria-label="' + esc(T.lang) + '"><button type="button" data-l="cs" lang="cs" aria-pressed="' + !en + '">CZ</button><button type="button" data-l="en" lang="en" aria-pressed="' + en + '">EN</button></div>'
+      + '<button type="button" class="wel-b" data-a="in">' + esc(T.login) + '</button><button type="button" class="wel-b pri" data-a="up">' + esc(T.start) + '</button></header>'
+      + '<section class="wel-hero"><canvas class="wel-rib" aria-hidden="true"></canvas><div class="ww"><div>'
+      + '<span class="wel-eb rv"><i aria-hidden="true"></i>' + esc(T.eb) + '</span>'
+      + '<h1 class="rv ws">' + sel(T.h1a, T.tag) + " " + esc(T.h1b) + '<span class="wel-sub">' + esc(T.sub) + '</span></h1>'
+      + '<p class="wel-lead rv"><u>' + esc(T.lead1) + '</u>' + esc(T.lead2) + '</p>'
+      + '<div class="wel-cta rv"><button type="button" class="wel-b pri" data-a="up">' + esc(T.go) + arrow + '</button><button type="button" class="wel-b" data-a="how">' + esc(T.how) + '</button></div>'
+      + '<div class="wel-facts rv">' + [nWk, nPa, nGl].map((n, i) => '<div><b data-n="' + n + '">' + n + '</b><span>' + esc(T.f[i][0]) + '</span></div>').join("") + '</div>'
+      + '<p class="wel-fine rv">' + esc(T.fine) + '</p></div>'
+      + '<div class="wel-stack rv" aria-hidden="true">'
+      + '<div class="wel-ins a wel-fl"><div class="r"><h4>' + esc(T.c1[0]) + '</h4><span class="wel-tagx">' + esc(T.demo) + '</span></div><p>' + esc(T.c1[1]) + '</p><div class="r"><span class="wel-ch">A+</span><span class="wel-ch g">+14,2 R</span></div></div>'
+      + '<div class="wel-ins c"><span class="wel-ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><h4 style="font-size:14px">' + esc(T.c3[0]) + '</h4><p style="margin:3px 0 0;font-size:12px">' + esc(T.c3[1]) + '</p></div></div>'
+      + '<div class="wel-ins b wel-fl"><div class="r"><h4>' + esc(T.c2[0]) + '</h4><span class="wel-tagx">' + esc(T.demo) + '</span></div><p>' + esc(T.c2[1]) + '</p><div class="r"><span class="wel-ch r">−6,8 R</span><span class="wel-ic"><svg viewBox="0 0 24 24"><path d="M4 19V10M10 19V5M16 19v-6M21 19H3"/></svg></span><span class="wel-ic"><svg viewBox="0 0 24 24"><path d="M4 8h16v11H4zM9 8V5h6v3"/></svg></span><span class="wel-ic"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c4 3 8 3 12 0v-5"/></svg></span></div></div>'
+      + '</div></div></section>'
+      + '<section class="wel-sec" data-k="how"><div class="ww"><p class="wel-k rv">' + esc(T.k1) + '</p><h2 class="rv ws">' + esc(T.h2a) + '<span class="m">' + esc(T.h2b) + '</span></h2><div class="wel-grid">'
+      + '<div class="wel-tile rv"><h3>' + esc(T.t[0][0]) + '</h3><p>' + esc(T.t[0][1]) + '</p><div class="v wel-bars" aria-hidden="true">' + [40, 62, 0, 78, 55, 0, 92].map((h, i) => '<i' + (h ? "" : ' class="n"') + ' style="--h:' + (h || [30, 22][i % 2]) + '%"></i>').join("") + '</div></div>'
+      + '<div class="wel-tile rv"><h3>' + esc(T.t[1][0]) + '</h3><p>' + esc(T.t[1][1]) + '</p><div class="v" aria-hidden="true"><svg class="wel-cdl" viewBox="0 0 260 84"><rect x="94" y="16" width="104" height="30" rx="2" fill="rgba(61,220,151,.13)"/><path d="M94 46h104" stroke="#3ddc97" stroke-width="1.5" stroke-dasharray="4 4"/><g fill="#ededf0" stroke="#ededf0" stroke-width="1.5"><path d="M14 34v24M44 26v30M134 34v20M164 22v26M224 14v24"/><rect x="10" y="38" width="8" height="14" rx="1"/><rect x="40" y="30" width="8" height="18" rx="1"/><rect x="130" y="38" width="8" height="10" rx="1"/><rect x="160" y="26" width="8" height="16" rx="1"/><rect x="220" y="18" width="8" height="12" rx="1"/></g><g fill="#4a4a52" stroke="#4a4a52" stroke-width="1.5"><path d="M74 40v30M104 44v30M194 32v28"/><rect x="70" y="44" width="8" height="16" rx="1"/><rect x="100" y="48" width="8" height="18" rx="1"/><rect x="190" y="36" width="8" height="16" rx="1"/></g><circle cx="98" cy="46" r="4" fill="#f4f4f6"/><circle cx="194" cy="20" r="4" fill="#3ddc97"/></svg></div></div>'
+      + '<div class="wel-tile rv"><h3>' + esc(T.t[2][0]) + '</h3><p>' + esc(T.t[2][1]) + '</p><div class="v wel-pg" aria-hidden="true">' + [[1, 1], [5, .64], [12, .12]].map(x => '<div>' + esc(T.wk) + " " + x[0] + '<b style="--w:' + x[1] + '"></b></div>').join("") + '</div></div>'
+      + '</div></div></section>'
+      + '<section class="wel-sec"><div class="ww wel-conn"><div><p class="wel-k rv">' + esc(T.k2) + '</p><h2 class="rv ws">' + esc(T.h3a) + '<span class="m">' + esc(T.h3b) + '</span></h2><p class="wel-p rv">' + esc(T.p3) + '</p></div>'
+      + '<div class="rv"><div class="wel-sync"><span class="lg" aria-hidden="true">TD</span><div><b>Tradovate</b><span><i aria-hidden="true"></i>' + esc(T.sync) + '</span></div></div><div class="wel-soon"><span>' + esc(T.soon) + '</span></div></div></div></section>'
+      + '<section class="wel-sec wel-man"><div class="ww"><h2 class="rv ws">' + esc(T.m1) + " " + sel(T.m2, "", "b") + '</h2>'
+      + T.mp.map(x => '<p class="wel-p rv">' + esc(x[0]) + (x[1] ? "<span>" + esc(x[1]) + "</span>" : "") + esc(x[2]) + '</p>').join("") + '</div></section>'
+      + '<section class="wel-sec"><div class="ww"><p class="wel-k rv">' + esc(T.k4) + '</p><h2 class="rv ws">' + esc(T.h4a) + '<span class="m">' + esc(T.h4b) + '</span></h2><p class="wel-p rv">' + esc(T.p4) + '</p><div class="wel-rv">'
+      + [0, 1].map(k => '<div class="wel-rc rv" aria-hidden="true"><div class="who"><span class="av"></span><div style="flex:1;display:grid;gap:6px"><span class="ln" style="width:58%"></span><span class="ln" style="width:36%"></span></div></div><span class="ln"></span><span class="ln"' + (k ? ' style="width:62%"' : "") + '></span>' + (k ? "" : '<span class="ln" style="width:62%"></span>') + '<p>' + esc(T.slot) + '</p></div>').join("")
+      + '<div class="wel-rc cta rv"><b>' + esc(T.rq) + '</b><p>' + esc(T.rp) + '</p><button type="button" class="wel-b pri" data-a="up">' + esc(T.rb) + arrow + '</button></div>'
+      + '</div></div></section>'
+      + '<section class="wel-end"><i aria-hidden="true"></i><div class="ww"><h2 class="rv ws">' + esc(T.e1) + "<br>" + esc(T.e2) + '</h2><p class="wel-p rv">' + esc(T.ep) + '</p><div class="wel-cta rv"><button type="button" class="wel-b pri" data-a="up">' + esc(T.go) + arrow + '</button></div></div></section>'
+      + '<footer class="wel-ft"><div class="ww"><b>Tape</b> ' + esc(T.ft) + '<div class="wel-lk">' + T.lk.map(l => '<a href="#" data-legal="' + l[1] + '">' + esc(l[0]) + '</a>').join("") + '</div></div></footer>';
+    // headings: every word blurs in on its own, one after another
+    w.querySelectorAll(".ws").forEach(h => { let k = 0; const walk = n => { [...n.childNodes].forEach(c => { if (c.nodeType === 3 && c.textContent.trim()){ const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (!t.trim()){ f.appendChild(document.createTextNode(t)); return; } const sp = document.createElement("span"); sp.className = "w"; sp.style.transitionDelay = Math.min(k++ * 65, 900) + "ms"; sp.textContent = t; f.appendChild(sp); }); c.replaceWith(f); } else if (c.nodeType === 1 && !c.classList.contains("sf") && c.tagName !== "BR") walk(c); }); }; walk(h); });
+    return w;
+  }
+  function welOpen(){
+    if (welEl || welOff()) return; const w = welBuild(); welEl = w; document.body.appendChild(w); document.body.classList.add("wel-on");
+    const rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reveal = n => { n.classList.add("on"); setTimeout(() => n.classList.add("done"), 1400); };
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ reveal(e.target); io.unobserve(e.target); } }), {root: w, threshold: .12, rootMargin: "0px 0px -6% 0px"});
+    const hero = [...w.querySelectorAll(".wel-hero .rv")];
+    if (rm || sessionStorage.getItem("tape-wel") === "lang") hero.forEach(n => { n.style.transition = "none"; n.querySelectorAll(".w,.sf").forEach(x => x.style.transition = "none"); reveal(n); });
+    else requestAnimationFrame(() => requestAnimationFrame(() => hero.forEach((n, i) => setTimeout(() => reveal(n), 80 + i * 110))));
+    try { sessionStorage.removeItem("tape-wel"); } catch(e){}
+    w.querySelectorAll(".rv").forEach(n => { if (!n.closest(".wel-hero")) io.observe(n); });
+    // counters in the hero count up once
+    w.querySelectorAll(".wel-facts b[data-n]").forEach((b, i) => { const n = +b.dataset.n; if (rm || !n) return; b.textContent = "0"; const t0 = performance.now() + 450 + i * 120, d = 1100;
+      const tick = now => { const k = Math.max(0, Math.min(1, (now - t0) / d)); b.textContent = String(Math.round(n * (1 - Math.pow(1 - k, 3)))); if (k < 1 && welEl === w) requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
+    // buttons
+    const go = mode => { accMode = mode; accMsg = ""; try { accRender(); } catch(e){} try { gatePaint(); } catch(e){} welClose(); };
+    w.addEventListener("click", ev => { const a = ev.target.closest("[data-a],[data-l],[data-legal]"); if (!a) return;
+      if (a.dataset.legal){ ev.preventDefault(); welClose(); setTimeout(() => { try { gateLegal(a.dataset.legal); } catch(e){} }, 60); return; }
+      if (a.dataset.l){ if ((cfg.lang || "cs") === a.dataset.l) return; cfg.lang = a.dataset.l; cfgStore(); try { sessionStorage.setItem("tape-wel", "lang"); } catch(e){} w.style.opacity = "0"; setTimeout(() => location.reload(), 160); return; }
+      ev.preventDefault(); const k = a.dataset.a;
+      if (k === "up" || k === "in") go(k);
+      else if (k === "top") w.scrollTo({top: 0, behavior: rm ? "auto" : "smooth"});
+      else if (k === "how"){ const s = w.querySelector('[data-k="how"]'); if (s) w.scrollTo({top: s.offsetTop - 64, behavior: rm ? "auto" : "smooth"}); } });
+    // the nav gets a hairline once the page moves; the mountains drift a little slower than the page
+    const end = w.querySelector(".wel-end>i"); let st = 0;
+    w.addEventListener("scroll", () => { if (st) return; st = requestAnimationFrame(() => { st = 0; w.classList.toggle("scrolled", w.scrollTop > 8); if (end && !rm){ const r = end.parentNode.getBoundingClientRect(), vh = innerHeight; if (r.top < vh && r.bottom > 0) end.style.setProperty("--py", ((r.top + r.height / 2 - vh / 2) * -.08).toFixed(1) + "px"); } }); }, {passive: true});
+    welRibbon(w, rm);
+    const esc = ev => { if (ev.key === "Escape" && welEl === w) go("in"); }; document.addEventListener("keydown", esc); w._esc = esc;
+    setTimeout(() => { const b = w.querySelector('.wel-cta [data-a="up"]'); if (b) try { b.focus({preventScroll: true}); } catch(e){} }, 300);
+  }
+  function welClose(){ const w = welEl; if (!w) return; welEl = null; cancelAnimationFrame(welRaf); if (w._esc) document.removeEventListener("keydown", w._esc); if (w._ro) w._ro.disconnect();
+    try { sessionStorage.setItem("tape-wel", "done"); } catch(e){} document.body.classList.remove("wel-on"); w.classList.add("out"); setTimeout(() => w.remove(), 420);
+    setTimeout(() => { const f = gateEl && gateEl._slot && gateEl._slot.querySelector('input[type="email"]'); if (f && matchMedia("(min-width:861px)").matches) try { f.focus({preventScroll: true}); } catch(e){} }, 440); }
+  // a dark ribbon of fine lines behind the hero, drawn on a canvas; it pauses when the hero is out of sight or the tab is hidden
+  function welRibbon(w, rm){
+    const cv = w.querySelector(".wel-rib"), hero = w.querySelector(".wel-hero"); if (!cv || !cv.getContext) return; const g = cv.getContext("2d");
+    let W = 0, H = 0, vis = true, last = 0; const mob = () => W < 960, lite = document.body.classList.contains("fx-lite") || document.body.classList.contains("fx-off");
+    const fit = () => { W = hero.clientWidth; const d = Math.min(lite || W > 1100 ? 1.25 : 2, devicePixelRatio || 1); H = hero.clientHeight; cv.width = Math.round(W * d); cv.height = Math.round(H * d); cv.style.width = W + "px"; cv.style.height = H + "px"; g.setTransform(d, 0, 0, d, 0, 0); draw(last || 0); };
+    function draw(t){ g.clearRect(0, 0, W, H); const N = lite ? 30 : 40, S = lite ? 40 : 52, m = mob(), x0 = m ? -.25 * W : .3 * W, xw = m ? W * 1.6 : W * .9, yc = H * (m ? .66 : .5), amp = H * (m ? .14 : .2);
+      for (let i = 0; i < N; i++){ const u = i / (N - 1), tw = Math.sin(u * Math.PI), sp = 80 + 60 * Math.sin(t * .2); g.beginPath();
+        for (let s = 0; s <= S; s++){ const v = s / S, ang = v * 5.2 + t * .25 + u * .9, x = x0 + v * xw + Math.sin(ang * .7) * 36, y = yc + Math.sin(v * 3.1 + t * .3) * amp + Math.cos(ang) * (u - .5) * (sp + 60 * Math.sin(v * 2 + t * .2)); if (s) g.lineTo(x, y); else g.moveTo(x, y); }
+        const l = 46 + 170 * tw * tw * tw; g.strokeStyle = "rgba(" + (l * .86 | 0) + "," + (l * .84 | 0) + "," + (l | 0) + "," + (.07 + .3 * tw).toFixed(3) + ")"; g.lineWidth = 1; g.stroke(); } }
+    const fps = lite ? 30 : 60, loop = now => { welRaf = 0; if (!welEl || welEl !== w) return; if (vis && !document.hidden && now - last >= 1000 / fps - 2){ last = now; draw(now / 1000); } if (vis) welRaf = requestAnimationFrame(loop); };
+    const io = new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis && !rm && !welRaf) welRaf = requestAnimationFrame(loop); }, {root: w, threshold: 0}); io.observe(hero);
+    const ro = new ResizeObserver(() => fit()); ro.observe(hero); w._ro = {disconnect: () => { ro.disconnect(); io.disconnect(); }};
+    fit(); if (rm) draw(4); else welRaf = requestAnimationFrame(loop);
+  }
+
+  function gateClose(){ const g = gateEl; if (!g) return; try { welClose(); } catch(e){} gateEl = null; gatePeek = false; if (gateBackBtn) gateBackBtn.remove();
     const box = $("set"); if (box && accBox.parentNode !== box) box.insertBefore(accBox, box.firstChild);
     g.classList.add("out"); setTimeout(() => { g.remove(); gateLock(false); }, 320);
     if (location.hash === "#pravni" || location.hash === "#nastaveni"){ try { history.replaceState(null, "", location.pathname + "#prehled"); } catch(e){ location.hash = "#prehled"; } try { route(); } catch(e){} } }
   function gateAfterLink(){ if (GATE_OFF || !auth || accMode === "newpass" || location.hash !== "#nastaveni") return; try { history.replaceState(null, "", location.pathname + "#prehled"); } catch(e){ location.hash = "#prehled"; } try { route(); } catch(e){} }
   function gateSync(){
     if (!GATE_OFF && !auth && !accPending){ planSeen = ""; const pl = document.querySelector(".plans"); if (pl) pl.remove();
-      if (!gateEl) gateEl = gateBuild(); if (accBox.parentNode !== gateEl._slot) gateEl._slot.appendChild(accBox); gatePaint(); if (!gatePeek){ gateEl.hidden = false; gateLock(true); } }
+      if (!gateEl) gateEl = gateBuild(); if (accBox.parentNode !== gateEl._slot) gateEl._slot.appendChild(accBox); gatePaint(); if (!gatePeek){ gateEl.hidden = false; gateLock(true); } try { welOpen(); } catch(e){ if (window.console) console.error(e); } }
     else if (gateEl && (auth || GATE_OFF)) gateClose();
     if (auth){ try { localStorage.setItem("tape-had-acct", "1"); } catch(e){} }
     if (auth && !GATE_OFF && accMode !== "newpass"){ planCheck(); accessLoad(); }
