@@ -2971,9 +2971,11 @@ html[data-tk="d"] body:not(.sakura)[data-group="uceni"] .subnav a[aria-current="
 html[data-tk="d"] body:not(.sakura) #lr .lr-go{color:color-mix(in srgb,var(--th-glow) 60%,#000)}
 /* trade detail */
 .td-hb{display:flex;align-items:center;gap:8px}
-button.td-share{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;flex:none;min-height:0;padding:8px 13px!important;border-radius:99px!important;font-size:13px;font-weight:700}
-button.td-share svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-@media (max-width:520px){button.td-share span{display:none}button.td-share{padding:8px!important}}
+@media (max-width:520px){.card .row:has(>.td-hb){flex-wrap:wrap!important;row-gap:12px}.row:has(>.td-hb)>.tdh{order:2;flex:1 0 100%!important;width:100%;max-width:none!important}.row:has(>.td-hb)>.td-hb{order:1;margin-left:auto}}
+button.td-share{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;flex:none;min-height:0;padding:9px 15px 9px 12px!important;border-radius:99px!important;font-size:13.5px;font-weight:700;background:var(--accent)!important;color:var(--bg)!important;border:0!important;box-shadow:0 8px 22px -10px var(--accent)}
+button.td-share:active{transform:scale(.96)}
+button.td-share svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:360px){button.td-share span{display:none}button.td-share{padding:8px!important}}
 .td-hl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:stretch}
 .td-grade{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:96px;padding:14px 16px;border-radius:18px;--gc:var(--accent);background:color-mix(in srgb,var(--gc) 13%,transparent);border:1px solid color-mix(in srgb,var(--gc) 35%,transparent)}
 .td-grade b{font-family:var(--display,inherit);font-size:40px;font-weight:800;line-height:1;letter-spacing:-.03em;color:var(--gc)}.td-grade span{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
@@ -3990,7 +3992,10 @@ html:not([data-tk="l"]) body:not(.sakura) .td-tf{background:#0e0e11}
 #rl-lv:has(>.rw-mini.bfx-theme)::before{background:conic-gradient(from 0deg,transparent 0 34%,color-mix(in srgb,var(--accent) 12%,transparent) 50%,color-mix(in srgb,var(--accent) 55%,transparent) 68%,color-mix(in srgb,var(--accent) 80%,#fff) 80%,color-mix(in srgb,var(--accent) 55%,transparent) 90%,transparent 100%)!important;filter:blur(1.5px);animation-duration:6.5s!important}
 #rl-lv:has(>.rw-mini.bfx-theme)::after{inset:2px!important;border-radius:17px!important}
 #rl-lv>.rw-mini.bfx-theme{margin:2px;border-radius:17px}
-.tb-up.tb-top{color:#2a1d05!important}.tb-up.tb-top::before{background:conic-gradient(from 0deg,#e0a43a,#fff3c4,#f7d774,#c58aff,#e0a43a)!important}
+.tb-up.tb-top{color:#2a1d05!important}
+.tb-up.tb-top.tb-ultra{color:#141518!important}.tb-up.tb-top.tb-ultra::before{background:conic-gradient(from 0deg,#8e9299,#fff,#b4b8bf,#f4f5f7,#8e9299)!important}.tb-up.tb-top.tb-ultra::after{background:linear-gradient(135deg,#f4f5f7,#b4b8bf)!important}.tb-up.tb-top.tb-ultra svg{color:#141518}
+.tb-acc.pl-ultra{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px #d9dce1,0 0 14px rgba(220,225,235,.4)}
+.tb-acc.pl-ultra .pl-b{--pl-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 8l5 4.5L12 4l5 8.5L22 8l-2.5 12h-15z'/%3E%3C/svg%3E");background:linear-gradient(135deg,#f4f5f7,#9a9ea6);color:#141518}.tb-up.tb-top::before{background:conic-gradient(from 0deg,#e0a43a,#fff3c4,#f7d774,#c58aff,#e0a43a)!important}
 .tb-up.tb-top::after{background:linear-gradient(135deg,#f7d774,#e9b44c)!important}.tb-up.tb-top svg{color:#2a1d05;fill:currentColor;stroke:none}
 @keyframes cuS{from{transform:scaleX(var(--s0))}to{transform:scaleX(1)}}.h2-bar>i{transform-origin:left center;will-change:transform}
 .hero2 .h2-stats>div{contain:layout style}.hero2 .h2-stats b{font-variant-numeric:tabular-nums}
@@ -4167,7 +4172,7 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
     <div class="card"><h2>Více</h2><div class="vgrid">
       <a class="go" href="#lide" id="pp-link" hidden><div><b>Lidé a postup</b><span>Jak jsou na tom v učení a zprávy pro ně</span></div><i>›</i></a>
       <a class="go" href="#premium"><div><b>Premium</b><span>Čas v doručování ceny, na heslo</span></div><i>›</i></a>
-      <a class="go" href="#hlidac"><div><b>Hlídač setupu</b><span>Beta: hlídá tvoje vlastní pravidla z TradingView</span></div><i>›</i></a>
+      <a class="go" href="#hlidac"><div><b>Hlídač setupu</b><span>Plán Ultra: hlídá tvoje vlastní pravidla z TradingView</span></div><i>›</i></a>
       <a class="go" href="#komunita"><div><b>Komunita</b><span>Sdílej analýzu a obchod odkazem</span></div><i>›</i></a>
       <a class="go" href="#nastroje"><div><b>Nástroje</b><span>Kalkulačka pozice a hodiny seancí</span></div><i>›</i></a>
       <a class="go" href="#poznatky"><div><b>Poznatky botů</b><span>Co boti našli v ICT materiálech</span></div><i>›</i></a>
@@ -7184,7 +7189,7 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
   function openTrade(t){
     const o = overlay("tdetail"), card = o.card, r = Number(t.r) || 0, net = tNet(t);
     const head = el("div","row"), ttl = el("div","tdh"), xb = el("button","ck-del","Zavřít"), hb = el("div","td-hb"); xb.type = "button"; xb.addEventListener("click", o.close);
-    if (!t.missed){ const sb = el("button","td-share"); sb.type = "button"; sb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 12v6.500A1.500 1.500 0 0 0 6.500 20h11a1.500 1.500 0 0 0 1.500-1.500V12"/></svg>'; sb.appendChild(el("span", null, "Karta ke sdílení")); sb.addEventListener("click", () => openCard(t)); hb.appendChild(sb); } hb.appendChild(xb);
+    if (!t.missed){ const sb = el("button","td-share"); sb.type = "button"; sb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="18.5" r="2.6"/><path d="M8.3 10.8l7.4-4M8.3 13.2l7.4 4"/></svg>'; sb.appendChild(el("span", null, "Sdílet")); sb.setAttribute("aria-label", LT("Sdílet obchod jako kartu", "Share the trade as a card")); sb.addEventListener("click", () => openCard(t)); hb.appendChild(sb); } hb.appendChild(xb);
     ttl.appendChild(el("span","pill " + (t.dir === "short" ? "bad" : "good"), t.dir === "short" ? "Short" : "Long")); ttl.appendChild(el("h2", null, (t.sym || "") + (t.setup ? " · " + t.setup : "")));
     head.appendChild(ttl); head.appendChild(hb); card.appendChild(head);
     card.appendChild(el("span","small muted", new Date(t.ts).toLocaleString(LOCD, {weekday: "long", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit"}) + (t.missed ? " · zmeškaný obchod, do výsledků se nepočítá" : "")));
@@ -11790,14 +11795,14 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
   { const HK = "tape-hlidac", HL_OLD = 25 * 60000; let hl = {};   // k, ok, r and snd travel with the account; on, last and run stay on this device
     const HKD = HK + "-run", hlLoad = () => { let a = {}, d = {}; try { a = JSON.parse(localStorage.getItem(HK) || "{}") || {}; d = JSON.parse(localStorage.getItem(HKD) || "{}") || {}; } catch(e){} hl = {k: a.k, ok: a.ok, r: a.r, snd: a.snd, on: d.k === a.k ? d.on : !!a.ok, last: d.k === a.k ? d.last : 0, run: d.k === a.k ? d.run : null}; };
     hlLoad(); const hlSave = () => { try { const a = JSON.stringify({k: hl.k, ok: hl.ok, r: hl.r, snd: hl.snd}); if (localStorage.getItem(HK) !== a) localStorage.setItem(HK, a); localStorage.setItem(HKD, JSON.stringify({k: hl.k, on: hl.on, last: hl.last, run: hl.run})); } catch(e){} };
-    const hlOk = () => { try { return !!auth && RANK[planNow()] >= RANK.smart; } catch(e){ return false; } };
+    const hlOk = () => { try { return !!auth && RANK[planNow()] >= RANK.ultra; } catch(e){ return false; } };
     const hlKey = () => { if (!/^[a-f0-9]{32}$/.test(hl.k || "")){ const a = new Uint8Array(16); crypto.getRandomValues(a); hl.k = [...a].map(x => x.toString(16).padStart(2, "0")).join(""); hlSave(); } return hl.k; };
     const hlUrl = () => location.origin + "/api/hook?k=" + hlKey(), hlNum = v => v == null || !isFinite(v) ? "–" : Number(v).toLocaleString(LT("cs-CZ", "en-GB"), {maximumFractionDigits: 2});
     const HL_WARN = () => LT("Není to investiční doporučení ani signál. Hlídač jen kontroluje pravidla, která sis nastavil sám. Obchodování futures je rizikové a můžeš přijít o peníze.", "This is not investment advice or a signal. The watcher only checks the rules you set yourself. Trading futures is risky and you can lose money.");
     let hlErr = "", hlLog = [], hlTimer = 0, hlBusy = false, hlOpened = false, hlFirst = true;
     async function hlOpen(){ const t = await accToken(); if (!t){ hlErr = LT("Přihlas se.", "Sign in."); return false; }
       const r = await fetch("/api/hook/open", {method: "POST", headers: {"Authorization": "Bearer " + t, "Content-Type": "application/json"}, body: JSON.stringify({k: hlKey()})});
-      if (r.ok){ hlOpened = true; hlErr = ""; return true; } hlErr = r.status === 403 ? LT("Hlídač je v betě jen pro plán Smart Money.", "The watcher is in beta for the Smart Money plan only.") : r.status === 401 ? LT("Přihlas se znovu.", "Sign in again.") : LT("Server Hlídače teď neodpovídá.", "The watcher server is not responding right now."); return false; }
+      if (r.ok){ hlOpened = true; hlErr = ""; return true; } hlErr = r.status === 403 ? LT("Hlídač je jen v plánu Ultra.", "The watcher is in the Ultra plan only.") : r.status === 401 ? LT("Přihlas se znovu.", "Sign in again.") : LT("Server Hlídače teď neodpovídá.", "The watcher server is not responding right now."); return false; }
     function hlApply(e){ const d = e.d || {}, st = String(d.s || "");
       if (st === "tap") hl.run = {stage: 1, dir: d.dir === "short" ? "short" : "long", lvl: String(d.lvl || "").slice(0, 24), px: Number(d.px), sym: String(d.sym || "").slice(0, 16), ts: e.ts, demo: !!d.demo};
       else if (st === "cisd"){ const b = hl.run && hl.run.stage === 1 ? hl.run : {dir: d.dir === "short" ? "short" : "long", lvl: String(d.lvl || "").slice(0, 24), sym: String(d.sym || "").slice(0, 16), demo: !!d.demo};
@@ -11824,7 +11829,7 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
       const head = el("div","card hl-head"); head.appendChild(el("span","hl-beta","Beta")); head.appendChild(el("h2", null, LT("Hlídač setupu", "Setup watcher")));
       head.appendChild(el("p", null, LT("Tvůj indikátor v TradingView pošle do Tape zprávu, kdykoli je splněná další z tvých podmínek. Tape ti ukáže, kde v checklistu jsi, a spočítá stop a cíl z tvých čísel.", "Your indicator in TradingView sends Tape a message whenever the next of your conditions is met. Tape shows where you are in your checklist and calculates the stop and target from your numbers.")));
       head.appendChild(el("p","hl-warn", HL_WARN())); box.appendChild(head);
-      if (!hlOk()){ const c = el("div","card"); c.appendChild(el("p", null, LT("Hlídač je teď v betě pro plán Smart Money. Později bude součástí plánu Ultra.", "The watcher is now in beta for the Smart Money plan. Later it will be part of the Ultra plan."))); const b = el("button","primary", LT("Zobrazit plány", "See the plans")); b.type = "button"; b.addEventListener("click", () => { try { planOpen(true, "smart"); } catch(e){} }); c.appendChild(b); box.appendChild(c); return; }
+      if (!hlOk()){ const c = el("div","card"); c.appendChild(el("p", null, LT("Hlídač je jen v plánu Ultra. Plán Ultra připravujeme, v plánech si můžeš zapsat zájem.", "The watcher is in the Ultra plan only. The Ultra plan is coming; you can register your interest in the plans."))); const b = el("button","primary", LT("Zobrazit plány", "See the plans")); b.type = "button"; b.addEventListener("click", () => { try { planOpen(true, "ultra"); } catch(e){} }); c.appendChild(b); box.appendChild(c); return; }
       if (!hl.ok){ const c = el("div","card"), lb = el("label","hl-ck"), ck = el("input"), go = el("button","primary", LT("Zapnout Hlídač", "Turn the watcher on")); ck.type = "checkbox"; go.type = "button"; go.disabled = true;
         lb.appendChild(ck); lb.appendChild(el("span", null, LT("Rozumím, že Hlídač není investiční doporučení ani signál. Jen kontroluje pravidla, která jsem si nastavil sám, a rozhodnutí o obchodu je vždy moje. Vím, že u futures můžu přijít o peníze a že zprávy můžou přijít pozdě nebo vůbec.", "I understand that the watcher is not investment advice or a signal. It only checks rules I set myself, and the decision to trade is always mine. I know I can lose money with futures and that messages may arrive late or not at all.")));
         ck.addEventListener("change", () => { go.disabled = !ck.checked; }); go.addEventListener("click", () => { hl.ok = new Date().toISOString(); hl.on = true; hlSave(); hlLoop(); hlRender(); });

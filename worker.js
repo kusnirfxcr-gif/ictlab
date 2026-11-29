@@ -72,7 +72,7 @@ async function bars(url, ctx) {
 // GET  /api/hook/events?k=KEY&after=ID                                    the app reads new events
 // KEY is 32 hex characters made on the user's device; whoever holds it can post and read, nobody else.
 const SB_URL = "https://eqzcsmqfykihipzppdih.supabase.co", SB_KEY = "sb_publishable_lYAf4dK6PbTx0aZ4W-8hNQ_FnoS7nhZ";   // publishable key, the same one the page uses
-const KEY_RE = /^[a-f0-9]{32}$/, HOOK_PLANS = { smart: 1, ultra: 1 };
+const KEY_RE = /^[a-f0-9]{32}$/, HOOK_PLANS = { ultra: 1 };
 
 export class HookRoom extends DurableObject {
   async open(uid) { await this.ctx.storage.put("uid", String(uid)); return true; }
