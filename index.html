@@ -3524,12 +3524,13 @@ a.brand:hover .cd{height:.8em;margin-top:.04em;transform:rotate(-6deg) scale(1.0
 .plan.pl-ultra::before{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;padding:1.5px;pointer-events:none;background:linear-gradient(135deg,#f4f5f7,#7d8188 28%,#d9dce1 52%,#5f6268 76%,#eceef1);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 .plan.pl-ultra .pl-metal{position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none;background:linear-gradient(100deg,transparent 40%,rgba(255,255,255,.13) 50%,transparent 60%);background-size:260% 100%;animation:ulSheen 6.5s ease-in-out infinite}
 @keyframes ulSheen{0%,55%{background-position:130% 0}100%{background-position:-60% 0}}
-.plan.pl-ultra>*:not(.pl-metal){position:relative;z-index:1}
+.plan.pl-ultra>*:not(.pl-metal):not(.pl-holo):not(.pl-glint){position:relative;z-index:1}
 .plan.pl-ultra>.pl-badge{position:absolute;z-index:3;background:#1b1c20;color:#e3e5e9;border:1px solid rgba(255,255,255,.38)}
 .plan.pl-ultra h3{font-weight:800;letter-spacing:.14em;text-transform:uppercase}
 .plan.pl-ultra h3,.plan.pl-ultra .pl-price b{background:var(--sil);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .plan.pl-ultra li svg{stroke:#d5d8dd}
-.plan.pl-ultra li span{color:#dcdee3}
+.plan.pl-ultra li span{color:#e6e8ec;text-shadow:0 1px 6px rgba(0,0,0,.85)}
+.plan.pl-ultra .pl-tag,.plan.pl-ultra .pl-yr,.plan.pl-ultra .pl-plan,.plan.pl-ultra .pl-price span{text-shadow:0 1px 6px rgba(0,0,0,.85)}
 .plan.pl-ultra .pl-yr em{color:#eceef1}
 .plan.pl-ultra>button.primary{background:linear-gradient(135deg,#f6f7f9,#b4b8bf 55%,#e2e4e8)!important;color:#141518!important;border:0!important;box-shadow:0 10px 28px -12px rgba(220,225,235,.7)}
 /* setup watcher */
@@ -3552,6 +3553,24 @@ a.brand:hover .cd{height:.8em;margin-top:.04em;transform:rotate(-6deg) scale(1.0
 .hl-url{display:flex;gap:8px;align-items:center}.hl-url code{flex:1;min-width:0;padding:9px 10px;border-radius:10px;background:var(--surface2);font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hl-url button{width:auto;min-height:0;padding:8px 12px;font-size:12.5px}
 .hl-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.hl-btns button{width:auto}
 .hl-lg span{color:var(--muted);font-variant-numeric:tabular-nums}
+/* Ultra: the grooves catch a rainbow sheen that follows the finger (or the mouse), and the card tilts a little */
+@property --ux{syntax:"<percentage>";inherits:true;initial-value:30%}
+@property --uy{syntax:"<percentage>";inherits:true;initial-value:20%}
+.plan.pl-ultra{--ux:30%;--uy:20%;--ua2:0;--rx:0deg;--ry:0deg;transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .4s;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.plan.pl-ultra.ul-live{transition:transform .08s linear,box-shadow .4s}
+.plan.pl-ultra .pl-holo{position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none;opacity:calc(.22 + var(--ua2) * .5);
+  background:linear-gradient(115deg,transparent 0%,#ff5fa2 calc(var(--ux) - 26%),#ffd36a calc(var(--ux) - 13%),#7cf7a8 var(--ux),#62c6ff calc(var(--ux) + 13%),#b48bff calc(var(--ux) + 26%),transparent 100%);
+  -webkit-mask:repeating-linear-gradient(90deg,#000 0 1px,rgba(0,0,0,.12) 1px 2px,transparent 2px 4px),radial-gradient(42% 58% at var(--ux) var(--uy),#000 0%,rgba(0,0,0,.35) 55%,transparent 100%);-webkit-mask-composite:source-in;
+  mask:repeating-linear-gradient(90deg,#000 0 1px,rgba(0,0,0,.12) 1px 2px,transparent 2px 4px) intersect,radial-gradient(42% 58% at var(--ux) var(--uy),#000 0%,rgba(0,0,0,.35) 55%,transparent 100%);
+  mix-blend-mode:color-dodge;transition:opacity .45s}
+.plan.pl-ultra .pl-glint{position:absolute;inset:0;z-index:2;border-radius:inherit;pointer-events:none;background:radial-gradient(38% 30% at var(--ux) var(--uy),rgba(255,255,255,calc(.05 + var(--ua2) * .14)),transparent 70%);mix-blend-mode:screen}
+.plan.pl-ultra:not(.ul-live) .pl-holo{animation:ulDrift 9s ease-in-out infinite}
+@keyframes ulDrift{0%,100%{--ux:18%;--uy:20%}50%{--ux:82%;--uy:70%}}
+.plan.pl-ultra.ul-live{box-shadow:0 40px 90px -40px rgba(210,215,235,.7)}
+.plan.pl-ultra.ul-live::before{background:linear-gradient(calc(var(--rx) * 10 + 135deg),#fff,#9aa0a8 25%,#ffd36a 42%,#7cf7a8 52%,#62c6ff 62%,#b48bff 72%,#e8eaee)}
+.plan.pl-ultra h3,.plan.pl-ultra .pl-price b{background-size:220% 100%!important;background-position:calc(100% - var(--ux)) 0!important}
+body.fx-off .plan.pl-ultra:not(.ul-live) .pl-holo{animation:none}
+@media (prefers-reduced-motion:reduce){.plan.pl-ultra{transform:none!important}.plan.pl-ultra .pl-holo{animation:none!important}}
 .pl-note{margin:0;font-size:11.5px;line-height:1.45;color:var(--muted)}
 .plan.pl-ultra .pl-note{padding:9px 11px;border-radius:10px;background:rgba(255,255,255,.05)!important;border:0!important;color:#b9bcc3}
 .pl-chip.ultra,.pf-plan .pl-name.ultra{background:linear-gradient(110deg,#9a9ea6,#f4f5f7 40%,#b4b8bf 60%,#e9ebee)!important;color:#141518!important;border-color:transparent!important;letter-spacing:.08em;text-transform:uppercase}
@@ -11751,6 +11770,23 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
       else { planSeen = uid; planOpen(false); }
     } catch(e){} finally { planBusy = false; } }
   function payUrl(link){ return link + (link.indexOf("?") < 0 ? "?" : "&") + "prefilled_email=" + encodeURIComponent(auth.email || "") + "&client_reference_id=" + encodeURIComponent(auth.id || ""); }
+  // Ultra card: finger or mouse moves a rainbow sheen across the grooves and tilts the card; a light tap vibrates once
+  function ulHolo(c){
+    const rm = matchMedia("(prefers-reduced-motion: reduce)").matches; let raf = 0, tx = 30, ty = 20, cx = 30, cy = 20, a = 0, ta = 0, live = false, lastV = 0;
+    const paint = () => { raf = 0; cx += (tx - cx) * .22; cy += (ty - cy) * .22; a += (ta - a) * .15;
+      c.style.setProperty("--ux", cx.toFixed(1) + "%"); c.style.setProperty("--uy", cy.toFixed(1) + "%"); c.style.setProperty("--ua2", a.toFixed(3));
+      if (!rm){ c.style.setProperty("--rx", ((50 - cy) * .09).toFixed(2) + "deg"); c.style.setProperty("--ry", ((cx - 50) * .12).toFixed(2) + "deg"); }
+      if (Math.abs(tx - cx) > .2 || Math.abs(ty - cy) > .2 || Math.abs(ta - a) > .01) raf = requestAnimationFrame(paint);
+      else if (!live){ c.classList.remove("ul-live"); c.style.removeProperty("--ux"); c.style.removeProperty("--uy"); c.style.setProperty("--rx", "0deg"); c.style.setProperty("--ry", "0deg"); } };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(paint); };
+    const at = ev => { const r = c.getBoundingClientRect(); tx = Math.max(0, Math.min(100, (ev.clientX - r.left) / r.width * 100)); ty = Math.max(0, Math.min(100, (ev.clientY - r.top) / r.height * 100)); };
+    c.addEventListener("pointerenter", ev => { if (ev.pointerType === "mouse"){ live = true; c.classList.add("ul-live"); const cs = getComputedStyle(c); cx = parseFloat(cs.getPropertyValue("--ux")) || 30; cy = parseFloat(cs.getPropertyValue("--uy")) || 20; at(ev); ta = 1; kick(); } });
+    c.addEventListener("pointerdown", ev => { live = true; c.classList.add("ul-live"); const cs = getComputedStyle(c); cx = parseFloat(cs.getPropertyValue("--ux")) || 30; cy = parseFloat(cs.getPropertyValue("--uy")) || 20; at(ev); ta = 1; kick();
+      const now = Date.now(); if (ev.pointerType !== "mouse" && now - lastV > 900){ lastV = now; try { navigator.vibrate && navigator.vibrate(6); } catch(e){} } });
+    c.addEventListener("pointermove", ev => { if (!live) return; at(ev); kick(); });
+    const off = () => { live = false; ta = 0; tx = cx; ty = cy; kick(); };
+    c.addEventListener("pointerup", ev => { if (ev.pointerType !== "mouse") off(); }); c.addEventListener("pointercancel", off); c.addEventListener("pointerleave", off);
+  }
   function planOpen(canClose, need, fromUp){
     if (document.querySelector(".plans") || !auth) return; let pay = {}; try { pay = (site && site.pay) || {}; } catch(e){}
     const on = planLockOn(), act = on ? planNow() : "", ov = el("div", "plans"), inn = el("div", "plans-in"), hd = el("div", "plans-hd"), grid = el("div", "plans-grid"), pick = planGet(), okL = v => /^https:\/\//.test(v || "") ? v : "", np = need && planOf(need);
@@ -11766,7 +11802,7 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
       const needIt = !!(np && !mine && p.id === np.id); if (np && !mine && RANK[p.id] < RANK[np.id]) c.classList.add("pl-short"); if (needIt){ c.classList.add("pl-need"); needCard = c; }
       if (mine) c.appendChild(on ? gT("span", "pl-badge", "Tvůj plán", "Your plan") : gT("span", "pl-badge", "Tvůj výběr", "Your choice")); else if (needIt) c.appendChild(fromUp ? gT("span", "pl-badge", "Další krok", "Next step") : gT("span", "pl-badge", "Odemkne tohle", "Unlocks this")); else if (p.soon) c.appendChild(gT("span", "pl-badge", "Připravujeme", "Coming soon")); else if (p.best) c.appendChild(gT("span", "pl-badge", "Doporučujeme", "Recommended"));
       if (p.id === "smart"){ c.appendChild(el("i", "pl-glow")); ["s1", "s2", "s3", "s4"].forEach(k => c.appendChild(el("i", "pl-spk " + k))); }
-      if (p.id === "ultra") c.appendChild(el("i", "pl-metal"));
+      if (p.id === "ultra"){ c.appendChild(el("i", "pl-metal")); c.appendChild(el("i", "pl-holo")); c.appendChild(el("i", "pl-glint")); try { ulHolo(c); } catch(e){} }
       const nm = el("h3", null, p.name); nm.firstChild.__en = p.name; c.appendChild(nm); c.appendChild(gT("p", "pl-tag", p.tag[0], p.tag[1]));
       if (p.price){ const pb = el("b", null, (p.price >= 1000 ? p.price.toLocaleString(LT("cs-CZ", "en-GB")) : p.price) + LT(" Kč", " CZK")); pb.firstChild.__en = pb.textContent; pr.appendChild(pb); pr.appendChild(gT("span", null, "měsíčně", "a month")); } else pr.appendChild(gT("b", null, "Zdarma", "Free"));
       c.appendChild(pr);
