@@ -3378,10 +3378,10 @@ html body .wel-ft b{color:#a1a1aa}
 html body .wel-lk{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px}
 html body .wel-lk a{color:#8d8d98}
 /* reveal: blur to sharp, words one by one in headings */
-html body .wel .rv{opacity:0;filter:blur(12px);transform:translate3d(0,14px,0);transition:opacity 1s cubic-bezier(.2,.8,.2,1),filter 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
+html body .wel .rv{opacity:0;filter:blur(6px);transform:translate3d(0,12px,0);transition:opacity 1.3s cubic-bezier(.25,.1,.25,1),filter 1.6s cubic-bezier(.25,.1,.25,1),transform 1.4s cubic-bezier(.22,.7,.25,1)}
 html body .wel .rv.on{opacity:1;filter:blur(0);transform:none}
 html body .wel .rv.on.done{filter:none;will-change:auto}
-html body .wel .ws .w{display:inline-block;opacity:0;filter:blur(10px);transform:translate3d(0,.22em,0);transition:opacity .85s cubic-bezier(.2,.8,.2,1),filter .85s cubic-bezier(.2,.8,.2,1),transform .85s cubic-bezier(.2,.8,.2,1)}
+html body .wel .ws .w{display:inline-block;opacity:0;filter:blur(5px);transform:translate3d(0,.16em,0);transition:opacity 1.2s cubic-bezier(.25,.1,.25,1),filter 1.5s cubic-bezier(.25,.1,.25,1),transform 1.3s cubic-bezier(.22,.7,.25,1)}
 html body .wel .ws.rv{opacity:1;filter:none;transform:none}
 html body .wel .ws.on .w{opacity:1;filter:blur(0);transform:none}
 @media (min-width:700px){html body .wel-grid,html body .wel-rv{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -11756,13 +11756,13 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
       + '<section class="wel-end"><i aria-hidden="true"></i><div class="ww"><h2 class="rv ws">' + esc(T.e1) + "<br>" + esc(T.e2) + '</h2><p class="wel-p rv">' + esc(T.ep) + '</p><div class="wel-cta rv"><button type="button" class="wel-b pri" data-a="up">' + esc(T.go) + arrow + '</button></div></div></section>'
       + '<footer class="wel-ft"><div class="ww"><b>Tape</b> ' + esc(T.ft) + '<div class="wel-lk">' + T.lk.map(l => '<a href="#" data-legal="' + l[1] + '">' + esc(l[0]) + '</a>').join("") + '</div></div></footer>';
     // headings: every word blurs in on its own, one after another
-    w.querySelectorAll(".ws").forEach(h => { let k = 0; const walk = n => { [...n.childNodes].forEach(c => { if (c.nodeType === 3 && c.textContent.trim()){ const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (!t.trim()){ f.appendChild(document.createTextNode(t)); return; } const sp = document.createElement("span"); sp.className = "w"; sp.style.transitionDelay = Math.min(k++ * 65, 900) + "ms"; sp.textContent = t; f.appendChild(sp); }); c.replaceWith(f); } else if (c.nodeType === 1 && !c.classList.contains("sf") && c.tagName !== "BR") walk(c); }); }; walk(h); });
+    w.querySelectorAll(".ws").forEach(h => { let k = 0; const walk = n => { [...n.childNodes].forEach(c => { if (c.nodeType === 3 && c.textContent.trim()){ const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (!t.trim()){ f.appendChild(document.createTextNode(t)); return; } const sp = document.createElement("span"); sp.className = "w"; sp.style.transitionDelay = Math.min(k++ * 80, 1000) + "ms"; sp.textContent = t; f.appendChild(sp); }); c.replaceWith(f); } else if (c.nodeType === 1 && !c.classList.contains("sf") && c.tagName !== "BR") walk(c); }); }; walk(h); });
     return w;
   }
   function welOpen(force){
     if (welEl || (!force && welOff())) return; const w = welBuild(); welEl = w; document.body.appendChild(w); w.inert = false; gateInert = gateInert.filter(n => n !== w); if (force){ w.style.opacity = "0"; requestAnimationFrame(() => requestAnimationFrame(() => { w.style.opacity = ""; })); } document.body.classList.add("wel-on");
     const rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const reveal = n => { n.classList.add("on"); setTimeout(() => n.classList.add("done"), 1400); };
+    const reveal = n => { n.classList.add("on"); setTimeout(() => n.classList.add("done"), 3200); };
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ reveal(e.target); io.unobserve(e.target); } }), {root: w, threshold: .12, rootMargin: "0px 0px -6% 0px"});
     const hero = [...w.querySelectorAll(".wel-hero .rv")];
     if (rm || sessionStorage.getItem("tape-wel") === "lang") hero.forEach(n => { n.style.transition = "none"; n.querySelectorAll(".w,.sf").forEach(x => x.style.transition = "none"); reveal(n); });
