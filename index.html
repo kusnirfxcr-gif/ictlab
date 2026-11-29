@@ -372,6 +372,10 @@ button.pa-replay:hover{color:var(--ink)}
 .pa-ctl button{min-width:110px;padding:11px 14px}
 .pa-rem{display:none}
 .pa-rem.on{display:flex;animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
+.pa-all{margin-top:14px}
+.pa-all .l-sum-i{font-weight:400}
+.pa-all .l-sum-r{color:var(--ink);font-weight:400}
+html body #pa-body.zm-full>.pa-all{display:none!important}
 button.chip.seen{color:var(--good)}
 button.chip.seen[aria-pressed="true"]{color:var(--bg)}
 details.week[open]>.weekbody{animation:none}
@@ -5561,6 +5565,7 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
     paUI.step.textContent = "Krok " + (paStep + 1) + " z " + steps.length;
     paUI.texts.forEach((p, i) => p.classList.toggle("on", i === paStep));
     paUI.dots.forEach((d, i) => { d.className = i === paStep ? "on" : (i < paStep ? "past" : ""); });
+    if (paUI.all) paUI.all.forEach((b, i) => { b.classList.toggle("on", i === paStep); if (i === paStep) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
     paUI.back.disabled = paStep === 0;
     paNextLabel();
     if (paUI.rem) paUI.rem.classList.toggle("on", last);
@@ -5658,17 +5663,29 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
     ctl.appendChild(back); ctl.appendChild(dotsBox); ctl.appendChild(next); box.appendChild(ctl);
     let rem = null;
     if (t.remember){ rem = el("div","box pa-rem"); rem.appendChild(el("b", null, "Zapamatuj si")); rem.appendChild(el("span", null, t.remember)); box.appendChild(rem); }
+    // every step of the topic as text in one list, to reread at your own pace; a tap shows that step on the chart
+    let allSteps = null;
+    if (steps.length > 1){ const en = cfg.lang === "en", tag = x => { if (en && x.firstChild) x.firstChild.__en = x.firstChild.nodeValue; return x; };
+      const d = el("details","l-sum pa-all"), sm = el("summary"), ul = el("div","l-sum-l"); d.open = paAllOpen; d.addEventListener("toggle", () => { paAllOpen = d.open; });
+      sm.appendChild(tag(el("span","l-sum-k", en ? "All steps as text" : "Celý postup v textu"))); sm.appendChild(tag(el("span","l-sum-c", en ? steps.length + " steps" : steps.length + (steps.length < 5 ? " kroky" : " kroků")))); d.appendChild(sm);
+      d.appendChild(tag(el("p","small muted", en ? "The whole topic to read in one go. Tap a step to show it on the chart." : "Celé téma k přečtení naráz. Klepni na krok a ukáže se na grafu.")));
+      allSteps = steps.map((x, i) => { const b = el("button","l-sum-i"), h = el("span","l-sum-h"); b.type = "button";
+        h.appendChild(tag(el("span","l-sum-n", (en ? "Step " : "Krok ") + (i + 1)))); b.appendChild(h); b.appendChild(tag(el("span","l-sum-r", x.text || "")));
+        b.addEventListener("click", () => { if (i === paStep) return; const fw = i > paStep; paStep = i; paDraw(fw); try { fig.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"}); } catch(e){} });
+        ul.appendChild(b); return b; });
+      d.appendChild(ul); box.appendChild(d); }
     let sx = null, sy = 0;
     fig.addEventListener("touchstart", ev => { const p = ev.changedTouches[0]; sx = p.clientX; sy = p.clientY; }, {passive: true});
     fig.addEventListener("touchend", ev => {
       if (sx == null) return; const p = ev.changedTouches[0], dx = p.clientX - sx, dy = p.clientY - sy; sx = null;
       if (Math.abs(dx) > 48 && Math.abs(dy) < 40) paGo(dx < 0 ? 1 : -1);
     }, {passive: true});
-    paUI = {svg: svg, step: step, texts: texts, dots: dots, back: back, next: next, rem: rem};
+    paUI = {svg: svg, step: step, texts: texts, dots: dots, back: back, next: next, rem: rem, all: allSteps};
     paChips(); paDraw(true);
     try { if (box.classList.contains("zm-full") && window.__zmFigFix){ window.__zmFigFix(); box.scrollTop = 0; } } catch(e){}
     requestAnimationFrame(() => { box.style.minHeight = ""; });
   }
+  let paAllOpen = false;
   // Practice: tap the candle that answers the question
   let pr = [], prLoaded = false, prOrder = [], prPos = 0, prRight = 0, prPicked = null, prUI = null, prMiss = [], prRev = false;
   function prShuffle(){
