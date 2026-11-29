@@ -10,6 +10,8 @@
   const T = (cz, en) => EN() ? en : cz;
   const LS = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || "null"); localStorage.setItem(k, JSON.stringify(v)); } catch(e){ return null; } };
   const mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  // a file-upload label works like a button from the keyboard too (Tab, then Enter or Space)
+  const upKey = (lab, fi) => { lab.tabIndex = 0; lab.setAttribute("role", "button"); lab.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); fi.click(); } }); };
   const btn = (cls, txt, fn, title) => { const b = mk("button", cls, txt); b.type = "button"; if (title){ b.title = title; b.setAttribute("aria-label", title); } if (fn) b.addEventListener("click", fn); return b; };
   const toast = m => { try { API().toast(m); } catch(e){} };
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -929,7 +931,7 @@
     const prog = mk("div", "rp-prog"), pi = mk("i"); prog.appendChild(pi);
     const pos = mk("div", "rp-pos"); pos.hidden = true; const quiz = mk("div", "box exam rp-quiz"); quiz.hidden = true;
     // library bar
-    const libB = mk("div", "rp-lib"), up = mk("label", "chip rp-up"), fi = mk("input"); fi.type = "file"; fi.accept = ".csv,.txt,text/csv"; fi.multiple = true; fi.hidden = true; up.appendChild(mk("span", null, T("Nahrát CSV (1m svíčky)", "Upload CSV (1m candles)"))); up.appendChild(fi);
+    const libB = mk("div", "rp-lib"), up = mk("label", "chip rp-up"), fi = mk("input"); fi.type = "file"; fi.accept = ".csv,.txt,text/csv"; fi.multiple = true; fi.hidden = true; up.appendChild(mk("span", null, T("Nahrát CSV (1m svíčky)", "Upload CSV (1m candles)"))); up.appendChild(fi); upKey(up, fi);
     fi.addEventListener("change", () => upload(fi.files).then(() => { fi.value = ""; }));
     const libInfo = mk("span", "small muted"); libB.appendChild(up); libB.appendChild(btn("chip", T("Ukázka zdarma", "Free demo"), () => runDemo())); libB.appendChild(libInfo);
     const wipe = btn("chip rp-wipe", T("Smazat data", "Delete data"), null); let arm = false; wipe.addEventListener("click", () => { if (!arm){ arm = true; wipe.textContent = T("Opravdu smazat?", "Really delete?"); setTimeout(() => { arm = false; wipe.textContent = T("Smazat data", "Delete data"); }, 3000); return; } libWipe().then(() => { S.days = []; S.B = []; S.day = ""; LS("tape-rp-sess", null); libPaint(); emptyPaint(); req(); toast(T("Data jsou smazaná.", "Data deleted.")); }); }); libB.appendChild(wipe);
@@ -976,7 +978,7 @@
     const e = ui.empty; e.innerHTML = ""; e.hidden = !!S.B.length; ui.panel.hidden = !S.B.length; if (S.B.length) return;
     e.appendChild(mk("b", null, T("Backtest na skutečných svíčkách", "Backtest on real candles")));
     e.appendChild(mk("p", "small", T("Nahraj minutové svíčky NQ nebo ES (CSV z Dukascopy nebo export z TradingView). Tape si dny uloží jen do tohoto zařízení. Nebo si to hned vyzkoušej na ukázce.", "Upload 1-minute NQ or ES candles (CSV from Dukascopy or a TradingView export). Tape keeps the days on this device only. Or try it right away on the demo.")));
-    const r = mk("div", "rp-qrow"), up = mk("label", "primary rp-upb"), fi = mk("input"); fi.type = "file"; fi.accept = ".csv,.txt,text/csv"; fi.multiple = true; fi.hidden = true; up.appendChild(mk("span", null, T("Nahrát CSV", "Upload CSV"))); up.appendChild(fi); fi.addEventListener("change", () => upload(fi.files));
+    const r = mk("div", "rp-qrow"), up = mk("label", "primary rp-upb"), fi = mk("input"); fi.type = "file"; fi.accept = ".csv,.txt,text/csv"; fi.multiple = true; fi.hidden = true; up.appendChild(mk("span", null, T("Nahrát CSV", "Upload CSV"))); up.appendChild(fi); upKey(up, fi); fi.addEventListener("change", () => upload(fi.files));
     r.appendChild(up); r.appendChild(btn("chip", T("Spustit ukázku", "Start the demo"), () => runDemo())); e.appendChild(r);
   }
   async function upload(files){
