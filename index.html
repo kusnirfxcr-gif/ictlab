@@ -2844,9 +2844,9 @@ body.fx-off section.view.on>*,body.fx-off .ob>.card,body.fx-off details[open]>*:
 #v-prehled>.herocard,#v-prehled>.hero2,#v-prehled>#d-log{order:0!important}
 #v-prehled>[data-card="zprava"]{order:5!important}#v-prehled>[data-card="vyzva"]{order:6!important}#v-prehled>[data-card="hodiny"]{order:7!important}#v-prehled>[data-card="zpravy"]{order:8!important}#v-prehled>#d-move,#v-prehled>#d-remind{order:4!important}
 #v-prehled>.h-tier[data-tier="2"]{order:20!important}
-#v-prehled>[data-card="level"]{order:21!important}#v-prehled>[data-card="obchody"]{order:22!important}#v-prehled>[data-card="vykon"]{order:23!important}#v-prehled>[data-card="kalendar"]{order:24!important}#v-prehled>[data-card="cesta"]{order:25!important}#v-prehled>[data-card="uloha"]{order:26!important}
+#v-prehled>[data-card="level"]{order:21!important}#v-prehled>[data-card="obchody"]{order:3!important}#v-prehled>[data-card="vykon"]{order:23!important}#v-prehled>[data-card="kalendar"]{order:24!important}#v-prehled>[data-card="cesta"]{order:25!important}#v-prehled>[data-card="uloha"]{order:26!important}
 #v-prehled>.h-tier[data-tier="3"]{order:40!important}
-#v-prehled>[data-card="replay"]{order:41!important}#v-prehled>[data-card="dnes"]{order:42!important}
+#v-prehled>[data-card="replay"]{order:41!important}#v-prehled>[data-card="hlidac"]{order:41!important}#v-prehled>[data-card="dnes"]{order:42!important}
 @media (min-width:1180px){body:not(.norails) #v-prehled>[data-card="obchody"]{display:none!important}}
 .h-tier{display:flex;align-items:center;gap:12px;margin:14px 2px 0;font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .h-tier::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
@@ -5090,8 +5090,8 @@ html[data-tk="l"] .hl-steps .hl-q button.primary{background:linear-gradient(135d
 </div>
 <aside class="rail" aria-label="Dnešek">
   <div class="card rr-cal"><div class="rr-calh"><span class="kick">V kalendáři</span><a href="#prehled" class="rr-calall" id="rr-calall">Celý kalendář <i>›</i></a></div><div id="rr-news"></div></div>
-  <div class="card"><div class="row"><span class="kick">Plán dne</span><b id="rr-date"></b></div><div class="list" id="rr-plan"></div><a class="rr-edit" id="rr-edit" href="#denik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.500 6.500l4 4"/></svg><span>Upravit plán</span><i aria-hidden="true">→</i></a></div>
   <div class="card"><span class="kick">Poslední obchody</span><div class="list" id="rr-trades"></div></div>
+  <div class="card"><div class="row"><span class="kick">Plán dne</span><b id="rr-date"></b></div><div class="list" id="rr-plan"></div><a class="rr-edit" id="rr-edit" href="#denik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.500 6.500l4 4"/></svg><span>Upravit plán</span><i aria-hidden="true">→</i></a></div>
 </aside>
 </div>
 
