@@ -4387,6 +4387,72 @@ html[data-tk="l"] .hl-tv{background:linear-gradient(135deg,#6d28d9,#9b6dff);colo
 .hl-sres.pos{color:var(--good)}.hl-sres.neg{color:var(--bad)}
 .hl-simrs{margin-top:6px;background:transparent!important;border:0!important;color:var(--muted)!important;padding:6px 0!important;font-size:13px;text-decoration:underline;text-underline-offset:3px}
 .hl-simnote{margin:8px 0 6px;color:var(--muted)}
+
+/* ---------- Hlídač, design A: Ultra hero and ticket, timeline steps ---------- */
+.hl-ul{--ux:30%;position:relative;isolation:isolate;overflow:hidden;border-radius:24px;padding:20px;color:#eceef1;margin-bottom:var(--gap,14px);
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 1px,transparent 1px 4px),linear-gradient(100deg,transparent 20%,rgba(255,255,255,.09) 44%,transparent 70%),linear-gradient(160deg,#23242a,#0b0c0e 75%);
+  box-shadow:0 30px 60px -34px rgba(0,0,0,.8),0 20px 60px -40px rgba(210,215,235,.6)}
+.hl-ul::before{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;padding:1.5px;pointer-events:none;background:linear-gradient(135deg,#f4f5f7,#7d8188 28%,#d9dce1 52%,#5f6268 76%,#eceef1);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.hl-ul .hl-holo{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.2;background:linear-gradient(115deg,transparent 0%,#ff5fa2 calc(var(--ux) - 26%),#ffd36a calc(var(--ux) - 13%),#7cf7a8 var(--ux),#62c6ff calc(var(--ux) + 13%),#b48bff calc(var(--ux) + 26%),transparent 100%);-webkit-mask:repeating-linear-gradient(90deg,#000 0 1px,transparent 1px 4px);mask:repeating-linear-gradient(90deg,#000 0 1px,transparent 1px 4px);mix-blend-mode:color-dodge;animation:hlDrift 9s ease-in-out infinite}
+@property --ux{syntax:"<percentage>";inherits:true;initial-value:30%}
+@keyframes hlDrift{0%,100%{--ux:15%}50%{--ux:85%}}
+.hl-ul>*:not(.hl-holo){position:relative;z-index:1;text-shadow:0 1px 8px rgba(0,0,0,.85)}
+.hl-ul .hl-sil{background:linear-gradient(100deg,#8e9299 0%,#f4f5f7 30%,#aeb2b9 50%,#fff 68%,#8e9299 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 1px 6px rgba(0,0,0,.8))}
+.hl-hk,.hl-tkh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hl-chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(230,232,236,.45);color:#e6e8ec;text-shadow:none}
+.hl-chip i{width:7px;height:7px;border-radius:50%;background:#8d8d98}
+.hl-chip.live{background:rgba(61,220,151,.12);color:#3ddc97;box-shadow:inset 0 0 0 1px rgba(61,220,151,.35)}
+.hl-chip.live i{background:#3ddc97;animation:hlPulse 1.8s infinite}
+@keyframes hlPulse{0%{box-shadow:0 0 0 0 rgba(61,220,151,.6)}70%{box-shadow:0 0 0 7px rgba(61,220,151,0)}100%{box-shadow:0 0 0 0 rgba(61,220,151,0)}}
+.hl-hero h2{margin:16px 0 6px;font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.hl-hero>p:not(.hl-warn){margin:0;font-size:14px;line-height:1.5;color:#b5b9c1}
+.hl-meta{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:12.5px;color:#a3a7af}
+.hl-meta b{color:#eceef1;font-weight:700}
+.hl-hero .hl-warn{margin:16px 0 0;padding:10px 12px;border-radius:12px;font-size:12.5px;line-height:1.45;color:#d6d8dd!important;background:rgba(255,255,255,.05)!important;border:0!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+/* steps as a timeline */
+.hl-steps{gap:0!important;margin-top:6px!important}
+.hl-steps li{padding:9px 0 9px 48px!important;border:0!important;border-radius:0!important;box-shadow:none!important;opacity:1!important}
+.hl-steps li::before{left:0!important;top:8px!important;width:34px!important;height:34px!important;font-size:13px!important;font-weight:800!important;border:1.5px solid color-mix(in srgb,var(--muted) 45%,transparent)!important;background:transparent;color:var(--muted)!important}
+.hl-steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:46px;bottom:-4px;width:1.5px;background:var(--line)}
+.hl-steps li.done::before{background:var(--good)!important;border-color:var(--good)!important;color:#062616!important}
+.hl-steps li.done:not(:last-child)::after{background:color-mix(in srgb,var(--good) 60%,transparent)}
+.hl-steps li.now::before{border:2px solid var(--accent)!important;color:var(--accent)!important;box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 16%,transparent);animation:hlRing 2s ease-in-out infinite}
+@keyframes hlRing{50%{box-shadow:0 0 0 10px color-mix(in srgb,var(--accent) 6%,transparent)}}
+.hl-steps li:not(.done):not(.now) b{opacity:.55}
+.hl-steps li b{font-size:15px!important}
+.hl-steps .hl-q{display:flex;gap:8px;margin-top:10px}
+.hl-steps .hl-q button{flex:1;min-height:42px}
+html:not([data-tk="l"]) .hl-steps .hl-q button.primary{background:linear-gradient(135deg,#f6f7f9,#b4b8bf 55%,#e2e4e8)!important;color:#141518!important;border:0!important;box-shadow:0 10px 24px -12px rgba(220,225,235,.7)!important}
+html[data-tk="l"] .hl-steps .hl-q button.primary{background:linear-gradient(135deg,#2a2b30,#0b0c0e)!important;color:#eceef1!important;border:0!important;box-shadow:0 10px 24px -12px rgba(0,0,0,.6)!important}
+@media (prefers-reduced-motion:reduce){.hl-ul .hl-holo,.hl-steps li.now::before,.hl-chip.live i{animation:none!important}}
+/* ticket */
+.hl-tk .hl-tkh b{font-size:18px;font-weight:800;letter-spacing:-.02em}
+.hl-bars{display:grid;gap:9px;margin:16px 0 4px}
+.hl-bar{display:grid;grid-template-columns:78px 1fr auto;align-items:center;gap:10px;font-size:12.5px;color:#a3a7af}
+.hl-bar i{position:relative;height:6px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}
+.hl-bar u{position:absolute;inset:0 auto 0 0;border-radius:6px;text-decoration:none}
+.hl-bar.tp u{background:linear-gradient(90deg,#3ddc97,#7cf7a8)}.hl-bar.en u{background:linear-gradient(90deg,#9aa0a8,#f4f5f7)}.hl-bar.sl u{background:linear-gradient(90deg,#ff6b6b,#ff9e9e)}
+.hl-bar b{font:700 13px/1 ui-monospace,"SF Mono",Menlo,monospace;color:#eceef1;font-variant-numeric:tabular-nums}
+.hl-tk .hl-perf{grid-template-columns:1fr 1fr!important;gap:8px!important;margin-top:12px}
+.hl-tk .hl-perf div{padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.hl-tk .hl-perf span{color:#a3a7af!important;font-size:10.5px!important}
+.hl-tk .hl-perf b{font:800 16px/1.2 ui-monospace,"SF Mono",Menlo,monospace!important}
+.hl-tk .hl-perf .neg b{color:#ff8f8f!important}.hl-tk .hl-perf .pos b{color:#7cf7a8!important}
+.hl-tk .hl-warn{margin:12px 0 0;padding:10px 12px;border-radius:12px;font-size:12px;line-height:1.45;color:#c9ccd2!important;background:rgba(255,255,255,.04)!important;border:0!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.hl-tk .hl-simnote{color:#b5b9c1!important}
+.hl-tk>button{margin-top:8px;background:transparent!important;color:#d6d8dd!important;border:0!important;box-shadow:inset 0 0 0 1px rgba(230,232,236,.3)!important;border-radius:12px;min-height:40px;padding:0 14px}
+/* simulated account */
+.hl-sbig{display:flex;align-items:flex-end;gap:10px;margin-top:4px}
+.hl-sbig b{font-size:40px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.hl-sbig b.pos{color:var(--good)}.hl-sbig b.neg{color:var(--bad)}
+.hl-sbig span{font-size:13px;color:var(--muted);padding-bottom:5px}
+.hl-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.hl-tiles div{padding:10px;border-radius:12px;border:1px solid var(--line)}
+.hl-tiles span{display:block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.hl-tiles b{display:block;font-size:16px;font-weight:800;margin-top:3px}
+.hl-dots{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.hl-dots i{width:18px;height:18px;border-radius:6px}
+.hl-dots .tp{background:var(--good)}.hl-dots .sl{background:var(--bad)}.hl-dots .be{background:color-mix(in srgb,var(--muted) 45%,transparent)}
 </style>
 </head>
 <body>
@@ -12306,9 +12372,12 @@ html[data-tk="l"] .hl-tv{background:linear-gradient(135deg,#6d28d9,#9b6dff);colo
       v.t.push({id: "s" + Date.now().toString(36), run: r.ts, ts: Date.now(), sym: r.sym || "", dir: long ? "long" : "short", lvl: r.lvl || "", entry: r.entry, stop: r.stop, tp: r.entry + (long ? 1 : -1) * rm * risk, rm: rm, res: null}); v.t = v.t.slice(-300); simSave(v); }
     function simCard(){ const v = simLoad(), c = el("div","card hl-sim"), hd = el("div","row"); hd.appendChild(el("h2", null, LT("Simulovaný účet", "Simulated account"))); hd.appendChild(el("span","hl-simtag", LT("bez peněz", "no money"))); c.appendChild(hd);
       const done = v.t.filter(x => x.res), R = x => x.res === "tp" ? x.rm : x.res === "sl" ? -1 : 0, tot = done.reduce((a, x) => a + R(x), 0), wins = done.filter(x => x.res === "tp").length, dec = done.filter(x => x.res !== "be").length;
-      const g = el("div","hl-nums"), cell = (k, val, cl) => { const d = el("div", cl || ""); d.appendChild(el("span", null, k)); d.appendChild(el("b", null, val)); g.appendChild(d); };
-      cell(LT("Setupy", "Setups"), String(done.length)); cell(LT("Vyšlo", "Worked"), dec ? Math.round(wins / dec * 100) + " %" : "–"); cell(LT("Celkem", "Total"), (tot > 0 ? "+" : "") + hlNum(Math.round(tot * 100) / 100) + " R", tot > 0 ? "pos" : tot < 0 ? "neg" : ""); cell(LT("Průměr", "Average"), done.length ? (tot / done.length > 0 ? "+" : "") + hlNum(Math.round(tot / done.length * 100) / 100) + " R" : "–"); c.appendChild(g);
-      if (done.length > 1){ try { const sp = el("div","hl-simsp"); sp.innerHTML = heroSpark(done.map(R)); c.appendChild(sp); } catch(e){} }
+      if (done.length){ const big = el("div","hl-sbig"); big.appendChild(el("b", tot > 0 ? "pos" : tot < 0 ? "neg" : null, (tot > 0 ? "+" : "") + hlNum(Math.round(tot * 100) / 100) + " R")); big.appendChild(el("span", null, LT("z " + done.length + (done.length === 1 ? " setupu" : " setupů"), "from " + done.length + (done.length === 1 ? " setup" : " setups")))); c.appendChild(big);
+        if (done.length > 1){ try { const sp = el("div","hl-simsp"); sp.innerHTML = heroSpark(done.map(R)); c.appendChild(sp); } catch(e){} }
+        let sr = 0; for (let i = done.length - 1; i >= 0 && done[i].res === "tp"; i--) sr++;
+        const tl = el("div","hl-tiles"), tile = (k, val) => { const d = el("div"); d.appendChild(el("span", null, k)); d.appendChild(el("b", null, val)); tl.appendChild(d); };
+        tile(LT("Vyšlo", "Worked"), dec ? Math.round(wins / dec * 100) + " %" : "–"); tile(LT("Průměr", "Average"), (tot / done.length > 0 ? "+" : "") + hlNum(Math.round(tot / done.length * 100) / 100) + " R"); tile(LT("Série", "Streak"), sr ? sr + " ✓" : "–"); c.appendChild(tl);
+        const dt = el("div","hl-dots"); done.slice(-24).forEach(x => { const i = el("i", x.res); i.title = (R(x) > 0 ? "+" : "") + hlNum(R(x)) + " R"; dt.appendChild(i); }); c.appendChild(dt); }
       const open = v.t.filter(x => !x.res).slice().reverse();
       if (!v.t.length) c.appendChild(el("p","small muted", LT("Až potvrdíš „SMT tam je“, Tape setup vezme nanečisto a zapíše ho sem. Ty pak jen řekneš, jestli vyšel.", "When you confirm “The SMT is there”, Tape takes the setup on paper and logs it here. You then just say whether it worked.")));
       const row = (x, live) => { const it = el("div","hl-sit" + (x.res ? " " + x.res : "")), top = el("div","hl-sith"), long = x.dir === "long";
@@ -12356,8 +12425,13 @@ html[data-tk="l"] .hl-tv{background:linear-gradient(135deg,#6d28d9,#9b6dff);colo
     function hlLoop(){ clearInterval(hlTimer); if (hl.on && hl.ok && hlOk()){ hlTimer = setInterval(hlPoll, 4000); hlPoll(); } }
     async function hlSend(d){ if (!hlOpened && !(await hlOpen())){ hlRender(); return false; } const r = await fetch("/api/hook?k=" + hlKey(), {method: "POST", body: JSON.stringify(d)}); return r.ok; }
     function hlRender(){ const box = $("hl-body"); if (!box || !$("v-hlidac").classList.contains("on")) return; clear(box);
-      const head = el("div","card hl-head"); head.appendChild(el("span","hl-beta","Beta")); head.appendChild(el("h2", null, LT("Hlídač setupu", "Setup watcher")));
+      const head = el("div","hl-ul hl-hero"), hk = el("div","hl-hk"), liveOn = hlOk() && hl.ok && hl.on; head.appendChild(el("i","hl-holo"));
+      hk.appendChild(el("span","hl-chip", "Ultra · Beta")); { const lc = el("span","hl-chip " + (liveOn ? "live" : "off")); lc.appendChild(el("i")); lc.appendChild(document.createTextNode(liveOn ? "Live" : LT("Vypnuto", "Off"))); hk.appendChild(lc); } head.appendChild(hk);
+      head.appendChild(el("h2","hl-sil", LT("Hlídač setupu", "Setup watcher")));
       head.appendChild(el("p", null, LT("Tvůj indikátor v TradingView pošle do Tape zprávu, kdykoli je splněná další z tvých podmínek. Tape ti ukáže, kde v checklistu jsi, a spočítá stop a cíl z tvých čísel.", "Your indicator in TradingView sends Tape a message whenever the next of your conditions is met. Tape shows where you are in your checklist and calculates the stop and target from your numbers.")));
+      if (hlOk() && hl.ok){ let ts = 0; try { ts = Number(localStorage.getItem("tape-hlidac-seen")) || 0; } catch(e){} const ago = ts ? Math.max(0, Math.round((Date.now() - ts) / 60000)) : -1;
+        const mt = el("div","hl-meta"), m1 = el("span", null, LT("Poslední zpráva ", "Last message ")); m1.appendChild(el("b", null, ago < 0 ? LT("zatím žádná", "none yet") : ago < 1 ? LT("právě teď", "just now") : ago < 60 ? LT("před " + ago + " min", ago + " min ago") : new Date(ts).toLocaleString(LOCD, {day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit"}))); mt.appendChild(m1);
+        const m2 = el("span", null, LT("Cíl ", "Target ")); m2.appendChild(el("b", null, Number(hl.r) > 0 ? hlNum(hl.r) + " R" : LT("nenastaven", "not set"))); mt.appendChild(m2); head.appendChild(mt); }
       head.appendChild(el("p","hl-warn", HL_WARN())); box.appendChild(head);
       if (!hlOk()){ const c = el("div","card"); c.appendChild(el("p", null, LT("Hlídač je jen v plánu Ultra. Plán Ultra připravujeme, v plánech si můžeš zapsat zájem.", "The watcher is in the Ultra plan only. The Ultra plan is coming; you can register your interest in the plans."))); const b = el("button","primary", LT("Zobrazit plány", "See the plans")); b.type = "button"; b.addEventListener("click", () => { try { planOpen(true, "ultra"); } catch(e){} }); c.appendChild(b);
         c.appendChild(el("p","small muted", LT("Indikátor si můžeš prohlédnout v TradingView už teď. Zprávy do Tape posílá jen s plánem Ultra.", "You can look at the indicator in TradingView now. It sends messages to Tape only with the Ultra plan.")));
@@ -12368,11 +12442,8 @@ html[data-tk="l"] .hl-tv{background:linear-gradient(135deg,#6d28d9,#9b6dff);colo
         c.appendChild(el("h2", null, LT("Než začneš", "Before you start"))); c.appendChild(lb); c.appendChild(go); box.appendChild(c); return; }
       // live card
       const live = el("div","card hl-live"), row = el("div","row"), sw = el("button","hl-sw" + (hl.on ? " on" : ""), hl.on ? LT("Zapnuto", "On") : LT("Vypnuto", "Off")); sw.type = "button"; sw.setAttribute("aria-pressed", String(!!hl.on));
-      sw.addEventListener("click", () => { hl.on = !hl.on; hlSave(); hlLoop(); hlRender(); }); row.appendChild(el("h2", null, LT("Teď", "Now"))); row.appendChild(sw); live.appendChild(row);
+      sw.addEventListener("click", () => { hl.on = !hl.on; hlSave(); hlLoop(); hlRender(); }); const rr0 = hl.run && Date.now() - hl.run.ts < HL_OLD && hl.run.stage >= 1 ? hl.run : null; row.appendChild(el("h2", null, LT("Teď", "Now") + (rr0 ? " · " + (rr0.sym ? rr0.sym + " · " : "") + (rr0.dir === "short" ? "Short" : "Long") : ""))); row.appendChild(sw); live.appendChild(row);
       if (hlErr) live.appendChild(el("p","small neg", hlErr));
-      { let ts = 0; try { ts = Number(localStorage.getItem("tape-hlidac-seen")) || 0; } catch(e){} const ago = ts ? Math.max(0, Math.round((Date.now() - ts) / 60000)) : -1;
-        const tx = ago < 0 ? LT("Z TradingView zatím nepřišla žádná zpráva.", "No message from TradingView yet.") : ago < 1 ? LT("Poslední zpráva z TradingView: právě teď", "Last message from TradingView: just now") : ago < 60 ? LT("Poslední zpráva z TradingView: před " + ago + " min", "Last message from TradingView: " + ago + " min ago") : LT("Poslední zpráva z TradingView: ", "Last message from TradingView: ") + new Date(ts).toLocaleString(LOCD, {day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit"});
-        const sn = el("p","small hl-seen" + (ago >= 0 && ago < 60 ? " ok" : "")); sn.appendChild(el("i")); sn.appendChild(document.createTextNode(tx)); live.appendChild(sn); }
       const r = hl.run && Date.now() - hl.run.ts < HL_OLD ? hl.run : null, long = !r || r.dir !== "short";
       const steps = el("ol","hl-steps"), step = (n, t, sub) => { const li = el("li", r && r.stage > n ? "done" : r && r.stage === n ? "now" : ""); li.appendChild(el("b", null, t)); if (sub) li.appendChild(el("span", null, sub)); steps.appendChild(li); return li; };
       if (r && r.demo) live.appendChild(el("span","hl-demo", LT("Zkouška", "Test")));
@@ -12384,15 +12455,17 @@ html[data-tk="l"] .hl-tv{background:linear-gradient(135deg,#6d28d9,#9b6dff);colo
       if (r && r.stage === 2){ const q = el("div","hl-q"), y = el("button","primary", LT("SMT tam je", "The SMT is there")), n = el("button", null, LT("Není", "It is not")); y.type = n.type = "button";
         y.addEventListener("click", () => { hl.run.stage = 3; hlSave(); try { simTake(hl.run); } catch(e){} hlRender(); }); n.addEventListener("click", () => { hl.run = {stage: 0, why: LT("SMT nebylo", "no SMT"), ts: Date.now()}; hlSave(); hlRender(); }); q.appendChild(y); q.appendChild(n); s3.appendChild(q); }
       live.appendChild(steps);
-      if (r && r.stage === 3){ const e = r.entry, st = r.stop, risk = Math.abs(e - st), rm = Number(hl.r), res = el("div","hl-res"), ok = isFinite(e) && isFinite(st) && risk > 0;
-        res.appendChild(el("b", null, LT("Tvoje podmínky jsou splněné (3 ze 3).", "Your conditions are met (3 of 3).")));
+      let tkt = null;
+      if (r && r.stage === 3){ const e = r.entry, st = r.stop, risk = Math.abs(e - st), rm = Number(hl.r), res = el("div","hl-ul hl-tk"), ok = isFinite(e) && isFinite(st) && risk > 0; tkt = res; res.appendChild(el("i","hl-holo"));
+        { const th = el("div","hl-tkh"); th.appendChild(el("b","hl-sil", LT("Podmínky splněné · 3 ze 3", "Conditions met · 3 of 3"))); th.appendChild(el("span","hl-chip", long ? "Long" : "Short")); res.appendChild(th); }
+        if (ok){ const tpv = rm > 0 ? (v => r.tick ? Math.round(v / r.tick) * r.tick : v)(e + (long ? 1 : -1) * rm * risk) : null, bars = el("div","hl-bars"), bar = (cls, k, w, v) => { const d = el("div","hl-bar " + cls); d.appendChild(el("span", null, k)); const t = el("i"); t.appendChild(el("u")); t.firstChild.style.width = w + "%"; d.appendChild(t); d.appendChild(el("b", null, v)); bars.appendChild(d); };
+          const tot = (rm > 0 ? rm : 0) + 1; if (tpv != null) bar("tp", LT("Cíl ", "Target ") + hlNum(rm) + " R", 100, hlNum(tpv)); bar("en", LT("Vstup", "Entry"), Math.round(1 / tot * 100) + 0, hlNum(e)); bar("sl", "Stop", Math.max(12, Math.round(1 / tot * 60)), hlNum(st)); res.appendChild(bars); }
         const g = el("div","hl-nums"), cell = (k, v, c) => { const d = el("div", c || ""); d.appendChild(el("span", null, k)); d.appendChild(el("b", null, v)); g.appendChild(d); };
-        cell(LT("Zavření CISD", "CISD close"), hlNum(e)); cell(LT("Stop (SMT " + (long ? "low" : "high") + ")", "Stop (SMT " + (long ? "low" : "high") + ")"), hlNum(st), "neg"); cell(LT("Riziko", "Risk"), ok ? hlNum(risk) + " b." : "–");
-        cell(rm > 0 ? LT("Cíl ", "Target ") + hlNum(rm) + " R" : LT("Cíl", "Target"), ok && rm > 0 ? hlNum((v => r.tick ? Math.round(v / r.tick) * r.tick : v)(e + (long ? 1 : -1) * rm * risk)) : LT("nastav si násobek R níž", "set your R multiple below"), "pos"); res.appendChild(g);
+        g.className = "hl-nums hl-perf"; cell(LT("Riziko", "Risk"), ok ? hlNum(risk) + " b." : "–", "neg"); cell(LT("Cíl", "Target"), ok && rm > 0 ? "+" + hlNum(Math.round(rm * risk * 100) / 100) + " b." : LT("nastav si R níž", "set your R below"), "pos"); res.appendChild(g);
         res.appendChild(el("p","hl-warn", LT("Jestli a jak obchodovat, rozhoduješ jen ty. Splněná pravidla neznamenají zisk. Není to investiční doporučení a hrozí ztráta peněz.", "Whether and how to trade is only your decision. Met rules do not mean profit. This is not investment advice and you can lose money.")));
         const cl = el("button", null, LT("Hotovo, vyčistit", "Done, clear")); cl.type = "button"; cl.addEventListener("click", () => { hl.run = null; hlSave(); hlRender(); }); if (!r.demo) res.appendChild(el("p","small hl-simnote", LT("Setup běží v simulovaném účtu níž. Až skončí, řekni, jestli vyšel.", "The setup is running in the simulated account below. When it ends, say whether it worked.")));
-        res.appendChild(cl); live.appendChild(res); }
-      box.appendChild(live); box.appendChild(simCard());
+        res.appendChild(cl); }
+      box.appendChild(live); if (tkt) box.appendChild(tkt); box.appendChild(simCard());
       // the user's own numbers
       const setc = el("div","card"), rIn = inp("text", hl.r || "", LT("tvoje hodnota", "your value"), "decimal"), rl = el("label","hl-f"); setc.appendChild(el("h2", null, LT("Moje čísla", "My numbers")));
       rl.appendChild(el("span", null, LT("Cíl jako násobek rizika (R)", "Target as a multiple of risk (R)"))); rl.appendChild(rIn); setc.appendChild(rl);
