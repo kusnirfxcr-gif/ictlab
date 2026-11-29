@@ -3220,6 +3220,7 @@ a.brand:hover .cd{height:.8em;margin-top:.04em;transform:rotate(-6deg) scale(1.0
 .gate-price .gp-pl b{display:block;font-size:.9rem;color:var(--ink)}
 .gate-price .gp-pl ul{margin:4px 0 0;padding:0 0 0 16px;color:var(--muted);line-height:1.4}
 .gate-price .gp-pl li{margin:2px 0}
+.gate-go{display:none}
 .gate-note{margin:22px 0 0;max-width:38em;font-size:.8rem;line-height:1.45;color:var(--muted)}
 .gate-note a{color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .gate-card{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:26px 24px 20px;box-shadow:0 34px 90px -46px rgba(0,0,0,.7)}
@@ -3241,7 +3242,7 @@ a.brand:hover .cd{height:.8em;margin-top:.04em;transform:rotate(-6deg) scale(1.0
 .gate-slot>.card>p.small{margin:0;padding:10px 12px;border-radius:12px;background:var(--accent-soft);color:var(--ink);font-size:.88rem}
 .gate-slot .lang-row{margin-top:6px}
 .gate-back{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:210;box-shadow:0 18px 40px -18px rgba(0,0,0,.7)}
-@media (max-width:860px){.gate-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "card" "more";align-content:start;row-gap:22px;max-width:520px}.gate-kick{margin-top:18px}.gate-sub{font-size:.98rem;margin-top:12px}}
+@media (max-width:860px){.gate-go{display:block;width:100%;max-width:34em;min-height:48px;margin:18px 0 0;border-radius:14px;font-weight:700}.gate-go[hidden]{display:none}.gate-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "card" "more";align-content:start;row-gap:22px;max-width:520px}.gate-kick{margin-top:18px}.gate-sub{font-size:.98rem;margin-top:12px}}
 .plans-in{position:relative;box-sizing:border-box;min-height:100%;max-width:1040px;margin:0 auto;padding:clamp(26px,5vw,52px) 18px 40px;display:flex;flex-direction:column;justify-content:center;gap:22px}
 .plans-hd{text-align:center;max-width:640px;margin:0 auto;animation:gateUp .6s .05s cubic-bezier(.2,.8,.2,1) both}
 .plans-hd h2{margin:14px 0 0;font-family:var(--display);font-size:clamp(1.8rem,4.6vw,2.6rem);letter-spacing:-.03em;line-height:1.08;color:var(--ink)}
@@ -3370,7 +3371,7 @@ a.brand:hover .cd{height:.8em;margin-top:.04em;transform:rotate(-6deg) scale(1.0
 .gate-seg button.on{background:var(--surface2);color:var(--ink);box-shadow:0 6px 16px -10px rgba(0,0,0,.6)}
 .gate-seg button[data-m="up"].on{background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 78%,#fff));color:var(--bg);box-shadow:0 10px 26px -12px var(--accent)}
 .gate-seg button[data-m="up"].on small{background:color-mix(in srgb,var(--bg) 22%,transparent);color:var(--bg)}
-.gate.is-up .gate-slot form button.primary{background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 78%,#fff))!important;color:var(--bg)!important;border-color:transparent!important}
+.gate.is-up .gate-slot form button.primary,.gate.is-up .gate-go{background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 78%,#fff))!important;color:var(--bg)!important;border-color:transparent!important}
 .gate.is-up .gate-card{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 30%,transparent),0 34px 90px -46px var(--accent)}
 .gate-slot .rp-ctl [data-m="up"],.gate-slot .rp-ctl [data-m="in"]{display:none}
 /* audit fixes: close button no longer covers the first line; bigger touch targets on phones */
@@ -11089,7 +11090,8 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
     gateEl.classList.toggle("is-up", m === "up"); { const sb = gateEl._slot.querySelector("form button.primary"); if (sb && m === "up"){ sb.textContent = LT("Založit účet zdarma", "Create a free account"); if (sb.firstChild) sb.firstChild.__en = sb.textContent; } }
     h.textContent = m === "up" ? LT("Založ si účet", "Create your account") : m === "reset" ? LT("Obnova hesla", "Reset your password") : LT("Přihlas se a pokračuj", "Sign in to continue");
     s.textContent = m === "up" ? LT("Stačí e-mail a heslo. Deník a postup v učení se uloží k účtu a načtou se na telefonu i počítači.", "An e-mail and a password are enough. Your journal and progress are saved to the account and load on phone and computer.") : m === "reset" ? LT("Napiš e-mail účtu. Pošleme ti odkaz, přes který si nastavíš nové heslo.", "Enter the account e-mail. We will send you a link to set a new password.") : LT("Tape se používá s účtem. Tvoje data jsou pak na všech zařízeních.", "Tape is used with an account. Your data is then on all your devices.");
-    [h, s].forEach(n => { if (n.firstChild) n.firstChild.__en = n.firstChild.nodeValue; }); }
+    [h, s].forEach(n => { if (n.firstChild) n.firstChild.__en = n.firstChild.nodeValue; });
+    { const go = gateEl._go; if (go){ go.hidden = m !== "up" && m !== "in"; go.textContent = m === "in" ? LT("Přihlásit se", "Sign in") : LT("Založit účet zdarma", "Create a free account"); if (go.firstChild) go.firstChild.__en = go.textContent; } } }
   function gateLegal(tab){ if (!gateEl) return; gatePeek = true; gateEl.hidden = true; gateLock(false); legalTab = tab; location.hash = "#pravni"; try { renderLegal(); } catch(e){} window.scrollTo(0, 0);
     if (!gateBackBtn){ gateBackBtn = gT("button", "primary gate-back", "Zpět k přihlášení", "Back to sign-in"); gateBackBtn.type = "button"; gateBackBtn.addEventListener("click", gateUnpeek); } document.body.appendChild(gateBackBtn); }
   function gateUnpeek(){ if (!gatePeek) return; gatePeek = false; if (gateBackBtn) gateBackBtn.remove(); if (gateEl){ gateEl.hidden = false; gateLock(true); gateEl.scrollTop = 0; } }
@@ -11125,6 +11127,11 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
         PLANS.forEach(p => { const b = el("div", "gp-pl"), nm = el("b", null, p.name), ul = el("ul"); nm.firstChild.__en = p.name; b.appendChild(nm); p.items.forEach(it => ul.appendChild(gT("li", null, it[0], it[1]))); b.appendChild(ul); lst.appendChild(b); });
         dt.appendChild(lst); gp.appendChild(dt); }
       gp.appendChild(el("p", "gp-n")); more.appendChild(gp); g._gp = gp; gatePrice(g); }
+    // on a phone the form sits above the features and prices, so after reading them one tap goes back up to it
+    { const go = el("button", "primary gate-go"); go.type = "button"; g._go = go;
+      go.addEventListener("click", () => { const rm = matchMedia("(prefers-reduced-motion: reduce)").matches; try { card.scrollIntoView({block: "start", behavior: rm ? "auto" : "smooth"}); } catch(e){ card.scrollIntoView(); }
+        setTimeout(() => { const f = g._slot.querySelector('input[type="email"]'); if (f) try { f.focus({preventScroll: true}); } catch(e){ f.focus(); } }, rm ? 0 : 450); });
+      more.appendChild(go); }
     const note = el("p", "gate-note"), lk = (cz, en, tab) => { const a = gT("a", null, cz, en); a.setAttribute("role", "button"); a.tabIndex = 0; const go = ev => { ev.preventDefault(); gateLegal(tab); }; a.addEventListener("click", go); a.addEventListener("keydown", ev => { if (ev.key === "Enter") go(ev); }); return a; };
     const nt = document.createTextNode(LT("Tape je vzdělávací aplikace. Není to investiční poradenství a neslibuje zisk. Obchodování futures je rizikové. ", "Tape is an educational app. It is not investment advice and promises no profit. Trading futures is risky. ")); nt.__en = nt.nodeValue; note.appendChild(nt);
     note.appendChild(lk("Rizika", "Risks", "rizika")); note.appendChild(document.createTextNode(" · ")); note.appendChild(lk("Podmínky", "Terms", "podminky")); note.appendChild(document.createTextNode(" · ")); note.appendChild(lk("Soukromí", "Privacy", "gdpr")); more.appendChild(note);
