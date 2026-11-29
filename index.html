@@ -5026,7 +5026,9 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
   const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const COLS = ["accent","amber","good","bad","muted","ink"];
   const col = (c, d) => COLS.includes(c) ? c : (d || "muted");
-  const fnum = v => (Math.round(v * 1000) / 1000).toLocaleString("cs-CZ");
+  // numbers follow the app language: 2,15 and 1 234 in Czech, 2.15 and 1,234 in English
+  const NLOC = () => { let en = false; try { en = cfg.lang === "en"; } catch(e){ en = document.documentElement.lang === "en"; } return en ? "en-US" : "cs-CZ"; };
+  const fnum = v => (Math.round(v * 1000) / 1000).toLocaleString(NLOC());
   const figIO = ("IntersectionObserver" in window) ? new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting){ e.target.classList.remove("pre"); figIO.unobserve(e.target); }
   }), {threshold: 0.2}) : null;
@@ -5868,7 +5870,7 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
   const pl = (n, one, few, many) => n + " " + (n === 1 ? one : (n >= 2 && n <= 4 ? few : many));
   const tAcct = t => t.acct || "main";
   const tNet = t => (t.usd == null || !isFinite(Number(t.usd))) ? null : Number(t.usd) - (Number(t.fee) || 0);
-  const usd = v => (v < 0 ? "−" : "+") + "$" + Math.abs(Math.round(v)).toLocaleString("cs-CZ");
+  const usd = v => (v < 0 ? "−" : "+") + "$" + Math.abs(Math.round(v)).toLocaleString(NLOC());
   const fmtU = (v, unit) => unit === "$" ? usd(v) : sgn(v) + " R";
   function jStats(tr, unit){
     const rs = unit === "$" ? tr.map(tNet).filter(v => v != null) : tr.map(t => Number(t.r) || 0);
@@ -7155,7 +7157,7 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
     else {
       const g = el("div","tiles"), n2 = v => fnum(Math.round(v * 100) / 100);
       g.appendChild(tile("Celkem", fmtU(st.total, unit), st.total >= 0 ? "pos" : "neg")); g.appendChild(tile("Winrate", Math.round(st.winrate) + " %")); g.appendChild(tile("Průměr na obchod", fmtU(st.avg, unit)));
-      g.appendChild(tile("Profit factor", st.pf == null ? "–" : n2(st.pf))); g.appendChild(tile("Max. drawdown", unit === "$" ? "$" + Math.round(st.dd).toLocaleString("cs-CZ") : fnum(Math.round(st.dd * 10) / 10) + " R")); g.appendChild(tile("Zisk / ztráta", st.wins + " / " + st.losses));
+      g.appendChild(tile("Profit factor", st.pf == null ? "–" : n2(st.pf))); g.appendChild(tile("Max. drawdown", unit === "$" ? "$" + Math.round(st.dd).toLocaleString(NLOC()) : fnum(Math.round(st.dd * 10) / 10) + " R")); g.appendChild(tile("Zisk / ztráta", st.wins + " / " + st.losses));
       g.appendChild(tile("Průměrný zisk", st.wins ? fmtU(st.avgWin, unit) : "–")); g.appendChild(tile("Průměrná ztráta", st.losses ? fmtU(st.avgLoss, unit) : "–")); g.appendChild(tile("Nejdelší série ztrát", String(st.streak)));
       const xEn = cfg.lang === "en", xRs = unit === "$" ? tr.map(tNet).filter(v => v != null) : tr.map(t => Number(t.r) || 0), xT = (a, b, c) => { const x = tile(a, b, c); x.querySelectorAll("span,b").forEach(n => { if (xEn && n.firstChild) n.firstChild.__en = n.firstChild.nodeValue; }); return x; };
       let xRun = 0, xWs = 0; xRs.forEach(v => { xRun = v > 0 ? xRun + 1 : 0; xWs = Math.max(xWs, xRun); }); const xBest = xRs.length ? Math.max.apply(null, xRs) : 0, xWorst = xRs.length ? Math.min.apply(null, xRs) : 0;
@@ -8687,10 +8689,10 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
     box.addEventListener("touchend", ev => { const t = ev.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy; if (Date.now() - st > 700 || Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 2.2) return; const b = box.querySelector(dx < 0 ? ".lnav .primary" : ".lnav button:first-child"); if (b && !b.disabled) b.click(); }, {passive: true});
     if (course) renderNow(); }
   // numbers on the home page count up when they change, the streak pill flares when it grows
-  { const cache = {}, RX = /^([+−-]?)(\d+(?:,\d+)?)(\D*)$/, val = m => parseFloat(m[2].replace(",", ".")) * (m[1] === "−" || m[1] === "-" ? -1 : 1); let streakN = null;
-    const count = (node, key) => { const txt = node.textContent.trim(), m = RX.exec(txt), prev = cache[key]; cache[key] = txt; if (!m || prev === txt) return; const pm = prev ? RX.exec(prev) : null, to = val(m), from = pm ? val(pm) : 0, dec = (m[2].split(",")[1] || "").length; if (from === to) return;
+  { const cache = {}, RX = cfg.lang === "en" ? /^([+−-]?)(\d+(?:\.\d+)?)(\D*)$/ : /^([+−-]?)(\d+(?:,\d+)?)(\D*)$/, val = m => parseFloat(m[2].replace(",", ".")) * (m[1] === "−" || m[1] === "-" ? -1 : 1); let streakN = null;
+    const count = (node, key) => { const txt = node.textContent.trim(), m = RX.exec(txt), prev = cache[key]; cache[key] = txt; if (!m || prev === txt) return; const pm = prev ? RX.exec(prev) : null, to = val(m), from = pm ? val(pm) : 0, dec = (m[2].split(/[,.]/)[1] || "").length, dsep = m[2].indexOf(".") >= 0 ? "." : ","; if (from === to) return;
       let still = false; try { still = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch(e){} if (still) return; const t0 = performance.now();
-      (function step(){ if (!node.isConnected) return; const k = Math.min(1, (performance.now() - t0) / 750), v = from + (to - from) * (1 - Math.pow(1 - k, 3)); node.textContent = k >= 1 ? txt : (v < 0 ? (m[1] === "-" ? "-" : "−") : m[1] === "+" ? "+" : "") + Math.abs(v).toFixed(dec).replace(".", ",") + m[3]; if (k < 1) requestAnimationFrame(step); })(); };
+      (function step(){ if (!node.isConnected) return; const k = Math.min(1, (performance.now() - t0) / 750), v = from + (to - from) * (1 - Math.pow(1 - k, 3)); node.textContent = k >= 1 ? txt : (v < 0 ? (m[1] === "-" ? "-" : "−") : m[1] === "+" ? "+" : "") + Math.abs(v).toFixed(dec).replace(".", dsep) + m[3]; if (k < 1) requestAnimationFrame(step); })(); };
     const _refreshAllCu = refreshAll; refreshAll = function(){ _refreshAllCu(); try { const h = $("d-hero"); if (h && !h.hidden) count(h, "hero"); document.querySelectorAll("#d-hs .tile").forEach(t => { const b = t.querySelector("b"), s = t.querySelector("span"); if (b && s) count(b, s.textContent); });
         const sp = $("streak"), n = parseInt((sp.textContent.match(/\d+/) || ["0"])[0], 10); if (streakN != null && n > streakN){ sp.classList.remove("bump"); void sp.offsetWidth; sp.classList.add("bump"); confetti(sp, 14); } streakN = n; } catch(e){ if (window.console) console.error(e); } }; }
 
