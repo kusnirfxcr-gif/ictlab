@@ -3954,6 +3954,9 @@ html:not([data-tk="l"]) body:not(.sakura) .td-tf{background:#0e0e11}
 body.fx-lite .topbar,body.fx-lite .bottombar,body.fx-lite nav.tabs{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 body.fx-lite:not(.sakura) .topbar{background:var(--bg)!important}
 body.fx-lite .tb-up::before,body.fx-lite .av[class*="fr-"]::before,body.fx-lite #rl-lv:has(>.rw-mini.bfx-theme)::before,body.fx-lite .bnr.bfx-theme>.bfr{animation:none!important}
+/* economy mode: the running line around the profile card would freeze half-way; show a calm full frame instead */
+body.fx-lite .bnr.bfx-theme>.bfr,body.fx-off .bnr.bfx-theme>.bfr{animation:none!important;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 75%,transparent),color-mix(in srgb,var(--accent) 22%,transparent) 42%,color-mix(in srgb,var(--accent) 22%,transparent) 62%,color-mix(in srgb,var(--accent) 60%,transparent))}
+@media (prefers-reduced-motion:reduce){.bnr.bfx-theme>.bfr{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 75%,transparent),color-mix(in srgb,var(--accent) 22%,transparent) 42%,color-mix(in srgb,var(--accent) 22%,transparent) 62%,color-mix(in srgb,var(--accent) 60%,transparent))}}
 body.fx-lite .tb-up,body.fx-lite .tb-up::after,body.fx-lite .tb-up svg,body.fx-lite .pf-xp .xb i,body.fx-lite #streak.streak2.s3{animation:none!important}
 /* ===== Design B "Pro terminal": Inter, 14 px body, calm hierarchy, numbers in columns (not in Laura's room) ===== */
 body:not(.sakura){font-size:14px;line-height:1.5;letter-spacing:-.003em;font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased}
