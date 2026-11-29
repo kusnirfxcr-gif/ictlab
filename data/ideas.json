@@ -1,5 +1,17 @@
 [
   {
+    "id": "premium-varovani-asie-konsolidace",
+    "ts": "2026-11-29T05:58:00Z",
+    "date": "2026-11-29",
+    "title": "Premium: varování po velké Asii a klidném cyklu",
+    "area": "premium",
+    "value": 2,
+    "effort": 2,
+    "status": "new",
+    "what": "Před seancí Tape v Premium porovná rozsah asijské seance s průměrem posledních 20 dní. Když je výrazně větší, ukáže varování s doporučením menší velikosti a čekání na potvrzení. Stejné upozornění přijde během dne, když předchozí devadesátiminutový cyklus jen konsolidoval.",
+    "why": "Zeussy podle veřejné přednášky bere obojí jako signál k opatrnosti, ne jako zákaz obchodu. Sekce Premium zatím počítá cykly, ale tyhle dva stavy neoznačuje. Nic se nemění bez tvého pokynu."
+  },
+  {
     "id": "replay-inverze-fvg",
     "ts": "2026-11-28T05:55:00Z",
     "date": "2026-11-28",

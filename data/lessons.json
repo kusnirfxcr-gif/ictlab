@@ -1,5 +1,62 @@
 [
   {
+    "id": "20261129-L20",
+    "ts": "2026-11-29T05:58:00Z",
+    "date": "2026-11-29",
+    "n": 20,
+    "week": 6,
+    "title": "Order block: poslední svíčka před odjezdem",
+    "body": [
+      "Včera jsme řekli, že největší váhu má inverze, která vznikne spolu se zlomem struktury. Dnes se podíváme na místo, odkud takový zlom vyjel. ICT mu říká order block.",
+      "Býčí order block je poslední medvědí svíčka, tedy svíčka zavřená dolů, těsně před silným pohybem nahoru. Medvědí order block je zrcadlově poslední býčí svíčka před silným pohybem dolů. Když jde o několik svíček stejné barvy za sebou, bere se celá řada jako jeden blok.",
+      "Ne každá poslední svíčka je order block. Pohyb z ní musí být displacement: velké svíčky, které nechají za sebou FVG a prorazí poslední swing, tedy udělají MSS. Bez toho je to jen obyčejná svíčka v grafu.",
+      "Při návratu do bloku jsou dvě klasická místa pro vstup. Otevírací cena svíčky dává větší šanci na vyplnění, ale stop je delší. Mean threshold, tedy polovina těla svíčky bez knotů, dává menší stop, ale cena k ní nemusí dojít.",
+      "Blok platí, dokud cena nezavře tělem za jeho mean threshold. Knot do poloviny a odraz je v pořádku, je to první známka, že blok drží. Zavření těla za polovinou je varování a zavření za celým blokem ho ruší.",
+      "Stop patří pod low bloku u longu a nad high u shortu. Nejlepší bloky leží v diskontu u longu a v prémii u shortu a na cestě k likviditě, stejně jako u FVG."
+    ],
+    "example": "Na NQ cena smete low na 20 980. Poslední medvědí svíčka před odjezdem otevřela na 21 004, zavřela na 20 992 a její low je 20 986. Pak přijdou tři velké býčí svíčky, nechají FVG a prorazí poslední swing high, to je displacement s MSS. Mean threshold je polovina těla: (21 004 + 20 992) / 2 = 20 998. Stop dáš na 20 984 pod low bloku. Vstup na otevírací ceně 21 004 znamená riziko 20 bodů, u jednoho MNQ 40 dolarů. Vstup na mean threshold 20 998 znamená 14 bodů, tedy 28 dolarů, ale cena tam dojít nemusí.",
+    "remember": "Order block je poslední protisměrná svíčka před displacementem s MSS. Vstup na otevírací ceně nebo mean threshold, stop za blokem. Zavření těla za mean threshold je varování.",
+    "terms": [
+      "order-block",
+      "mean-threshold",
+      "displacement",
+      "fvg",
+      "mss"
+    ],
+    "quiz": [
+      {
+        "q": "Co je býčí order block?",
+        "options": [
+          "Poslední medvědí svíčka před silným pohybem nahoru",
+          "První býčí svíčka po poklesu",
+          "Jakákoli svíčka s dlouhým knotem dole"
+        ],
+        "correct": 0,
+        "why": "Býčí blok je poslední svíčka zavřená dolů, ze které cena vyjela displacementem nahoru."
+      },
+      {
+        "q": "Kde leží mean threshold order blocku?",
+        "options": [
+          "Na high celé svíčky včetně knotu",
+          "V polovině těla svíčky bez knotů",
+          "Na low celé svíčky"
+        ],
+        "correct": 1,
+        "why": "Mean threshold je polovina těla. Knoty se do něj nepočítají."
+      },
+      {
+        "q": "Co je první varování, že býčí order block nemusí držet?",
+        "options": [
+          "Knot do poloviny bloku",
+          "Tělo svíčky zavře pod mean threshold",
+          "Cena se k bloku vrátí podruhé"
+        ],
+        "correct": 1,
+        "why": "Knot do poloviny s odrazem je v pořádku. Zavření těla pod polovinou je varování."
+      }
+    ]
+  },
+  {
     "id": "20261128-L19",
     "ts": "2026-11-28T05:55:00Z",
     "date": "2026-11-28",

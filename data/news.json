@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-28T05:55:00Z",
+  "updated": "2026-11-29T05:58:00Z",
   "events": [
     {
       "date": "2026-12-01",
@@ -63,6 +63,13 @@
       "title": "HDP USA za 3. čtvrtletí, třetí odhad",
       "impact": 2,
       "note": "Bureau of Economic Analysis zveřejní třetí odhad HDP za 3. čtvrtletí 2026 ve 14:30 našeho času, dva dny před Vánoci, kdy bývá trh řidší."
+    },
+    {
+      "date": "2026-12-23",
+      "time": "14:30",
+      "title": "Osobní příjmy a výdaje USA za listopad (PCE)",
+      "impact": 3,
+      "note": "Bureau of Economic Analysis zveřejní ve stejnou chvíli jako třetí odhad HDP i listopadové příjmy, výdaje a inflaci PCE, kterou Fed sleduje nejvíc. Dva dny před Vánoci, kdy bývá trh řidší."
     },
     {
       "date": "2026-12-24",

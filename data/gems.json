@@ -552,6 +552,24 @@
 "url": "https://sozai.app/transcript/2022-ict-mentorship-episode-4/"
 }
 ],
+"20261129-L20": [
+{
+"t": "mean threshold",
+"te": "mean threshold",
+"cs": "Podle shrnutí ICT mentorship nejlepší order blocky nepustí cenu pod polovinu těla svíčky. Polovina těla je proto první kontrola, jestli blok drží.",
+"en": "According to a summary of the ICT mentorship, the best order blocks do not let price trade below the middle of the candle's body. The middle of the body is therefore the first check of whether the block holds.",
+"src": "ICT Mentorship Core Content · Month 04 - Orderblocks",
+"url": "https://videohighlight.com/v/PIYh0CxoY9c"
+},
+{
+"t": "order block",
+"te": "order block",
+"cs": "Blok z řady medvědích svíček potvrdí až zavření nad celou řadou. Když otevírací cena nedává jasný vstup, použije se polovina bloku.",
+"en": "A block made of a series of bearish candles is confirmed only by a close above the whole series. When the opening price gives no clear entry, the middle of the block is used.",
+"src": "TTrades · Order Blocks Simplified - ICT Concepts",
+"url": "https://videohighlight.com/v/DMUiDBnTYc8"
+}
+],
 "20261128-L19": [
 {
 "t": "inverze FVG",
