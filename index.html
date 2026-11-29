@@ -4365,6 +4365,14 @@ html body .tb-up.t-smart{box-shadow:0 12px 26px -10px rgba(224,164,58,.7),0 0 22
 .hl-tv:hover{transform:translateY(-1px);filter:brightness(1.06)}
 .hl-tv svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 html[data-tk="l"] .hl-tv{background:linear-gradient(135deg,#6d28d9,#9b6dff);color:#fff!important}
+
+.hl-seen{display:flex;align-items:center;gap:8px;margin:2px 0 10px;color:var(--muted)}
+.hl-seen i{width:8px;height:8px;border-radius:50%;background:var(--muted);opacity:.5;flex:none}
+.hl-seen.ok i{background:var(--good);opacity:1;box-shadow:0 0 0 4px color-mix(in srgb,var(--good) 20%,transparent)}
+.hl-promo .rp-pmb{display:flex;gap:8px;flex-wrap:wrap}
+.hl-promo .hl-pmi{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;flex:none;background:repeating-linear-gradient(90deg,rgba(255,255,255,.075) 0 1px,transparent 1px 4px),linear-gradient(160deg,#26272c,#0b0c0e 72%);box-shadow:inset 0 0 0 1.5px rgba(220,224,230,.55),0 10px 22px -12px rgba(0,0,0,.6)}
+.hl-promo .hl-pmi svg{width:24px;height:24px;fill:none;stroke:#e6e8ec;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hl-promo .hl-ul{font-style:normal;margin-left:6px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;vertical-align:2px;color:#eceef1;background:linear-gradient(160deg,#2a2b30,#0b0c0e);box-shadow:inset 0 0 0 1px rgba(220,224,230,.5)}
 </style>
 </head>
 <body>
@@ -4426,6 +4434,9 @@ html[data-tk="l"] .hl-tv{background:linear-gradient(135deg,#6d28d9,#9b6dff);colo
         <circle cx="35" cy="35" r="9" fill="#fff"/><path d="M32.6 30.9v8.2l6.6-4.1z" class="rp-pmp"/></svg></span>
       <div class="rp-pmt"><b>Backtest a replay</b><span class="small muted" id="rp-pm-sub">Přehraj si den svíčku po svíčce, kresli, natáhni stop a cíl a obchoduj nanečisto s rizikem v dolarech.</span></div>
       <div class="rp-pmb"><a class="abtn primary" href="#backtest" id="rp-pm-go">Otevřít replay</a></div></div></div>
+    <div class="card rp-promo hl-promo" data-card="hlidac"><div class="rp-pm"><span class="rp-pmi hl-pmi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.500 12s3.500-6.500 9.500-6.500S21.500 12 21.500 12s-3.500 6.500-9.500 6.500S2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
+      <div class="rp-pmt"><b>Hlídač setupu <i class="hl-ul">Ultra</i></b><span class="small muted">Indikátor v TradingView hlídá tvoje vlastní pravidla a Tape ti krok po kroku ukáže, kde v checklistu jsi. Není to signál ani rada.</span></div>
+      <div class="rp-pmb"><a class="abtn primary" href="#hlidac">Otevřít Hlídač</a><a class="abtn hl-tv2" href="https://www.tradingview.com/script/OH6gwuxI-Tape-Watcher-beta/" target="_blank" rel="noopener">Indikátor v TradingView</a></div></div></div>
     <div class="h-tier" data-tier="2" aria-hidden="false"><span>Tvůj postup</span></div>
     <div class="h-tier" data-tier="3"><span>Další</span></div>
     <div class="card" id="d-move" hidden></div>
@@ -12294,7 +12305,7 @@ html[data-tk="l"] .hl-tv{background:linear-gradient(135deg,#6d28d9,#9b6dff);colo
         let r = await fetch("/api/hook/events?k=" + hlKey() + "&after=" + (hl.last || 0), {cache: "no-store"});
         if (r.status === 404){ hlOpened = false; if (await hlOpen()) r = await fetch("/api/hook/events?k=" + hlKey() + "&after=0", {cache: "no-store"}); }
         if (r.ok){ const j = await r.json(), ev = (j.ev || []).filter(e => e.id > (hl.last || 0)); hlErr = "";
-          if (ev.length){ const fresh = ev.filter(e => (j.now || Date.now()) - e.ts < HL_OLD); (fresh.length ? fresh : []).forEach(hlApply); hl.last = ev[ev.length - 1].id; hlSave(); if (fresh.length && !hlFirst) hlPing(); hlRender(); }
+          if (ev.length){ const fresh = ev.filter(e => (j.now || Date.now()) - e.ts < HL_OLD); (fresh.length ? fresh : []).forEach(hlApply); hl.last = ev[ev.length - 1].id; hlSave(); try { localStorage.setItem("tape-hlidac-seen", String(ev[ev.length - 1].ts)); } catch(e){} if (fresh.length && !hlFirst) hlPing(); hlRender(); }
           hlFirst = false; }
         else if (r.status !== 404) hlErr = LT("Server Hlídače teď neodpovídá.", "The watcher server is not responding right now."); }
       catch(e){ hlErr = LT("Nejde se připojit. Zkontroluj internet.", "Cannot connect. Check your internet."); }
@@ -12305,7 +12316,9 @@ html[data-tk="l"] .hl-tv{background:linear-gradient(135deg,#6d28d9,#9b6dff);colo
       const head = el("div","card hl-head"); head.appendChild(el("span","hl-beta","Beta")); head.appendChild(el("h2", null, LT("Hlídač setupu", "Setup watcher")));
       head.appendChild(el("p", null, LT("Tvůj indikátor v TradingView pošle do Tape zprávu, kdykoli je splněná další z tvých podmínek. Tape ti ukáže, kde v checklistu jsi, a spočítá stop a cíl z tvých čísel.", "Your indicator in TradingView sends Tape a message whenever the next of your conditions is met. Tape shows where you are in your checklist and calculates the stop and target from your numbers.")));
       head.appendChild(el("p","hl-warn", HL_WARN())); box.appendChild(head);
-      if (!hlOk()){ const c = el("div","card"); c.appendChild(el("p", null, LT("Hlídač je jen v plánu Ultra. Plán Ultra připravujeme, v plánech si můžeš zapsat zájem.", "The watcher is in the Ultra plan only. The Ultra plan is coming; you can register your interest in the plans."))); const b = el("button","primary", LT("Zobrazit plány", "See the plans")); b.type = "button"; b.addEventListener("click", () => { try { planOpen(true, "ultra"); } catch(e){} }); c.appendChild(b); box.appendChild(c); return; }
+      if (!hlOk()){ const c = el("div","card"); c.appendChild(el("p", null, LT("Hlídač je jen v plánu Ultra. Plán Ultra připravujeme, v plánech si můžeš zapsat zájem.", "The watcher is in the Ultra plan only. The Ultra plan is coming; you can register your interest in the plans."))); const b = el("button","primary", LT("Zobrazit plány", "See the plans")); b.type = "button"; b.addEventListener("click", () => { try { planOpen(true, "ultra"); } catch(e){} }); c.appendChild(b);
+        c.appendChild(el("p","small muted", LT("Indikátor si můžeš prohlédnout v TradingView už teď. Zprávy do Tape posílá jen s plánem Ultra.", "You can look at the indicator in TradingView now. It sends messages to Tape only with the Ultra plan.")));
+        const tv0 = el("a","hl-tv"); tv0.href = "https://www.tradingview.com/script/OH6gwuxI-Tape-Watcher-beta/"; tv0.target = "_blank"; tv0.rel = "noopener"; tv0.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-6 4 4 5-7 4 5"/><path d="M14 3h7v7"/></svg>'; tv0.appendChild(el("span", null, LT("Otevřít indikátor v TradingView", "Open the indicator in TradingView"))); c.appendChild(tv0); box.appendChild(c); return; }
       if (!hl.ok){ const c = el("div","card"), lb = el("label","hl-ck"), ck = el("input"), go = el("button","primary", LT("Zapnout Hlídač", "Turn the watcher on")); ck.type = "checkbox"; go.type = "button"; go.disabled = true;
         lb.appendChild(ck); lb.appendChild(el("span", null, LT("Rozumím, že Hlídač není investiční doporučení ani signál. Jen kontroluje pravidla, která jsem si nastavil sám, a rozhodnutí o obchodu je vždy moje. Vím, že u futures můžu přijít o peníze a že zprávy můžou přijít pozdě nebo vůbec.", "I understand that the watcher is not investment advice or a signal. It only checks rules I set myself, and the decision to trade is always mine. I know I can lose money with futures and that messages may arrive late or not at all.")));
         ck.addEventListener("change", () => { go.disabled = !ck.checked; }); go.addEventListener("click", () => { hl.ok = new Date().toISOString(); hl.on = true; hlSave(); hlLoop(); hlRender(); });
@@ -12314,6 +12327,9 @@ html[data-tk="l"] .hl-tv{background:linear-gradient(135deg,#6d28d9,#9b6dff);colo
       const live = el("div","card hl-live"), row = el("div","row"), sw = el("button","hl-sw" + (hl.on ? " on" : ""), hl.on ? LT("Zapnuto", "On") : LT("Vypnuto", "Off")); sw.type = "button"; sw.setAttribute("aria-pressed", String(!!hl.on));
       sw.addEventListener("click", () => { hl.on = !hl.on; hlSave(); hlLoop(); hlRender(); }); row.appendChild(el("h2", null, LT("Teď", "Now"))); row.appendChild(sw); live.appendChild(row);
       if (hlErr) live.appendChild(el("p","small neg", hlErr));
+      { let ts = 0; try { ts = Number(localStorage.getItem("tape-hlidac-seen")) || 0; } catch(e){} const ago = ts ? Math.max(0, Math.round((Date.now() - ts) / 60000)) : -1;
+        const tx = ago < 0 ? LT("Z TradingView zatím nepřišla žádná zpráva.", "No message from TradingView yet.") : ago < 1 ? LT("Poslední zpráva z TradingView: právě teď", "Last message from TradingView: just now") : ago < 60 ? LT("Poslední zpráva z TradingView: před " + ago + " min", "Last message from TradingView: " + ago + " min ago") : LT("Poslední zpráva z TradingView: ", "Last message from TradingView: ") + new Date(ts).toLocaleString(LOCD, {day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit"});
+        const sn = el("p","small hl-seen" + (ago >= 0 && ago < 60 ? " ok" : "")); sn.appendChild(el("i")); sn.appendChild(document.createTextNode(tx)); live.appendChild(sn); }
       const r = hl.run && Date.now() - hl.run.ts < HL_OLD ? hl.run : null, long = !r || r.dir !== "short";
       const steps = el("ol","hl-steps"), step = (n, t, sub) => { const li = el("li", r && r.stage > n ? "done" : r && r.stage === n ? "now" : ""); li.appendChild(el("b", null, t)); if (sub) li.appendChild(el("span", null, sub)); steps.appendChild(li); return li; };
       if (r && r.demo) live.appendChild(el("span","hl-demo", LT("Zkouška", "Test")));
