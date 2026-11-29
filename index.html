@@ -11828,7 +11828,7 @@ html[data-tk="l"] .hl-tv{background:linear-gradient(135deg,#6d28d9,#9b6dff);colo
     const w = el("div", "wel wl2"); w.setAttribute("role", "dialog"); w.setAttribute("aria-modal", "true"); w.setAttribute("aria-label", "Tape"); w.lang = en ? "en" : "cs";
     w.innerHTML =
       '<header class="wel-nav"><a class="wel-br" href="#" data-a="top" aria-label="Tape"><i aria-hidden="true"></i>tape</a>'
-      + '<a class="wel-nl" href="#" data-a="how">' + esc(T.how) + '</a>'
+      + '<a class="wel-nl" href="#" data-a="how">' + esc(T.how) + '</a><a class="wel-nl" href="#" data-a="plans">' + esc(T.plans) + '</a>'
       + '<div class="wel-lg" role="group" aria-label="' + esc(T.lang) + '"><button type="button" data-l="cs" lang="cs" aria-pressed="' + !en + '">CZ</button><button type="button" data-l="en" lang="en" aria-pressed="' + en + '">EN</button></div>'
       + '<button type="button" class="wel-b" data-a="in">' + esc(T.login) + '</button><button type="button" class="wel-b pri" data-a="up">' + esc(T.start) + '</button></header>'
       + '<section class="wel-hero"><canvas class="wel-rib" aria-hidden="true"></canvas><div class="ww"><div>'
@@ -11857,7 +11857,7 @@ html[data-tk="l"] .hl-tv{background:linear-gradient(135deg,#6d28d9,#9b6dff);colo
       + '<div class="wel-rc cta rv"><b>' + esc(T.rq) + '</b><p>' + esc(T.rp) + '</p><button type="button" class="wel-b pri" data-a="up">' + esc(T.rb) + arrow + '</button></div>'
       + '</div></div></section>'
       + '<section class="wel-end"><i aria-hidden="true"></i><div class="ww"><h2 class="rv ws">' + esc(T.e1) + "<br>" + esc(T.e2) + '</h2><p class="wel-p rv">' + esc(T.ep) + '</p><div class="wel-cta rv"><button type="button" class="wel-b pri" data-a="up">' + esc(T.go) + arrow + '</button></div></div></section>'
-      + '<footer class="wel-ft"><div class="ww"><b>Tape</b> ' + esc(T.ft) + '<div class="wel-lk">' + T.lk.map(l => '<a href="#" data-legal="' + l[1] + '">' + esc(l[0]) + '</a>').join("") + '</div></div></footer>';
+      + '<footer class="wel-ft"><div class="ww"><b>Tape</b> ' + esc(T.ft) + '<div class="wel-lk"><a href="#" data-a="plans">' + esc(T.plans) + '</a>' + T.lk.map(l => '<a href="#" data-legal="' + l[1] + '">' + esc(l[0]) + '</a>').join("") + '</div></div></footer>';
     // headings: every word blurs in on its own, one after another
     w.querySelectorAll(".ws").forEach(h => { let k = 0; const walk = n => { [...n.childNodes].forEach(c => { if (c.nodeType === 3 && c.textContent.trim()){ const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (!t.trim()){ f.appendChild(document.createTextNode(t)); return; } const sp = document.createElement("span"); sp.className = "w"; sp.style.transitionDelay = Math.min(k++ * 80, 1000) + "ms"; sp.textContent = t; f.appendChild(sp); }); c.replaceWith(f); } else if (c.nodeType === 1 && !c.classList.contains("sf") && c.tagName !== "BR") walk(c); }); }; walk(h); });
     return w;
@@ -11883,7 +11883,9 @@ html[data-tk="l"] .hl-tv{background:linear-gradient(135deg,#6d28d9,#9b6dff);colo
       ev.preventDefault(); const k = a.dataset.a;
       if (k === "up" || k === "in") go(k);
       else if (k === "top") w.scrollTo({top: 0, behavior: rm ? "auto" : "smooth"});
-      else if (k === "how"){ const s = w.querySelector('[data-k="how"]'); if (s) w.scrollTo({top: s.offsetTop - 64, behavior: rm ? "auto" : "smooth"}); } });
+      else if (k === "how"){ const s = w.querySelector('[data-k="how"]'); if (s) w.scrollTo({top: s.offsetTop - 64, behavior: rm ? "auto" : "smooth"}); }
+      // the prices without starting a sign-up: the sign-in screen opens on its price list with the plan contents unfolded
+      else if (k === "plans"){ go("up"); setTimeout(() => { const gp = gateEl && gateEl._gp; if (!gp) return; const d = gp.querySelector("details"); if (d) d.open = true; try { gp.scrollIntoView({block: "start", behavior: rm ? "auto" : "smooth"}); } catch(e){ gp.scrollIntoView(); } }, 450); } });
     // the nav gets a hairline once the page moves; the mountains drift a little slower than the page
     const end = w.querySelector(".wel-end>i"); let st = 0;
     w.addEventListener("scroll", () => { if (st) return; st = requestAnimationFrame(() => { st = 0; w.classList.toggle("scrolled", w.scrollTop > 8); if (end && !rm){ const r = end.parentNode.getBoundingClientRect(), vh = innerHeight; if (r.top < vh && r.bottom > 0) end.style.setProperty("--py", ((r.top + r.height / 2 - vh / 2) * -.08).toFixed(1) + "px"); } }); }, {passive: true});
