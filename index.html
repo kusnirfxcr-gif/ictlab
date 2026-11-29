@@ -5967,6 +5967,22 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
     return box;
   }
 
+  // stop distance against your usual stop on that market: do tight or wide stops pay better (compared in R)?
+  function stopTable(tr, unit){
+    const sd = t => { if (t.entry == null || t.stop == null || t.entry === "" || t.stop === "") return null; const d = Math.abs(+t.entry - +t.stop); return isFinite(d) && d > 0 ? d : null; }, med = {};
+    const by = {}; tr.forEach(t => { const d = sd(t); if (d != null) (by[t.sym || "–"] = by[t.sym || "–"] || []).push(d); });
+    Object.keys(by).forEach(k => { const a = by[k].sort((x, y) => x - y); if (a.length >= 3) med[k] = a.length % 2 ? a[a.length >> 1] : (a[a.length / 2 - 1] + a[a.length / 2]) / 2; });
+    const L = [LT("Užší než obvykle", "Tighter than usual"), LT("Obvyklý", "Usual"), LT("Širší než obvykle", "Wider than usual")];
+    const lab = t => { const d = sd(t), m = med[t.sym || "–"]; if (d == null || !m) return null; const x = d / m; return x < .75 ? L[0] : x > 1.33 ? L[2] : L[1]; }, seen = {}; let n = 0; tr.forEach(t => { const k = lab(t); if (k){ seen[k] = 1; n++; } }); if (n < 6 || Object.keys(seen).length < 2) return null;
+    const box = groupTable(LT("Velikost stopu", "Stop size"), tr, lab, L, unit); if (!box) return null;
+    const pt = v => fnum(Math.round(v * 100) / 100), ms = Object.keys(med).map(k => k + " " + (cfg.lang === "en" ? pt(med[k]).replace(",", ".") : pt(med[k])) + LT(" bodů", " pts")).join(", ");
+    const tg = jStats(tr.filter(t => lab(t) === L[0]), "R"), wd = jStats(tr.filter(t => lab(t) === L[2]), "R"), r1 = v => sgn(Math.round(v * 100) / 100), r1e = v => r1(v).replace(",", ".");
+    let tx = LT("Obvyklý stop (medián): " + ms + ". Užší je pod 3/4 obvyklého, širší nad 4/3.", "Usual stop (median): " + ms + ". Tighter is under 3/4 of usual, wider over 4/3.");
+    if (tg.n >= 3 && wd.n >= 3) tx += " " + LT("S užším stopem máš průměr " + r1(tg.avg) + " R na obchod, se širším " + r1(wd.avg) + " R. Srovnání je v R, takže velikost pozice ho nezkresluje.", "With a tighter stop you average " + r1e(tg.avg) + " R per trade, with a wider one " + r1e(wd.avg) + " R. The comparison is in R, so position size does not skew it.");
+    const p = el("p","small muted", tx); p.style.marginTop = "8px"; box.appendChild(p);
+    return box;
+  }
+
   // planned reward-to-risk from the target: which targets pay, and how often is the target reached?
   function tgtTable(tr, unit){
     const pr = t => { if (t.tp == null || t.entry == null || t.stop == null) return null; const e = +t.entry, rk = Math.abs(e - +t.stop), d = (t.dir === "short" ? -1 : 1) * (+t.tp - e); return rk > 0 && d > 0 && isFinite(d / rk) ? d / rk : null; };
@@ -7191,7 +7207,7 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
     if (tr.length){ const D = DAYS7(), hold = t => { if (!t.tsx) return null; const m = (new Date(t.tsx) - new Date(t.ts)) / 60000; return m < 0 ? null : m < 5 ? "do 5 min" : m < 15 ? "5–15 min" : m < 60 ? "15–60 min" : "přes hodinu"; };
       const bias = t => { const p = jr.plans[tDay(t)]; if (!p || !p.bias || p.bias === "none") return "Bez plánu"; return (p.bias === "long") === (t.dir !== "short") ? "Ve směru plánu" : "Proti plánu"; };
       [groupTable("Setup", tr, t => t.setup || "Jiný", null, unit), symsOf(tr) > 1 ? groupTable("Trh", tr, t => t.sym || "–", null, unit) : null, monthTable(tr, unit), groupTable("Den", tr, t => D[(new Date(t.ts).getDay() + 6) % 7], D, unit),
-       groupTable("Hodina", tr, t => { const h = new Date(t.ts).getHours(); return isNaN(h) ? null : String(h).padStart(2, "0") + ":00"; }, Array.from({length: 24}, (x, i) => String(i).padStart(2, "0") + ":00"), unit), rankTable(tr, unit), cntTable(tr, unit), prevTable(tr, unit), tgtTable(tr, unit), qtyTable(tr, unit),
+       groupTable("Hodina", tr, t => { const h = new Date(t.ts).getHours(); return isNaN(h) ? null : String(h).padStart(2, "0") + ":00"; }, Array.from({length: 24}, (x, i) => String(i).padStart(2, "0") + ":00"), unit), rankTable(tr, unit), cntTable(tr, unit), prevTable(tr, unit), tgtTable(tr, unit), stopTable(tr, unit), qtyTable(tr, unit),
        premOn() ? groupTable("Cyklus (New York)", tr, tradeCycle, CYCN.concat(["Londýn", "Asie", "Mimo cykly"]), unit) : null, groupTable("Směr", tr, t => t.dir === "short" ? "Short" : "Long", null, unit), groupTable("Plán dne", tr, bias, ["Ve směru plánu","Proti plánu","Bez plánu"], unit),
        groupTable("Seznam", tr, t => t.ck ? (t.ck.k === t.ck.n ? "Splněný" : "Nesplněný") : null, null, unit), groupTable("Chyba", tr, t => (t.tags && t.tags.length) ? t.tags : null, null, unit),
        groupTable("Před vstupem", tr, t => t.emo || null, EMO, unit), groupTable("Hodnocení", tr, t => t.grade ? gradeName(t.grade) : null, GRADES.map(x => x[1]), unit),
