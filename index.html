@@ -2832,6 +2832,22 @@ html body .empty.es{flex-direction:row;align-items:center;gap:18px;padding:20px 
 .l-nav-k{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:800}
 .l-nav-t{font-size:13.5px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .l-nav-d{font-size:11.5px;color:var(--muted)}
+.l-sum{margin-top:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.l-sum>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;padding:10px 14px}
+.l-sum>summary::-webkit-details-marker{display:none}
+.l-sum>summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:-4px 2px 0 0;flex:none}
+.l-sum[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+.l-sum-k{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:800}
+.l-sum-c{margin-left:auto;font-family:var(--mono);font-size:12.5px;color:var(--muted);white-space:nowrap}
+.l-sum>p{margin:0 14px 10px}
+.l-sum-l{display:grid;gap:6px;padding:0 10px 12px}
+.l-sum-i{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;min-height:48px;padding:10px 12px;text-align:left;border-radius:10px;font-weight:400}
+.l-sum-i.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.l-sum-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+.l-sum-n{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.l-sum-t{font-size:13.5px;font-weight:650;line-height:1.35}
+.l-sum-d{font-size:11.5px;color:var(--good)}
+.l-sum-r{font-size:13.5px;line-height:1.55;color:var(--muted)}
 @media (max-width:520px){.l-nav-t{font-size:12.5px}}
 #l-body>p.l-lead{font-size:17.5px;line-height:1.62;margin-top:6px}#l-body>p.l-p{line-height:1.72;max-width:66ch}
 #l-body>h3:not(:first-of-type){margin:22px 0 4px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800}
@@ -5309,6 +5325,20 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
       if (k.firstChild) k.firstChild.__en = k.firstChild.nodeValue; b.type = "button"; b.appendChild(k); b.appendChild(tt); if (lp.read[t.id]) b.appendChild(el("span","l-nav-d", en ? "read" : "přečteno")); if (en){ const d = b.querySelector(".l-nav-d"); if (d && d.firstChild) d.firstChild.__en = d.firstChild.nodeValue; }
       b.addEventListener("click", () => { curLesson = t.id; renderLesson(); const h = $("l-body"); if (h && h.scrollIntoView) h.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"}); }); return b; };
     nav.appendChild(pv ? mk(pv, "pv") : el("span")); if (nx) nav.appendChild(mk(nx, "nx")); return nav; }
+  // every lesson's "remember" line in one list, in course order, for a quick review; a tap opens that lesson
+  let lSumOpen = false;
+  function lessonSum(l){ const en = cfg.lang === "en", ord = lessons.filter(x => x.remember).sort((a, b) => (Number(a.n) || 0) - (Number(b.n) || 0)), n = ord.length;
+    if (n < 2) return null; const tag = t => { if (en && t.firstChild) t.firstChild.__en = t.firstChild.nodeValue; return t; };
+    const d = el("details","l-sum"), sm = el("summary"); d.open = lSumOpen; d.addEventListener("toggle", () => { lSumOpen = d.open; });
+    sm.appendChild(tag(el("span","l-sum-k", en ? "All takeaways" : "Všechna Zapamatuj si"))); sm.appendChild(tag(el("span","l-sum-c", en ? n + " lessons" : n + (n < 5 ? " lekce" : " lekcí")))); d.appendChild(sm);
+    d.appendChild(tag(el("p","small muted", en ? "One sentence from each lesson for a quick review. Tap a lesson to open it in full." : "Jedna věta z každé lekce na rychlé zopakování. Klepni na lekci a otevře se celá.")));
+    const ul = el("div","l-sum-l");
+    ord.forEach(x => { const b = el("button","l-sum-i" + (x.id === l.id ? " on" : "")), h = el("span","l-sum-h"); b.type = "button"; if (x.id === l.id) b.setAttribute("aria-current", "true");
+      h.appendChild(tag(el("span","l-sum-n", (en ? "Lesson " : "Lekce ") + (x.n || "?")))); h.appendChild(el("span","l-sum-t", x.title || "")); if (lp.read[x.id]) h.appendChild(tag(el("span","l-sum-d", en ? "read" : "přečteno")));
+      b.appendChild(h); b.appendChild(el("span","l-sum-r", x.remember));
+      b.addEventListener("click", () => { if (x.id === l.id) return; curLesson = x.id; renderLesson(); const t = $("l-body"); if (t && t.scrollIntoView) t.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"}); });
+      ul.appendChild(b); });
+    d.appendChild(ul); return d; }
   function renderLesson(){
     const box = $("l-body"), pick = $("l-pick");
     box.style.minHeight = box.offsetHeight + "px"; requestAnimationFrame(() => { box.style.minHeight = ""; });
@@ -5349,6 +5379,7 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
       b.addEventListener("click", () => { lp.read[l.id] = true; persistLaura(); renderLesson(); });
       box.appendChild(b);
       { const nv = lessonNav(l); if (nv) box.appendChild(nv); }
+      { const ls = lessonSum(l); if (ls) box.appendChild(ls); }
       return;
     }
     const saved = lp.quiz[l.id];
@@ -5395,6 +5426,7 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
     }
     box.appendChild(wrap);
     { const nv = lessonNav(l); if (nv) box.appendChild(nv); }
+    { const ls = lessonSum(l); if (ls) box.appendChild(ls); }
   }
   // Price action stepper: topics from data/priceaction.json. The figure and controls stay in place;
   // each step only swaps the drawing and the text, so the page never jumps.
