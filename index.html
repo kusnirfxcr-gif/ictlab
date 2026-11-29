@@ -2090,7 +2090,40 @@ html[data-t="bubblegum"] body:not(.sakura) .orb::after,body.sakura.bubble .orb::
 .lk-o[aria-pressed="true"]{border-color:#e2459a;box-shadow:0 0 0 3px rgba(226,69,154,.18)}
 
 .tk.has-ch{flex-wrap:wrap;row-gap:10px}
-.tk-flag{width:34px;height:34px;flex:none;border-radius:50%;box-shadow:0 2px 8px -2px rgba(0,0,0,.35)}.tk-flag svg{display:block;width:100%;height:100%}
+.tk-flag{width:34px;height:34px;flex:none;border-radius:50%;box-shadow:0 2px 8px -2px rgba(0,0,0,.35)}
+/* journal tickets */
+.list:has(>.tk-j){gap:8px}
+.tk.tk-j{position:relative;padding:11px 14px;gap:12px;flex-wrap:nowrap}
+.tk.tk-j .tk-l{flex:1 1 auto}
+.tk.tk-j .tk-m{flex-wrap:nowrap;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tk-j::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(90deg,transparent 55%,var(--tkg,transparent))}
+.tk-j.w{--tkg:rgba(61,220,151,.06)}.tk-j.l{--tkg:rgba(255,107,107,.06)}
+.tk-j.miss{opacity:.72;border-style:dashed}
+.tk-g{font-size:10.5px;font-weight:800;line-height:1;padding:3px 6px;border-radius:6px;background:rgba(255,255,255,.07);color:var(--muted);font-variant-numeric:tabular-nums}
+.tk-g.g5,.tk-g.g4{background:rgba(61,220,151,.12);color:var(--good)}
+.tk-g.g3{background:rgba(242,181,96,.13);color:var(--amber)}
+.tk-g.g2,.tk-g.g1{background:rgba(255,107,107,.12);color:var(--bad)}
+.tk-p{width:7px;height:7px;border-radius:50%;flex:none}
+.tk-p.ok{background:var(--good);box-shadow:0 0 0 3px rgba(61,220,151,.14)}
+.tk-p.no{background:var(--bad);box-shadow:0 0 0 3px rgba(255,107,107,.14)}
+.tk-x{font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.tk-m .tk-im{display:inline-flex!important;align-items:center;gap:3px}
+.tk-m .tk-im svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.4}
+.tk-sp{flex:none;width:76px;height:30px;opacity:.95}
+.tks{display:block;width:76px;height:30px;overflow:visible}
+.tks .zw{fill:rgba(61,220,151,.16)}.tks .zl{fill:rgba(255,107,107,.15)}
+.tks .pa{fill:none;stroke:var(--muted);stroke-width:1.2;opacity:.5;stroke-linejoin:round}
+.tks .pb{fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.tks .pb.w{stroke:var(--good)}.tks .pb.l{stroke:var(--bad)}
+.tks .dx{stroke:var(--bg);stroke-width:1.2}.tks .dx.w{fill:var(--good)}.tks .dx.l{fill:var(--bad)}
+.tk.tk-j .tk-r{min-width:58px}
+.tk-j .tk-n{flex-wrap:nowrap;min-width:0}
+.tk-j .tk-flag{overflow:hidden}
+.tk-rv{display:flex;flex-direction:column;align-items:flex-end}
+.tk-j .tk-r.has-sp{flex-direction:row;align-items:center;gap:16px}
+@media(max-width:700px){.tk-j .tk-r.has-sp{flex-direction:column;align-items:flex-end;gap:2px}.tk-j .tk-r.has-sp .tk-sp{order:2;width:64px;height:22px}.tk-j .tk-r.has-sp .tks{width:64px;height:22px}
+ .tk.tk-j .tk-m span:nth-child(3){display:inline}.tk.tk-j .tk-m{display:block}.tk.tk-j .tk-m span:nth-child(2){display:none}.tk.tk-j .tk-m span:nth-child(3)::before{content:"·";margin:0 7px;opacity:.6}}
+.tk-flag svg{display:block;width:100%;height:100%}
 .tk-ch{flex-basis:100%;padding:4px 0;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.025),transparent)}
 .tkc{display:block;width:100%;height:auto;max-height:120px;overflow:visible}
 .tkc .zw{fill:rgba(61,220,151,.13)}.tkc .zl{fill:rgba(255,107,107,.12)}
@@ -10338,6 +10371,33 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
   }
   { const _tkR = tkRow; tkRow = function(t){ const b = _tkR(t), old = b.querySelector(".symb"); if (old){ const fl = el("span","tk-flag"); fl.innerHTML = US_FLAG; fl.title = "USA · CME"; old.replaceWith(fl); }
       const c = tkChart(t); if (c){ const w = el("div","tk-ch"); w.innerHTML = c; b.appendChild(w); b.classList.add("has-ch"); } return b; }; try { renderHomeTrades(); } catch(e){} }
+
+  // ---------- journal list: the same clean tickets as on the home page, compact, with a small price line ----------
+  function tkSpark(t){
+    const e = Number(t.entry), x = Number(t.exit); if (t.entry == null || t.exit == null || !isFinite(e) || !isFinite(x)) return null;
+    let pts, iE, iX; try { if (t.px && t.px.b && t.px.b.length > 6 && t.px.sig === pxSig(t)){ const b = t.px.b; pts = b.map(c => c[4]); iE = Math.max(0, b.findIndex(c => c[0] >= t.px.em)); iX = t.px.xm != null ? Math.max(iE, b.findIndex(c => c[0] >= t.px.xm)) : Math.min(b.length - 1, iE + 8); pts[iE] = e; pts[iX] = x; }
+      else { const P = cardPath(t); pts = P.pts; iE = P.iE; iX = P.iX; } } catch(err){ return null; }
+    if (!pts || pts.length < 3) return null;
+    const W = 76, H = 30, ok = (t.dir === "short" ? -1 : 1) * (x - e) > 0, st = t.stop != null && isFinite(t.stop) ? Number(t.stop) : null;
+    let lo = Math.min.apply(null, pts), hi = Math.max.apply(null, pts); const pad = (hi - lo) * .12 || 1; lo -= pad; hi += pad;
+    const X = i => 2 + i / (pts.length - 1) * (W - 4), Y = v => 3 + (hi - v) / (hi - lo) * (H - 6), x0 = X(iE), x1 = Math.max(X(iX), x0 + 4);
+    const line = (a, z) => pts.slice(a, z + 1).map((v, k) => (k ? "L" : "M") + X(a + k).toFixed(1) + " " + Y(v).toFixed(1)).join("");
+    const y1 = Y(Math.max(e, x)), y2 = Y(Math.min(e, x));
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" class="tks" aria-hidden="true"><rect class="' + (ok ? "zw" : "zl") + '" x="' + x0.toFixed(1) + '" y="' + y1.toFixed(1) + '" width="' + (x1 - x0).toFixed(1) + '" height="' + Math.max(1.2, y2 - y1).toFixed(1) + '" rx="1.5"/>'
+      + '<path class="pa" d="' + line(0, iE) + '"/><path class="pb ' + (ok ? "w" : "l") + '" d="' + line(iE, iX) + '"/><path class="pa" d="' + line(iX, pts.length - 1) + '"/>'
+      + '<circle class="dx ' + (ok ? "w" : "l") + '" cx="' + X(iX).toFixed(1) + '" cy="' + Y(x).toFixed(1) + '" r="2.4"/></svg>';
+  }
+  tradeRow = function(t){
+    const r = Number(t.r) || 0, b = tkRow(t), ch = b.querySelector(".tk-ch"); if (ch) ch.remove(); b.classList.remove("has-ch"); b.classList.add("tk-j", t.missed ? "miss" : r > 0 ? "w" : r < 0 ? "l" : "be");
+    const nm = b.querySelector(".tk-n"), res = b.querySelector(".tk-r"), meta = b.querySelector(".tk-m");
+    if (nm){ const g = gradeName(t.grade); if (g){ const gb = el("span","tk-g g" + Number(t.grade), g); gb.title = LT("Hodnocení", "Grade") + " " + g; nm.appendChild(gb); }
+      if (t.plan === "yes" || t.plan === "no"){ const pd = el("span","tk-p " + (t.plan === "yes" ? "ok" : "no")); pd.title = t.plan === "yes" ? LT("Podle plánu", "By the plan") : LT("Mimo plán", "Off plan"); nm.appendChild(pd); }
+      if (t.missed) nm.appendChild(el("span","tk-x", LT("zmeškaný", "missed"))); }
+    if (meta){ const n = shotKeys(t).length; if (n){ const im = el("span","tk-im"); im.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="2"/><circle cx="6" cy="7" r="1.4"/><path d="M2.5 12l4-3.5 3 2.5 2-1.5 2.5 2"/></svg>' + n; im.title = n === 1 ? LT("1 obrázek", "1 image") : n + " " + LT("obrázky", "images"); meta.appendChild(im); } }
+    const sp = tkSpark(t); if (sp && res){ const rv = el("div","tk-rv"); while (res.firstChild) rv.appendChild(res.firstChild); const w = el("div","tk-sp"); w.innerHTML = sp; res.appendChild(w); res.appendChild(rv); res.classList.add("has-sp"); }
+    return b;
+  };
+  try { renderTradeList(); renderToday(); } catch(e){}
 
   // ---------- share cards follow the app theme: colours are remapped while the card is drawn ----------
   const CARD_PAL = {
