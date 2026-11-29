@@ -335,6 +335,8 @@ nav.more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transpa
 .pr-fb.on{display:flex;animation:rise .4s cubic-bezier(.2,.8,.2,1) both}
 .pr-fb p{margin:0}
 .pr-fb .pill{align-self:flex-start}
+.pr-fb > button{align-self:flex-start;min-height:44px}
+.pr-miss p{margin:0 0 6px}
 .pr-score{font-size:12px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 form.inline{display:flex;gap:10px;align-items:stretch}
 form.inline input{flex:1;min-width:0}
@@ -5587,16 +5589,16 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
     requestAnimationFrame(() => { box.style.minHeight = ""; });
   }
   // Practice: tap the candle that answers the question
-  let pr = [], prLoaded = false, prOrder = [], prPos = 0, prRight = 0, prPicked = null, prUI = null;
+  let pr = [], prLoaded = false, prOrder = [], prPos = 0, prRight = 0, prPicked = null, prUI = null, prMiss = [], prRev = false;
   function prShuffle(){
     prOrder = pr.map((x, i) => i);
     for (let i = prOrder.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)), t = prOrder[i]; prOrder[i] = prOrder[j]; prOrder[j] = t; }
-    prPos = 0; prRight = 0;
+    prPos = 0; prRight = 0; prMiss = []; prRev = false;
   }
   function prShow(){
     const t = pr[prOrder[prPos]]; prPicked = null;
     prUI.q.textContent = t.q;
-    prUI.kick.textContent = "Úloha " + (prPos + 1) + " z " + pr.length;
+    prUI.kick.textContent = "Úloha " + (prPos + 1) + " z " + prOrder.length;
     prUI.score.textContent = "Správně " + prRight;
     prUI.svg.innerHTML = safeChart({candles: t.candles, n: t.candles.length, lo: t.lo, hi: t.hi, h: t.h || 240, pick: true});
     prUI.fb.classList.remove("on"); prUI.next.style.visibility = "hidden";
@@ -5604,7 +5606,7 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
   function prAnswer(i){
     if (prPicked != null || !prUI) return;
     const t = pr[prOrder[prPos]], ans = Array.isArray(t.answer) ? t.answer : [], ok = ans.includes(i); prPicked = i;
-    if (ok) prRight++;
+    if (ok) prRight++; else prMiss.push(prOrder[prPos]);
     const marks = (Array.isArray(t.reveal) ? t.reveal : []).map(m => Object.assign({}, m, {fresh: true}));
     const hiOf = k => (t.candles[k] ? t.candles[k][1] : 0);
     marks.push({t: "badge", x: i, y: hiOf(i), s: ok ? "✓" : "✕", c: ok ? "good" : "bad", fresh: true});
@@ -5615,17 +5617,31 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
     prUI.fb.appendChild(el("p", null, (ok ? "" : "Správná svíčka je označená zeleně. ") + (t.explain || "")));
     prUI.fb.classList.add("on");
     prUI.score.textContent = "Správně " + prRight;
-    prUI.next.textContent = prPos === pr.length - 1 ? "Vyhodnotit" : "Další úloha";
+    prUI.next.textContent = prPos === prOrder.length - 1 ? "Vyhodnotit" : "Další úloha";
     prUI.next.style.visibility = "visible";
   }
   function prNext(){
-    if (prPos < pr.length - 1){ prPos++; prShow(); return; }
+    if (prPos < prOrder.length - 1){ prPos++; prShow(); return; }
     if (prUI.next.dataset.end === "1"){ prUI.next.dataset.end = ""; prShuffle(); prShow(); return; }
+    const wasRev = prRev, miss = prMiss.slice();
     lp.practice = lp.practice || {best: 0, runs: 0};
-    lp.practice.best = Math.max(lp.practice.best || 0, prRight); lp.practice.runs = (lp.practice.runs || 0) + 1; persistLaura();
+    if (!wasRev){ lp.practice.best = Math.max(lp.practice.best || 0, prRight); lp.practice.runs = (lp.practice.runs || 0) + 1; persistLaura(); }
     clear(prUI.fb);
     prUI.fb.appendChild(el("span","pill info","Hotovo"));
-    prUI.fb.appendChild(el("p", null, "Správně " + prRight + " z " + pr.length + ". Nejlepší výsledek: " + lp.practice.best + " z " + pr.length + ". Úlohy se příště zamíchají jinak."));
+    if (wasRev) prUI.fb.appendChild(el("p", null, LT("Opakování chyb: správně " + prRight + " z " + prOrder.length + ".", "Mistakes review: " + prRight + " of " + prOrder.length + " correct.")));
+    else prUI.fb.appendChild(el("p", null, "Správně " + prRight + " z " + pr.length + ". Nejlepší výsledek: " + lp.practice.best + " z " + pr.length + ". Úlohy se příště zamíchají jinak."));
+    if (miss.length){
+      const tops = []; miss.forEach(k => { const id = pr[k] && pr[k].topic; if (id && !tops.includes(id)) tops.push(id); });
+      const tp = pa.filter(x => tops.includes(x.id));
+      if (tp.length){
+        const w = el("div","pr-miss"); w.appendChild(el("p","small muted", LT("Chyby byly v tématech. Klepni a projdi si je v obrázcích:", "Your mistakes were in these topics. Tap one to go through it in pictures:")));
+        const ch = el("div","chips"); tp.forEach(t => { const b = el("button","chip", t.title); b.type = "button"; b.addEventListener("click", () => openTopic(t.id)); ch.appendChild(b); });
+        w.appendChild(ch); prUI.fb.appendChild(w);
+      }
+      const rb = el("button", null, LT("Zopakovat chybné (" + miss.length + ")", "Retry the mistakes (" + miss.length + ")")); rb.type = "button";
+      rb.addEventListener("click", () => { prOrder = miss; prPos = 0; prRight = 0; prMiss = []; prRev = true; prUI.next.dataset.end = ""; prShow(); try { arriveAt($("pr-card")); } catch(e){} });
+      prUI.fb.appendChild(rb);
+    }
     prUI.fb.classList.add("on");
     prUI.next.textContent = "Začít znovu"; prUI.next.dataset.end = "1";
     $("pr-count").textContent = "Nejlepší výsledek " + lp.practice.best + " z " + pr.length;
