@@ -3913,6 +3913,9 @@ body[data-view="akcie"] #subnav,body[data-view="krypto"] #subnav,body[data-view=
 .td-tf button{min-height:0;padding:5px 10px;border:0;border-radius:7px;background:none;color:var(--muted);font:600 12px/1 var(--body);font-variant-numeric:tabular-nums;cursor:pointer}
 .td-tf button.on{background:var(--ink);color:var(--bg)}
 .td-tfs{width:1px;margin:4px 3px;background:var(--line)}
+html:not([data-tk="l"]) body:not(.sakura) .td-chart.td-cv{background:#000;border:1px solid #1d1d22;border-radius:16px}
+html:not([data-tk="l"]) body:not(.sakura) .td-chart.td-cv .td-cvn{padding:0 12px 10px}
+html:not([data-tk="l"]) body:not(.sakura) .td-tf{background:#0e0e11}
 .td-tfc{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .td-tfc:active{cursor:grabbing}
 .td-cvn{margin:0;padding:8px 14px 12px}
@@ -7090,7 +7093,7 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
   // the trade's real chart drawn exactly like on the share card, in the app's own colours
   async function tdPxCanvas(t, px, wCss, style){ const dpr = Math.min(2, window.devicePixelRatio || 1), W = Math.round(Math.max(760, Math.min(1400, wCss * 2))), H = Math.round(W * .66), r = Number(t.r) || 0, col = r >= 0 ? "#3ddc97" : "#ff6b6b", fm = v => v == null || !isFinite(v) ? "–" : v.toLocaleString(LOCD, {maximumFractionDigits: 2});
     cfg.card = cfg.card || {}; const prev = cfg.card.look; cfg.card.look = "app"; let note = "";
-    try { const c = await cardThemed(async () => { const cv = document.createElement("canvas"); cv.width = W; cv.height = H; const g = cv.getContext("2d"); pxColCandles = true; try { note = pxChart(g, t, px, -2, -2, W + 4, H + 4, style || ((cfg.card.chart === "cara") ? "line" : "candles"), col, fm); } finally { pxColCandles = false; } return cv; }); c.className = "td-pxc"; return {c: c, note: note}; }
+    try { const c = await cardThemed(async () => { const cv = document.createElement("canvas"); cv.width = W; cv.height = H; const g = cv.getContext("2d"); pxColCandles = true; pxMono = document.documentElement.dataset.tk !== "l" && !document.body.classList.contains("sakura"); try { note = pxChart(g, t, px, -2, -2, W + 4, H + 4, style || ((cfg.card.chart === "cara") ? "line" : "candles"), col, fm); } finally { pxColCandles = false; pxMono = false; } return cv; }); c.className = "td-pxc"; return {c: c, note: note}; }
     finally { cfg.card.look = prev; } }
   // the detail chart with a timeframe switch: 1m, 5m and 15m, each with its own window around the trade
   async function tdTfChart(t, px, ch){
@@ -7567,7 +7570,7 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
       marks.forEach(m => { const t = m.t, e = +t.entry, x = +t.exit; if (!isFinite(e) || !isFinite(x)) return; const xE = X(Math.floor(m.em / tf) * tf), xX = m.xm != null ? X(Math.floor(m.xm / tf) * tf) : xE + sl * 4, good = (Number(t.r) || 0) >= 0;
         g.fillStyle = good ? "rgba(61,220,151,.15)" : "rgba(255,107,107,.14)"; const y1 = Y(Math.max(e, x)), y2 = Y(Math.min(e, x)); g.fillRect(xE - sl * .5, y1, Math.max(sl, xX - xE + sl), Math.max(3, y2 - y1)); });
       if (style === "line"){ const pts = cs.map(c => [X(c[0]), Y(c[4])]); g.lineJoin = "round"; g.lineWidth = 4; g.strokeStyle = "#c9c9d2"; g.beginPath(); pts.forEach((p, i) => { if (i) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]); }); g.stroke(); }
-      else { const bwid = Math.max(3, Math.min(sl * .66, 20)); cs.forEach(c => { const xc = X(c[0]), up = c[4] >= c[1], y1 = Y(Math.max(c[1], c[4])), y2 = Y(Math.min(c[1], c[4])); g.strokeStyle = g.fillStyle = pxColCandles ? (up ? "#3ddc97" : "#ff6b6b") : up ? "#e9e9ee" : "#6e6e7a"; g.lineWidth = Math.max(1.5, Math.min(3, sl * .12)); g.beginPath(); g.moveTo(xc, Y(c[2])); g.lineTo(xc, Y(c[3])); g.stroke(); g.fillRect(xc - bwid / 2, y1, bwid, Math.max(2, y2 - y1)); }); }
+      else { const bwid = Math.max(3, Math.min(sl * .66, 20)); cs.forEach(c => { const xc = X(c[0]), up = c[4] >= c[1], y1 = Y(Math.max(c[1], c[4])), y2 = Y(Math.min(c[1], c[4])); g.strokeStyle = g.fillStyle = pxColCandles ? (pxMono ? (up ? "#ededf0" : "#4a4a52") : up ? "#3ddc97" : "#ff6b6b") : up ? "#e9e9ee" : "#6e6e7a"; g.lineWidth = Math.max(1.5, Math.min(3, sl * .12)); g.beginPath(); g.moveTo(xc, Y(c[2])); g.lineTo(xc, Y(c[3])); g.stroke(); g.fillRect(xc - bwid / 2, y1, bwid, Math.max(2, y2 - y1)); }); }
       marks.forEach((m, k) => { const t = m.t, e = +t.entry, x = +t.exit; if (!isFinite(e)) return; const d = t.dir === "short" ? -1 : 1, good = (Number(t.r) || 0) >= 0, col = good ? "#3ddc97" : "#ff6b6b", xE = X(Math.floor(m.em / tf) * tf), yE = Y(e);
         g.fillStyle = "#09090b"; g.beginPath(); g.arc(xE, yE, 15, 0, 6.3); g.fill(); g.fillStyle = "#f5f5f6"; g.beginPath(); if (d > 0){ g.moveTo(xE, yE - 9); g.lineTo(xE + 9, yE + 7); g.lineTo(xE - 9, yE + 7); } else { g.moveTo(xE, yE + 9); g.lineTo(xE + 9, yE - 7); g.lineTo(xE - 9, yE - 7); } g.closePath(); g.fill();
         if (isFinite(x) && m.xm != null){ const xX = X(Math.floor(m.xm / tf) * tf), yX = Y(x); g.strokeStyle = col; g.globalAlpha = .7; g.lineWidth = 2; g.setLineDash([6, 6]); g.beginPath(); g.moveTo(xE, yE); g.lineTo(xX, yX); g.stroke(); g.setLineDash([]); g.globalAlpha = 1; g.fillStyle = "#09090b"; g.beginPath(); g.arc(xX, yX, 14, 0, 6.3); g.fill(); g.fillStyle = col; g.beginPath(); g.arc(xX, yX, 9, 0, 6.3); g.fill(); }
@@ -9990,6 +9993,7 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
   function pxAgg(b, tf){ if (tf <= 1) return b; const out = []; b.forEach(r => { const k = Math.floor(r[0] / tf) * tf, l = out[out.length - 1]; if (l && l[0] === k){ l[2] = Math.max(l[2], r[2]); l[3] = Math.min(l[3], r[3]); l[4] = r[4]; } else out.push([k, r[1], r[2], r[3], r[4]]); }); return out; }
   const pxHM = mn => Math.floor(mn / 60) + ":" + String(mn % 60).padStart(2, "0");
   let pxTfForce = 0;   // the timeframe picked in the trade detail (0 = automatic)
+  let pxMono = false;   // dark themes: white and dark grey candles on black, as in the app
   let pxColCandles = false;   // green and red candles in the trade detail; the share card keeps its two greys
   function pxChart(g, t, px, cx, cy, cw, ch, style, col, fm){
     const F = cardFont, span = px.b[px.b.length - 1][0] - px.b[0][0], step = px.b.length > 1 ? Math.max(1, px.b[1][0] - px.b[0][0]) : 1;
@@ -9997,7 +10001,7 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
     const lv = parseLevels(t.levels); let lo = Infinity, hi = -Infinity; cs.forEach(c => { lo = Math.min(lo, c[3]); hi = Math.max(hi, c[2]); }); [e, x].concat(st != null ? [st] : []).forEach(v => { lo = Math.min(lo, v); hi = Math.max(hi, v); });
     lv.forEach(l => { if (l.v > lo - (hi - lo) * .3 && l.v < hi + (hi - lo) * .3){ lo = Math.min(lo, l.v); hi = Math.max(hi, l.v); } }); const pad = (hi - lo) * .08 || 1; lo -= pad; hi += pad;
     const L = cx + 26, R = cx + cw - 200, T = cy + 26, B = cy + ch - 62, n = cs.length, sl = (R - L) / n, X = mn => L + ((mn - cs[0][0]) / tf + .5) * sl, Y = v => T + (hi - v) / (hi - lo) * (B - T);
-    g.save(); rr(g, cx, cy, cw, ch, 30); g.clip(); if (pxColCandles){ g.beginPath(); g.rect(cx, cy, R + 8 - cx, ch); g.clip(); }
+    g.save(); rr(g, cx, cy, cw, ch, 30); g.clip(); if (pxColCandles && pxMono){ g.fillStyle = "#000"; g.fillRect(cx, cy, cw, ch); } if (pxColCandles){ g.beginPath(); g.rect(cx, cy, R + 8 - cx, ch); g.clip(); }
     g.strokeStyle = "rgba(255,255,255,.04)"; g.lineWidth = 1; for (let i = 1; i < 5; i++){ const y = T + (B - T) * i / 5; g.beginPath(); g.moveTo(cx, y); g.lineTo(cx + cw, y); g.stroke(); }
     if (pxColCandles && n){ const a0 = cs[0][0], a1 = cs[n - 1][0] + tf; [[0, 120, "Asie"], [120, 300, "London"], [300, 570, "Pre-market"], [570, 720, "NY AM"], [720, 810, "Lunch"], [810, 960, "NY PM"], [960, 1080, "Po zavření"], [1080, 1440, "Asie"]].forEach((q, i) => {
         if (q[1] <= a0 || q[0] >= a1) return; const s1 = Math.max(L - sl * .5, X(q[0]) - sl * .5), s2 = Math.min(R, X(q[1]) - sl * .5); if (s2 - s1 < 3) return;
@@ -10015,7 +10019,7 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
       g.strokeStyle = col; g.lineWidth = 5; g.beginPath(); let on = false; pts.forEach(p => { if (p[0] < xE - .5 || p[0] > xX + .5) return; if (on) g.lineTo(p[0], p[1]); else { g.moveTo(p[0], p[1]); on = true; } }); g.stroke();
     } else {
       const bwid = Math.max(3, Math.min(sl * .68, 22));
-      cs.forEach(c => { const xc = X(c[0]), up = c[4] >= c[1], y1 = Y(Math.max(c[1], c[4])), y2 = Y(Math.min(c[1], c[4])); g.strokeStyle = g.fillStyle = pxColCandles ? (up ? "#3ddc97" : "#ff6b6b") : up ? "#e9e9ee" : "#6e6e7a";
+      cs.forEach(c => { const xc = X(c[0]), up = c[4] >= c[1], y1 = Y(Math.max(c[1], c[4])), y2 = Y(Math.min(c[1], c[4])); g.strokeStyle = g.fillStyle = pxColCandles ? (pxMono ? (up ? "#ededf0" : "#4a4a52") : up ? "#3ddc97" : "#ff6b6b") : up ? "#e9e9ee" : "#6e6e7a";
         g.lineWidth = Math.max(1.5, Math.min(3, sl * .12)); g.beginPath(); g.moveTo(xc, Y(c[2])); g.lineTo(xc, Y(c[3])); g.stroke(); g.fillRect(xc - bwid / 2, y1, bwid, Math.max(2, y2 - y1)); });
     }
     [[e, "#f5f5f6", [10, 8]], [x, col, [10, 8]]].concat(st != null ? [[st, "#ff6b6b", [6, 8]]] : []).forEach(it => { const y = Y(it[0]); g.strokeStyle = it[1]; g.globalAlpha = .55; g.lineWidth = 2; g.setLineDash(it[2]); g.beginPath(); g.moveTo(bx0, y); g.lineTo(R + 6, y); g.stroke(); g.setLineDash([]); g.globalAlpha = 1; });
