@@ -3430,6 +3430,9 @@ html body .wel .wel-ins h4{font-size:16.5px}
 .gate-blob.b3{background:radial-gradient(circle,var(--w3,#3ddc97),transparent 62%);left:4vmax;bottom:-54vmax;opacity:.16}
 .lt>.gate-blob{opacity:.36}
 .gate-in{position:relative;box-sizing:border-box;min-height:100%;max-width:1080px;margin:0 auto;padding:clamp(22px,5vw,56px) clamp(18px,4vw,40px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);grid-template-areas:"head card" "more card";column-gap:clamp(28px,6vw,72px);row-gap:26px;align-content:center}
+.gate-back{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;width:auto!important;min-height:34px!important;margin:0 0 14px -4px;padding:0 12px 0 8px!important;border-radius:999px!important;border:1px solid var(--line)!important;background:transparent!important;color:var(--muted)!important;font-size:13px;font-weight:600;box-shadow:none!important;cursor:pointer;transition:color .2s,border-color .2s}
+.gate-back:hover{color:var(--ink)!important;border-color:var(--accent)!important}
+.gate-back svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .gate-lang{position:absolute;z-index:2;top:clamp(18px,4.6vw,52px);right:clamp(14px,4vw,40px);display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px!important;border-radius:999px!important;border:1px solid var(--line)!important;background:color-mix(in srgb,var(--surface) 80%,transparent)!important;color:var(--ink)!important;font-size:13px;font-weight:700;box-shadow:none!important;cursor:pointer}
 .gate-lang svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:var(--muted)}
 .gate-lang:hover{border-color:var(--accent)!important}
@@ -11616,6 +11619,7 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
     try { if (accMode === "in" && !localStorage.getItem("tape-had-acct") && !localStorage.getItem("tape-last-email")) accMode = "up"; } catch(e){}
     const g = el("div", "gate"), inn = el("div", "gate-in"), head = el("div", "gate-head"), more = el("div", "gate-more"), card = el("div", "gate-card"), slot = el("div", "gate-slot");
     ["b1", "b2", "b3"].forEach(k => g.appendChild(el("i", "gate-blob " + k))); try { welTone(g); } catch(e){}
+    if (!GATE_OFF){ const bk = el("button", "gate-back"); bk.type = "button"; bk.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>'; bk.appendChild(gT("span", null, "Zpět na úvod", "Back to intro")); const bkGo = e => { if (e && e.preventDefault) e.preventDefault(); try { welOpen(true); } catch(er){} }; bk.addEventListener("click", bkGo); bk.addEventListener("touchend", bkGo); head.appendChild(bk); }
     const lg = el("span", "brand gl"), lw = el("span", null, "tape"); lw.firstChild.__en = "tape"; lg.setAttribute("aria-label", "Tape"); lg.appendChild(lw); lg.appendChild(el("i", "cd")); head.appendChild(lg);
     head.appendChild(gT("span", "gate-kick", "ICT price action · NQ · ES", "ICT price action · NQ · ES"));
     const h1 = el("h1"); h1.appendChild(document.createTextNode(LT("Nauč se číst graf. ", "Learn to read the chart. "))); h1.appendChild(el("em", null, LT("Poznej svoje chyby.", "Know your mistakes."))); h1.firstChild.__en = h1.firstChild.nodeValue; h1.lastChild.firstChild.__en = h1.lastChild.textContent; head.appendChild(h1);
@@ -11751,8 +11755,8 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
     w.querySelectorAll(".ws").forEach(h => { let k = 0; const walk = n => { [...n.childNodes].forEach(c => { if (c.nodeType === 3 && c.textContent.trim()){ const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (!t.trim()){ f.appendChild(document.createTextNode(t)); return; } const sp = document.createElement("span"); sp.className = "w"; sp.style.transitionDelay = Math.min(k++ * 65, 900) + "ms"; sp.textContent = t; f.appendChild(sp); }); c.replaceWith(f); } else if (c.nodeType === 1 && !c.classList.contains("sf") && c.tagName !== "BR") walk(c); }); }; walk(h); });
     return w;
   }
-  function welOpen(){
-    if (welEl || welOff()) return; const w = welBuild(); welEl = w; document.body.appendChild(w); w.inert = false; gateInert = gateInert.filter(n => n !== w); document.body.classList.add("wel-on");
+  function welOpen(force){
+    if (welEl || (!force && welOff())) return; const w = welBuild(); welEl = w; document.body.appendChild(w); w.inert = false; gateInert = gateInert.filter(n => n !== w); if (force){ w.style.opacity = "0"; requestAnimationFrame(() => requestAnimationFrame(() => { w.style.opacity = ""; })); } document.body.classList.add("wel-on");
     const rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const reveal = n => { n.classList.add("on"); setTimeout(() => n.classList.add("done"), 1400); };
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ reveal(e.target); io.unobserve(e.target); } }), {root: w, threshold: .12, rootMargin: "0px 0px -6% 0px"});
@@ -11780,7 +11784,9 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
     const esc = ev => { if (ev.key === "Escape" && welEl === w) go("in"); }; document.addEventListener("keydown", esc); w._esc = esc;
     setTimeout(() => { const b = w.querySelector('.wel-cta [data-a="up"]'); if (b) try { b.focus({preventScroll: true}); } catch(e){} }, 300);
   }
-  function welClose(){ const w = welEl; if (!w) return; welEl = null; cancelAnimationFrame(welRaf); if (w._esc) document.removeEventListener("keydown", w._esc); if (w._ro) w._ro.disconnect();
+  // the phone's back gesture on the sign-in returns to the welcome page
+  window.addEventListener("popstate", () => { if (!welEl && !auth && gateEl && !gateEl.hidden && !(history.state && history.state.wel === "gate")) try { welOpen(true); } catch(e){} });
+  function welClose(){ const w = welEl; if (!w) return; try { if (!(history.state && history.state.wel === "gate")) history.pushState({wel: "gate"}, "", location.href); } catch(e){} welEl = null; cancelAnimationFrame(welRaf); if (w._esc) document.removeEventListener("keydown", w._esc); if (w._ro) w._ro.disconnect();
     try { sessionStorage.setItem("tape-wel", "done"); } catch(e){} document.body.classList.remove("wel-on"); w.classList.add("out"); setTimeout(() => w.remove(), 420);
     setTimeout(() => { const f = gateEl && gateEl._slot && gateEl._slot.querySelector('input[type="email"]'); if (f && matchMedia("(min-width:861px)").matches) try { f.focus({preventScroll: true}); } catch(e){} }, 440); }
   // a dark ribbon of fine lines behind the hero, drawn on a canvas; it pauses when the hero is out of sight or the tab is hidden
