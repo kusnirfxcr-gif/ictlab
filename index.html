@@ -3069,6 +3069,19 @@ html body #pa-chips.pt-grid .chip[aria-pressed="true"] .pt-n{background:var(--th
 .pt-nav.open .pt-all{border-color:color-mix(in srgb,var(--th-glow,var(--accent)) 45%,transparent)}
 .pt-restart{display:inline-flex;margin:4px 0 8px;padding:7px 12px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--muted);font-size:13px;font-weight:600}
 @media (max-width:560px){.pt-nav{flex-wrap:wrap}.pt-nav .pt-cur{order:-1;flex-basis:100%}.pt-nav .pt-arr{flex:1;height:40px}.pt-nav .pt-all{flex:2;height:40px}}
+/* check questions after a lesson: stand out more than the ICT Gems box above them */
+.ckq{position:relative;margin:22px 0 8px!important;padding:16px 16px 16px!important;border-radius:18px!important;border:1.5px solid var(--accent)!important;border-top-width:1.5px!important;background:linear-gradient(170deg,color-mix(in srgb,var(--accent) 16%,var(--surface,transparent)),color-mix(in srgb,var(--accent) 5%,var(--surface,transparent)) 60%)!important;box-shadow:0 18px 40px -26px color-mix(in srgb,var(--accent) 80%,transparent),0 0 0 4px color-mix(in srgb,var(--accent) 9%,transparent);gap:12px!important}
+.ckq-h,.ckq.ckq-s>b{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0}
+.ckq-h::before,.ckq.ckq-s>b::before{content:"?";flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:var(--accent);color:var(--bg);font:800 17px/1 var(--body);box-shadow:0 6px 16px -6px var(--accent)}
+.ckq-h>b,.ckq.ckq-s>b{font-size:13px!important;font-weight:800!important;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)!important}
+.ckq-h>span:not(.pill){flex-basis:100%;margin:-4px 0 0 40px;font-size:12.5px;color:var(--muted)}
+.ckq-h .pill{margin-left:auto}
+.ckq .exq,.ckq .q>p,.ckq.ckq-s>span{font-size:16.5px!important;line-height:1.45;font-weight:600!important;color:var(--ink)!important;text-transform:none!important;letter-spacing:-.01em!important}
+.ckq-h{justify-content:flex-start!important}
+.ckq button.exo,.ckq .opts button{border:1.5px solid color-mix(in srgb,var(--accent) 30%,var(--line))!important;background:var(--surface,transparent)!important;border-radius:12px!important}
+.ckq button.exo:not(:disabled):hover,.ckq .opts button:not(:disabled):hover{border-color:var(--accent)!important}
+.ckq.quiz{border-top:1.5px solid var(--accent)!important}
+.ckq .q{padding-top:4px}
 .gm-box{margin:16px 0 6px;padding:14px 16px 12px;border-radius:16px;border:1px solid color-mix(in srgb,var(--th-glow,var(--accent)) 28%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--th-glow,var(--accent)) 9%,transparent),transparent 70%);display:flex;flex-direction:column;gap:10px}
 .gm-h{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 .gm-h svg{width:18px;height:18px;flex:none;fill:color-mix(in srgb,var(--th-glow,var(--accent)) 22%,transparent);stroke:var(--th-glow,var(--accent));stroke-width:1.6;stroke-linejoin:round}
@@ -3844,6 +3857,25 @@ body.fx-lite .plan.pl-ultra .pl-metal,body.fx-off .plan.pl-ultra .pl-metal{anima
 .pa-quiz b{color:var(--ink)}
 .pa-quiz .pq-t{flex:1 1 200px;color:var(--muted)}
 .pa-quiz button{width:auto!important;min-height:0;padding:7px 13px;font-size:13px}
+/* candle quiz: a correct answer pops a check, a green glow and confetti; a miss shakes */
+.pa-quiz.pq-win{position:relative;animation:pqWin .55s cubic-bezier(.2,1.4,.3,1);box-shadow:0 0 0 0 color-mix(in srgb,var(--good) 55%,transparent);gap:12px}
+.pa-quiz.pq-win::after{content:"";position:absolute;inset:-2px;border-radius:inherit;pointer-events:none;box-shadow:0 0 0 0 color-mix(in srgb,var(--good) 60%,transparent);animation:pqRing 1s ease-out .05s}
+@keyframes pqWin{0%{transform:scale(.94);opacity:.4}60%{transform:scale(1.02);opacity:1}100%{transform:none}}
+@keyframes pqRing{from{box-shadow:0 0 0 0 color-mix(in srgb,var(--good) 60%,transparent)}to{box-shadow:0 0 0 16px transparent}}
+.pq-ic{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--good);color:var(--bg);animation:pqPop .5s cubic-bezier(.2,1.6,.3,1) .1s backwards}
+.pq-ic svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;animation:pqDraw .4s ease-out .35s forwards}
+@keyframes pqPop{from{transform:scale(0) rotate(-30deg)}to{transform:none}}
+@keyframes pqDraw{to{stroke-dashoffset:0}}
+.pa-quiz.pq-win .pq-t b{color:var(--good);font-size:1.08em}
+.pa-quiz.pq-win{flex-wrap:nowrap}.pa-quiz.pq-win .pq-t{flex:1 1 auto;min-width:0}.pa-quiz.pq-win button{flex:none}
+.pa-quiz.pq-miss{animation:pqShake .42s cubic-bezier(.36,.07,.19,.97)}
+@keyframes pqShake{20%,80%{transform:translateX(-2px)}30%,50%,70%{transform:translateX(-5px)}40%,60%{transform:translateX(5px)}}
+.pq-hitok{fill:var(--good);fill-opacity:.28;stroke:var(--good);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:pqHit .38s cubic-bezier(.2,1.4,.3,1)}
+@keyframes pqHit{from{transform:scale(.5);fill-opacity:0}to{transform:none}}
+.pq-burst{position:fixed;z-index:400;width:0;height:0;pointer-events:none}
+.pq-burst i{position:absolute;left:-4px;top:-3px;width:8px;height:6px;border-radius:2px;opacity:0;animation:pqConf 1s cubic-bezier(.15,.8,.3,1) forwards}
+@keyframes pqConf{0%{opacity:1;transform:translate(0,0) rotate(0) scale(.6)}70%{opacity:1}100%{opacity:0;transform:translate(var(--dx),calc(var(--dy) + 40px)) rotate(var(--r)) scale(1)}}
+@media (prefers-reduced-motion:reduce){.pa-quiz.pq-win,.pa-quiz.pq-win::after,.pq-ic,.pa-quiz.pq-miss,.pq-hitok{animation:none}.pq-ic svg{animation:none;stroke-dashoffset:0}}
 .pa-quiz.ok{border-style:solid;border-color:var(--good);background:color-mix(in srgb,var(--good) 9%,transparent)}
 .pa-quiz.bad{border-style:solid;border-color:var(--bad)}
 .pa-fig.picking .pa-svg{cursor:crosshair}
@@ -5554,7 +5586,7 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
         ks.forEach(l => { const li = el("li"); li.appendChild(el("i", null, l.title)); li.appendChild(el("span", null, l.key)); ol.appendChild(li); }); sum.appendChild(ol); body.appendChild(sum); } }
       const task = el("div","box"); task.appendChild(el("b", null, "Úkol týdne")); task.appendChild(el("span", null, w.task)); body.appendChild(task);
       if (w.check){
-        const q = el("div","box"); q.appendChild(el("b", null, "Kontrolní otázka")); q.appendChild(el("span", null, w.check.q));
+        const q = el("div","box ckq ckq-s"); q.appendChild(el("b", null, "Kontrolní otázka")); q.appendChild(el("span", null, w.check.q));
         const ans = el("details","ans"); ans.appendChild(el("summary", null, "Ukázat odpověď")); ans.appendChild(el("p","small", w.check.a));
         q.appendChild(ans); body.appendChild(q);
       }
@@ -5701,8 +5733,8 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
     }
     const saved = lp.quiz[l.id];
     const ans = attempt[l.id] || (saved && Array.isArray(saved.answers) ? saved.answers : []);
-    const wrap = el("div","quiz");
-    wrap.appendChild(el("h3", null, "Kvíz"));
+    const wrap = el("div","quiz ckq");
+    { const qh = el("div","ckq-h"); qh.appendChild(el("b", null, LT("Kontrolní otázky", "Check questions"))); qh.appendChild(el("span", null, LT("Ověř si, že lekci rozumíš", "Check that you understood the lesson"))); wrap.appendChild(qh); }
     let answered = 0, right = 0;
     qz.forEach((q, i) => {
       const a = ans[i], done = a != null, correct = Number(q.correct);
@@ -5804,17 +5836,24 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
     q.appendChild(tx); q.appendChild(b); b.addEventListener("click", () => paQuizStart(t)); const lg = fig.querySelector(":scope > .pa-leg"); fig.insertBefore(q, lg || null); }
   function gT2(tag, cls, cz, en){ const n = el(tag, cls, LT(cz, en)); if (n.firstChild) n.firstChild.__en = n.firstChild.nodeValue; return n; }
   function paQuizStart(t){ const qs = paQuizQ(t); if (!qs.length) return; const pick = qs[Math.floor(Math.random() * qs.length)], fig = paUI.svg.closest("figure"), q = fig.querySelector(":scope > .pa-quiz"); if (!q) return;
-    const R = paRich(t, t.steps.length - 1, (t.candles || []).length); paQz = {t: t, ans: pick.ans, tries: 0, k: R.k};
+    const R = paRich(t, t.steps.length - 1, (t.candles || []).length); paQz = {t: t, ans: pick.ans, tries: 0, k: R.k, full: fig.closest(".zm-full")};
     paUI.svg.innerHTML = safeChart({candles: R.cs, n: (t.candles || []).length + R.k, lo: t.lo, hi: t.hi, h: t.h || 250, pick: true, t0: R.t0, tf: t.tf, tday: t.tday, marks: [], rich: {ghost: R.k}});
     fig.classList.add("picking"); q.className = "pa-quiz"; clear(q); const tx = el("span", "pq-t"); tx.appendChild(gT2("b", null, "Klikni na svíčku: ", "Click the candle: ")); const nm = el("span", null, pick.s); tx.appendChild(nm); q.appendChild(tx);
     const cx = gT2("button", null, "Zrušit", "Cancel"); cx.type = "button"; cx.addEventListener("click", () => paQuizEnd(null)); q.appendChild(cx); }
   function paQuizEnd(ok){ const z = paQz; if (!z) return; paQz = null; const fig = paUI.svg.closest("figure"), q = fig && fig.querySelector(":scope > .pa-quiz"); if (fig) fig.classList.remove("picking"); if (q) q.remove(); if (ok === false) paFocusOv = z.ans; paDraw(false);
     if (!q || ok == null) return;
     fig.insertBefore(q, fig.querySelector(":scope > .pa-leg")); const q2 = fig.querySelectorAll(":scope > .pa-quiz"); if (q2.length > 1) q2[0] === q ? q2[1].remove() : q2[0].remove();
-    clear(q); q.className = "pa-quiz " + (ok ? "ok" : "bad"); const tx = el("span", "pq-t"); tx.appendChild(ok ? gT2("b", null, "Správně. ", "Correct. ") : gT2("b", null, "Tentokrát ne. ", "Not this time. ")); tx.appendChild(ok ? gT2("span", null, "Tohle místo poznáš i na skutečném grafu.", "You will spot this on a real chart too.") : gT2("span", null, "Správná svíčka je teď zvýrazněná.", "The right candle is highlighted now.")); q.appendChild(tx);
+    if (z.full && !document.querySelector(".zm-full")){ const fb = (fig.closest("#pa-card") || document).querySelector(".zm-fsb button"); if (fb) try { fb.click(); } catch(e){} }
+    clear(q); q.className = "pa-quiz " + (ok ? "ok pq-win" : "bad pq-miss"); if (ok){ const ic = el("span","pq-ic"); ic.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'; q.appendChild(ic); try { pqBurst(q); } catch(e){} try { navigator.vibrate && navigator.vibrate([12, 40, 18]); } catch(e){} } else { try { navigator.vibrate && navigator.vibrate(30); } catch(e){} }
+    const tx = el("span", "pq-t"); tx.appendChild(ok ? gT2("b", null, "Správně! ", "Correct! ") : gT2("b", null, "Tentokrát ne. ", "Not this time. ")); tx.appendChild(ok ? gT2("span", null, "Tohle místo poznáš i na skutečném grafu.", "You will spot this on a real chart too.") : gT2("span", null, "Správná svíčka je teď zvýrazněná.", "The right candle is highlighted now.")); q.appendChild(tx);
     const again = gT2("button", null, "Znovu", "Again"); again.type = "button"; again.addEventListener("click", () => paQuizStart(z.t)); q.appendChild(again); }
-  document.addEventListener("click", ev => { if (!paQz || !paUI) return; const h = ev.target.closest && ev.target.closest(".pa-fig.picking .hit"); if (!h) return; const i = Number(h.dataset.i) - paQz.k;
-    if (paQz.ans.includes(i)) paQuizEnd(true); else { paQz.tries++; h.style.fill = "var(--bad)"; h.style.fillOpacity = ".18"; if (paQz.tries >= 2) paQuizEnd(false); else toast(LT("Ještě jednou. Podívej se na text kroků.", "Try once more. Think back to the steps.")); } });
+  // a short burst of confetti from the answer card: a few dozen small pieces, gone in about a second
+  function pqBurst(host){ if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; const r = host.getBoundingClientRect(), box = el("div","pq-burst"); box.style.left = (r.left + 34) + "px"; box.style.top = (r.top + r.height / 2) + "px";
+    const cols = ["var(--good)", "var(--accent)", "#ffd36a", "#62c6ff", "#ff8fb1"]; for (let i = 0; i < 26; i++){ const p = el("i"), a = (Math.random() * 300 - 150) * Math.PI / 180 - Math.PI / 2, d = 60 + Math.random() * 90;
+      p.style.setProperty("--dx", (Math.cos(a) * d).toFixed(1) + "px"); p.style.setProperty("--dy", (Math.sin(a) * d).toFixed(1) + "px"); p.style.setProperty("--r", (Math.random() * 540 - 270).toFixed(0) + "deg"); p.style.background = cols[i % cols.length]; p.style.animationDelay = (Math.random() * 60).toFixed(0) + "ms"; if (i % 3 === 0) p.style.borderRadius = "50%"; box.appendChild(p); }
+    document.body.appendChild(box); setTimeout(() => box.remove(), 1300); }
+  document.addEventListener("click", ev => { if (!paQz || !paUI || paQz.locked) return; const h = ev.target.closest && ev.target.closest(".pa-fig.picking .hit"); if (!h) return; const i = Number(h.dataset.i) - paQz.k;
+    if (paQz.ans.includes(i)){ try { const sv = h.ownerSVGElement, bb = h.getBBox(), ns = "http://www.w3.org/2000/svg", r = document.createElementNS(ns, "rect"); ["x", "y", "width", "height"].forEach(k => r.setAttribute(k, bb[k])); r.setAttribute("rx", "4"); r.setAttribute("class", "pq-hitok"); sv.appendChild(r); } catch(e){} setTimeout(() => paQuizEnd(true), 380); paQz.locked = true; } else { paQz.tries++; h.style.fill = "var(--bad)"; h.style.fillOpacity = ".18"; if (paQz.tries >= 2) paQuizEnd(false); else toast(LT("Ještě jednou. Podívej se na text kroků.", "Try once more. Think back to the steps.")); } });
   function paDraw(animate){
     const t = paTopic(); if (!t || !paUI) return;
     const steps = t.steps, st = steps[paStep], prev = paStep > 0 ? steps[paStep - 1] : null;
@@ -8541,7 +8580,7 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
     if (t.traps && t.traps.length){ const u = el("ul","stl no"); t.traps.forEach(x => u.appendChild(el("li", null, x))); box.appendChild(el("span","kick","Pozor, tohle to není")); box.appendChild(u); }
     { const gb = gemBox(GEMS && GEMS.pa && GEMS.pa[t.id]); if (gb) box.appendChild(gb); }
     if (!t.check) return;
-    const q = el("div","box exam"), head = el("div","row"), body = el("div","exbody"); let done = false;
+    const q = el("div","box exam ckq"), head = el("div","row ckq-h"), body = el("div","exbody"); let done = false;
     head.appendChild(el("b", null, "Kontrolní otázka")); if (lp.seen[t.id]) head.appendChild(el("span","pill good","Téma splněno")); q.appendChild(head); body.appendChild(el("b","exq", t.check.q));
     const opts = shuffled(t.check.opts), btns = opts.map(o => { const b = el("button","exo", o); b.type = "button";
       b.addEventListener("click", () => { if (done) return; done = true; const ok = o === t.check.ok; weakNote("t-" + t.id, t.check.q, t.check.opts, t.check.ok, t.check.why, t.title, ok); btns.forEach((x, j) => { x.disabled = true; if (opts[j] === t.check.ok) x.classList.add("ok"); }); if (!ok) b.classList.add("no");
