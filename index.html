@@ -38,6 +38,11 @@ return Promise.all([f0(u,o),f0("data/en/"+m[1]+".json").then(function(r){return 
 <meta name="twitter:description" content="Tape je česká škola ICT price action a obchodní deník pro NQ a ES futures. Lekce krok za krokem, každodenní čtení grafu, replay a rozbor vlastních chyb. Vzdělávání, ne investiční poradenství.">
 <meta name="twitter:image" content="https://gettapelab.com/og.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Tape","alternateName":"Tape Lab","url":"https://gettapelab.com/","applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":["cs","en"],"description":"Tape je česká škola ICT price action a obchodní deník pro NQ a ES futures. Lekce krok za krokem, každodenní čtení grafu, replay a rozbor vlastních chyb. Vzdělávání, ne investiční poradenství."}</script>
+<script>
+/* a first-time visitor sees the welcome page straight away: hide the app until the page script has drawn it */
+try { if (!/\.github\.io$/i.test(location.hostname) && location.hash !== "#prijem" && !/[?&]nowel\b/.test(location.search) && !localStorage.getItem("tape-auth") && !localStorage.getItem("tape-had-acct") && sessionStorage.getItem("tape-wel") !== "done"){ document.documentElement.classList.add("pre-wel"); setTimeout(function(){ document.documentElement.classList.remove("pre-wel"); }, 6000); } } catch(e){}
+</script>
+<style>html.pre-wel,html.pre-wel body{background:#07070a!important}html.pre-wel body>*:not(.wel){visibility:hidden!important}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -11803,7 +11808,7 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
       if (!gateEl) gateEl = gateBuild(); if (accBox.parentNode !== gateEl._slot) gateEl._slot.appendChild(accBox); gatePaint(); if (!gatePeek){ gateEl.hidden = false; gateLock(true); } try { welOpen(); } catch(e){ if (window.console) console.error(e); } }
     else if (gateEl && (auth || GATE_OFF)) gateClose();
     if (auth){ try { localStorage.setItem("tape-had-acct", "1"); } catch(e){} }
-    if (auth && !GATE_OFF && accMode !== "newpass"){ planCheck(); accessLoad(); }
+    if (auth && !GATE_OFF && accMode !== "newpass"){ planCheck(); accessLoad(); }    if (!accPending || welEl) document.documentElement.classList.remove("pre-wel");
   }
   // the plan a person picked: kept in this browser and in the account, so it follows them to another device
   async function planCheck(){ if (planBusy || planSeen === auth.id) return; if (planGet() || document.body.classList.contains("sakura")){ planSeen = auth.id; return; }
