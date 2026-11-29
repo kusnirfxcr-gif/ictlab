@@ -2480,5 +2480,8 @@
  "Typ": "Type",
  "Typ drawdownu": "Drawdown type",
  "Seance (New York)": "Session (New York)",
- "Hodina vstupu (New York)": "Entry hour (New York)"
+ "Hodina vstupu (New York)": "Entry hour (New York)",
+ "obchod tento týden": "trade this week",
+ "obchody tento týden": "trades this week",
+ "obchodů tento týden": "trades this week"
 }
