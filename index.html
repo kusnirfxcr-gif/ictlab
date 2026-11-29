@@ -3196,6 +3196,10 @@ a.brand:hover .cd{height:.8em;margin-top:.04em;transform:rotate(-6deg) scale(1.0
 .gate-pts .gi{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--surface);border:1px solid var(--line);color:var(--accent)}
 .gate-pts .gi svg{width:19px;height:19px}
 .gate-pts b{display:block;font-size:.98rem;color:var(--ink)}.gate-pts span{display:block;font-size:.9rem;line-height:1.4;color:var(--muted)}
+.gate-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:34em;margin:20px 0 0}.gate-nums[hidden]{display:none}
+.gate-nums .gn{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.gate-nums b{font-size:1.25rem;font-weight:800;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}.gate-nums span{font-size:.76rem;line-height:1.3;color:var(--muted)}
+@media (max-width:560px){.gate-nums{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
 .gate-price{margin:22px 0 0;max-width:34em;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
 .gate-price .gp-h{display:block;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .gate-price .gp-row{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:8px}
@@ -11076,6 +11080,8 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
      ["replay", "Replay a zkouška", "Replay and exam", "Projdi si den svíčku po svíčce a otestuj svoji disciplínu.", "Walk through a day candle by candle and test your discipline."]
     ].forEach(p => { const li = el("li"), ic = el("span", "gi"), tx = el("div"); ic.innerHTML = '<svg class="ia" viewBox="0 0 24 24" aria-hidden="true">' + (TICO[p[0]] || "") + "</svg>"; tx.appendChild(gT("b", null, p[1], p[2])); tx.appendChild(gT("span", null, p[3], p[4])); li.appendChild(ic); li.appendChild(tx); pts.appendChild(li); });
     more.appendChild(pts);
+    // how much is inside, counted from the loaded course and data, so the size of the school is visible before sign-up
+    { const gn = el("div", "gate-nums"); gn.hidden = true; more.appendChild(gn); g._gn = gn; gateNums(g, 0); }
     // what the plans cost, said before the account is made, so nobody signs up to find a price later
     { const gp = el("div", "gate-price"), row = el("div", "gp-row"); gp.appendChild(gT("span", "gp-h", "Ceník", "Pricing"));
       PLANS.forEach(p => { const c = el("span", "gp-p"), nm = el("b", null, p.name), pr = el("span", null, p.price ? p.price + LT(" Kč měsíčně", " CZK a month") : LT("zdarma napořád", "free forever")); nm.firstChild.__en = p.name; pr.firstChild.__en = pr.textContent; c.appendChild(nm); c.appendChild(pr);
@@ -11107,6 +11113,13 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
     inn.appendChild(head); inn.appendChild(card); inn.appendChild(more); g.appendChild(inn); g.setAttribute("role", "dialog"); g.setAttribute("aria-modal", "true"); g.setAttribute("aria-label", LT("Přihlášení do Tape", "Sign in to Tape"));
     document.body.appendChild(g); return g;
   }
+  function gateNums(g, k){ const box = g && g._gn; if (!box || !box.isConnected && k > 0) return;
+    try { const en = cfg.lang === "en", L = course && course.weeks ? course.weeks.reduce((n, w) => n + w.lessons.length, 0) : 0, cz = (n, f) => n === 1 ? f[0] : n >= 2 && n <= 4 ? f[1] : f[2];
+      const N = [[L, ["lekce kurzu", "lekce kurzu", "lekcí kurzu"], "course lessons"], [pa.length, ["obrázkové téma", "obrázková témata", "obrázkových témat"], "picture topics"], [pr.length, ["cvičný graf", "cvičné grafy", "cvičných grafů"], "practice charts"], [glossary.length, ["pojem v kartičkách", "pojmy v kartičkách", "pojmů v kartičkách"], "flashcard terms"]];
+      if (N.some(x => !x[0])){ if (k < 30) setTimeout(() => gateNums(g, k + 1), 500); return; }
+      clear(box); box.setAttribute("aria-label", en ? "Inside Tape" : "Co v Tape najdeš");
+      N.forEach(x => { const d = el("div", "gn"), b = el("b", null, String(x[0])), t = el("span", null, en ? x[2] : cz(x[0], x[1])); b.firstChild.__en = b.textContent; t.firstChild.__en = t.textContent; d.appendChild(b); d.appendChild(t); box.appendChild(d); });
+      box.hidden = false; } catch(e){} }
   function gatePrice(g){ const n = g && g._gp && g._gp.querySelector(".gp-n"); if (!n) return;
     // hide the yearly line when a plan can be bought monthly but has no yearly payment
     try { const pay = (site && site.pay) || {}, ok = v => /^https:\/\//.test(v || ""); g._gp.querySelectorAll(".gp-yr").forEach(y => { const id = y.dataset.plan; y.hidden = ok(pay[id]) && !ok(pay[id + "_year"]); }); } catch(e){}
