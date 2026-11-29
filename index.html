@@ -6431,6 +6431,17 @@ html body .topbar .tb-up.tb-pb{height:34px;padding:0 13px 0 10px;font-size:13px}
   }
 
   // previous trading day: does a losing day carry over into the next session?
+  // gap since the previous trade that day ended: do quick re-entries do worse?
+  function gapTable(tr, unit){
+    const gp = new Map(), last = {}; jSorted().forEach(t => { const d = tDay(t), s = new Date(t.ts); if (!d || isNaN(s)) return; if (d in last){ const m = (s - last[d]) / 60000; if (isFinite(m) && m >= 0) gp.set(t, m); } const e = new Date(t.tsx || t.ts); last[d] = isNaN(e) ? s : (e < s ? s : e); });
+    const L = [LT("do 5 min", "within 5 min"), LT("5–15 min", "5–15 min"), LT("15–60 min", "15–60 min"), LT("přes hodinu", "over an hour")];
+    const lab = t => { if (!gp.has(t)) return null; const m = gp.get(t); return m < 5 ? L[0] : m < 15 ? L[1] : m < 60 ? L[2] : L[3]; };
+    const box = groupTable(LT("Odstup od předchozího obchodu", "Gap after the previous trade"), tr, lab, L, unit); if (!box) return null;
+    const sq = jStats(tr.filter(t => lab(t) === L[0]), unit), sw = jStats(tr.filter(t => gp.has(t) && lab(t) !== L[0]), unit);
+    if (sq.n >= 5 && sw.n >= 5) box.appendChild(el("p","small muted", sq.avg < sw.avg ? LT("Když vstoupíš do 5 minut po konci předchozího obchodu, máš průměr " + fmtU(sq.avg, unit) + ", s delším odstupem " + fmtU(sw.avg, unit) + ". Krátká pauza po každém obchodu ti dá čas zkontrolovat seznam před dalším vstupem.", "When you enter within 5 minutes of the previous trade ending your average is " + fmtU(sq.avg, unit) + ", with a longer gap " + fmtU(sw.avg, unit) + ". A short pause after every trade gives you time to go through the checklist before the next entry.") : LT("Rychlé vstupy do 5 minut po předchozím obchodu si zatím vedou stejně nebo lépe než ty s delším odstupem.", "Quick entries within 5 minutes of the previous trade are doing as well as or better than those with a longer gap so far.")));
+    const note = box.querySelector("p"); if (note) note.style.marginTop = "8px";
+    return box;
+  }
   function prevDayTable(tr, unit){
     const val = t => unit === "$" ? tNet(t) : Number(t.r) || 0, dS = {}; jSorted().forEach(t => { const d = tDay(t), v = val(t); if (!d || v == null) return; dS[d] = (dS[d] || 0) + v; });
     const dk = Object.keys(dS).sort(), prev = {}; dk.forEach((d, i) => { if (i) prev[d] = dS[dk[i - 1]]; });
@@ -7759,7 +7770,7 @@ html body .topbar .tb-up.tb-pb{height:34px;padding:0 13px 0 10px;font-size:13px}
     if (tr.length){ const D = DAYS7(), hold = t => { if (!t.tsx) return null; const m = (new Date(t.tsx) - new Date(t.ts)) / 60000; return m < 0 ? null : m < 5 ? "do 5 min" : m < 15 ? "5–15 min" : m < 60 ? "15–60 min" : "přes hodinu"; };
       const bias = t => { const p = jr.plans[tDay(t)]; if (!p || !p.bias || p.bias === "none") return "Bez plánu"; return (p.bias === "long") === (t.dir !== "short") ? "Ve směru plánu" : "Proti plánu"; };
       [groupTable("Setup", tr, t => t.setup || "Jiný", null, unit), symsOf(tr) > 1 ? groupTable("Trh", tr, t => t.sym || "–", null, unit) : null, monthTable(tr, unit), groupTable("Den", tr, t => D[(new Date(t.ts).getDay() + 6) % 7], D, unit),
-       groupTable("Hodina", tr, t => { const h = new Date(t.ts).getHours(); return isNaN(h) ? null : String(h).padStart(2, "0") + ":00"; }, Array.from({length: 24}, (x, i) => String(i).padStart(2, "0") + ":00"), unit), rankTable(tr, unit), cntTable(tr, unit), prevTable(tr, unit), prevDayTable(tr, unit), tgtTable(tr, unit), stopTable(tr, unit), qtyTable(tr, unit),
+       groupTable("Hodina", tr, t => { const h = new Date(t.ts).getHours(); return isNaN(h) ? null : String(h).padStart(2, "0") + ":00"; }, Array.from({length: 24}, (x, i) => String(i).padStart(2, "0") + ":00"), unit), rankTable(tr, unit), cntTable(tr, unit), prevTable(tr, unit), gapTable(tr, unit), prevDayTable(tr, unit), tgtTable(tr, unit), stopTable(tr, unit), qtyTable(tr, unit),
        premOn() ? groupTable("Cyklus (New York)", tr, tradeCycle, CYCN.concat(["Londýn", "Asie", "Mimo cykly"]), unit) : null, groupTable("Směr", tr, t => t.dir === "short" ? "Short" : "Long", null, unit), groupTable("Plán dne", tr, bias, ["Ve směru plánu","Proti plánu","Bez plánu"], unit),
        groupTable("Seznam", tr, t => t.ck ? (t.ck.k === t.ck.n ? "Splněný" : "Nesplněný") : null, null, unit), groupTable("Chyba", tr, t => (t.tags && t.tags.length) ? t.tags : null, null, unit),
        groupTable("Před vstupem", tr, t => t.emo || null, EMO, unit), groupTable("Hodnocení", tr, t => t.grade ? gradeName(t.grade) : null, GRADES.map(x => x[1]), unit),
