@@ -2483,5 +2483,13 @@
  "Hodina vstupu (New York)": "Entry hour (New York)",
  "obchod tento týden": "trade this week",
  "obchody tento týden": "trades this week",
- "obchodů tento týden": "trades this week"
+ "obchodů tento týden": "trades this week",
+ "Deník: nové rozpady výsledků po kalendářních měsících, podle počtu obchodů v dni, počtu kontraktů, velikosti stopu, plánovaného cíle (R:R) a výsledku předchozího dne.": "Journal: new result breakdowns by calendar month, trades per day, contract count, stop size, planned target (R:R) and the previous day's result.",
+ "Deník: přehled poplatků, ziskové dny, aktuální série, poměr průměrného zisku a ztráty, recovery factor, pokles pod maximem a ztráty větší než 1 R.": "Journal: a fee overview, winning days, the current streak, average win to average loss, recovery factor, drawdown from the peak and losses bigger than 1 R.",
+ "Kvíz lekce a Najdi to na grafu umí zopakovat jen chybné, kartičky zopakují neznámé pojmy hned na konci sady.": "The lesson quiz and Find it on the chart can repeat just the wrong answers, and flashcards repeat the unknown terms right at the end of the set.",
+ "Denní lekce: druhá kontrola pravda/nepravda, štítky K zopakování a přehled všech Zapamatuj si ze všech lekcí.": "Daily lesson: a second true/false check, To review tags and an overview of every Remember this from all lessons.",
+ "Kurz má u každého týdne shrnutí lekcí v jedné větě a slovníček odkazuje na lekci, která pojem probírá.": "The course has a one-sentence summary of each lesson in every week, and the glossary links to the lesson that covers the term.",
+ "Ceník je vidět ještě před založením účtu, i s roční cenou a tím, co který plán obsahuje. Zamčená funkce ukáže plán, který ji odemkne.": "Pricing is visible before you create an account, with the yearly price and what each plan includes. A locked feature shows the plan that unlocks it.",
+ "Anglická verze: doplněné překlady, čísla s desetinnou tečkou a Pine Script kód v angličtině.": "English version: missing translations filled in, numbers with a decimal point and the Pine Script code in English.",
+ "Na telefonu se už neořezávají tabulky v deníku, názvy schémat, další krok na Přehledu ani datum v novém obchodu.": "On a phone, journal tables, pattern names, the next step on Home and the date in a new trade are no longer cut off."
 }
