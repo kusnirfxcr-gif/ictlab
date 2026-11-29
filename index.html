@@ -3275,6 +3275,8 @@ html body .wel-eb i{width:7px;height:7px;border-radius:50%;background:var(--weg)
 html body .wel h1{margin:30px 0 0;font:700 clamp(46px,11.5vw,96px)/1 Inter;letter-spacing:-.055em;color:#f4f4f6}
 html body .wel h2{margin:0;font:700 clamp(34px,7.4vw,58px)/1.04 Inter;letter-spacing:-.045em;color:#f4f4f6}
 html body .wel h2 .m{color:#5f5f69}
+html body .wel h2,html body .wel h1{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:currentColor!important;animation:none!important}
+html body .wel:not([style*="opacity"]){animation:none!important}
 html body .wel-sel{position:relative;display:inline-block;padding:0 .07em;margin-right:.02em}
 html body .wel-sel>span{position:relative}
 html body .wel-sel>.sf{position:absolute;inset:.04em -.01em -.02em;border:1.5px solid var(--wea)!important;border-radius:3px;background:rgba(167,139,250,.1)!important;opacity:0;transform:scaleX(.6);transform-origin:left center;transition:opacity .45s ease .9s,transform .6s cubic-bezier(.2,.8,.2,1) .9s}
@@ -3344,6 +3346,8 @@ html body .wel .on .wel-pg b::after{transform:scaleX(var(--w))}
 html body .wel-conn{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:center}
 html body .wel-sync{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:22px;border:1px solid var(--wel);background:rgba(20,20,26,.7);box-shadow:0 30px 70px -40px rgba(124,58,237,.8)}
 html body .wel-sync .lg{display:grid;place-items:center;width:52px;height:52px;flex:none;border-radius:15px;background:linear-gradient(135deg,#22222a,#0e0e12);border:1px solid var(--wel);font:800 13px/1 Inter;letter-spacing:.02em}
+html body .wel-sync .lg{box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 18px -10px rgba(43,127,255,.7)}
+html body .wel-sync .lg img{display:block;width:34px!important;height:34px!important;border-radius:9px;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
 html body .wel-sync b{display:block;font:600 16px/1.3 Inter}
 html body .wel-sync span{display:flex;align-items:center;gap:6px;margin-top:3px;font:400 12.5px/1.3 Inter;color:var(--wem)}
 html body .wel-sync span i{width:7px;height:7px;border-radius:50%;background:var(--weg);animation:welPulse 2.4s ease-in-out infinite}
@@ -11742,7 +11746,7 @@ body.fs-l .view:not(#v-backtest):not(#v-laura):not(#v-moros){zoom:1.12}
       + '<div class="wel-tile rv"><h3>' + esc(T.t[2][0]) + '</h3><p>' + esc(T.t[2][1]) + '</p><div class="v wel-pg" aria-hidden="true">' + [[1, 1], [5, .64], [12, .12]].map(x => '<div>' + esc(T.wk) + " " + x[0] + '<b style="--w:' + x[1] + '"></b></div>').join("") + '</div></div>'
       + '</div></div></section>'
       + '<section class="wel-sec"><div class="ww wel-conn"><div><p class="wel-k rv">' + esc(T.k2) + '</p><h2 class="rv ws">' + esc(T.h3a) + '<span class="m">' + esc(T.h3b) + '</span></h2><p class="wel-p rv">' + esc(T.p3) + '</p></div>'
-      + '<div class="rv"><div class="wel-sync"><span class="lg" aria-hidden="true">TD</span><div><b>Tradovate</b><span><i aria-hidden="true"></i>' + esc(T.sync) + '</span></div></div><div class="wel-soon"><span>' + esc(T.soon) + '</span></div></div></div></section>'
+      + '<div class="rv"><div class="wel-sync"><span class="lg" aria-hidden="true"><img src="tradovate.png" alt="" width="34" height="34" decoding="async"></span><div><b>Tradovate</b><span><i aria-hidden="true"></i>' + esc(T.sync) + '</span></div></div><div class="wel-soon"><span>' + esc(T.soon) + '</span></div></div></div></section>'
       + '<section class="wel-sec wel-man"><div class="ww"><h2 class="rv ws">' + esc(T.m1) + " " + sel(T.m2, "", "b") + '</h2>'
       + T.mp.map(x => '<p class="wel-p rv">' + esc(x[0]) + (x[1] ? "<span>" + esc(x[1]) + "</span>" : "") + esc(x[2]) + '</p>').join("") + '</div></section>'
       + '<section class="wel-sec"><div class="ww"><p class="wel-k rv">' + esc(T.k4) + '</p><h2 class="rv ws">' + esc(T.h4a) + '<span class="m">' + esc(T.h4b) + '</span></h2><p class="wel-p rv">' + esc(T.p4) + '</p><div class="wel-rv">'
