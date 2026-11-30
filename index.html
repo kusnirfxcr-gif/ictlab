@@ -4882,6 +4882,21 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
 .pf-hd.bnr>.cf-fr i{display:none!important}
 .pf-hd.bnr.bf-wraith{border-radius:20px}
 .pf-hd.bnr.bf-wraith>.cf-fr{box-shadow:inset 0 0 0 1.25px rgba(246,246,248,.85),inset 0 0 0 3.5px rgba(10,10,12,.9),inset 0 0 0 4.5px rgba(246,246,248,.28),inset 0 0 18px rgba(255,255,255,.06)}
+
+.pf-hd.bnr>.cf-fr.cf-rd i,.bnr>.cf-fr.cf-rd i{display:block!important}
+.cf-fr.cf-rd i:nth-child(1),.cf-fr.cf-rd i:nth-child(2){width:74px;height:74px}
+.cf-fr.cf-rd i:nth-child(3),.cf-fr.cf-rd i:nth-child(4){width:54px;height:54px}
+.rw-mini>.cf-fr.cf-rd i:nth-child(1),.rw-mini>.cf-fr.cf-rd i:nth-child(2){width:54px;height:54px}
+.rw-mini>.cf-fr.cf-rd i:nth-child(3),.rw-mini>.cf-fr.cf-rd i:nth-child(4){width:40px;height:40px}
+@media (max-width:520px){.cf-fr.cf-rd i:nth-child(1),.cf-fr.cf-rd i:nth-child(2){width:54px;height:54px}.cf-fr.cf-rd i:nth-child(3),.cf-fr.cf-rd i:nth-child(4){width:40px;height:40px}}
+.bnr.bf-wraith{border-radius:22px}
+.bnr.bf-wraith>.cf-fr{box-shadow:inset 0 0 0 1.25px rgba(246,246,248,.85),inset 0 0 0 3.5px rgba(10,10,12,.9),inset 0 0 0 4.5px rgba(246,246,248,.28),inset 0 0 18px rgba(255,255,255,.06)}
+.lv-hd.bnr.bf-wraith{padding:26px 54px 26px 30px!important}
+.lv-hd.bn-wraith .lv-nm,.lv-hd.bn-wraith .lv-nm b{color:#fff!important}
+.lv-hd.bn-wraith .lv-tag{color:#f4f4f6!important;background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.3)!important}
+.lv-hd.bn-wraith .lv-k{color:#cfcfd6!important}
+.lv-hd.bn-wraith .lv-lnk{color:#fff!important;border-color:rgba(255,255,255,.3)!important;background:rgba(10,10,12,.45)!important}
+.lv-hd.bn-wraith .small.muted{color:#d4d4da!important}
 </style>
 </head>
 <body>
@@ -9280,12 +9295,22 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
       b += '<rect width="1200" height="400" fill="url(#' + u + 'v)"/>';
       return '<svg class="fx fx-wraith wr-bn" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + b + "</svg>"; }
     // one corner of the card edge (top left), 120 x 120; the other three are mirrored in CSS
-    function corner(){ const q = 24, e = 8.5, path = (len1, len2) => t => { const arc = Math.PI / 2 * (q - e + 2), tot = len1 + arc + len2, s = t * tot; if (s < len1) return [e, q + len1 - s]; if (s < len1 + arc){ const a = Math.PI + (s - len1) / arc * Math.PI / 2; return [q + (q - e) * Math.cos(a), q + (q - e) * Math.sin(a)]; } return [q + (s - len1 - arc), e]; };
+    function corner(q, e){ q = q || 24; e = e || 8.5; const path = (len1, len2) => t => { const arc = Math.PI / 2 * (q - e + 2), tot = len1 + arc + len2, s = t * tot; if (s < len1) return [e, q + len1 - s]; if (s < len1 + arc){ const a = Math.PI + (s - len1) / arc * Math.PI / 2; return [q + (q - e) * Math.cos(a), q + (q - e) * Math.sin(a)]; } return [q + (s - len1 - arc), e]; };
       let b = horn(bz([58, 2.5], [10, 10], [3.5, 70]), 8, {sw: 1.2, sh: .35, skew: .85}) + horn(path(84, 98), 14, {side: -1, k: .5, sw: 1.5, marks: [[.16, .32, .25], [.62, .8, .25]]}) + horn(bz([20, 30], [34, 14], [66, 14]), 4.5, {sw: 1, sh: 0, n: 12}) + horn(bz([104, 11], [118, 15], [130, 6]), 4, {side: -1, sh: 0, sw: .9, n: 10}) + horn(bz([11, 108], [15, 120], [6, 132]), 3.6, {sh: 0, sw: .9, n: 10});
       return '<svg viewBox="0 0 130 130" aria-hidden="true">' + b + "</svg>"; }
-    return {frame: frame, banner: banner, corner: corner};
+    // rounded variant: box px, card radius px, inset px -> arc concentric with the card's corner, claws sweep along it
+    function cornerR(box, rad, ins){ const k = 130 / box, q = rad * k, e = ins * k; const sc = Math.min(1, 58 / box + .25);
+      const path = (len1, len2) => t => { const arc = Math.PI / 2 * (q - e), tot = len1 + arc + len2, s = t * tot; if (s < len1) return [e, q + len1 - s]; if (s < len1 + arc){ const a = Math.PI + (s - len1) / arc * Math.PI / 2; return [q + (q - e) * Math.cos(a), q + (q - e) * Math.sin(a)]; } return [q + (s - len1 - arc), e]; };
+      const L = 130 - q - 4;
+      let b = horn(path(L * .7, L * .8), 13 * sc, {side: -1, k: .5, sw: 1.4, marks: [[.2, .34, .25], [.6, .76, .25]]})
+        + horn(bz([e + 3, q + L * .55], [e + 6, q * .55 + e], [q * .55 + e, e + 6]), 6.5 * sc, {sw: 1.1, sh: .3, n: 20})
+        + horn(bz([q * .6 + e, e + 14 * sc + 4], [q * .9 + e, e + 6], [q + L * .55, e + 3]), 4.5 * sc, {sw: .9, sh: 0, n: 14})
+        + horn(bz([e + 14 * sc + 4, q + 6], [e + 6, q + L * .3], [e + 3, q + L * .7]), 3.8 * sc, {side: -1, sw: .9, sh: 0, n: 14});
+      return '<svg viewBox="0 0 130 130" aria-hidden="true">' + b + "</svg>"; }
+    return {frame: frame, banner: banner, corner: corner, cornerR: cornerR};
+
   })();
-  const cmpCardFr = () => { const d = el("div","cf-fr"); d.setAttribute("aria-hidden","true"); for (let i = 0; i < 4; i++){ const c = el("i"); c.innerHTML = WR.corner(); d.appendChild(c); } return d; };
+  const cmpCardFr = rd => { const d = el("div","cf-fr" + (rd ? " cf-rd" : "")); d.setAttribute("aria-hidden","true"); for (let i = 0; i < 4; i++){ const c = el("i"), bx = rd ? (i < 2 ? rd.top : rd.bot) : 0; c.innerHTML = rd ? WR.cornerR(bx, rd.rad, rd.ins) : WR.corner(); d.appendChild(c); } return d; };
   const fxPlay = (n, ms) => { if (!n) return; n.classList.add("play"); clearTimeout(n._t); n._t = setTimeout(() => n.classList.remove("play"), ms || 5000); };
   let cmpFid = 0;
   function cmpFrame(kind){ if (kind === "wraith") return WR.frame();
@@ -9370,7 +9395,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
   function avWrap(node, cls){ const k = decoNow(); if (!k || !node) return node; const w = el("span","avx fx-host has-deco" + (cls ? " " + cls : "")); try { const z = node.style.getPropertyValue("--sz"); if (z) w.style.setProperty("--sz", z); } catch(e){} w.appendChild(node); const d = el("i","cmp-deco"); d.setAttribute("aria-hidden","true"); d.innerHTML = cmpFrame(k); w.appendChild(d); return w; }
   function wrDress(hd){ if (!hd) return; const pf = pfv(); hd.querySelectorAll(":scope > .wr-bg, :scope > .cf-fr").forEach(n => n.remove()); hd.classList.toggle("bn-wraith", pf.bnFx === "wraith"); hd.classList.toggle("bf-wraith", pf.cardFx === "wraith");
     if (pf.bnFx === "wraith"){ const g = el("i","wr-bg fx-host"); g.setAttribute("aria-hidden","true"); g.innerHTML = WR.banner(); hd.insertBefore(g, hd.firstChild); }
-    if (pf.cardFx === "wraith") hd.appendChild(cmpCardFr()); }
+    if (pf.cardFx === "wraith"){ const small = hd.classList.contains("rw-mini") || hd.offsetWidth && hd.offsetWidth < 420; hd.appendChild(cmpCardFr(small ? {top: 54, bot: 40, rad: 20, ins: 3} : {top: 74, bot: 54, rad: 22, ins: 3})); } }
   function accDeco(){ const a = $("tb-acc"); if (!a) return; a.querySelectorAll(":scope > .cmp-deco").forEach(n => n.remove()); const k = auth ? decoNow() : ""; a.classList.toggle("has-deco", !!k); a.classList.toggle("fx-host", !!k); if (!k) return; const d = el("i","cmp-deco"); d.setAttribute("aria-hidden","true"); d.innerHTML = cmpFrame(k); a.appendChild(d); }
   function cmpAv(sz){ const k = decoNow(); const w = el("div","cmp-av fx-host" + (k ? " has-deco" : "")); w.style.setProperty("--s", sz + "px"); w.appendChild(avEl(sz)); if (k){ const d = el("i","cmp-deco"); d.innerHTML = cmpFrame(k); w.appendChild(d); } return w; }
   // a photo of the user's own: cut to 3:1, shrunk and kept as a JPEG data URL
@@ -12306,7 +12331,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
     LV.forEach((v, i) => { const n = i + 1, lock = n > L.n, b = el("button","lv-flb lv-tgb" + (lvTag() === v[3] ? " on" : "") + (lock ? " lock" : "")); b.type = "button"; b.appendChild(el("span", null, v[3])); if (lock) b.appendChild(el("small", null, "Level " + n));
       b.addEventListener("click", () => { if (lock){ toast(LT("Tenhle titul se odemkne na levelu ", "This title unlocks at level ") + n + "."); return; } if (!profile) return; profile.tag = n; profSave(); tagEl.textContent = lvTag(); tg.querySelectorAll(".lv-tgb").forEach(z => z.classList.toggle("on", z === b)); again(); }); tg.appendChild(b); }); sT.appendChild(tg);
     sT.appendChild(el("p","small muted", LT("Profilová fotka a titul se ukládají v tomhle zařízení a u tvého účtu. Nikomu dalšímu se neukazují.", "Your profile picture and title are stored on this device and with your account. They are not shown to anyone else.")));
-    try { hd.classList.add("bnr"); hd.className += rwBannerCls().replace(/ bf-\w+/, ""); } catch(e){ if (window.console) console.error(e); }
+    try { hd.classList.add("bnr"); hd.className += rwBannerCls().replace(/ bf-\w+/, ""); } catch(e){ if (window.console) console.error(e); } try { wrDress(hd); fxPlay(hd, 6000); } catch(e){}
     const s2 = sec(LT("Plamen série", "Streak flame"), LT("Vyber si barvu, kterou hoří tvoje série. Další barvy se odemykají s levelem.", "Pick the colour your streak burns in. More colours unlock as you level up.")), fl = el("div","lv-fl");
     const flB = (key, name, lock, cols) => { const b = el("button","lv-flb" + ((cfg.flame || "") === key ? " on" : "") + (lock ? " lock" : "")); b.type = "button"; const d = el("i"); d.style.background = cols; b.appendChild(d); b.appendChild(el("span", null, name)); if (lock) b.appendChild(el("small", null, "Level " + lock));
       b.addEventListener("click", () => { if (lock){ toast(LT("Tenhle plamen se odemkne na levelu ", "This flame unlocks at level ") + lock + "."); return; } cfg.flame = key; cfgStore(); flameApply(); try { const sp = $("streak"); sp.dataset.sig = ""; renderRails(); } catch(e){} fl.querySelectorAll(".lv-flb").forEach(z => z.classList.toggle("on", z === b)); }); fl.appendChild(b); };
