@@ -4453,6 +4453,16 @@ html[data-tk="l"] .hl-steps .hl-q button.primary{background:linear-gradient(135d
 .hl-dots{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
 .hl-dots i{width:18px;height:18px;border-radius:6px}
 .hl-dots .tp{background:var(--good)}.hl-dots .sl{background:var(--bad)}.hl-dots .be{background:color-mix(in srgb,var(--muted) 45%,transparent)}
+
+.td-hb{position:relative}
+.td-shm{position:absolute;right:0;top:calc(100% + 8px);z-index:30;width:min(300px,86vw);padding:6px;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:0 24px 50px -20px rgba(0,0,0,.6);animation:tdShm .18s cubic-bezier(.2,.8,.2,1) both}
+@keyframes tdShm{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
+.td-shm button{display:flex;align-items:center;gap:12px;width:100%;padding:10px!important;border:0!important;border-radius:12px!important;background:transparent!important;color:var(--ink)!important;text-align:left;box-shadow:none!important;min-height:0}
+.td-shm button:hover{background:var(--surface2)!important}
+.td-shm i{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;flex:none;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent)}
+.td-shm svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.td-shm b{display:block;font-size:14px;font-weight:700}
+.td-shm small{display:block;font-size:12px;color:var(--muted);margin-top:1px;font-weight:500}
 </style>
 </head>
 <body>
@@ -7607,7 +7617,11 @@ html[data-tk="l"] .hl-steps .hl-q button.primary{background:linear-gradient(135d
   function openTrade(t){
     const o = overlay("tdetail"), card = o.card, r = Number(t.r) || 0, net = tNet(t);
     const head = el("div","row"), ttl = el("div","tdh"), xb = el("button","ck-del","Zavřít"), hb = el("div","td-hb"); xb.type = "button"; xb.addEventListener("click", o.close);
-    if (!t.missed){ const sb = el("button","td-share"); sb.type = "button"; sb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="18.5" r="2.6"/><path d="M8.3 10.8l7.4-4M8.3 13.2l7.4 4"/></svg>'; sb.appendChild(el("span", null, "Sdílet")); sb.setAttribute("aria-label", LT("Sdílet obchod jako kartu", "Share the trade as a card")); sb.addEventListener("click", () => openCard(t)); hb.appendChild(sb); } hb.appendChild(xb);
+    if (!t.missed){ const sb = el("button","td-share"); sb.type = "button"; sb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="18.5" r="2.6"/><path d="M8.3 10.8l7.4-4M8.3 13.2l7.4 4"/></svg>'; sb.appendChild(el("span", null, "Sdílet")); sb.setAttribute("aria-label", LT("Sdílet obchod jako kartu", "Share the trade as a card")); sb.setAttribute("aria-haspopup", "menu"); sb.addEventListener("click", ev => { ev.stopPropagation(); let m = hb.querySelector(".td-shm"); if (m){ m.remove(); return; } m = el("div","td-shm"); m.setAttribute("role","menu");
+        const it = (ic, t1, t2, fn) => { const b = el("button"); b.type = "button"; b.setAttribute("role","menuitem"); b.innerHTML = '<i><svg viewBox="0 0 24 24" aria-hidden="true">' + ic + "</svg></i>"; const tx = el("span"); tx.appendChild(el("b", null, t1)); tx.appendChild(el("small", null, t2)); b.appendChild(tx); b.addEventListener("click", () => { m.remove(); fn(); }); m.appendChild(b); };
+        it('<circle cx="9" cy="9" r="3"/><circle cx="16.6" cy="9.6" r="2.4"/><path d="M3.5 19c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5M15 14.8c2.4-.2 4.4 1 5.3 3.4"/>', LT("Do komunity Tape", "To the Tape community"), LT("Příspěvek s grafem a tvým postupem", "A post with the chart and how you took it"), () => { o.close(); try { cmPick = t.id; } catch(e){} location.hash = "#komunita"; setTimeout(() => { try { renderCommunity(); const f = $("cm-form"); if (f){ f.scrollIntoView({behavior: "smooth", block: "center"}); setTimeout(() => { try { $("cm-bias").focus({preventScroll: true}); } catch(e){} }, 450); } } catch(e){} }, 120); });
+        it('<rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M8 15l3-3 2 2 3-4"/>', LT("Karta jako obrázek", "Card as an image"), LT("Na Instagram, Discord nebo X", "For Instagram, Discord or X"), () => openCard(t));
+        hb.appendChild(m); const off = e2 => { if (!m.contains(e2.target)){ m.remove(); document.removeEventListener("click", off, true); } }; setTimeout(() => document.addEventListener("click", off, true), 0); }); hb.appendChild(sb); } hb.appendChild(xb);
     ttl.appendChild(el("span","pill " + (t.dir === "short" ? "bad" : "good"), t.dir === "short" ? "Short" : "Long")); ttl.appendChild(el("h2", null, (t.sym || "") + (t.setup ? " · " + t.setup : "")));
     head.appendChild(ttl); head.appendChild(hb); card.appendChild(head);
     card.appendChild(el("span","small muted", new Date(t.ts).toLocaleString(LOCD, {weekday: "long", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit"}) + (t.missed ? " · zmeškaný obchod, do výsledků se nepočítá" : "")));
