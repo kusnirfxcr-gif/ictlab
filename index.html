@@ -3331,6 +3331,9 @@ html body .wel-facts>div:first-child{padding-left:0;border-left:0}
 html body .wel-facts b{display:block;font:700 24px/1.1 Inter;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 html body .wel-facts span{display:block;margin-top:4px;font:400 12.5px/1.35 Inter;color:var(--wem)}
 html body .wel-fine{margin:14px 0 0;font:400 11.5px/1.5 Inter;color:#64646e}
+html body .wel-ok{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 0;padding:0;list-style:none;font:500 12.5px/1.4 Inter;color:#c9c9d1}
+html body .wel-ok li{display:inline-flex;align-items:center;gap:6px}
+html body .wel-ok svg{width:14px;height:14px;flex:none;fill:none;stroke:var(--weg);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 html body .wel-stack{position:relative;height:300px;margin-top:44px;max-width:400px}
 html body .wel-ins{position:absolute;width:min(300px,82%);padding:16px 18px;border-radius:20px;background:linear-gradient(180deg,rgba(28,28,35,.94),rgba(18,18,23,.94));border:1px solid rgba(255,255,255,.1);box-shadow:0 30px 60px -30px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.06)}
 html body .wel-ins h4{margin:0;font:600 16.5px/1.25 Inter;letter-spacing:-.02em;color:#f4f4f6}
@@ -12775,7 +12778,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
       eb: "Česky · NQ a ES futures · zdarma na začátek", login: "Přihlásit", start: "Začít", how: "Jak to funguje", plans: "Plány", go: "Začít zdarma",
       h1a: "Přestaň", h1b: "být likviditou.", tag: "ty", sub: "Nauč se číst cenu. Zapisuj, co děláš. Uvidíš, proč vyhráváš a proč prohráváš.",
       lead1: "Deník obchodů a škola ICT price action", lead2: " v jedné aplikaci. Kurz na 12 týdnů, deník, který si všimne tvých chyb, a replay na trénink bez rizika.",
-      f: [["týdnů kurzu"], ["témat price action"], ["pojmů ve slovníčku"]], fine: "Vzdělávací nástroj. Žádné signály ani investiční doporučení.",
+      f: [["týdnů kurzu"], ["témat price action"], ["pojmů ve slovníčku"]], fine: "Vzdělávací nástroj. Žádné signály ani investiční doporučení.", ok: ["Beginner zdarma napořád", "Bez platební karty", "Deník si kdykoli stáhneš"],
       c1: ["Tvůj nejlepší setup", "Sweep + MSS + FVG v NY AM"], c2: ["Tvůj nejdražší zvyk", "Obchody mimo plán dne. Deník ti je spočítá sám."], c3: ["Plán dne napsaný", "Bias, levely, kdy končíš"], demo: "ukázka",
       k1: "Co v Tape najdeš", h2a: "Jedno místo na učení", h2b: " i na obchodování.",
       t: [["Deník, který přemýšlí", "Zapíšeš obchod za pár vteřin. Tape spočítá R, najde tvoje nejdražší chyby a ukáže, co funguje."], ["Skutečné svíčky u obchodu", "Graf ukáže vstup, stop a výstup na 1m, 5m i 15m. Hned vidíš, kde jsi byl moc brzo."], ["Kurz na 12 týdnů", "Od struktury trhu po celý model. Krátké lekce, kvízy a procvičování na grafech."]], wk: "Týden",
@@ -12790,7 +12793,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
       eb: "NQ and ES futures · free to start", login: "Sign in", start: "Start", how: "How it works", plans: "Plans", go: "Start for free",
       h1a: "Stop", h1b: "being the liquidity.", tag: "you", sub: "Learn to read price. Log what you do. See why you win and why you lose.",
       lead1: "A trading journal and an ICT price action school", lead2: " in one app. A 12-week course, a journal that notices your mistakes, and replay to practise without risk.",
-      f: [["course weeks"], ["price action topics"], ["glossary terms"]], fine: "An educational tool. No signals and no investment advice.",
+      f: [["course weeks"], ["price action topics"], ["glossary terms"]], fine: "An educational tool. No signals and no investment advice.", ok: ["Beginner free forever", "No payment card", "Download your journal any time"],
       c1: ["Your best setup", "Sweep + MSS + FVG in NY AM"], c2: ["Your costliest habit", "Trades outside your daily plan. The journal counts them for you."], c3: ["Daily plan written", "Bias, levels, when you stop"], demo: "example",
       k1: "What's inside", h2a: "One place to learn", h2b: " and to trade.",
       t: [["A journal that thinks", "Log a trade in seconds. Tape works out R, finds your costliest mistakes and shows what works."], ["Real candles on every trade", "The chart shows entry, stop and exit on 1m, 5m and 15m. You see at once where you were early."], ["A 12-week course", "From market structure to the full model. Short lessons, quizzes and chart practice."]], wk: "Week",
@@ -12819,6 +12822,8 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
       + '<h1 class="rv ws">' + sel(T.h1a, T.tag) + " " + esc(T.h1b) + '<span class="wel-sub">' + esc(T.sub) + '</span></h1>'
       + '<p class="wel-lead rv"><u>' + esc(T.lead1) + '</u>' + esc(T.lead2) + '</p>'
       + '<div class="wel-cta rv"><button type="button" class="wel-b pri" data-a="up">' + esc(T.go) + arrow + '</button><button type="button" class="wel-b" data-a="how">' + esc(T.how) + '</button></div>'
+      // what starting costs, said right under the button: the free plan stays free and asks for no card
+      + '<ul class="wel-ok rv">' + T.ok.map(t => '<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7.5"/></svg>' + esc(t) + '</li>').join("") + '</ul>'
       + '<div class="wel-facts rv">' + [nWk, nPa, nGl].map((n, i) => '<div><b data-n="' + n + '">' + n + '</b><span>' + esc(T.f[i][0]) + '</span></div>').join("") + '</div>'
       + '<p class="wel-fine rv">' + esc(T.fine) + '</p></div>'
       + '<div class="wel-stack rv" aria-hidden="true">'
