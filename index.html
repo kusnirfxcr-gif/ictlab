@@ -4133,6 +4133,11 @@ html[data-t="noc"] .fib-sf circle,html:not([data-t]) .fib-sf circle{fill:#f2b33d
 body.sync-wait .ob-first{visibility:hidden}
 /* first-run questions: on a short screen the Start button stays in reach while the questions scroll */
 .ob-first>.card>button.primary{position:sticky;bottom:12px;z-index:2;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+/* the sticky Start button sits on a strip of the card's own background, so options scrolling under it are hidden cleanly instead of peeking half-covered */
+.ob-first>.card>.ob-go{position:sticky;bottom:0;z-index:2;margin:-8px -6px -12px;padding:8px 6px 12px;background:inherit;border-radius:0}
+.ob-first>.card>.ob-go>button.primary{width:100%;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+/* source and "open" links stacked in cards: a taller tap area on touch screens */
+@media (pointer:coarse){.card>a.small{padding:7px 0;margin:-4px 0}}
 /* rail profile card: the moving line runs round the whole card, so the rounded corners never cut it */
 #rl-lv:has(>.rw-mini.bfx-theme){position:relative}
 #rl-lv>.rw-mini.bfx-theme{border-color:transparent}#rl-lv>.rw-mini.bfx-theme>.bfr{display:none}
@@ -7335,7 +7340,7 @@ label:has(>.dtf-x){align-self:start}
     });
     const go = el("button","primary","Začít"); go.type = "button";
     go.addEventListener("click", () => { profile = ans; try { localStorage.setItem("knot-profile", JSON.stringify(profile)); } catch(e){} if (pathGrp(ans.path) === "inv") ans.level = "start"; setMode(ans.level === "start" ? "student" : "trader"); ov.remove(); touchDay(); refreshAll(); navUceni(); if (pathGrp(ans.path) === "inv"){ location.hash = ans.path === "crypto" ? "#krypto" : "#akcie"; } else if (ans.level === "trade") location.hash = "#denik"; });
-    card.appendChild(go); card.appendChild(el("span","small muted","Odpovědi zůstávají jen v tomto prohlížeči."));
+    { const gw = el("div","ob-go"); gw.appendChild(go); card.appendChild(gw); } card.appendChild(el("span","small muted","Odpovědi zůstávají jen v tomto prohlížeči."));
     ov.appendChild(card); document.body.appendChild(ov);
   })();
 
