@@ -112,7 +112,9 @@ begin
   select id into uid from auth.users where lower(email) = lower(trim(p_email));
   if uid is null then return 'Účet s tímto e-mailem neexistuje.'; end if;
   insert into public.tape_profiles (user_id) values (uid) on conflict (user_id) do nothing;
-  update public.tape_profiles set founder = p_founder, verified = p_verified where user_id = uid;
+  -- the profile row may not exist yet (community never opened): create it so the flag is not lost
+  insert into public.tape_profiles (user_id, founder, verified) values (uid, p_founder, p_verified)
+    on conflict (user_id) do update set founder = excluded.founder, verified = excluded.verified;
   return 'Hotovo: ' || p_email || ' founder=' || p_founder || ' verified=' || p_verified;
 end $$;
 revoke all on function public.tape_mark(text, boolean, boolean) from public, anon, authenticated;
