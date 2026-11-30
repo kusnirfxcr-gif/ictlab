@@ -4859,7 +4859,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
 .rw-bn.rw-wrf .cf-fr{box-shadow:inset 0 0 0 1px #f6f6f8,inset 0 0 0 2px #0a0a0c}.rw-bn.rw-wrf .cf-fr i{width:22px;height:22px}
 
 .rw-hero>.avx{margin:0 calc(var(--sz) * .2) 0 calc(var(--sz) * .14)}
-.rw-hero.rw-mini>.avx{margin:0 calc(var(--sz) * .24) 0 calc(var(--sz) * .1)}
+.rw-hero.rw-mini>.avx{margin:0 calc(var(--sz) * .24) 0 calc(var(--sz) * .22)}
 @media (max-width:600px){.rw-hero>.avx{--sz:68px}}
 .tb-acc.has-deco>.cmp-deco{width:142%;height:142%}
 @media (max-width:700px){.tb-acc.has-deco{margin:0 2px}.tb-acc.has-deco>.cmp-deco{width:122%;height:122%}}
@@ -4874,6 +4874,14 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
 
 .rw-wra{width:38px;height:38px;margin:12px 0 10px}.rw-wra>.cmp-deco{width:166.667%;height:166.667%}
 .avx{align-self:center;justify-self:center;width:max-content;height:max-content}.wel-avx{align-self:flex-start}
+
+.pf-hd.bnr.bf-wraith,.pf-hd.bnr.bn-wraith{overflow:hidden;isolation:isolate}
+.pf-hd.bnr>.cf-fr,.pf-hd.bnr>.wr-bg{border-radius:inherit}
+.rw-hero.bf-wraith>.cf-fr,.pf-hd.bf-wraith>.cf-fr{box-shadow:inset 0 0 0 1.5px rgba(246,246,248,.9),inset 0 0 0 3px #0a0a0c,inset 0 0 0 3.75px rgba(246,246,248,.35)}
+
+.pf-hd.bnr>.cf-fr i{display:none!important}
+.pf-hd.bnr.bf-wraith{border-radius:20px}
+.pf-hd.bnr.bf-wraith>.cf-fr{box-shadow:inset 0 0 0 1.25px rgba(246,246,248,.85),inset 0 0 0 3.5px rgba(10,10,12,.9),inset 0 0 0 4.5px rgba(246,246,248,.28),inset 0 0 18px rgba(255,255,255,.06)}
 </style>
 </head>
 <body>
@@ -12364,7 +12372,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
     const hd = el("div","pf-hd bnr" + rwBannerCls()), avb = el("button","lv-av"), tx = el("div","pf-id"), nmEl = el("b", null, nickOf() || String(auth.email || "").split("@")[0]), again = () => { try { renderAccBtn(); } catch(e){} try { if (lvCard) lvCard.dataset.sig = ""; lvPaint(); } catch(e){} };
     avb.type = "button"; avb.title = LT("Změnit profilovou fotku", "Change profile picture"); avb.setAttribute("aria-label", avb.title);
     const drawAv = () => { clear(avb); avb.classList.toggle("has-deco", !!decoNow()); avb.appendChild(avWrap(avEl(78))); const cam = el("i"); cam.innerHTML = AV_CAM; avb.appendChild(cam); }; drawAv(); avb.addEventListener("click", () => avPick(() => { drawAv(); again(); }));
-    const top = el("div","pf-nm"); top.appendChild(nmEl); top.appendChild(el("span","lv-tag", lvTag())); tx.appendChild(top); tx.appendChild(el("span","small muted", auth.email || "")); hd.appendChild(avb); hd.appendChild(tx); box.appendChild(hd); rwFrameEl(hd);
+    const top = el("div","pf-nm"); top.appendChild(nmEl); top.appendChild(el("span","lv-tag", lvTag())); tx.appendChild(top); tx.appendChild(el("span","small muted", auth.email || "")); hd.appendChild(avb); hd.appendChild(tx); box.appendChild(hd); rwFrameEl(hd); try { wrDress(hd); fxPlay(hd, 6000); } catch(e){}
     try { hd.appendChild(rwStrip(r.xp, L)); } catch(e){ if (window.console) console.error(e); }
     try { const pk = pathOf(), pr2 = el("div","pf-path"), pl = el("span", null, LT("Cesta", "Path")), pn = el("span","pth-chip"), pb = el("button","pth-ch", LT("Změnit", "Change")); pn.appendChild(pathIc(pk)); pn.appendChild(el("b", null, pathLabel(pk))); pb.type = "button"; pb.addEventListener("click", pathPick); pr2.appendChild(pl); pr2.appendChild(pn); pr2.appendChild(pb); box.appendChild(pr2); box.appendChild(mcBadgeRow()); } catch(e){ if (window.console) console.error(e); }
     try { const row = el("div","pf-look"), eb = el("button"), lk = el("div","pf-lookbox"); eb.type = "button"; eb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/></svg>'; { const sp = el("span", null, LT("Banner a rámeček", "Banner and frame")); if (sp.firstChild) sp.firstChild.__en = sp.textContent; eb.appendChild(sp); } lk.hidden = !rwLookOpen; eb.setAttribute("aria-expanded", String(rwLookOpen));
