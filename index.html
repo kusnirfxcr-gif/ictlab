@@ -4793,6 +4793,44 @@ html[data-tk="l"] .soc-n.pn-founder{background:linear-gradient(100deg,#0369a1,#7
 html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1,#7c3aed);-webkit-background-clip:text;background-clip:text}
 .cmp-nm .soc-ver{width:20px;height:20px}
 .cmp-avw .soc-plate.founder.sm{font-size:10.5px}
+
+/* ---------- the Wraith set ---------- */
+.fx .fx-sw{transform-origin:100px 100px;animation:fxSw 6s ease-in-out infinite alternate;animation-play-state:paused}
+@keyframes fxSw{from{transform:rotate(calc(var(--a,2deg) * -1))}to{transform:rotate(var(--a,2deg))}}
+.wr-bn{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cf-fr{position:absolute;inset:0;z-index:6;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1.5px #f6f6f8,inset 0 0 0 3.5px #0a0a0c,inset 0 0 0 4.5px rgba(246,246,248,.5)}
+.cf-fr i{position:absolute;width:118px;height:118px}
+.cf-fr i svg{width:100%;height:100%;display:block;overflow:visible}
+.cf-fr i:nth-child(1){left:0;top:0}.cf-fr i:nth-child(2){right:0;top:0;transform:scaleX(-1)}.cf-fr i:nth-child(3){left:0;bottom:0;transform:scaleY(-1)}.cf-fr i:nth-child(4){right:0;bottom:0;transform:scale(-1)}
+
+.cmp-bn.fx-host,.soc-pbn{overflow:hidden}
+.cmp-bn .wr-bn,.soc-pbn .wr-bn{z-index:0}
+.cmp-bn>.cmp-bnf{z-index:1}
+.soc-prof{position:relative}
+.cmp.cf-on,.soc-prof.cf-on{border-color:transparent!important}
+.cf-on .cmp-bn,.cf-on .soc-pbn{border-radius:0!important}
+.cmpe-set{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 16px;margin-top:10px;padding:14px;border-radius:18px;color:#f1f2f4;background:radial-gradient(120% 140% at 100% 0%,#34343c,#0c0c0f 60%);box-shadow:inset 0 0 0 1.5px rgba(246,246,248,.75),inset 0 0 0 3.5px #0a0a0c}
+.cmpe-set .cmpe-fa{width:52px;height:52px;margin:16px 14px 16px 16px;grid-row:span 2}
+.cmpe-set .cmpe-fa b{background:radial-gradient(circle at 50% 40%,#555,#111);font-size:20px}
+.cmpe-set .cmpe-fa i{width:87px;height:87px}
+.cmpe-set div{display:grid;gap:3px;min-width:0}
+.cmpe-set div b{font-size:16px;font-weight:800;letter-spacing:-.01em}
+.cmpe-set div span{font-size:12.5px;line-height:1.4;color:#b9bac2}
+.cmpe-set button{grid-column:2;justify-self:start;min-height:38px;background:#f6f6f8!important;color:#0a0a0c!important;border:0!important;box-shadow:0 10px 24px -12px rgba(255,255,255,.5)!important}
+.cmpe-bnp.fx-host{padding:0!important}
+.cmpe-r button.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)!important}
+.cmpe-cfp{position:relative;display:block;width:64px;height:44px;margin:8px 0 6px;border-radius:9px;background:var(--surface);border:1px solid var(--line);overflow:hidden}
+.cmpe-cfp .cf-fr{box-shadow:inset 0 0 0 1px #f6f6f8,inset 0 0 0 2px #0a0a0c}
+.cmpe-cfp .cf-fr i{width:26px;height:26px}
+
+.fx-wraith .wr-mk,.cf-fr .wr-mk{display:none}
+.soc-pav .fx-wraith .wr-mk,.wr-bn .wr-mk{display:inline}
+.cmp.cf-on .cmp-top{padding-left:26px;padding-right:26px}
+.cmp.cf-on .cmp-id{padding:8px 28px 30px}
+.soc-prof.cf-on .soc-ptop,.soc-prof.cf-on .soc-pid{padding-left:26px;padding-right:26px}
+.soc-prof.cf-on .soc-back{left:22px;top:22px}.soc-prof.cf-on .soc-pln{right:22px;top:22px}
+.soc-prof.cf-on .soc-plist{padding:0 8px 18px}
+@media (max-width:520px){.cmp.cf-on .cmp-top{padding-left:20px;padding-right:20px}.cmp.cf-on .cmp-id{padding:8px 22px 28px}.cf-fr i{width:92px;height:92px}}
 </style>
 </head>
 <body>
@@ -9119,8 +9157,65 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
 
   // ---------- trader profile at the top of the community ----------
   // detailed avatar decorations, viewBox 0 0 200 200, the photo is a circle r=60 at the centre; animated on hover
+  // ---------- the Wraith set: a black and white avatar frame, banner and card edge made of pale crescent tendrils (own design) ----------
+  const WR = (() => {
+    const f = v => v.toFixed(1), INK = "#0a0a0c", WH = "#f6f6f8", SH = "#b6b7c0";
+    let uid = 0, rs = 5; const rnd = () => { rs = (rs * 9301 + 49297) % 233280; return rs / 233280; };
+    const seg = pts => { let d = ""; for (let i = 1; i < pts.length - 1; i++) d += "Q" + f(pts[i][0]) + " " + f(pts[i][1]) + " " + f((pts[i][0] + pts[i + 1][0]) / 2) + " " + f((pts[i][1] + pts[i + 1][1]) / 2); const l = pts[pts.length - 1]; return d + "L" + f(l[0]) + " " + f(l[1]); };
+    // a horn: centre line c(t), tapered at both ends, cel shading on one side, an ink outline and a few ink streaks
+    function horn(c, w, o){ o = o || {}; const n = o.n || 30, A = [], B = [], S = [], side = o.side || 1, sh = o.sh == null ? .3 : o.sh;
+      for (let i = 0; i <= n; i++){ const t = i / n, p = c(t), a = c(Math.max(0, t - .012)), b = c(Math.min(1, t + .012)), dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L * side, ny = dx / L * side;
+        const ww = w / 2 * (o.prof ? o.prof(t) : Math.pow(Math.sin(Math.PI * Math.pow(t, o.skew || 1)), o.k || .7));
+        A.push([p[0] + nx * ww, p[1] + ny * ww]); B.push([p[0] - nx * ww, p[1] - ny * ww]); S.push([p[0] - nx * ww * (1 - 2 * sh), p[1] - ny * ww * (1 - 2 * sh)]); }
+      const Br = B.slice().reverse(), out = "M" + f(A[0][0]) + " " + f(A[0][1]) + seg(A) + "L" + f(Br[0][0]) + " " + f(Br[0][1]) + seg(Br) + "Z", shd = "M" + f(S[0][0]) + " " + f(S[0][1]) + seg(S) + "L" + f(Br[0][0]) + " " + f(Br[0][1]) + seg(Br) + "Z";
+      let s = '<path d="' + out + '" fill="' + WH + '"/>' + (sh ? '<path d="' + shd + '" fill="' + SH + '"/>' : "");
+      (o.marks || []).forEach(m => { const q = []; for (let i = 0; i <= 6; i++){ const t = m[0] + (m[1] - m[0]) * i / 6, p = c(t), a = c(Math.max(0, t - .012)), b = c(Math.min(1, t + .012)), dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, k2 = w / 2 * Math.pow(Math.sin(Math.PI * t), o.k || .7) * (m[2] || .25) * side; q.push([p[0] - dy / L * k2, p[1] + dx / L * k2]); }
+        s += '<path class="wr-mk" d="M' + f(q[0][0]) + " " + f(q[0][1]) + seg(q) + '" fill="none" stroke="' + INK + '" stroke-width="' + (o.mw || .7) + '" stroke-linecap="round" opacity=".6"/>'; });
+      return s + '<path d="' + out + '" fill="none" stroke="' + INK + '" stroke-width="' + (o.sw || 1.5) + '" stroke-linejoin="round"/>'; }
+    const pol = (cx, cy, a0, a1, r0, r1, bow) => t => { const a = (a0 + (a1 - a0) * t) * Math.PI / 180, r = r0 + (r1 - r0) * t + (bow || 0) * Math.sin(Math.PI * t); return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
+    const bz = (p0, c1, p1) => t => { const u = 1 - t; return [u * u * p0[0] + 2 * u * t * c1[0] + t * t * p1[0], u * u * p0[1] + 2 * u * t * c1[1] + t * t * p1[1]]; };
+    const sw = (inner, amp, dur, dl, org) => '<g class="fx-sw" style="--a:' + amp + "deg;animation-duration:" + dur + "s;animation-delay:-" + dl + "s" + (org ? ";transform-origin:" + org : "") + '">' + inner + "</g>";
+    // avatar frame, viewBox 200, photo r = 60
+    function frame(){ const u = "w" + (++uid); rs = 5; let b = '<defs><filter id="' + u + 'b" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter><radialGradient id="' + u + 'g" cx=".5" cy=".5" r=".5"><stop offset=".62" stop-color="#fff" stop-opacity="0"/><stop offset=".74" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>';
+      b += '<circle class="fx-glow" cx="100" cy="100" r="99" fill="url(#' + u + 'g)"/><circle cx="100" cy="100" r="74" fill="none" stroke="#000" stroke-width="22" filter="url(#' + u + 'b)" opacity=".9"/>';
+      b += '<circle cx="100" cy="100" r="71" fill="none" stroke="' + INK + '" stroke-width="21"/>';
+      b += '<g class="fx-spin slow">' + horn(pol(100, 100, 300, 372, 93, 101, 2), 4, {side: -1, sh: 0, sw: 1}) + horn(pol(100, 100, 236, 176, 96, 102, 2), 3.6, {sh: 0, sw: 1}) + horn(pol(100, 100, 40, 100, 95, 101, 2), 3.4, {side: -1, sh: 0, sw: 1}) + "</g>";
+      // back: a crown over the top and two thin ribs
+      b += sw(horn(bz([14, 66], [98, -36], [190, 56]), 12, {side: -1, k: .6, skew: .8, marks: [[.3, .5, .25], [.6, .72, -.2]]}), 2.6, 5.6, 1.1);
+      b += sw(horn(bz([30, 30], [-8, 110], [52, 186]), 7, {k: .6, skew: 1.3, sw: 1.2}), 2.4, 6.3, 2.2) + sw(horn(bz([176, 34], [206, 104], [150, 184]), 7.5, {side: -1, k: .6, skew: 1.25, sw: 1.2}), 2.4, 5.9, .6);
+      // the two great claws that close around the photo
+      b += sw(horn(bz([116, -2], [-36, 70], [98, 180]), 22, {k: .58, skew: .82, marks: [[.2, .36, .3], [.44, .58, -.2], [.66, .8, .28]]}), 2, 6.8, .4);
+      b += sw(horn(bz([86, 200], [238, 142], [126, 2]), 20, {k: .58, skew: .85, marks: [[.2, .36, .3], [.46, .6, -.18], [.68, .82, .28]]}), 2.2, 7.4, 3.1);
+      b += '<circle cx="100" cy="100" r="61.2" fill="none" stroke="' + INK + '" stroke-width="3.4"/><circle cx="100" cy="100" r="61.2" fill="none" stroke="' + WH + '" stroke-width="1.5"/>';
+      // front: slivers over the edge of the photo and two bands crossed below it
+      b += sw(horn(pol(100, 100, 292, 352, 64, 57, -2), 7, {side: -1, sw: 1.2, skew: .8}), 3, 4.6, 1.7) + sw(horn(pol(100, 100, 214, 150, 62, 56, -1), 6, {sw: 1.2, skew: .8}), 3, 5.4, .9);
+      b += sw(horn(bz([16, 118], [84, 180], [186, 140]), 15, {side: -1, k: .58, skew: .9, marks: [[.3, .5, .25], [.58, .7, -.2]]}), 1.6, 5.8, 2.2) + sw(horn(bz([188, 112], [120, 182], [20, 150]), 13.5, {k: .58, skew: .9, marks: [[.28, .46, .25], [.6, .74, .2]]}), 1.8, 6.6, .2);
+      b += sw(horn(bz([152, 8], [200, 84], [164, 176]), 6, {side: -1, k: .6, sw: 1.1, sh: .35}), 2.8, 5, 1.4);
+      for (let i = 0; i < 7; i++){ const a = rnd() * 360, r = 92 + rnd() * 8, l = 9 + rnd() * 12; b += '<g class="fx-star" style="animation-delay:-' + (rnd() * 2.5).toFixed(2) + 's">' + horn(pol(100, 100, a, a + l, r, r + 3, 1.5), 2.2 + rnd() * 1.4, {side: -1, sh: 0, sw: .8, n: 10}) + "</g>"; }
+      return '<svg class="fx fx-wraith" viewBox="0 0 200 200" aria-hidden="true">' + b + "</svg>"; }
+    // banner, 1200 x 400
+    function banner(){ const u = "wb" + (++uid); rs = 9; let b = '<defs><radialGradient id="' + u + 'g" cx=".7" cy=".5" r=".75"><stop offset="0" stop-color="#3a3a42"/><stop offset=".45" stop-color="#141417"/><stop offset="1" stop-color="#000"/></radialGradient><radialGradient id="' + u + 'v" cx=".5" cy=".5" r=".72"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".85"/></radialGradient><filter id="' + u + 'b" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter><pattern id="' + u + 'p" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><circle cx="7" cy="7" r="2.2" fill="#fff"/></pattern><linearGradient id="' + u + 'm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="' + u + 'k"><rect width="1200" height="400" fill="url(#' + u + 'm)"/></mask></defs>';
+      b += '<rect width="1200" height="400" fill="url(#' + u + 'g)"/><rect width="1200" height="400" fill="url(#' + u + 'p)" mask="url(#' + u + 'k)" opacity=".22"/>';
+      const O = "600px 200px";
+      b += sw(horn(bz([280, -60], [640, 250], [1260, 150]), 50, {side: -1, k: .6, sw: 2.4, mw: 1.2, marks: [[.3, .46, .3], [.55, .7, -.2]]}), 1.1, 9, 1, O);
+      b += sw(horn(bz([-80, 370], [360, 20], [1040, 330]), 84, {side: -1, k: .55, sw: 2.8, mw: 1.3, marks: [[.2, .36, .3], [.42, .56, -.2], [.62, .76, .28]]}), .9, 11, 4, O);
+      b += '<circle class="fx-pulse" cx="842" cy="198" r="80" fill="#fff" filter="url(#' + u + 'b)" opacity=".55"/><circle cx="842" cy="198" r="62" fill="#000"/><circle cx="842" cy="198" r="62" fill="none" stroke="' + WH + '" stroke-width="2.5"/><circle cx="842" cy="198" r="71" fill="none" stroke="' + WH + '" stroke-width="1" stroke-dasharray="2 7" opacity=".6" class="fx-spin slow" style="transform-origin:842px 198px"/>';
+      b += sw(horn(bz([1270, 20], [840, 440], [130, 318]), 66, {k: .55, sw: 2.6, mw: 1.3, marks: [[.22, .38, .3], [.5, .64, .25], [.7, .82, -.2]]}), 1, 10, 2.5, O);
+      b += sw(horn(bz([-30, 110], [300, 270], [720, 392]), 24, {side: -1, sw: 2, marks: [[.35, .55, .25]]}), 1.4, 8, .5, O) + sw(horn(bz([610, -30], [990, 50], [1236, 340]), 28, {side: -1, sw: 2, marks: [[.4, .6, .25]]}), 1.3, 8.6, 3.3, O);
+      b += sw(horn(bz([40, 20], [330, 60], [560, -10]), 11, {side: -1, sh: 0, sw: 1.6}), 1.6, 7, 1.2, O) + sw(horn(bz([900, 410], [1080, 330], [1210, 392]), 12, {sh: 0, sw: 1.6}), 1.6, 7.6, 2.8, O);
+      for (let i = 0; i < 16; i++){ const x = rnd() * 1200, y = rnd() * 400, l = 16 + rnd() * 30, a = rnd() * 6.28; b += '<g class="fx-star" style="animation-delay:-' + (rnd() * 2.5).toFixed(2) + 's">' + horn(bz([x, y], [x + l * .5 * Math.cos(a) - 6, y + l * .5 * Math.sin(a) + 6], [x + l * Math.cos(a), y + l * Math.sin(a)]), 3 + rnd() * 3, {sh: 0, sw: 1.1, n: 10}) + "</g>"; }
+      b += '<rect width="1200" height="400" fill="url(#' + u + 'v)"/>';
+      return '<svg class="fx fx-wraith wr-bn" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + b + "</svg>"; }
+    // one corner of the card edge (top left), 120 x 120; the other three are mirrored in CSS
+    function corner(){ const q = 24, e = 8.5, path = (len1, len2) => t => { const arc = Math.PI / 2 * (q - e + 2), tot = len1 + arc + len2, s = t * tot; if (s < len1) return [e, q + len1 - s]; if (s < len1 + arc){ const a = Math.PI + (s - len1) / arc * Math.PI / 2; return [q + (q - e) * Math.cos(a), q + (q - e) * Math.sin(a)]; } return [q + (s - len1 - arc), e]; };
+      let b = horn(bz([58, 2.5], [10, 10], [3.5, 70]), 8, {sw: 1.2, sh: .35, skew: .85}) + horn(path(84, 98), 14, {side: -1, k: .5, sw: 1.5, marks: [[.16, .32, .25], [.62, .8, .25]]}) + horn(bz([20, 30], [34, 14], [66, 14]), 4.5, {sw: 1, sh: 0, n: 12}) + horn(bz([104, 11], [118, 15], [130, 6]), 4, {side: -1, sh: 0, sw: .9, n: 10}) + horn(bz([11, 108], [15, 120], [6, 132]), 3.6, {sh: 0, sw: .9, n: 10});
+      return '<svg viewBox="0 0 130 130" aria-hidden="true">' + b + "</svg>"; }
+    return {frame: frame, banner: banner, corner: corner};
+  })();
+  const cmpCardFr = () => { const d = el("div","cf-fr"); d.setAttribute("aria-hidden","true"); for (let i = 0; i < 4; i++){ const c = el("i"); c.innerHTML = WR.corner(); d.appendChild(c); } return d; };
+  const fxPlay = (n, ms) => { if (!n) return; n.classList.add("play"); clearTimeout(n._t); n._t = setTimeout(() => n.classList.remove("play"), ms || 5000); };
   let cmpFid = 0;
-  function cmpFrame(kind){
+  function cmpFrame(kind){ if (kind === "wraith") return WR.frame();
     const C = 100, u = "f" + (++cmpFid), P = (r, a) => [C + r * Math.cos(a), C + r * Math.sin(a)], f = v => v.toFixed(1); let rs = 11; const rnd = () => { rs = (rs * 9301 + 49297) % 233280; return rs / 233280; };
     let b = "";
     if (kind === "fire"){
@@ -9189,7 +9284,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
     }
     return '<svg class="fx fx-' + kind + '" viewBox="0 0 200 200" aria-hidden="true">' + b + "</svg>";
   }
-  const CMP_FR = [["none", "Bez ozdoby", "None"], ["fire", "Inferno", "Inferno"], ["ice", "Mráz", "Frost"], ["storm", "Bouře", "Storm"], ["laurel", "Šampion", "Champion"], ["neon", "Neon", "Neon"], ["galaxy", "Galaxie", "Galaxy"], ["obsidian", "Obsidián", "Obsidian"]], CMP_OLD = {spikes: "obsidian", orbit: "galaxy"};
+  const CMP_FR = [["none", "Bez ozdoby", "None"], ["wraith", "Přízrak", "Wraith"], ["fire", "Inferno", "Inferno"], ["ice", "Mráz", "Frost"], ["storm", "Bouře", "Storm"], ["laurel", "Šampion", "Champion"], ["neon", "Neon", "Neon"], ["galaxy", "Galaxie", "Galaxy"], ["obsidian", "Obsidián", "Obsidian"]], CMP_OLD = {spikes: "obsidian", orbit: "galaxy"};
   function cmpAv(sz){ const pf = profile || {}; if (CMP_OLD[pf.deco]) pf.deco = CMP_OLD[pf.deco]; const w = el("div","cmp-av fx-host" + (pf.deco && pf.deco !== "none" ? " has-deco" : "")); w.style.setProperty("--s", sz + "px"); w.appendChild(avEl(sz)); if (pf.deco && pf.deco !== "none"){ const d = el("i","cmp-deco"); d.innerHTML = cmpFrame(pf.deco); w.appendChild(d); } return w; }
   // a photo of the user's own: cut to 3:1, shrunk and kept as a JPEG data URL
   function cmpBanner(file){ return new Promise((ok, no) => { const r = new FileReader(); r.onerror = no; r.onload = () => { const im = new Image(); im.onerror = no; im.onload = () => { const W = 1200, H = 400, c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d"), k = Math.max(W / im.width, H / im.height), w = im.width * k, h = im.height * k; g.drawImage(im, (W - w) / 2, (H - h) / 2, w, h); let q = .78, u = c.toDataURL("image/jpeg", q); while (u.length > 180000 && q > .4){ q -= .1; u = c.toDataURL("image/jpeg", q); } ok(u); }; im.src = r.result; }; r.readAsDataURL(file); }); }
@@ -9198,7 +9293,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
   const cmpUrl = (k, v) => { v = String(v || "").trim(); if (!v) return ""; if (/^https?:\/\//i.test(v)) return v; const d = CMP_LINKS.find(q => q[0] === k); if (k === "web") return "https://" + v.replace(/^\/+/, ""); if (k === "dc") return /^discord\.(gg|com)\//i.test(v) ? "https://" + v : ""; return d && d[2] ? "https://" + d[2] + v.replace(/^@/, "") : ""; };
   const cmpHandle = () => { const pf = profile || {}; const h = String(pf.handle || nickOf() || (auth && auth.email ? String(auth.email).split("@")[0] : "trader")).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9_.]/g, ""); return h || "trader"; };
   function cmProfile(){ const box = $("cm-prof"); if (!box) return; clear(box); const pf = profile || {}, tr = jSorted(), L = (() => { try { return lvOf(xpCalc().xp); } catch(e){ return null; } })(), plan = (() => { try { return planShown(); } catch(e){ return null; } })();
-    const bn = el("div","cmp-bn" + (pf.bnImg ? " own" : rwBannerCls())); if (pf.bnImg) bn.style.backgroundImage = "url(" + pf.bnImg + ")"; bn.appendChild(el("i","cmp-bnf")); box.appendChild(bn);
+    const bn = el("div","cmp-bn" + (pf.bnFx === "wraith" ? " own fx-host" : pf.bnImg ? " own" : rwBannerCls())); if (pf.bnFx === "wraith"){ bn.innerHTML = WR.banner(); bn.addEventListener("touchstart", () => fxPlay(bn, 6000), {passive: true}); fxPlay(bn, 7000); } else if (pf.bnImg) bn.style.backgroundImage = "url(" + pf.bnImg + ")"; bn.appendChild(el("i","cmp-bnf")); box.appendChild(bn);
     const top = el("div","cmp-top"), avw = el("div","cmp-avw"), avB = el("button","cmp-avb"); avB.type = "button"; avB.setAttribute("aria-label", LT("Změnit profilovou fotku", "Change profile picture")); avB.title = avB.getAttribute("aria-label"); avB.appendChild(cmpAv(innerWidth < 560 ? 72 : 84)); avB.addEventListener("click", () => avPick(() => {})); avw.appendChild(avB); { const hst = avB.querySelector(".fx-host"); if (hst){ avB.addEventListener("touchstart", () => { hst.classList.add("play"); clearTimeout(hst._t); hst._t = setTimeout(() => hst.classList.remove("play"), 3500); }, {passive: true}); } }
     const bd = pf.badge || "plan", bt = bd === "none" ? "" : bd === "lv" ? (L ? lvTag() : "") : (plan && plan.id !== "beginner" ? plan.name : (L ? lvTag() : ""));
     if (SOC.me && SOC.me.founder){ avw.appendChild(el("span","soc-plate founder sm","FOUNDER")); } else if (bt){ const b = el("span","cmp-badge" + (bd !== "lv" && plan && plan.id !== "beginner" ? " pb-" + plan.id : ""), bt); avw.appendChild(b); } top.appendChild(avw);
@@ -9215,7 +9310,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
     const ln = pf.links || {}, lr = el("div","cmp-links"); CMP_LINKS.forEach(q => { const u = cmpUrl(q[0], ln[q[0]]); if (!u) return; const a = el("a","cmp-ln"); a.href = u; a.target = "_blank"; a.rel = "noopener nofollow"; a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + CMP_IC[q[0]] + "</svg>"; a.appendChild(el("span", null, q[1])); lr.appendChild(a); }); if (lr.children.length) id.appendChild(lr);
     const mine = posts.filter(x => !x.saved), wins = tr.filter(t => (Number(t.r) || 0) > 0).length, tot = tr.reduce((a, t) => a + (Number(t.r) || 0), 0), st = el("div","cmp-st");
     [[String(mine.length), LT("příspěvků", "posts")], [String(tr.length), LT("obchodů", "trades")], [tr.length ? Math.round(wins / tr.length * 100) + " %" : "–", LT("úspěšnost", "win rate")], [(tot > 0 ? "+" : "") + fnum(Math.round(tot * 10) / 10) + " R", LT("celkem", "total")]].forEach(q => { const d = el("div"); d.appendChild(el("b", null, q[0])); d.appendChild(el("span", null, q[1])); st.appendChild(d); }); id.appendChild(st);
-    box.appendChild(id); if (!pf.bnImg) try { rwFrameEl(bn); } catch(e){} }
+    box.appendChild(id); if (!pf.bnImg && pf.bnFx !== "wraith") try { rwFrameEl(bn); } catch(e){} box.classList.toggle("cf-on", pf.cardFx === "wraith"); if (pf.cardFx === "wraith") box.appendChild(cmpCardFr()); fxPlay(box.querySelector(".cmp-av.fx-host"), 7000); }
   function cmpEdit(){ const o = overlay("cmpe"), c = o.card, pf = profile || (profile = {}), ln = Object.assign({}, pf.links || {});
     const hd = el("div","cmpe-h"), x = el("button","td-x"); x.type = "button"; x.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'; x.setAttribute("aria-label", LT("Zavřít", "Close")); x.addEventListener("click", o.close); hd.appendChild(el("h2", null, LT("Upravit profil", "Edit profile"))); hd.appendChild(x); c.appendChild(hd);
     const f = el("div","fgrid cmpe-f"), field = (lab, inpEl, cls) => { const l = el("label", cls || null, lab); l.appendChild(inpEl); f.appendChild(l); return inpEl; }, mkI = (v, ph, max) => { const i = el("input"); i.value = v || ""; i.placeholder = ph || ""; if (max) i.maxLength = max; return i; };
@@ -9223,17 +9318,23 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
     const iBio = el("textarea"); iBio.rows = 3; iBio.maxLength = 160; iBio.value = pf.bio || ""; iBio.placeholder = LT("Co obchoduješ, jak dlouho, co tě baví", "What you trade, how long, what you enjoy"); field(LT("O mně", "About me"), iBio, "wide");
     const sel = el("select"); [["plan", LT("Můj plán", "My plan")], ["lv", LT("Titul z levelu", "Level title")], ["none", LT("Bez odznaku", "No badge")]].forEach(q => { const op = el("option", null, q[1]); op.value = q[0]; if ((pf.badge || "plan") === q[0]) op.selected = true; sel.appendChild(op); }); field(LT("Odznak pod fotkou", "Badge under the photo"), sel);
     const lins = {}; CMP_LINKS.forEach(q => { lins[q[0]] = field(q[1], mkI(ln[q[0]], q[0] === "dc" ? "discord.gg/…" : q[0] === "web" ? "tvuj-web.cz" : LT("uživatelské jméno", "username"), 120)); });
-    let bnNew = pf.bnImg || "", deco = pf.deco || "none";
-    { const w = el("div","cmpe-bn"), pv = el("div","cmpe-bnp"), fi = el("input"), up = el("button", null, LT("Nahrát vlastní banner", "Upload your own banner")), rm = el("button","ghost", LT("Použít banner z odměn", "Use a reward banner")); fi.type = "file"; fi.accept = "image/*"; fi.hidden = true; up.type = "button"; rm.type = "button";
-      const show = () => { pv.style.backgroundImage = bnNew ? "url(" + bnNew + ")" : ""; pv.className = "cmpe-bnp" + (bnNew ? "" : rwBannerCls()); rm.hidden = !bnNew; pv.textContent = ""; if (!bnNew) pv.appendChild(el("span", null, LT("Banner z odměn", "Reward banner"))); };
-      up.addEventListener("click", () => fi.click()); fi.addEventListener("change", async () => { const fl = fi.files && fi.files[0]; if (!fl) return; up.disabled = true; try { bnNew = await cmpBanner(fl); show(); } catch(e){ try { toast(LT("Obrázek se nepodařilo načíst.", "Could not read the image.")); } catch(_){} } up.disabled = false; fi.value = ""; });
-      rm.addEventListener("click", () => { bnNew = ""; show(); }); show(); w.appendChild(el("span","cmpe-k", LT("Banner", "Banner"))); w.appendChild(pv); const r2 = el("div","cmpe-r"); r2.appendChild(up); r2.appendChild(rm); w.appendChild(r2); w.appendChild(fi); c.insertBefore(w, null); }
+    let bnNew = pf.bnImg || "", bnFx = pf.bnFx || "", deco = pf.deco || "none", cardFx = pf.cardFx || ""; const paints = [];
+    { const w = el("div","cmpe-set fx-host"), av = el("span","cmpe-fa"), tx = el("div"), go = el("button","primary", LT("Použít celou sadu", "Use the whole set")); go.type = "button"; av.appendChild(el("b", null, (nickOf() || "T").charAt(0).toUpperCase())); { const d = el("i"); d.innerHTML = WR.frame(); av.appendChild(d); }
+      tx.appendChild(el("b", null, LT("Sada Přízrak", "Wraith set"))); tx.appendChild(el("span", null, LT("Černobílý rámeček z bledých úponů, banner se zatměním a okraj celého profilu.", "A black and white frame of pale tendrils, an eclipse banner and an edge around the whole profile."))); w.appendChild(av); w.appendChild(tx); w.appendChild(go);
+      go.addEventListener("click", () => { deco = "wraith"; bnFx = "wraith"; bnNew = ""; cardFx = "wraith"; paints.forEach(fn => fn()); fxPlay(w, 5000); try { toast(LT("Sada Přízrak je vybraná. Nezapomeň uložit.", "The Wraith set is selected. Remember to save.")); } catch(e){} }); c.appendChild(w); }
+    { const w = el("div","cmpe-bn"), pv = el("div","cmpe-bnp"), fi = el("input"), up = el("button", null, LT("Nahrát vlastní", "Upload your own")), fxb = el("button", null, LT("Banner Přízrak", "Wraith banner")), rm = el("button","ghost", LT("Banner z odměn", "Reward banner")); fi.type = "file"; fi.accept = "image/*"; fi.hidden = true; up.type = "button"; rm.type = "button"; fxb.type = "button";
+      const show = () => { pv.textContent = ""; pv.style.backgroundImage = !bnFx && bnNew ? "url(" + bnNew + ")" : ""; pv.className = "cmpe-bnp" + (bnFx ? " fx-host play" : bnNew ? "" : rwBannerCls()); rm.hidden = !bnNew && !bnFx; fxb.classList.toggle("on", bnFx === "wraith"); if (bnFx === "wraith") pv.innerHTML = WR.banner(); else if (!bnNew) pv.appendChild(el("span", null, LT("Banner z odměn", "Reward banner"))); }; paints.push(show);
+      up.addEventListener("click", () => fi.click()); fi.addEventListener("change", async () => { const fl = fi.files && fi.files[0]; if (!fl) return; up.disabled = true; try { bnNew = await cmpBanner(fl); bnFx = ""; show(); } catch(e){ try { toast(LT("Obrázek se nepodařilo načíst.", "Could not read the image.")); } catch(_){} } up.disabled = false; fi.value = ""; });
+      fxb.addEventListener("click", () => { bnFx = "wraith"; show(); }); rm.addEventListener("click", () => { bnNew = ""; bnFx = ""; show(); }); show(); w.appendChild(el("span","cmpe-k", LT("Banner", "Banner"))); w.appendChild(pv); const r2 = el("div","cmpe-r"); r2.appendChild(fxb); r2.appendChild(up); r2.appendChild(rm); w.appendChild(r2); w.appendChild(fi); c.appendChild(w); }
     { const w = el("div","cmpe-fr"), g = el("div","cmpe-frg"); w.appendChild(el("span","cmpe-k", LT("Ozdoba kolem fotky", "Photo decoration")));
-      CMP_FR.forEach(q => { const b = el("button","cmpe-fb fx-host" + (deco === q[0] ? " on play" : "")); b.type = "button"; const a = el("span","cmpe-fa"); a.appendChild(el("b", null, (nickOf() || "T").charAt(0).toUpperCase())); if (q[0] !== "none"){ const d = el("i"); d.innerHTML = cmpFrame(q[0]); a.appendChild(d); } b.appendChild(a); b.appendChild(el("small", null, LT(q[1], q[2])));
-        b.addEventListener("click", () => { deco = q[0]; g.querySelectorAll(".cmpe-fb").forEach(x => { x.classList.toggle("on", x === b); x.classList.toggle("play", x === b); }); }); g.appendChild(b); }); w.appendChild(g); c.appendChild(w); }
+      CMP_FR.forEach(q => { const b = el("button","cmpe-fb fx-host"); b.type = "button"; b.dataset.k = q[0]; const a = el("span","cmpe-fa"); a.appendChild(el("b", null, (nickOf() || "T").charAt(0).toUpperCase())); if (q[0] !== "none"){ const d = el("i"); d.innerHTML = cmpFrame(q[0]); a.appendChild(d); } b.appendChild(a); b.appendChild(el("small", null, LT(q[1], q[2])));
+        b.addEventListener("click", () => { deco = q[0]; paint(); }); g.appendChild(b); }); const paint = () => g.querySelectorAll(".cmpe-fb").forEach(x => { x.classList.toggle("on", x.dataset.k === deco); x.classList.toggle("play", x.dataset.k === deco); }); paint(); paints.push(paint); w.appendChild(g); c.appendChild(w); }
+    { const w = el("div","cmpe-fr"), g = el("div","cmpe-frg"); w.appendChild(el("span","cmpe-k", LT("Okraj profilu", "Profile edge")));
+      [["", LT("Bez okraje", "No edge")], ["wraith", LT("Přízrak", "Wraith")]].forEach(q => { const b = el("button","cmpe-fb"); b.type = "button"; b.dataset.k = q[0]; const pvw = el("span","cmpe-cfp"); if (q[0]) pvw.appendChild(cmpCardFr()); b.appendChild(pvw); b.appendChild(el("small", null, q[1])); b.addEventListener("click", () => { cardFx = q[0]; paint(); }); g.appendChild(b); });
+      const paint = () => g.querySelectorAll(".cmpe-fb").forEach(x => x.classList.toggle("on", x.dataset.k === cardFx)); paint(); paints.push(paint); w.appendChild(g); c.appendChild(w); }
     c.appendChild(f); c.appendChild(el("p","small muted", LT("Profilovou fotku a banner z odměn změníš v Nastavení. Odkazy uvidí každý, komu pošleš příspěvek.", "Change the profile photo and reward banners in Settings. Links are visible to anyone you send a post to.")));
     const row = el("div","rp-ctl"), sv = el("button","primary", LT("Uložit", "Save")); sv.type = "button"; row.appendChild(sv); c.appendChild(row);
-    sv.addEventListener("click", () => { pf.name = iName.value.trim().slice(0, 30); pf.handle = iH.value.trim().toLowerCase().replace(/^@/, "").replace(/[^a-z0-9_.]/g, "").slice(0, 24); pf.bio = iBio.value.trim().slice(0, 160); pf.badge = sel.value; pf.deco = deco; if (bnNew) pf.bnImg = bnNew; else delete pf.bnImg; const nl = {}; CMP_LINKS.forEach(q => { const v = lins[q[0]].value.trim(); if (v) nl[q[0]] = v.slice(0, 120); }); pf.links = nl; if (!pf.since){ const t0 = jSorted()[0]; if (t0) pf.since = t0.ts; }
+    sv.addEventListener("click", () => { pf.name = iName.value.trim().slice(0, 30); pf.handle = iH.value.trim().toLowerCase().replace(/^@/, "").replace(/[^a-z0-9_.]/g, "").slice(0, 24); pf.bio = iBio.value.trim().slice(0, 160); pf.badge = sel.value; pf.deco = deco; if (bnNew) pf.bnImg = bnNew; else delete pf.bnImg; if (bnFx) pf.bnFx = bnFx; else delete pf.bnFx; if (cardFx) pf.cardFx = cardFx; else delete pf.cardFx; const nl = {}; CMP_LINKS.forEach(q => { const v = lins[q[0]].value.trim(); if (v) nl[q[0]] = v.slice(0, 120); }); pf.links = nl; if (!pf.since){ const t0 = jSorted()[0]; if (t0) pf.since = t0.ts; }
       try { localStorage.setItem("knot-profile", JSON.stringify(profile)); } catch(e){} try { if (typeof syncSoon === "function") syncSoon(); } catch(e){} o.close(); try { renderCommunity(); } catch(e){} try { socSyncMe(true).catch(() => {}); } catch(e){} try { toast(LT("Profil uložený.", "Profile saved.")); } catch(e){} }); }
   // ---------- shared community: profiles, follows, posts, likes, replies, messages (Supabase) ----------
   const SOC = {ok: null, me: null, follows: new Set(), tab: "all", unread: 0, prof: {}, busy: false};
@@ -9253,7 +9354,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
   const socText = s => { const w = el("p","soc-tx"); String(s || "").split(/(\s+)/).forEach(tk => { if (/^[#$][\wÀ-ž]+$/.test(tk)) w.appendChild(el("span","soc-hash", tk)); else w.appendChild(document.createTextNode(tk)); }); return w; };
   // my own profile in the shared table, kept in step with the local one
   async function socSyncMe(force){ if (!auth || SOC.ok === false) return null; const pf = profile || {}, tr = jSorted(), cnt = {}; tr.forEach(t => { const s2 = String(t.sym || "").toUpperCase(); if (s2) cnt[s2] = (cnt[s2] || 0) + 1; });
-    const row = {user_id: auth.id, handle: cmpHandle().slice(0, 24).padEnd(2, "_"), name: (nickOf() || "").slice(0, 30) || null, bio: (pf.bio || "").slice(0, 160) || null, avatar: pf.avatar && pf.avatar.length < 120000 ? pf.avatar : null, banner: pf.bnImg && pf.bnImg.length < 260000 ? pf.bnImg : null, deco: pf.deco || null, badge: pf.badge || null, links: pf.links || {}, markets: Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]).slice(0, 3)};
+    const row = {user_id: auth.id, handle: cmpHandle().slice(0, 24).padEnd(2, "_"), name: (nickOf() || "").slice(0, 30) || null, bio: (pf.bio || "").slice(0, 160) || null, avatar: pf.avatar && pf.avatar.length < 120000 ? pf.avatar : null, banner: pf.bnFx ? "fx:" + pf.bnFx : pf.bnImg && pf.bnImg.length < 260000 ? pf.bnImg : null, deco: pf.deco || null, badge: pf.badge || null, links: Object.assign({}, pf.links || {}, pf.cardFx ? {_card: pf.cardFx} : {}), markets: Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]).slice(0, 3)};
     const sig = JSON.stringify(row); if (!force && SOC.sig === sig && SOC.me) return SOC.me;
     for (let k = 0; k < 3; k++){ try { const r = await socRest("tape_profiles?on_conflict=user_id", "POST", row, "resolution=merge-duplicates,return=representation"); SOC.ok = true; const was = SOC.me ? (SOC.me.founder ? 1 : 0) + (SOC.me.verified ? 2 : 0) : -1; SOC.me = r && r[0]; SOC.sig = sig; const now = SOC.me ? (SOC.me.founder ? 1 : 0) + (SOC.me.verified ? 2 : 0) : -1; if (was !== now) try { cmProfile(); } catch(e){} return SOC.me; }
       catch(e){ if (e.status === 404 || (e.body && /tape_profiles/.test(e.body) && /does not exist|schema cache/.test(e.body))){ SOC.ok = false; return null; } if (e.status === 409){ row.handle = (row.handle.slice(0, 19) + "_" + Math.floor(Math.random() * 9000 + 1000)); continue; } throw e; } } return null; }
@@ -9307,7 +9408,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
   async function socProfile(uid){ const o = overlay("soc-prof"), c = o.card; c.appendChild(el("div","soc-load")); let p = null;
     try { const r = await socRest("tape_profiles?user_id=eq." + uid + "&select=*"); p = r && r[0]; } catch(e){} clear(c); if (!p){ c.appendChild(el("p","small muted", LT("Profil se nepodařilo načíst.", "Could not load the profile."))); return; }
     let nFer = 0, nFing = 0; try { const [a1, a2] = await Promise.all([socRest("tape_follows?select=follower&followee=eq." + uid), socRest("tape_follows?select=followee&follower=eq." + uid)]); nFer = (a1 || []).length; nFing = (a2 || []).length; } catch(e){}
-    const bn = el("div","soc-pbn" + (p.banner ? " own" : " bn-theme")); if (p.banner) bn.style.backgroundImage = "url(" + p.banner + ")"; const bk = el("button","soc-back"); bk.type = "button"; bk.innerHTML = '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>'; bk.setAttribute("aria-label", LT("Zpět", "Back")); bk.addEventListener("click", o.close); bn.appendChild(bk);
+    const fxB = /^fx:/.test(p.banner || "") ? p.banner.slice(3) : "", imgB = p.banner && !fxB ? p.banner : "", bn = el("div","soc-pbn" + (imgB || fxB === "wraith" ? " own" : " bn-theme") + (fxB === "wraith" ? " fx-host" : "")); if (fxB === "wraith"){ bn.innerHTML = WR.banner(); bn.addEventListener("touchstart", () => fxPlay(bn, 6000), {passive: true}); fxPlay(bn, 7000); } else if (imgB) bn.style.backgroundImage = "url(" + imgB + ")"; const bk = el("button","soc-back"); bk.type = "button"; bk.innerHTML = '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>'; bk.setAttribute("aria-label", LT("Zpět", "Back")); bk.addEventListener("click", o.close); bn.appendChild(bk);
     const lr = el("div","soc-pln"), ln = p.links || {}; CMP_LINKS.forEach(q => { const u = cmpUrl(q[0], ln[q[0]]); if (!u) return; const a = el("a"); a.href = u; a.target = "_blank"; a.rel = "noopener nofollow"; a.title = q[1]; a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + CMP_IC[q[0]] + "</svg>"; lr.appendChild(a); }); bn.appendChild(lr); c.appendChild(bn);
     const top = el("div","soc-ptop"), avw = el("div","soc-pav"); avw.appendChild(socAv(p, innerWidth < 560 ? 96 : 116)); if (p.founder) avw.appendChild(el("span","soc-plate founder","FOUNDER")); else if (p.plan && p.plan !== "beginner") avw.appendChild(el("span","soc-plate pp-" + p.plan, p.plan === "smart" ? "SMART MONEY" : p.plan.toUpperCase())); top.appendChild(avw);
     const acts = el("div","soc-pacts"); if (socMine(uid)){ const e = el("button","soc-pbtn", LT("Upravit profil", "Edit profile")); e.type = "button"; e.addEventListener("click", () => { o.close(); cmpEdit(); }); acts.appendChild(e); } else { acts.appendChild(socFollowBtn(uid)); const m = el("button","soc-pbtn ghost"); m.type = "button"; m.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 17V7a3 3 0 013-3h8a3 3 0 013 3v6a3 3 0 01-3 3h-6l-5 4z"/></svg><span>' + LT("Zpráva", "Message") + "</span>"; m.addEventListener("click", () => { o.close(); socChat(uid, p); }); acts.appendChild(m); } top.appendChild(acts); c.appendChild(top);
@@ -9316,7 +9417,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
     if (p.bio) id.appendChild(el("p","cmp-bio", p.bio));
     const cn = el("div","soc-pcn"); [[nFing, LT("sleduje", "following")], [nFer, LT("sledujících", "followers")]].forEach(q => { const s3 = el("span"); s3.appendChild(el("b", null, String(q[0]))); s3.appendChild(document.createTextNode(" " + q[1])); cn.appendChild(s3); }); id.appendChild(cn); c.appendChild(id);
     const tabs = el("div","soc-tabs soc-ptabs"), list = el("div","soc-plist"); let cur = "all"; const load = () => { tabs.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.t === cur)); const f = "user_id=eq." + uid + (cur === "trades" ? "&trade=not.is.null" : ""); if (cur === "replies") return socReplies(uid, list); return socFeed(list, f); };
-    [["all", LT("Vše", "All")], ["trades", LT("Obchody", "Trades")], ["replies", LT("Odpovědi", "Replies")]].forEach(q => { const b = el("button", null, q[1]); b.type = "button"; b.dataset.t = q[0]; b.addEventListener("click", () => { cur = q[0]; load(); }); tabs.appendChild(b); }); c.appendChild(tabs); c.appendChild(list); load(); }
+    [["all", LT("Vše", "All")], ["trades", LT("Obchody", "Trades")], ["replies", LT("Odpovědi", "Replies")]].forEach(q => { const b = el("button", null, q[1]); b.type = "button"; b.dataset.t = q[0]; b.addEventListener("click", () => { cur = q[0]; load(); }); tabs.appendChild(b); }); c.appendChild(tabs); c.appendChild(list); if ((p.links || {})._card === "wraith"){ c.classList.add("cf-on"); c.appendChild(cmpCardFr()); } fxPlay(c.querySelector(".soc-pav .fx-host"), 7000); load(); }
   async function socReplies(uid, box){ clear(box); try { const r = await socRest("tape_posts?select=" + socPostSel + "&user_id=eq." + uid + "&reply_to=not.is.null&order=created_at.desc&limit=30"); clear(box); if (!r || !r.length){ box.appendChild(el("p","small muted", LT("Zatím žádné odpovědi.", "No replies yet."))); return; } r.forEach(p => box.appendChild(socPostEl(p, {reply: true}))); } catch(e){ clear(box); } }
   async function socThread(p){ const o = overlay("soc-th"), c = o.card, hd = el("div","cmpe-h"), x = el("button","td-x"); x.type = "button"; x.innerHTML = '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>'; x.addEventListener("click", o.close); hd.appendChild(el("h2", null, LT("Příspěvek", "Post"))); hd.appendChild(x); c.appendChild(hd);
     c.appendChild(socPostEl(p)); const list = el("div","soc-rl"); c.appendChild(list); const cp = el("div","soc-rc"), ta = el("input"), b = el("button","primary", LT("Odpovědět", "Reply")); ta.placeholder = LT("Napiš odpověď…", "Write a reply…"); ta.maxLength = 600; b.type = "button"; cp.appendChild(ta); cp.appendChild(b); c.appendChild(cp);
