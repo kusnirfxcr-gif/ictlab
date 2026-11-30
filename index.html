@@ -4665,6 +4665,129 @@ html[data-tk="l"] .cmp-name.pn-ultra{background:linear-gradient(100deg,#2a2b30,#
 
 .cmpe-frg{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))!important}
 .cmpe-fb{overflow:visible}
+
+/* ---------- shared community ---------- */
+.soc{padding:0!important;overflow:hidden}
+.soc-tabs{display:flex;border-bottom:1px solid var(--line)}
+.soc-tabs button{flex:1;position:relative;height:50px;min-height:50px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:var(--muted)!important;font-weight:700;font-size:15px}
+.soc-tabs button.on{color:var(--ink)!important}
+.soc-tabs button.on::after{content:"";position:absolute;left:50%;bottom:-1px;width:46px;height:3px;margin-left:-23px;border-radius:3px;background:var(--accent)}
+.soc-tabs button[data-n]:not([data-n=""])::before{content:attr(data-n);position:absolute;top:10px;right:calc(50% - 52px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--accent);color:var(--bg);font-size:11px;line-height:18px}
+.soc-comp{display:flex;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.soc-cw{flex:1;min-width:0;display:grid;gap:8px}
+.soc-cw textarea{min-height:44px;resize:vertical;border-radius:14px}
+.soc-cr{display:flex;justify-content:space-between;gap:8px}
+.soc-cr button{min-height:38px}
+.soc-att.on{border-color:var(--accent)!important;color:var(--accent)!important}
+.soc-av{position:relative;display:inline-block;width:var(--s);height:var(--s);flex:none}
+.soc-avi{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,#a78bfa,#6d28d9);color:#fff;font-weight:800;font-size:calc(var(--s) * .42)}
+.soc-avi img{width:100%;height:100%;object-fit:cover}
+.soc-post{padding:14px 16px;border-bottom:1px solid var(--line)}
+.soc-post.reply{padding:12px 0;border-bottom:1px solid var(--line)}
+.soc-ph{display:flex;align-items:center;gap:10px}
+.soc-avb,.soc-nb{padding:0!important;border:0!important;background:none!important;box-shadow:none!important;min-height:0;text-align:left;color:inherit!important;cursor:pointer}
+.soc-nb{display:flex;align-items:center;gap:10px}
+.soc-who{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.soc-meta{font-size:12.5px;color:var(--muted)}
+.soc-nm{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.soc-n{font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.soc-nm.big .soc-n{font-size:clamp(22px,4.4vw,28px);letter-spacing:-.02em}
+.soc-n.pn-ultra,.soc-n.pn-founder{background:linear-gradient(100deg,#9aa0a8,#f4f5f7 30%,#b4b8bf 50%,#fff 68%,#9aa0a8);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.soc-n.pn-founder{background:linear-gradient(100deg,#7dd3fc,#e0f2ff 35%,#a78bfa 70%,#7dd3fc);-webkit-background-clip:text;background-clip:text}
+html[data-tk="l"] .soc-n.pn-ultra{background:linear-gradient(100deg,#2a2b30,#7b7f87 45%,#1c1d22);-webkit-background-clip:text;background-clip:text}
+html[data-tk="l"] .soc-n.pn-founder{background:linear-gradient(100deg,#0369a1,#7c3aed);-webkit-background-clip:text;background-clip:text}
+.soc-n.pn-smart{background:linear-gradient(100deg,#c98a1f,#f2c14e 45%,#e0a43a);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.soc-ver{display:inline-grid;width:18px;height:18px;flex:none}.soc-ver svg{width:100%;height:100%;fill:#22c55e;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.soc-ver svg path:first-child{stroke:none}
+.soc-tag{font:800 10px/1 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;padding:4px 6px;border-radius:6px;border:1px solid var(--line);color:var(--muted);flex:none}
+.soc-tag.founder{color:#7dd3fc;border-color:rgba(125,211,252,.5);background:rgba(125,211,252,.08)}
+.soc-tag.pt-ultra{color:var(--ink)}.soc-tag.pt-smart{color:#e0a43a;border-color:rgba(224,164,58,.45)}
+.soc-fol{height:34px;min-height:34px!important;padding:0 16px!important;border-radius:999px!important;font-weight:800;font-size:13.5px;background:var(--accent)!important;color:var(--bg)!important;border:0!important;box-shadow:0 8px 20px -10px var(--accent)!important;flex:none}
+.soc-fol.on{background:transparent!important;color:var(--ink)!important;box-shadow:inset 0 0 0 1px var(--line)!important}
+.soc-fol.sm{height:30px;min-height:30px!important;padding:0 13px!important;font-size:12.5px}
+.soc-more{width:32px;height:32px;min-height:32px!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;color:var(--muted)!important;flex:none;font-size:12px;font-weight:700}
+.soc-more svg{width:18px;height:18px;fill:currentColor}.soc-more.arm{width:auto;color:var(--bad)!important}
+.soc-pb{padding:8px 0 0 54px}
+.soc-post.reply .soc-pb{padding-left:46px}
+.soc-tx{margin:0;font-size:15px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.soc-hash{color:var(--accent);font-weight:600}
+.soc-trh{display:flex;align-items:center;gap:8px;margin-top:10px}
+.soc-trh .symb{width:24px!important;height:24px!important;border-radius:8px!important;font-size:8.5px!important}
+.soc-trh b{font-size:13.5px}.soc-r{margin-left:auto;font-weight:800}.soc-r.pos{color:var(--good)}.soc-r.neg{color:var(--bad)}
+.soc-ch{margin-top:10px}
+.soc-act{display:flex;gap:4px;padding:8px 0 0 48px}
+.soc-ab{display:inline-flex;align-items:center;gap:6px;height:34px;min-height:34px!important;padding:0 10px!important;border:0!important;border-radius:999px!important;background:none!important;box-shadow:none!important;color:var(--muted)!important;font-size:13px;font-weight:600}
+.soc-ab:hover{background:var(--surface2)!important;color:var(--ink)!important}
+.soc-ab svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.soc-ab.lk.on{color:#f43f5e!important}.soc-ab.lk.on svg{fill:#f43f5e;stroke:#f43f5e}
+.soc-disc{margin:6px 0 0 54px;font-size:11.5px;color:var(--muted)}
+.soc-load{height:90px;display:grid;place-items:center}.soc-load::after{content:"";width:22px;height:22px;border-radius:50%;border:2.5px solid var(--line);border-top-color:var(--accent);animation:socSp .8s linear infinite}
+@keyframes socSp{to{transform:rotate(360deg)}}
+.soc-off{padding:16px}
+.soc-body .empty,.soc-body>p{margin:16px}
+/* profile sheet */
+.soc-prof{padding:0!important;overflow:hidden;max-width:620px}
+.soc-pbn{position:relative;height:clamp(150px,30vw,210px);background:center/cover no-repeat;isolation:isolate}
+.soc-pbn.bn-theme::before{content:"";position:absolute;inset:0;z-index:-1}
+.soc-back,.soc-pln a{display:grid;place-items:center;width:40px;height:40px;min-height:40px!important;padding:0!important;border-radius:50%!important;background:rgba(20,20,24,.55)!important;backdrop-filter:blur(8px);border:0!important;color:#fff!important;box-shadow:none!important}
+.soc-back{position:absolute;left:14px;top:14px}.soc-back svg,.soc-pln svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.soc-pln{position:absolute;right:14px;top:14px;display:flex;gap:8px}
+.soc-ptop{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:0 18px;margin-top:-64px;position:relative;z-index:2}
+.soc-pav{position:relative;display:flex;flex-direction:column;align-items:center}
+.soc-pav .soc-avi{box-shadow:0 0 0 4px var(--surface)}
+.soc-pav:has(.has-deco){margin-left:26px}
+.soc-plate{margin-top:-16px;position:relative;z-index:3;padding:5px 12px;border-radius:8px;font:900 14px/1 Inter,system-ui,sans-serif;letter-spacing:.12em;color:var(--ink);background:var(--surface2);box-shadow:inset 0 0 0 1.5px var(--line)}
+.soc-plate.founder{color:#03263d;background:linear-gradient(135deg,#e0f7ff,#7dd3fc 45%,#38bdf8 70%,#c7f0ff);box-shadow:0 0 0 2px #0b0b0e,0 10px 26px -10px rgba(56,189,248,.9);text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.soc-plate.founder.sm{font-size:10px;padding:4px 9px;margin-top:-12px}
+.soc-plate.pp-ultra{color:#141518;background:linear-gradient(135deg,#f6f7f9,#b4b8bf 55%,#e2e4e8)}
+.soc-plate.pp-smart{color:#1a1205;background:linear-gradient(135deg,#f7d774,#e0a43a)}
+.soc-plate.pp-pro{color:#fff;background:linear-gradient(135deg,#9b6dff,#6d28d9)}
+.soc-pacts{display:flex;gap:8px;padding-bottom:22px}
+.soc-pbtn{display:inline-flex;align-items:center;gap:8px;height:42px;min-height:42px!important;padding:0 18px!important;border-radius:999px!important;font-weight:800;background:var(--ink)!important;color:var(--bg)!important;border:0!important}
+.soc-pbtn.ghost{background:var(--surface)!important;color:var(--ink)!important;box-shadow:inset 0 0 0 1.5px var(--line)!important}
+.soc-pbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round}
+.soc-pacts .soc-fol{height:42px;min-height:42px!important;padding:0 20px!important;font-size:14.5px}
+.soc-pid{padding:10px 18px 4px}
+.soc-pnr{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.soc-pmk{display:flex;gap:6px}
+.soc-pcn{display:flex;gap:18px;margin:12px 0 6px;font-size:14px;color:var(--muted)}.soc-pcn b{color:var(--ink);font-size:16px}
+.soc-ptabs{margin-top:8px}
+.soc-plist{max-height:none}
+.soc-th,.soc-chat{max-width:620px}
+.soc-rl{margin-top:4px}
+.soc-rc{display:flex;gap:8px;margin-top:12px;position:sticky;bottom:0;background:var(--surface);padding-top:8px}
+.soc-rc input{flex:1;min-width:0}
+.soc-chh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.soc-msgs{display:flex;flex-direction:column;gap:6px;height:min(56vh,520px);overflow-y:auto;padding:12px 2px}
+.soc-msg{align-self:flex-start;max-width:78%;padding:9px 13px;border-radius:16px 16px 16px 4px;background:var(--surface2);border:1px solid var(--line)}
+.soc-msg.me{align-self:flex-end;border-radius:16px 16px 4px 16px;background:var(--accent);color:var(--bg);border-color:transparent}
+.soc-msg span{display:block;white-space:pre-wrap;word-break:break-word;font-size:14.5px;line-height:1.4}
+.soc-msg small{display:block;margin-top:3px;font-size:10.5px;opacity:.65}
+.soc-empty{text-align:center;margin:auto}
+.soc-conv{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;width:100%;padding:12px 16px!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:none!important;box-shadow:none!important;text-align:left;position:relative;color:var(--ink)!important;min-height:0}
+.soc-conv>div{min-width:0;display:grid;gap:3px}
+.soc-cl{font-size:13.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.soc-conv.un .soc-cl{color:var(--ink);font-weight:600}
+.soc-conv small{font-size:12px;color:var(--muted);align-self:start;margin-top:4px}
+.soc-dot{position:absolute;right:16px;bottom:14px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--accent);color:var(--bg);font:700 11px/18px Inter,sans-serif;font-style:normal;text-align:center}
+.soc-pick .list{display:grid;gap:6px;max-height:60vh;overflow:auto}
+.soc-pki{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;padding:10px 12px!important;min-height:0}
+.soc-pki .symb{grid-row:span 2;width:28px!important;height:28px!important;border-radius:9px!important;font-size:9px!important}
+.soc-pki small{grid-column:2;color:var(--muted);font-size:12px}.soc-pki .pos{color:var(--good);font-weight:800}.soc-pki .neg{color:var(--bad);font-weight:800}
+.nav1 a[data-v="komunita"]{position:relative}
+.nav1 a[data-v="komunita"][data-n]:not([data-n=""])::after{content:attr(data-n);position:absolute;top:2px;right:2px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--accent);color:var(--bg);font:700 10px/16px Inter,sans-serif;text-align:center}
+/* edit profile fits on phones */
+.cmpe{max-width:min(620px,100%);overflow-x:hidden}
+.cmpe .fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+.cmpe .fgrid>*{min-width:0}.cmpe input,.cmpe select,.cmpe textarea{min-width:0;width:100%;max-width:100%}
+.cmpe-frg{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+@media (max-width:420px){.cmpe-frg{grid-template-columns:repeat(3,minmax(0,1fr))!important}.soc-pb,.soc-disc{padding-left:0;margin-left:0}.soc-act{padding-left:0}}
+
+@media (max-width:560px){.ob:has(>.soc-prof),.ob:has(>.soc-chat),.ob:has(>.soc-th){padding:0!important;align-items:stretch}
+.soc-prof,.soc-chat,.soc-th{width:100%!important;max-width:none!important;min-height:100%;margin:0!important;border-radius:0!important;border:0!important}
+.soc-chat{display:flex;flex-direction:column}.soc-chat .soc-msgs{flex:1;height:auto}
+.soc-ptop{padding:0 14px;margin-top:-52px}.soc-pacts{padding-bottom:12px}.soc-pacts .soc-fol,.soc-pbtn{height:38px;min-height:38px!important;padding:0 14px!important;font-size:13.5px}
+.soc-pav:has(.has-deco){margin-left:20px}}
 </style>
 </head>
 <body>
@@ -4804,6 +4927,7 @@ html[data-tk="l"] .cmp-name.pn-ultra{background:linear-gradient(100deg,#2a2b30,#
 
   <section class="view" id="v-komunita">
     <div class="card cmp" id="cm-prof"></div>
+    <div class="card soc" id="soc" hidden></div>
     <div class="card cm-share">
       <div class="cm-shh"><div><h2>Sdílej obchod</h2><p class="small muted">Vyber obchod z deníku, napiš, jak jsi ho vzal, a pošli ho odkazem.</p></div><span class="cm-note">Sdílení odkazem</span></div>
       <p class="small muted" id="cm-empty">Nejdřív zapiš obchod do deníku. Příspěvek se tvoří z něj.</p>
@@ -9072,10 +9196,10 @@ html[data-tk="l"] .cmp-name.pn-ultra{background:linear-gradient(100deg,#2a2b30,#
     const bn = el("div","cmp-bn" + (pf.bnImg ? " own" : rwBannerCls())); if (pf.bnImg) bn.style.backgroundImage = "url(" + pf.bnImg + ")"; bn.appendChild(el("i","cmp-bnf")); box.appendChild(bn);
     const top = el("div","cmp-top"), avw = el("div","cmp-avw"), avB = el("button","cmp-avb"); avB.type = "button"; avB.setAttribute("aria-label", LT("Změnit profilovou fotku", "Change profile picture")); avB.title = avB.getAttribute("aria-label"); avB.appendChild(cmpAv(innerWidth < 560 ? 72 : 84)); avB.addEventListener("click", () => avPick(() => {})); avw.appendChild(avB); { const hst = avB.querySelector(".fx-host"); if (hst){ avB.addEventListener("touchstart", () => { hst.classList.add("play"); clearTimeout(hst._t); hst._t = setTimeout(() => hst.classList.remove("play"), 3500); }, {passive: true}); } }
     const bd = pf.badge || "plan", bt = bd === "none" ? "" : bd === "lv" ? (L ? lvTag() : "") : (plan && plan.id !== "beginner" ? plan.name : (L ? lvTag() : ""));
-    if (bt){ const b = el("span","cmp-badge" + (bd !== "lv" && plan && plan.id !== "beginner" ? " pb-" + plan.id : ""), bt); avw.appendChild(b); } top.appendChild(avw);
+    if (SOC.me && SOC.me.founder){ avw.appendChild(el("span","soc-plate founder sm","FOUNDER")); } else if (bt){ const b = el("span","cmp-badge" + (bd !== "lv" && plan && plan.id !== "beginner" ? " pb-" + plan.id : ""), bt); avw.appendChild(b); } top.appendChild(avw);
     const acts = el("div","cmp-acts"), ed = el("button","cmp-btn", LT("Upravit profil", "Edit profile")); ed.type = "button"; ed.addEventListener("click", cmpEdit); acts.appendChild(ed);
     const lk = el("a","cmp-btn ghost"); lk.href = "#nastaveni"; lk.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2a10 10 0 000 20c1 0 1.8-.8 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a5 5 0 005-5C22 6 17.5 2 12 2z"/></svg>'; lk.title = LT("Banner, rámeček a fotka", "Banner, frame and photo"); lk.setAttribute("aria-label", lk.title); acts.appendChild(lk); top.appendChild(acts); box.appendChild(top);
-    const id = el("div","cmp-id"), nr = el("div","cmp-nm"), nmB = el("b", "cmp-name" + (plan && plan.id !== "beginner" ? " pn-" + plan.id : ""), nickOf() || cmpHandle()); nr.appendChild(nmB);
+    const id = el("div","cmp-id"), nr = el("div","cmp-nm"); nr.addEventListener("click", () => { if (auth && SOC.ok) socProfile(auth.id); }); nr.style.cursor = "pointer"; const nmB = el("b", "cmp-name" + (plan && plan.id !== "beginner" ? " pn-" + plan.id : ""), nickOf() || cmpHandle()); nr.appendChild(nmB);
     if (L){ const g = el("span","cmp-gem"); g.innerHTML = gemSvg(L.n, false); g.title = "Level " + L.n + " · " + L.name; nr.appendChild(g); nr.appendChild(el("span","cmp-lv", "LV " + L.n)); }
     id.appendChild(nr);
     const first = tr.length ? new Date(tr[0].ts) : null, since = pf.since ? new Date(pf.since) : first, sub = el("p","cmp-sub", "@" + cmpHandle() + (since && !isNaN(since) ? " · " + LT("Na Tape od " + ["ledna","února","března","dubna","května","června","července","srpna","září","října","listopadu","prosince"][since.getMonth()] + " " + since.getFullYear(), "On Tape since " + since.toLocaleDateString("en-GB", {month: "long", year: "numeric"})) : "")); id.appendChild(sub);
@@ -9104,8 +9228,113 @@ html[data-tk="l"] .cmp-name.pn-ultra{background:linear-gradient(100deg,#2a2b30,#
     c.appendChild(f); c.appendChild(el("p","small muted", LT("Profilovou fotku a banner z odměn změníš v Nastavení. Odkazy uvidí každý, komu pošleš příspěvek.", "Change the profile photo and reward banners in Settings. Links are visible to anyone you send a post to.")));
     const row = el("div","rp-ctl"), sv = el("button","primary", LT("Uložit", "Save")); sv.type = "button"; row.appendChild(sv); c.appendChild(row);
     sv.addEventListener("click", () => { pf.name = iName.value.trim().slice(0, 30); pf.handle = iH.value.trim().toLowerCase().replace(/^@/, "").replace(/[^a-z0-9_.]/g, "").slice(0, 24); pf.bio = iBio.value.trim().slice(0, 160); pf.badge = sel.value; pf.deco = deco; if (bnNew) pf.bnImg = bnNew; else delete pf.bnImg; const nl = {}; CMP_LINKS.forEach(q => { const v = lins[q[0]].value.trim(); if (v) nl[q[0]] = v.slice(0, 120); }); pf.links = nl; if (!pf.since){ const t0 = jSorted()[0]; if (t0) pf.since = t0.ts; }
-      try { localStorage.setItem("knot-profile", JSON.stringify(profile)); } catch(e){} try { if (typeof syncSoon === "function") syncSoon(); } catch(e){} o.close(); try { renderCommunity(); } catch(e){} try { toast(LT("Profil uložený.", "Profile saved.")); } catch(e){} }); }
+      try { localStorage.setItem("knot-profile", JSON.stringify(profile)); } catch(e){} try { if (typeof syncSoon === "function") syncSoon(); } catch(e){} o.close(); try { renderCommunity(); } catch(e){} try { socSyncMe(true).catch(() => {}); } catch(e){} try { toast(LT("Profil uložený.", "Profile saved.")); } catch(e){} }); }
+  // ---------- shared community: profiles, follows, posts, likes, replies, messages (Supabase) ----------
+  const SOC = {ok: null, me: null, follows: new Set(), tab: "all", unread: 0, prof: {}, busy: false};
+  const socRest = async (path, method, body, prefer) => { const t = await accToken(); if (!t) { const e = new Error("auth"); e.status = 401; throw e; }
+    const r = await fetch(SB.url + "/rest/v1/" + path, {method: method || "GET", headers: {"apikey": SB.key, "Authorization": "Bearer " + t, "Content-Type": "application/json", "Prefer": prefer || "return=representation"}, body: body ? JSON.stringify(body) : undefined});
+    if (!r.ok){ const e = new Error("rest " + r.status); e.status = r.status; try { e.body = await r.text(); } catch(_){} throw e; } const tx = await r.text(); return tx ? JSON.parse(tx) : null; };
+  const SOC_P = "user_id,handle,name,avatar,deco,plan,founder,verified";
+  const socAgo = iso => { const s = (Date.now() - Date.parse(iso)) / 1000; if (!isFinite(s)) return ""; if (s < 60) return LT("teď", "now"); if (s < 3600) return Math.floor(s / 60) + " min"; if (s < 86400) return Math.floor(s / 3600) + " h"; if (s < 7 * 86400) return Math.floor(s / 86400) + LT(" d", "d"); return new Date(iso).toLocaleDateString(LOCD, {day: "numeric", month: "numeric"}); };
+  const socMine = uid => !!(auth && uid === auth.id);
+  function socAv(p, sz, noDeco){ const w = el("span","soc-av fx-host" + (!noDeco && p && p.deco && p.deco !== "none" ? " has-deco" : "")); w.style.setProperty("--s", sz + "px"); const a = el("span","soc-avi");
+    if (p && p.avatar) { const i = el("img"); i.src = p.avatar; i.alt = ""; i.loading = "lazy"; a.appendChild(i); } else a.appendChild(el("b", null, String((p && (p.name || p.handle)) || "?").charAt(0).toUpperCase())); w.appendChild(a);
+    if (!noDeco && p && p.deco && p.deco !== "none" && typeof cmpFrame === "function"){ const d = el("i","cmp-deco"); d.innerHTML = cmpFrame(CMP_OLD[p.deco] || p.deco); w.appendChild(d); } return w; }
+  function socName(p, big){ const w = el("span","soc-nm" + (big ? " big" : "")), n = el("b", "soc-n" + (p && p.plan && p.plan !== "beginner" ? " pn-" + p.plan : "") + (p && p.founder ? " pn-founder" : ""), (p && (p.name || p.handle)) || LT("Trader", "Trader")); w.appendChild(n);
+    if (p && (p.verified || p.founder)){ const v = el("i","soc-ver"); v.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 1.8 3-.2 1 2.8 2.6 1.6-.8 2.9.8 2.9-2.6 1.6-1 2.8-3-.2L12 22l-2.4-1.8-3 .2-1-2.8L3 15.8l.8-2.9L3 10l2.6-1.6 1-2.8 3 .2z"/><path d="M8.2 12.2l2.6 2.6 5-5.2" fill="none"/></svg>'; v.title = p.founder ? "Founder" : LT("Ověřený", "Verified"); w.appendChild(v); }
+    if (p && p.founder) w.appendChild(el("span","soc-tag founder","Founder")); else if (p && p.plan && p.plan !== "beginner") w.appendChild(el("span","soc-tag pt-" + p.plan, p.plan === "smart" ? "Smart" : p.plan === "ultra" ? "Ultra" : "Pro"));
+    return w; }
+  const socText = s => { const w = el("p","soc-tx"); String(s || "").split(/(\s+)/).forEach(tk => { if (/^[#$][\wÀ-ž]+$/.test(tk)) w.appendChild(el("span","soc-hash", tk)); else w.appendChild(document.createTextNode(tk)); }); return w; };
+  // my own profile in the shared table, kept in step with the local one
+  async function socSyncMe(force){ if (!auth || SOC.ok === false) return null; const pf = profile || {}, tr = jSorted(), cnt = {}; tr.forEach(t => { const s2 = String(t.sym || "").toUpperCase(); if (s2) cnt[s2] = (cnt[s2] || 0) + 1; });
+    const row = {user_id: auth.id, handle: cmpHandle().slice(0, 24).padEnd(2, "_"), name: (nickOf() || "").slice(0, 30) || null, bio: (pf.bio || "").slice(0, 160) || null, avatar: pf.avatar && pf.avatar.length < 120000 ? pf.avatar : null, banner: pf.bnImg && pf.bnImg.length < 260000 ? pf.bnImg : null, deco: pf.deco || null, badge: pf.badge || null, links: pf.links || {}, markets: Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]).slice(0, 3)};
+    const sig = JSON.stringify(row); if (!force && SOC.sig === sig && SOC.me) return SOC.me;
+    for (let k = 0; k < 3; k++){ try { const r = await socRest("tape_profiles?on_conflict=user_id", "POST", row, "resolution=merge-duplicates,return=representation"); SOC.ok = true; SOC.me = r && r[0]; SOC.sig = sig; return SOC.me; }
+      catch(e){ if (e.status === 404 || (e.body && /tape_profiles/.test(e.body) && /does not exist|schema cache/.test(e.body))){ SOC.ok = false; return null; } if (e.status === 409){ row.handle = (row.handle.slice(0, 19) + "_" + Math.floor(Math.random() * 9000 + 1000)); continue; } throw e; } } return null; }
+  async function socFollows(){ if (!auth) return; try { const r = await socRest("tape_follows?select=followee&follower=eq." + auth.id); SOC.follows = new Set((r || []).map(x => x.followee)); } catch(e){} }
+  async function socFollow(uid, on){ if (!auth) return; try { if (on){ await socRest("tape_follows", "POST", {follower: auth.id, followee: uid}, "return=minimal"); SOC.follows.add(uid); } else { await socRest("tape_follows?follower=eq." + auth.id + "&followee=eq." + uid, "DELETE", null, "return=minimal"); SOC.follows.delete(uid); } } catch(e){ toast(LT("Sledování se nepodařilo uložit.", "Could not save the follow.")); } }
+  function socFollowBtn(uid, small){ const b = el("button","soc-fol" + (small ? " sm" : "")); b.type = "button"; const paint = () => { const on = SOC.follows.has(uid); b.classList.toggle("on", on); b.textContent = on ? LT("Sleduješ", "Following") : LT("Sledovat", "Follow"); }; paint();
+    b.addEventListener("click", async ev => { ev.stopPropagation(); b.disabled = true; await socFollow(uid, !SOC.follows.has(uid)); b.disabled = false; paint(); document.querySelectorAll('.soc-fol[data-u="' + uid + '"]').forEach(x => { if (x !== b) x.dispatchEvent(new Event("soc-paint")); }); }); b.dataset.u = uid; b.addEventListener("soc-paint", paint); return b; }
+  const socPostSel = "id,user_id,reply_to,body,trade,created_at,author:tape_profiles!tape_posts_user_id_fkey(" + SOC_P + "),likes:tape_likes(user_id),replies:tape_posts!reply_to(count)";
+  function socTradeChart(tr, box){ if (!tr || tr.entry == null || tr.exit == null) return; const tt = Object.assign({}, tr); const ch = el("div","td-chart post-ch soc-ch"), sk = el("div","td-skel"); sk.appendChild(el("i")); sk.appendChild(el("span", null, LT("Načítám graf obchodu…", "Loading the trade chart…"))); ch.appendChild(sk); box.appendChild(ch);
+    const go = async () => { let px = null; try { px = await Promise.race([cardBars(tt), new Promise(r => setTimeout(() => r(null), 9000))]); } catch(e){} if (!ch.isConnected) return; if (px && px.b && px.b.length){ try { await tdTfChart(tt, px, ch); return; } catch(e){} } clear(ch); const fig = tdRbar(tt); fig.classList.add("post-fig"); const cap = fig.querySelector("figcaption"); if (cap) cap.remove(); ch.appendChild(fig); };
+    if ("IntersectionObserver" in window){ const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)){ io.disconnect(); go(); } }, {rootMargin: "300px"}); io.observe(ch); } else go(); }
+  function socPostEl(p, opt){ opt = opt || {}; const a = p.author || {}, c = el("article","soc-post" + (opt.reply ? " reply" : "")), hd = el("div","soc-ph"), av = el("button","soc-avb"); av.type = "button"; av.appendChild(socAv(a, opt.reply ? 36 : 44, true)); av.addEventListener("click", () => socProfile(p.user_id)); hd.appendChild(av);
+    const who = el("div","soc-who"), nb = el("button","soc-nb"); nb.type = "button"; nb.appendChild(socName(a)); nb.addEventListener("click", () => socProfile(p.user_id)); who.appendChild(nb); who.appendChild(el("span","soc-meta", "@" + (a.handle || "") + " · " + socAgo(p.created_at))); hd.appendChild(who);
+    if (!socMine(p.user_id) && !opt.reply && !SOC.follows.has(p.user_id)) hd.appendChild(socFollowBtn(p.user_id, true));
+    if (socMine(p.user_id)){ const m = el("button","soc-more"); m.type = "button"; m.setAttribute("aria-label", LT("Smazat příspěvek", "Delete post")); m.innerHTML = '<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>'; let arm = false;
+      m.addEventListener("click", async () => { if (!arm){ arm = true; m.classList.add("arm"); m.textContent = LT("Smazat?", "Delete?"); setTimeout(() => { if (!m.isConnected) return; arm = false; m.classList.remove("arm"); m.innerHTML = '<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>'; }, 3000); return; } try { await socRest("tape_posts?id=eq." + p.id, "DELETE", null, "return=minimal"); c.remove(); } catch(e){ toast(LT("Smazání se nepodařilo.", "Could not delete.")); } }); hd.appendChild(m); }
+    c.appendChild(hd); const bd = el("div","soc-pb"); if (p.body) bd.appendChild(socText(p.body));
+    const tr = p.trade; if (tr && tr.sym){ const tg = el("div","soc-trh"), rr = Number(tr.r) || 0; tg.appendChild(symBadge(tr.sym)); tg.appendChild(el("b", null, tr.sym + " · " + (tr.dir === "short" ? "Short" : "Long") + (tr.setup ? " · " + tr.setup : ""))); tg.appendChild(el("span","soc-r " + (rr >= 0 ? "pos" : "neg"), sgn(rr) + " R")); bd.appendChild(tg); socTradeChart(tr, bd); }
+    c.appendChild(bd);
+    const ac = el("div","soc-act"), liked = (p.likes || []).some(x => auth && x.user_id === auth.id); let nL = (p.likes || []).length, on = liked;
+    const lk = el("button","soc-ab lk" + (on ? " on" : "")); lk.type = "button"; const paint = () => { lk.classList.toggle("on", on); lk.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg><span>' + (nL || "") + "</span>"; }; paint();
+    lk.addEventListener("click", async () => { if (!auth) return; on = !on; nL += on ? 1 : -1; paint(); try { if (on) await socRest("tape_likes", "POST", {post_id: p.id, user_id: auth.id}, "return=minimal"); else await socRest("tape_likes?post_id=eq." + p.id + "&user_id=eq." + auth.id, "DELETE", null, "return=minimal"); } catch(e){ on = !on; nL += on ? 1 : -1; paint(); } });
+    if (!opt.reply){ const nR = p.replies && p.replies[0] ? p.replies[0].count : 0, rp = el("button","soc-ab"); rp.type = "button"; rp.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 17V7a3 3 0 013-3h8a3 3 0 013 3v6a3 3 0 01-3 3h-6l-5 4z"/></svg><span>' + (nR || "") + "</span>"; rp.addEventListener("click", () => socThread(p)); ac.appendChild(rp); }
+    ac.appendChild(lk);
+    if (!socMine(p.user_id) && !opt.reply){ const ms = el("button","soc-ab"); ms.type = "button"; ms.innerHTML = '<svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>'; ms.setAttribute("aria-label", LT("Napsat zprávu", "Send a message")); ms.addEventListener("click", () => socChat(p.user_id, a)); ac.appendChild(ms); }
+    c.appendChild(ac); if (tr && tr.sym && !opt.reply) c.appendChild(el("p","soc-disc", LT("Údaje zadal autor a nikdo je neověřil. Není to doporučení k obchodu.", "Entered by the author and not verified. Not a trading recommendation.")));
+    return c; }
+  async function socFeed(box, filter){ const tab = SOC.tab; let q = "tape_posts?select=" + encodeURIComponent(socPostSel).replace(/%2C/g, ",").replace(/%3A/g, ":").replace(/%28/g, "(").replace(/%29/g, ")").replace(/%21/g, "!") + "&reply_to=is.null&order=created_at.desc&limit=40";
+    if (filter) q += "&" + filter; else if (tab === "following"){ const ids = Array.from(SOC.follows); if (auth) ids.push(auth.id); q += "&user_id=in.(" + ids.join(",") + ")"; }
+    clear(box); const sk = el("div","soc-load"); sk.appendChild(el("i")); box.appendChild(sk);
+    try { const r = await socRest(q); clear(box); if (!r || !r.length){ box.appendChild(emptyState("people", tab === "following" && !filter ? LT("Tady uvidíš lidi, které sleduješ.", "People you follow show up here.") : LT("Zatím tu nic není.", "Nothing here yet."), LT("Napiš první příspěvek nebo sdílej obchod z deníku.", "Write the first post or share a trade from your journal."))); return; } r.forEach(p => box.appendChild(socPostEl(p))); }
+    catch(e){ clear(box); box.appendChild(el("p","small muted", LT("Feed se teď nepodařilo načíst.", "Could not load the feed right now."))); } }
+  async function socPublish(body, trade){ await socSyncMe(); if (SOC.ok === false){ toast(LT("Společný feed ještě není zapnutý.", "The shared feed is not on yet.")); return null; } const r = await socRest("tape_posts", "POST", {user_id: auth.id, body: String(body || "").slice(0, 1200), trade: trade || null}); return r && r[0]; }
+  const socTrade = t => t ? {sym: t.sym, dir: t.dir, setup: t.setup || "", entry: t.entry, stop: t.stop, exit: t.exit, tp: t.tp, ts: t.ts, tsx: t.tsx || "", r: Number(t.r) || 0, mae: t.mae, mfe: t.mfe} : null;
+  // the community page: my card, tabs, composer and the shared feed
+  async function socRender(){ const host = $("soc"); if (!host) return; if (!auth){ host.hidden = true; return; } host.hidden = false;
+    if (!host.dataset.built){ host.dataset.built = "1"; clear(host);
+      const tabs = el("div","soc-tabs"); [["all", LT("Pro tebe", "For you")], ["following", LT("Sledovaní", "Following")], ["msgs", LT("Zprávy", "Messages")]].forEach(q => { const b = el("button", null, q[1]); b.type = "button"; b.dataset.t = q[0]; b.addEventListener("click", () => { SOC.tab = q[0]; socRender(); }); tabs.appendChild(b); }); host.appendChild(tabs);
+      const cp = el("div","soc-comp"), ta = el("textarea"), row = el("div","soc-cr"), att = el("button","ghost soc-att"), send = el("button","primary", LT("Zveřejnit", "Post")); ta.rows = 2; ta.maxLength = 1200; ta.placeholder = LT("Sdílej obchod, lekci, téma… #NQ #ICT", "Share a trade, a lesson, a theme… #NQ #ICT"); att.type = "button"; send.type = "button";
+      let pick = null; const attPaint = () => { att.textContent = pick ? (pick.sym + " " + sgn(Number(pick.r) || 0) + " R ✕") : LT("+ Připojit obchod", "+ Attach a trade"); att.classList.toggle("on", !!pick); }; attPaint();
+      att.addEventListener("click", () => { if (pick){ pick = null; attPaint(); return; } const o = overlay("soc-pick"), c = o.card; c.appendChild(el("h2", null, LT("Vyber obchod", "Pick a trade"))); const l = el("div","list"); jSorted().reverse().slice(0, 30).forEach(t => { const b = el("button","soc-pki"); b.type = "button"; b.appendChild(symBadge(t.sym)); b.appendChild(el("b", null, (t.sym || "") + " · " + (t.dir === "short" ? "Short" : "Long") + (t.setup ? " · " + t.setup : ""))); b.appendChild(el("span", (Number(t.r) || 0) >= 0 ? "pos" : "neg", sgn(Number(t.r) || 0) + " R")); b.appendChild(el("small", null, fmtDateTime(t.ts))); b.addEventListener("click", () => { pick = t; attPaint(); o.close(); }); l.appendChild(b); }); if (!l.children.length) l.appendChild(el("p","small muted", LT("V deníku zatím nic není.", "Your journal is empty."))); c.appendChild(l); });
+      send.addEventListener("click", async () => { const tx = ta.value.trim(); if (!tx && !pick) return; send.disabled = true; try { const p = await socPublish(tx, socTrade(pick)); if (p){ ta.value = ""; pick = null; attPaint(); toast(LT("Zveřejněno.", "Posted.")); SOC.tab = "all"; socRender(); } } catch(e){ toast(LT("Příspěvek se nepodařilo zveřejnit.", "Could not post.")); } send.disabled = false; });
+      cp.appendChild(socAv(SOC.me || {name: nickOf(), avatar: (profile || {}).avatar}, 38, true)); const cw = el("div","soc-cw"); cw.appendChild(ta); row.appendChild(att); row.appendChild(send); cw.appendChild(row); cp.appendChild(cw); host.appendChild(cp);
+      host.appendChild(el("div","soc-body")); }
+    host.querySelectorAll(".soc-tabs button").forEach(b => { b.classList.toggle("on", b.dataset.t === SOC.tab); if (b.dataset.t === "msgs") b.dataset.n = SOC.unread ? String(SOC.unread) : ""; });
+    host.querySelector(".soc-comp").hidden = SOC.tab === "msgs"; const body = host.querySelector(".soc-body");
+    if (SOC.ok === null || !SOC.me){ try { await socSyncMe(); } catch(e){} } if (SOC.ok === false){ clear(body); body.appendChild(el("p","small muted soc-off", LT("Společný feed se právě zapíná. Zatím můžeš sdílet obchody odkazem níž.", "The shared feed is being switched on. Meanwhile, share trades by link below."))); host.querySelector(".soc-comp").hidden = true; return; }
+    if (!SOC.fl){ SOC.fl = 1; await socFollows(); }
+    if (SOC.tab === "msgs") return socInbox(body); return socFeed(body); }
+  // full profile of any trader
+  async function socProfile(uid){ const o = overlay("soc-prof"), c = o.card; c.appendChild(el("div","soc-load")); let p = null;
+    try { const r = await socRest("tape_profiles?user_id=eq." + uid + "&select=*"); p = r && r[0]; } catch(e){} clear(c); if (!p){ c.appendChild(el("p","small muted", LT("Profil se nepodařilo načíst.", "Could not load the profile."))); return; }
+    let nFer = 0, nFing = 0; try { const [a1, a2] = await Promise.all([socRest("tape_follows?select=follower&followee=eq." + uid), socRest("tape_follows?select=followee&follower=eq." + uid)]); nFer = (a1 || []).length; nFing = (a2 || []).length; } catch(e){}
+    const bn = el("div","soc-pbn" + (p.banner ? " own" : " bn-theme")); if (p.banner) bn.style.backgroundImage = "url(" + p.banner + ")"; const bk = el("button","soc-back"); bk.type = "button"; bk.innerHTML = '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>'; bk.setAttribute("aria-label", LT("Zpět", "Back")); bk.addEventListener("click", o.close); bn.appendChild(bk);
+    const lr = el("div","soc-pln"), ln = p.links || {}; CMP_LINKS.forEach(q => { const u = cmpUrl(q[0], ln[q[0]]); if (!u) return; const a = el("a"); a.href = u; a.target = "_blank"; a.rel = "noopener nofollow"; a.title = q[1]; a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + CMP_IC[q[0]] + "</svg>"; lr.appendChild(a); }); bn.appendChild(lr); c.appendChild(bn);
+    const top = el("div","soc-ptop"), avw = el("div","soc-pav"); avw.appendChild(socAv(p, innerWidth < 560 ? 96 : 116)); if (p.founder) avw.appendChild(el("span","soc-plate founder","FOUNDER")); else if (p.plan && p.plan !== "beginner") avw.appendChild(el("span","soc-plate pp-" + p.plan, p.plan === "smart" ? "SMART MONEY" : p.plan.toUpperCase())); top.appendChild(avw);
+    const acts = el("div","soc-pacts"); if (socMine(uid)){ const e = el("button","soc-pbtn", LT("Upravit profil", "Edit profile")); e.type = "button"; e.addEventListener("click", () => { o.close(); cmpEdit(); }); acts.appendChild(e); } else { acts.appendChild(socFollowBtn(uid)); const m = el("button","soc-pbtn ghost"); m.type = "button"; m.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 17V7a3 3 0 013-3h8a3 3 0 013 3v6a3 3 0 01-3 3h-6l-5 4z"/></svg><span>' + LT("Zpráva", "Message") + "</span>"; m.addEventListener("click", () => { o.close(); socChat(uid, p); }); acts.appendChild(m); } top.appendChild(acts); c.appendChild(top);
+    const id = el("div","soc-pid"), nr = el("div","soc-pnr"); nr.appendChild(socName(p, true)); if ((p.markets || []).length){ const mk = el("div","soc-pmk"); p.markets.forEach(s2 => { const ch = el("span","cmp-mc"); ch.appendChild(symBadge(s2)); ch.appendChild(el("b", null, s2)); mk.appendChild(ch); }); nr.appendChild(mk); } id.appendChild(nr);
+    id.appendChild(el("p","cmp-sub", "@" + (p.handle || "") + " · " + (d0 => LT("Na Tape od " + ["ledna","února","března","dubna","května","června","července","srpna","září","října","listopadu","prosince"][d0.getMonth()] + " " + d0.getFullYear(), "Joined " + d0.toLocaleDateString("en-GB", {month: "short", year: "numeric"})))(new Date(p.created_at))));
+    if (p.bio) id.appendChild(el("p","cmp-bio", p.bio));
+    const cn = el("div","soc-pcn"); [[nFing, LT("sleduje", "following")], [nFer, LT("sledujících", "followers")]].forEach(q => { const s3 = el("span"); s3.appendChild(el("b", null, String(q[0]))); s3.appendChild(document.createTextNode(" " + q[1])); cn.appendChild(s3); }); id.appendChild(cn); c.appendChild(id);
+    const tabs = el("div","soc-tabs soc-ptabs"), list = el("div","soc-plist"); let cur = "all"; const load = () => { tabs.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.t === cur)); const f = "user_id=eq." + uid + (cur === "trades" ? "&trade=not.is.null" : ""); if (cur === "replies") return socReplies(uid, list); return socFeed(list, f); };
+    [["all", LT("Vše", "All")], ["trades", LT("Obchody", "Trades")], ["replies", LT("Odpovědi", "Replies")]].forEach(q => { const b = el("button", null, q[1]); b.type = "button"; b.dataset.t = q[0]; b.addEventListener("click", () => { cur = q[0]; load(); }); tabs.appendChild(b); }); c.appendChild(tabs); c.appendChild(list); load(); }
+  async function socReplies(uid, box){ clear(box); try { const r = await socRest("tape_posts?select=" + socPostSel + "&user_id=eq." + uid + "&reply_to=not.is.null&order=created_at.desc&limit=30"); clear(box); if (!r || !r.length){ box.appendChild(el("p","small muted", LT("Zatím žádné odpovědi.", "No replies yet."))); return; } r.forEach(p => box.appendChild(socPostEl(p, {reply: true}))); } catch(e){ clear(box); } }
+  async function socThread(p){ const o = overlay("soc-th"), c = o.card, hd = el("div","cmpe-h"), x = el("button","td-x"); x.type = "button"; x.innerHTML = '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>'; x.addEventListener("click", o.close); hd.appendChild(el("h2", null, LT("Příspěvek", "Post"))); hd.appendChild(x); c.appendChild(hd);
+    c.appendChild(socPostEl(p)); const list = el("div","soc-rl"); c.appendChild(list); const cp = el("div","soc-rc"), ta = el("input"), b = el("button","primary", LT("Odpovědět", "Reply")); ta.placeholder = LT("Napiš odpověď…", "Write a reply…"); ta.maxLength = 600; b.type = "button"; cp.appendChild(ta); cp.appendChild(b); c.appendChild(cp);
+    const load = async () => { try { const r = await socRest("tape_posts?select=" + socPostSel + "&reply_to=eq." + p.id + "&order=created_at.asc"); clear(list); (r || []).forEach(q => list.appendChild(socPostEl(q, {reply: true}))); } catch(e){} }; load();
+    const go = async () => { const t = ta.value.trim(); if (!t) return; b.disabled = true; try { await socSyncMe(); await socRest("tape_posts", "POST", {user_id: auth.id, reply_to: p.id, body: t.slice(0, 600)}); ta.value = ""; load(); } catch(e){ toast(LT("Odpověď se nepodařilo poslat.", "Could not send the reply.")); } b.disabled = false; }; b.addEventListener("click", go); ta.addEventListener("keydown", e => { if (e.key === "Enter") go(); }); }
+  // direct messages
+  async function socInbox(box){ clear(box); box.appendChild(el("div","soc-load")); try { const me = auth.id, r = await socRest("tape_messages?select=id,from_id,to_id,body,created_at,read_at&or=(from_id.eq." + me + ",to_id.eq." + me + ")&order=created_at.desc&limit=200");
+      const conv = new Map(); (r || []).forEach(m => { const other = m.from_id === me ? m.to_id : m.from_id; if (!conv.has(other)) conv.set(other, {last: m, unread: 0}); if (m.to_id === me && !m.read_at) conv.get(other).unread++; });
+      const ids = Array.from(conv.keys()); let profs = []; if (ids.length) profs = await socRest("tape_profiles?select=" + SOC_P + "&user_id=in.(" + ids.join(",") + ")"); const pm = {}; (profs || []).forEach(x => { pm[x.user_id] = x; });
+      clear(box); if (!ids.length){ box.appendChild(emptyState("people", LT("Zatím žádné zprávy.", "No messages yet."), LT("Otevři profil tradera a dej Zpráva.", "Open a trader's profile and tap Message."))); return; }
+      ids.forEach(u => { const cv = conv.get(u), p = pm[u] || {}, b = el("button","soc-conv" + (cv.unread ? " un" : "")); b.type = "button"; b.appendChild(socAv(p, 44, true)); const t = el("div"); t.appendChild(socName(p)); t.appendChild(el("span","soc-cl", (cv.last.from_id === me ? LT("Ty: ", "You: ") : "") + cv.last.body)); b.appendChild(t); b.appendChild(el("small", null, socAgo(cv.last.created_at))); if (cv.unread) b.appendChild(el("i","soc-dot", String(cv.unread))); b.addEventListener("click", () => socChat(u, p)); box.appendChild(b); }); }
+    catch(e){ clear(box); box.appendChild(el("p","small muted", LT("Zprávy se nepodařilo načíst.", "Could not load messages."))); } }
+  async function socChat(uid, p){ if (!auth) return; try { await socSyncMe(); } catch(e){} const o = overlay("soc-chat"), c = o.card, hd = el("div","soc-chh"), x = el("button","td-x"); x.type = "button"; x.innerHTML = '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>'; x.addEventListener("click", o.close);
+    const who = el("button","soc-nb"); who.type = "button"; who.appendChild(socAv(p || {}, 36, true)); who.appendChild(socName(p || {})); who.addEventListener("click", () => { o.close(); socProfile(uid); }); hd.appendChild(who); hd.appendChild(x); c.appendChild(hd);
+    const list = el("div","soc-msgs"), cp = el("div","soc-rc"), ta = el("input"), b = el("button","primary", LT("Poslat", "Send")); ta.placeholder = LT("Napiš zprávu…", "Write a message…"); ta.maxLength = 1000; b.type = "button"; cp.appendChild(ta); cp.appendChild(b); c.appendChild(list); c.appendChild(cp);
+    let lastSig = ""; const me = auth.id, load = async () => { try { const r = await socRest("tape_messages?select=id,from_id,to_id,body,created_at,read_at&or=(and(from_id.eq." + me + ",to_id.eq." + uid + "),and(from_id.eq." + uid + ",to_id.eq." + me + "))&order=created_at.asc&limit=200"); const sig = (r || []).map(m => m.id).join(); if (sig === lastSig) return; lastSig = sig; clear(list);
+        if (!r.length) list.appendChild(el("p","small muted soc-empty", LT("Napiš první zprávu.", "Write the first message."))); r.forEach(m => { const d = el("div","soc-msg" + (m.from_id === me ? " me" : "")); d.appendChild(el("span", null, m.body)); d.appendChild(el("small", null, socAgo(m.created_at))); list.appendChild(d); }); list.scrollTop = list.scrollHeight;
+        if (r.some(m => m.to_id === me && !m.read_at)){ socRest("tape_messages?to_id=eq." + me + "&from_id=eq." + uid + "&read_at=is.null", "PATCH", {read_at: new Date().toISOString()}, "return=minimal").then(socUnread).catch(() => {}); } } catch(e){} };
+    load(); const tm = setInterval(() => { if (!c.isConnected){ clearInterval(tm); return; } load(); }, 5000);
+    const go = async () => { const t = ta.value.trim(); if (!t) return; b.disabled = true; try { await socRest("tape_messages", "POST", {from_id: me, to_id: uid, body: t.slice(0, 1000)}, "return=minimal"); ta.value = ""; await load(); } catch(e){ toast(LT("Zprávu se nepodařilo poslat.", "Could not send the message.")); } b.disabled = false; ta.focus(); }; b.addEventListener("click", go); ta.addEventListener("keydown", e => { if (e.key === "Enter") go(); }); setTimeout(() => { try { ta.focus(); } catch(e){} }, 200); }
+  async function socUnread(){ if (!auth || SOC.ok === false) return; try { const r = await socRest("tape_messages?select=id&to_id=eq." + auth.id + "&read_at=is.null&limit=99"); SOC.unread = (r || []).length; const b = document.querySelector('.soc-tabs button[data-t="msgs"]'); if (b) b.dataset.n = SOC.unread ? String(SOC.unread) : ""; const nb = document.querySelector('.nav1 a[data-v="komunita"]'); if (nb) nb.dataset.n = SOC.unread ? String(SOC.unread) : ""; } catch(e){} }
+  setTimeout(socUnread, 4000); setInterval(() => { if (document.visibilityState === "visible") socUnread(); }, 60000);
   function renderCommunity(){
+    try { socRender(); } catch(e){}
     try { cmProfile(); } catch(e){ if (window.console) console.error(e); }
     const box = $("cm-feed"), pick = $("cm-trade"), tr = jSorted().reverse().slice(0, 60), pk = $("cm-picks"); clear(box);
     if (document.activeElement !== pick){ const cur = pick.value; clear(pick); tr.forEach(t => { const o = el("option", null, fmtDateTime(t.ts) + " · " + (t.sym || "") + " " + (t.dir === "short" ? "short" : "long") + " · " + sgn(Number(t.r) || 0) + " R"); o.value = t.id; pick.appendChild(o); }); if (cur && tr.some(t => t.id === cur)) pick.value = cur; }
@@ -9130,7 +9359,8 @@ html[data-tk="l"] .cmp-name.pn-ultra{background:linear-gradient(100deg,#2a2b30,#
     const net = tNet(t), pf = profile || {}; pf.name = name; profile = pf; try { localStorage.setItem("knot-profile", JSON.stringify(pf)); } catch(e){}
     posts.unshift({id: "p" + Date.now().toString(36), author: name, ts: t.ts, tsx: t.tsx || "", tid: t.id, sym: t.sym, dir: t.dir, setup: t.setup, entry: t.entry, stop: t.stop, exit: t.exit, r: Number(t.r) || 0, usd: $("cm-usd").checked && net != null ? Math.round(net) : null, levels: t.levels || "",
       bias: $("cm-bias").value.trim().slice(0, 300), why: ($("cm-why").value.trim() || t.note || "").slice(0, 600), lesson: $("cm-lesson").value.trim().slice(0, 300)});
-    postsStore(); ["cm-bias","cm-why","cm-lesson"].forEach(id => { $(id).value = ""; }); $("cm-msg").textContent = ""; cmPick = ""; toast("Příspěvek vytvořen. Pošli ho odkazem."); renderCommunity();
+    postsStore(); { const pp = posts[0], body = [pp.bias, pp.why, pp.lesson].filter(Boolean).join("\n\n"); if (auth && SOC.ok !== false) socPublish(body, socTrade(t)).then(x => { if (x){ toast(LT("Zveřejněno ve feedu komunity.", "Posted to the community feed.")); SOC.tab = "all"; try { socRender(); } catch(e){} } }).catch(() => {}); }
+    ["cm-bias","cm-why","cm-lesson"].forEach(id => { $(id).value = ""; }); $("cm-msg").textContent = ""; cmPick = ""; toast("Příspěvek vytvořen."); renderCommunity();
   });
   function checkShared(){
     const m = /^#post=([A-Za-z0-9_-]+)$/.exec(location.hash || ""); if (!m) return;
