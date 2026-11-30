@@ -5351,7 +5351,7 @@ label:has(>.dtf-x){align-self:start}
       } else if (i.source) meta.appendChild(el("span", null, i.source));
       if (i.concept){
         const k = el("a", null, "Pojem: " + conceptTitle(i.concept)); k.href = "#room";
-        k.addEventListener("click", () => { openConcept = i.concept; renderConcepts(); });
+        k.addEventListener("click", () => goConcept(i.concept));
         meta.appendChild(k);
       }
       it.appendChild(meta); box.appendChild(it);
@@ -5416,7 +5416,7 @@ label:has(>.dtf-x){align-self:start}
       return _mc.measureText(str).width;
     } catch(e){ return str.length * px * 0.56; }
   }
-  const fmtP = v => (Math.round(v * 100) / 100).toLocaleString("cs-CZ");
+  const fmtP = v => (Math.round(v * 100) / 100).toLocaleString(NLOC());
   function ticks(lo, hi){
     const span = hi - lo, cands = [0.5, 1, 2, 2.5, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000];
     let st = cands[cands.length - 1];
@@ -5766,6 +5766,14 @@ label:has(>.dtf-x){align-self:start}
     if (i.chart){ const h = safeChart(i.chart); if (h) return figEl(h, String(i.chart.caption || "").slice(0, 200)); }
     return i.concept ? conceptFig(i.concept, false) : null;
   }
+  // open one concept in the course and bring it into view (after the page switch has scrolled to the top)
+  function goConcept(k){
+    openConcept = k; renderConcepts();
+    setTimeout(() => {
+      const box = $("k-list"), d = box && Array.from(box.querySelectorAll("details")).find(x => x.dataset.k === k);
+      if (d && d.scrollIntoView) d.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"});
+    }, 150);
+  }
   function renderConcepts(){
     const box = $("k-list"); if (!box) return; clear(box);
     const by = {};
@@ -5775,7 +5783,7 @@ label:has(>.dtf-x){align-self:start}
     keys.sort((a, b) => ((concepts[a] && concepts[a].order) || 999) - ((concepts[b] && concepts[b].order) || 999) || conceptTitle(a).localeCompare(conceptTitle(b), "cs"));
     keys.forEach(k => {
       const c = concepts[k] || {}, list = by[k] || [];
-      const d = el("details","week"); if (k === openConcept) d.open = true;
+      const d = el("details","week"); d.dataset.k = k; if (k === openConcept) d.open = true;
       d.addEventListener("toggle", () => { if (d.open) openConcept = k; else if (openConcept === k) openConcept = null; });
       const sm = el("summary");
       sm.appendChild(el("h3", null, conceptTitle(k) + (c.en ? " (" + c.en + ")" : "")));
@@ -5786,6 +5794,12 @@ label:has(>.dtf-x){align-self:start}
       (Array.isArray(c.explain) ? c.explain : (c.explain ? [c.explain] : [])).forEach(t => body.appendChild(el("p", null, t)));
       if (c.remember){ const rm = el("div","box"); rm.appendChild(el("b", null, "Zapamatuj si")); rm.appendChild(el("span", null, c.remember)); body.appendChild(rm); }
       if (c.week) body.appendChild(el("p","small muted","V kurzu se tomu věnuje " + c.week + ". týden."));
+      const rel = !list.length && Array.isArray(c.related) ? c.related.filter(r => concepts[r] && r !== k) : [];
+      if (rel.length){
+        const rp = el("p","small muted krel"); rp.appendChild(el("span", null, "Boti k tomu zatím nic nenašli. Související pojmy:"));
+        rel.forEach((r, n) => { const a = el("a", null, conceptTitle(r)); a.href = "#room"; a.addEventListener("click", ev => { ev.preventDefault(); goConcept(r); }); rp.appendChild(document.createTextNode(n ? " · " : " ")); rp.appendChild(a); });
+        body.appendChild(rp);
+      }
       if (list.length){
         body.appendChild(el("h3", null, "Co k tomu našli boti"));
         list.forEach(i => {

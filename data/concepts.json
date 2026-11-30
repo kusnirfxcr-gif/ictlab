@@ -39,7 +39,12 @@
    "Trend nahoru je řada vyšších vrcholů a vyšších den. MSS je první svíčka, která zavře pod posledním vyšším dnem. V trendu dolů je to první zavření nad posledním nižším vrcholem.",
    "Neznamená jistý obrat, jen první varování. Náš backtest i jeden test, který našli boti, ukázaly, že čekání na MSS výsledky nezlepšilo."
   ],
-  "remember": "Počítá se zavření těla svíčky za úrovní, samotný knot ne."
+  "remember": "Počítá se zavření těla svíčky za úrovní, samotný knot ne.",
+  "related": [
+   "struktura",
+   "model",
+   "likvidita"
+  ]
  },
  {
   "id": "model",
