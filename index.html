@@ -623,6 +623,12 @@ input.gnum{width:54px;padding:5px 6px;text-align:center}
 #j-tables td.num,#j-cmp td.num{font-size:13px}
 @media (max-width:520px){#j-tables th,#j-cmp th{white-space:normal;letter-spacing:.02em}#j-tables th,#j-tables td,#j-cmp th,#j-cmp td{padding:7px 4px}}
 #j-tables td:first-child{overflow-wrap:anywhere}
+#j-tables .dh-box{display:flex;flex-direction:column;gap:6px}
+#j-tables table.dh-t td.dh-c{text-align:center;line-height:1.15;border-radius:6px;padding:5px 3px}
+#j-tables table.dh-t th.num{text-align:center}
+#j-tables .dh-c b{display:block;font-size:12.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#j-tables .dh-c .dh-n{display:block;font-size:10px;opacity:.6}
+#j-tables .dh-c .dh-0{opacity:.3}
 #j-tables th button.gt-sb{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:3px;min-height:32px;padding:0 2px;margin:-6px -2px;cursor:pointer;border-radius:6px;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;-webkit-tap-highlight-color:transparent}
 #j-tables th button.gt-sb:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 #j-tables th .gt-ar{opacity:.45;font-size:10px}
@@ -6539,6 +6545,30 @@ html[data-tk="l"] .hl-steps .hl-q button.primary{background:linear-gradient(135d
     th.appendChild(hr); tb.appendChild(th); tb.appendChild(bd); draw(); wrap.appendChild(tb); return wrap;
   }
 
+  // day × hour grid: total result for each weekday and entry hour, so the good and bad times show at a glance
+  function dayHourTable(tr, unit){
+    const en = cfg.lang === "en", D = DAYS7(), g = {}, hs = {}, ds = {};
+    tr.forEach(t => { const d = new Date(t.ts), h = d.getHours(), v = unit === "$" ? tNet(t) : Number(t.r) || 0; if (isNaN(h) || v == null) return; const w = (d.getDay() + 6) % 7, k = w + "|" + h;
+      const c = g[k] = g[k] || {n: 0, s: 0}; c.n++; c.s += v; hs[h] = 1; ds[w] = 1; });
+    const hk = Object.keys(hs).map(Number).sort((a, b) => a - b), dk = Object.keys(ds).map(Number).sort((a, b) => a - b);
+    if (tr.length < 10 || hk.length < 2 || dk.length < 2) return null;
+    const mx = Object.keys(g).reduce((m, k) => Math.max(m, Math.abs(g[k].s)), 0) || 1, tx = n => { if (en && n.firstChild) n.firstChild.__en = n.firstChild.nodeValue; return n; };
+    const short = v => unit === "$" ? (v < 0 ? "−" : "+") + "$" + (Math.abs(v) >= 1000 ? fnum(Math.round(Math.abs(v) / 100) / 10) + "k" : Math.abs(Math.round(v)).toLocaleString(NLOC())) : (v > 0 ? "+" : "") + fnum(Math.round(v * 10) / 10);
+    const box = el("div","dh-box"), wrap = el("div","tablebox"), tb = el("table","dh-t"), th = el("thead"), hr = el("tr"), bd = el("tbody");
+    hr.appendChild(tx(el("th", null, en ? "Day and hour" : "Den a hodina"))); dk.forEach(w => hr.appendChild(el("th","num", D[w]))); th.appendChild(hr); tb.appendChild(th);
+    hk.forEach(h => { const r = el("tr"), hl = String(h).padStart(2, "0") + ":00"; r.appendChild(el("td", null, hl));
+      dk.forEach(w => { const c = g[w + "|" + h], td = el("td","num dh-c");
+        if (!c){ td.appendChild(el("span","dh-0", "·")); td.setAttribute("aria-label", D[w] + " " + hl + (en ? ": no trades" : ": bez obchodů")); }
+        else { const a = Math.round(8 + 42 * Math.abs(c.s) / mx) / 100; td.style.background = c.s > 0 ? "rgba(34,197,94," + a + ")" : c.s < 0 ? "rgba(239,68,68," + a + ")" : "";
+          td.appendChild(el("b", null, short(c.s))); td.appendChild(el("span","dh-n", c.n + "×"));
+          const lb = D[w] + " " + hl + ": " + (en ? c.n + (c.n === 1 ? " trade, " : " trades, ") : pl(c.n, "obchod", "obchody", "obchodů") + ", ") + fmtU(c.s, unit); td.setAttribute("aria-label", lb); td.title = lb; }
+        r.appendChild(td); });
+      bd.appendChild(r); });
+    tb.appendChild(bd); wrap.appendChild(tb); box.appendChild(wrap);
+    box.appendChild(tx(el("p","small muted", en ? "Total result by weekday and entry hour" + (unit === "$" ? " in dollars after fees" : " in R") + ". Green made money, red lost it, and the stronger the colour, the bigger the amount. The small number is how many trades. A cell with one or two trades is not a pattern yet." : "Celkový výsledek podle dne a hodiny vstupu" + (unit === "$" ? " v dolarech po poplatcích" : " v R") + ". Zelená vydělává, červená ztrácí a čím sytější barva, tím větší částka. Malé číslo je počet obchodů. Políčko s jedním nebo dvěma obchody ještě není vzorec.")));
+    return box;
+  }
+
   // result per calendar month, newest first (only when the trades span more than one month)
   function monthTable(tr, unit){
     const mk = t => { const d = new Date(t.ts); return isNaN(d) ? null : d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0"); }, ks = {};
@@ -7930,7 +7960,7 @@ html[data-tk="l"] .hl-steps .hl-q button.primary{background:linear-gradient(135d
     if (tr.length){ const D = DAYS7(), hold = t => { if (!t.tsx) return null; const m = (new Date(t.tsx) - new Date(t.ts)) / 60000; return m < 0 ? null : m < 5 ? "do 5 min" : m < 15 ? "5–15 min" : m < 60 ? "15–60 min" : "přes hodinu"; };
       const bias = t => { const p = jr.plans[tDay(t)]; if (!p || !p.bias || p.bias === "none") return "Bez plánu"; return (p.bias === "long") === (t.dir !== "short") ? "Ve směru plánu" : "Proti plánu"; };
       [groupTable("Setup", tr, t => t.setup || "Jiný", null, unit), symsOf(tr) > 1 ? groupTable("Trh", tr, t => t.sym || "–", null, unit) : null, monthTable(tr, unit), groupTable("Den", tr, t => D[(new Date(t.ts).getDay() + 6) % 7], D, unit),
-       groupTable("Hodina", tr, t => { const h = new Date(t.ts).getHours(); return isNaN(h) ? null : String(h).padStart(2, "0") + ":00"; }, Array.from({length: 24}, (x, i) => String(i).padStart(2, "0") + ":00"), unit), rankTable(tr, unit), cntTable(tr, unit), prevTable(tr, unit), gapTable(tr, unit), prevDayTable(tr, unit), tgtTable(tr, unit), stopTable(tr, unit), qtyTable(tr, unit),
+       groupTable("Hodina", tr, t => { const h = new Date(t.ts).getHours(); return isNaN(h) ? null : String(h).padStart(2, "0") + ":00"; }, Array.from({length: 24}, (x, i) => String(i).padStart(2, "0") + ":00"), unit), dayHourTable(tr, unit), rankTable(tr, unit), cntTable(tr, unit), prevTable(tr, unit), gapTable(tr, unit), prevDayTable(tr, unit), tgtTable(tr, unit), stopTable(tr, unit), qtyTable(tr, unit),
        premOn() ? groupTable("Cyklus (New York)", tr, tradeCycle, CYCN.concat(["Londýn", "Asie", "Mimo cykly"]), unit) : null, groupTable("Směr", tr, t => t.dir === "short" ? "Short" : "Long", null, unit), groupTable("Plán dne", tr, bias, ["Ve směru plánu","Proti plánu","Bez plánu"], unit),
        groupTable("Seznam", tr, t => t.ck ? (t.ck.k === t.ck.n ? "Splněný" : "Nesplněný") : null, null, unit), groupTable("Chyba", tr, t => (t.tags && t.tags.length) ? t.tags : null, null, unit),
        groupTable("Před vstupem", tr, t => t.emo || null, EMO, unit), groupTable("Hodnocení", tr, t => t.grade ? gradeName(t.grade) : null, GRADES.map(x => x[1]), unit),
