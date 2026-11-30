@@ -642,11 +642,12 @@ input.gnum{width:54px;padding:5px 6px;text-align:center}
 #j-tables table.dh-t td.dh-c{padding:7px 3px}
 #j-tables tr.gt-few td{opacity:.5}
 #j-tables .gt-fn{margin:6px 0 0}
-#j-tables th button.gt-sb{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:3px;min-height:32px;padding:0 2px;margin:-6px -2px;cursor:pointer;border-radius:6px;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;-webkit-tap-highlight-color:transparent}
-#j-tables th button.gt-sb:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-#j-tables th .gt-ar{opacity:.45;font-size:10px}
-#j-tables th.on{color:var(--ink)}
-#j-tables th.on .gt-ar{opacity:1}
+th button.gt-sb{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:3px;min-height:32px;padding:0 2px;margin:-6px -2px;cursor:pointer;border-radius:6px;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;-webkit-tap-highlight-color:transparent}
+th button.gt-sb:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+th .gt-ar{opacity:.45;font-size:10px}
+th:has(>.gt-sb).on{color:var(--ink)}
+th.on .gt-ar{opacity:1}
+@media (max-width:520px){table.gt,table.gt thead,table.gt tbody{display:block}table.gt tr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:0;border-bottom:1px solid var(--line)}:is(#j-tables,div) table.gt th,:is(#j-tables,div) table.gt td{border-bottom:0;padding:6px 2px}:is(#j-tables,div) table.gt tr>:first-child{grid-column:1/-1;padding:9px 2px 0}:is(#j-tables,div) table.gt thead tr>:first-child{padding-top:4px}:is(#j-tables,div) table.gt th{font-size:9.5px;letter-spacing:0;white-space:nowrap;min-width:0}table.gt th button.gt-sb{margin:-6px 0;max-width:100%}table.gt th:not(.on) .gt-ar{display:none}:is(#j-tables,div) table.gt td.num{font-size:12px;white-space:nowrap;letter-spacing:-.01em}table.gt tbody td:first-child{font-weight:600}}
 
 /* ---------- v9: clock, study, home ---------- */
 .clkbox{display:flex;flex-direction:column;gap:8px}
@@ -6688,17 +6689,19 @@ html[data-tk="l"] .cmp-name.pn-ultra{background:linear-gradient(100deg,#2a2b30,#
     const g = {}; tr.forEach(t => { const k = keyFn(t); if (k == null) return; (Array.isArray(k) ? k : [k]).forEach(x => { (g[x] = g[x] || []).push(t); }); });
     const keys = Object.keys(g); if (!keys.length) return null;
     if (order) keys.sort((a, b) => order.indexOf(a) - order.indexOf(b)); else keys.sort((a, b) => g[b].length - g[a].length);
-    const wrap = el("div","tablebox"), tb = el("table"), th = el("thead"), hr = el("tr"), bd = el("tbody");
+    const wrap = el("div","tablebox"), tb = el("table","gt"), th = el("thead"), hr = el("tr"), bd = el("tbody");
+    // on phones the row label gets its own line above the numbers (roles keep the table readable for screen readers)
+    tb.setAttribute("role", "table"); [th, bd].forEach(x => x.setAttribute("role", "rowgroup")); hr.setAttribute("role", "row");
     // tap a column header to sort by it (highest first, then lowest first, then back to the default order); kept across re-renders
-    const rows = keys.map((k, i) => ({k: k, i: i, s: jStats(g[k], unit)})), sv = [null, x => x.s.n, x => x.s.winrate, x => x.s.avg, x => x.s.total], hs = [];
+    const rows = keys.map((k, i) => ({k: k, i: i, s: jStats(g[k], unit)})), sv = [null, x => x.s.n, x => x.s.winrate, x => x.s.avg, x => x.s.pf == null ? (x.s.wins ? 1e9 : -1) : x.s.pf, x => x.s.total], hs = [];
     // rows with fewer than 5 trades are dimmed once the selection has enough trades to compare (a note under the table says why)
     const fewOn = tr.length >= 10 && rows.some(x => x.s.n >= 5) && rows.some(x => x.s.n < 5);
     const draw = () => { const o = gtSort[title] || null; clear(bd);
-      rows.slice().sort((a, b) => o ? (o[1] * (sv[o[0]](b) - sv[o[0]](a)) || a.i - b.i) : a.i - b.i).forEach(x => { const s = x.s, r = el("tr"); if (fewOn && s.n < 5) r.className = "gt-few";
+      rows.slice().sort((a, b) => o ? (o[1] * (sv[o[0]](b) - sv[o[0]](a)) || a.i - b.i) : a.i - b.i).forEach(x => { const s = x.s, r = el("tr"); r.setAttribute("role", "row"); if (fewOn && s.n < 5) r.className = "gt-few";
         r.appendChild(el("td", null, x.k)); r.appendChild(el("td","num", s.n)); r.appendChild(el("td","num", Math.round(s.winrate) + " %"));
-        r.appendChild(el("td","num", fmtU(s.avg, unit))); const c = el("td","num", fmtU(s.total, unit)); c.style.color = s.total >= 0 ? "var(--good)" : "var(--bad)"; r.appendChild(c); bd.appendChild(r); });
+        r.appendChild(el("td","num", fmtU(s.avg, unit))); r.appendChild(el("td","num", s.pf == null ? "–" : fnum(Math.round(s.pf * 100) / 100))); const c = el("td","num", fmtU(s.total, unit)); c.style.color = s.total >= 0 ? "var(--good)" : "var(--bad)"; r.appendChild(c); Array.prototype.forEach.call(r.children, d => d.setAttribute("role", "cell")); bd.appendChild(r); });
       hs.forEach((h, j) => { if (!j || !h.firstChild || !h.querySelector(".gt-ar")) return; const on = o && o[0] === j; h.setAttribute("aria-sort", on ? (o[1] > 0 ? "descending" : "ascending") : "none"); h.querySelector(".gt-ar").textContent = on ? (o[1] > 0 ? "↓" : "↑") : "↕"; h.classList.toggle("on", !!on); }); };
-    [title, "Počet", "Winrate", "Průměr", "Celkem"].forEach((h, j) => { const c = el("th"); hs.push(c); hr.appendChild(c); if (!j || rows.length < 2){ c.textContent = h; return; }
+    [title, "Počet", "Winrate", "Průměr", "PF", "Celkem"].forEach((h, j) => { const c = el("th"); c.setAttribute("role", "columnheader"); hs.push(c); hr.appendChild(c); if (h === "PF") c.title = "Profit factor"; if (!j || rows.length < 2){ c.textContent = h; return; }
       const b = el("button","gt-sb"), a = el("span","gt-ar", "↕"); b.type = "button"; b.appendChild(el("span", null, h)); a.setAttribute("aria-hidden", "true"); b.appendChild(a);
       b.title = cfg.lang === "en" ? "Sort by this column" : "Seřadit podle tohoto sloupce";
       b.addEventListener("click", () => { const o = gtSort[title]; gtSort[title] = !o || o[0] !== j ? [j, 1] : o[1] > 0 ? [j, -1] : null; draw(); }); c.appendChild(b); });
