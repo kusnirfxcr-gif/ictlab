@@ -16,8 +16,8 @@
      "q": "Na denním grafu neumíš říct, jestli cena míří nahoru, nebo dolů. Co uděláš?",
      "opts": [
       "Model ten den neobchoduji",
-      "Vezmu první sweep, který přijde",
-      "Rozhodnu se až podle minutového grafu"
+      "Rozhodnu se až podle minutového grafu",
+      "Vezmu první sweep, který přijde"
      ],
      "ok": "Model ten den neobchoduji",
      "why": "Bez směru a cíle nemá setup kam jít. Minutový graf určuje jen načasování."
@@ -36,8 +36,8 @@
     "quiz": {
      "q": "Chceš nakupovat. Který výběr likvidity hledáš?",
      "opts": [
-      "Výběr pod starým low",
       "Výběr nad starým high",
+      "Výběr pod starým low",
       "Je to jedno, hlavně že je sweep"
      ],
      "ok": "Výběr pod starým low",
@@ -56,9 +56,9 @@
     "quiz": {
      "q": "Stejný obrazec se objeví ve 12:30 newyorského času. Jak se na něj díváš?",
      "opts": [
-      "Je mimo okna, beru ho s rezervou nebo vůbec",
+      "Je lepší, protože je na trhu klid",
       "Je stejně dobrý jako v 10:00",
-      "Je lepší, protože je na trhu klid"
+      "Je mimo okna, beru ho s rezervou nebo vůbec"
      ],
      "ok": "Je mimo okna, beru ho s rezervou nebo vůbec",
      "why": "Model stojí na době, kdy je na trhu objem. Kolem newyorského oběda bývá pohyb slabý a nespolehlivý."
@@ -77,8 +77,8 @@
      "q": "Cena prorazí PDL, tři svíčky pod ním zavírá a staví tam nové dno. Co to je?",
      "opts": [
       "Průraz, ne sweep",
-      "Ukázkový sweep",
-      "Market structure shift"
+      "Market structure shift",
+      "Ukázkový sweep"
      ],
      "ok": "Průraz, ne sweep",
      "why": "Sweep úroveň jen vybere a vrátí se zpět. Když cena za úrovní zůstane, je to průraz."
@@ -96,9 +96,9 @@
     "quiz": {
      "q": "Po sweepu cena pomalu, překrývajícími se svíčkami, překoná poslední swing. Počítá se to jako MSS?",
      "opts": [
+      "Ano, pokud je to v okně",
       "Ne, chybí displacement",
-      "Ano, stačí překonat swing",
-      "Ano, pokud je to v okně"
+      "Ano, stačí překonat swing"
      ],
      "ok": "Ne, chybí displacement",
      "why": "Bez silného pohybu nevznikne ani fair value gap, do kterého by se vstupovalo."
@@ -116,9 +116,9 @@
     "quiz": {
      "q": "Kde má ležet fair value gap pro nákup?",
      "opts": [
-      "V discountu, pod polovinou pohybu",
+      "Kdekoli, na poloze nezáleží",
       "V premiu, nad polovinou pohybu",
-      "Kdekoli, na poloze nezáleží"
+      "V discountu, pod polovinou pohybu"
      ],
      "ok": "V discountu, pod polovinou pohybu",
      "why": "Nakupuje se levně. Mezera v horní polovině pohybu dává horší cenu a větší stop."
@@ -137,8 +137,8 @@
      "q": "Cena se do mezery nevrátila a odjela bez tebe. Co teď?",
      "opts": [
       "Nic, setup propadl",
-      "Nakoupím za tržní cenu, ať mi to neuteče",
-      "Posunu příkaz výš za cenou"
+      "Posunu příkaz výš za cenou",
+      "Nakoupím za tržní cenu, ať mi to neuteče"
      ],
      "ok": "Nic, setup propadl",
      "why": "Honění ceny mění plánovaný obchod v impulzivní. Další setup přijde."
@@ -156,9 +156,9 @@
     "quiz": {
      "q": "Stop vychází dvakrát větší, než dovoluje tvůj plán. Co uděláš?",
      "opts": [
+      "Vezmu ho s větším rizikem",
       "Obchod neberu",
-      "Dám stop blíž, aby se vešel do limitu",
-      "Vezmu ho s větším rizikem"
+      "Dám stop blíž, aby se vešel do limitu"
      ],
      "ok": "Obchod neberu",
      "why": "Stop patří tam, kde myšlenka přestává platit. Když je moc daleko, obchod se vynechá."
@@ -176,9 +176,9 @@
     "quiz": {
      "q": "Nejbližší likvidita ve směru obchodu je stejně daleko jako tvůj stop. Stojí setup za to?",
      "opts": [
-      "Ne, poměr je jen 1 : 1",
       "Ano, hlavně že sedí všechny kroky",
-      "Ano, cíl si prostě posunu dál"
+      "Ano, cíl si prostě posunu dál",
+      "Ne, poměr je jen 1 : 1"
      ],
      "ok": "Ne, poměr je jen 1 : 1",
      "why": "Model má smysl od poměru zhruba 2 : 1. Cíl musí být skutečná úroveň, ne přání."
@@ -529,8 +529,8 @@
     "quiz": {
      "q": "Čím se first presented FVG liší od běžného FVG?",
      "opts": [
-      "Je určený časem: první mezera po začátku okna",
       "Musí být větší než 10 bodů",
+      "Je určený časem: první mezera po začátku okna",
       "Vzniká jen na denním grafu"
      ],
      "ok": "Je určený časem: první mezera po začátku okna",
@@ -555,9 +555,9 @@
     "quiz": {
      "q": "Mezi čím se měří opening range gap?",
      "opts": [
-      "Mezi včerejším zavřením běžné seance a dnešním otevřením v 9:30",
       "Mezi high a low noční seance",
-      "Mezi půlnoční cenou a cenou v 8:30"
+      "Mezi půlnoční cenou a cenou v 8:30",
+      "Mezi včerejším zavřením běžné seance a dnešním otevřením v 9:30"
      ],
      "ok": "Mezi včerejším zavřením běžné seance a dnešním otevřením v 9:30",
      "why": "Je to mezera přes dobu, kdy hlavní seance neběží."
@@ -609,9 +609,9 @@
     "quiz": {
      "q": "Cena během dopoledne vybrala high i low a vrací se doprostřed. Co s tím?",
      "opts": [
+      "Zdvojnásobit riziko, pohyb musí přijít",
       "Brát to jako den bez obchodu",
-      "Vstoupit ve směru posledního výběru",
-      "Zdvojnásobit riziko, pohyb musí přijít"
+      "Vstoupit ve směru posledního výběru"
      ],
      "ok": "Brát to jako den bez obchodu",
      "why": "Střídavé vybírání obou stran je znak dne, kdy model nemá směr."
@@ -635,9 +635,9 @@
     "quiz": {
      "q": "K čemu je týdenní profil dobrý?",
      "opts": [
-      "Pomáhá odhadnout směr zbytku týdne",
+      "Nahrazuje stop-loss",
       "Říká přesný čas vstupu",
-      "Nahrazuje stop-loss"
+      "Pomáhá odhadnout směr zbytku týdne"
      ],
      "ok": "Pomáhá odhadnout směr zbytku týdne",
      "why": "Je to pohled na vyšší timeframe, vstup se hledá jinak."
@@ -686,9 +686,9 @@
     "quiz": {
      "q": "Co je potřeba pro bullish CISD?",
      "opts": [
+      "Tři rostoucí svíčky po sobě",
       "Zavření těla nad open řady klesajících svíček",
-      "Knot nad posledním swing high",
-      "Tři rostoucí svíčky po sobě"
+      "Knot nad posledním swing high"
      ],
      "ok": "Zavření těla nad open řady klesajících svíček",
      "why": "CISD se počítá od otevírací ceny pohybu, ne od swingu, a potřebuje zavření těla."
@@ -712,9 +712,9 @@
     "quiz": {
      "q": "Kdy se z FVG stane inverzní FVG?",
      "opts": [
-      "Když za ním cena zavře tělem svíčky",
+      "Když je starší než jeden den",
       "Když se ho cena jen dotkne knotem",
-      "Když je starší než jeden den"
+      "Když za ním cena zavře tělem svíčky"
      ],
      "ok": "Když za ním cena zavře tělem svíčky",
      "why": "Rozhoduje zavření těla za mezerou, knot nestačí."
@@ -764,9 +764,9 @@
     "quiz": {
      "q": "Z čeho se skládá balanced price range?",
      "opts": [
+      "Z high a low předchozího dne",
       "Z překryvu bullish a bearish FVG",
-      "Ze dvou order blocků",
-      "Z high a low předchozího dne"
+      "Ze dvou order blocků"
      ],
      "ok": "Z překryvu bullish a bearish FVG",
      "why": "BPR je průnik dvou mezer opačného směru."
@@ -790,9 +790,9 @@
     "quiz": {
      "q": "Co je NWOG?",
      "opts": [
-      "Mezera mezi pátečním zavřením a nedělním otevřením",
+      "High a low pondělí",
       "První FVG nového týdne",
-      "High a low pondělí"
+      "Mezera mezi pátečním zavřením a nedělním otevřením"
      ],
      "ok": "Mezera mezi pátečním zavřením a nedělním otevřením",
      "why": "NWOG je cenový rozdíl přes víkendovou pauzu trhu."
@@ -842,9 +842,9 @@
     "quiz": {
      "q": "K čemu slouží rozsahy 20, 40 a 60 dní?",
      "opts": [
+      "K výpočtu velikosti pozice",
       "K určení cílů a směru na denním grafu",
-      "K načasování vstupu na minutovém grafu",
-      "K výpočtu velikosti pozice"
+      "K načasování vstupu na minutovém grafu"
      ],
      "ok": "K určení cílů a směru na denním grafu",
      "why": "Jsou to referenční high a low pro bias, ne vstupní signál."
@@ -868,9 +868,9 @@
     "quiz": {
      "q": "Vstoupil jsi long ve FVG uvnitř rozpětí. Kde je podle tohoto pohledu cíl?",
      "opts": [
-      "U vnější likvidity nad high rozpětí",
       "V dalším FVG pod vstupem",
-      "Uprostřed rozpětí"
+      "Uprostřed rozpětí",
+      "U vnější likvidity nad high rozpětí"
      ],
      "ok": "U vnější likvidity nad high rozpětí",
      "why": "Pohyb jde z vnitřní likvidity k vnější."
@@ -923,8 +923,8 @@
     "quiz": {
      "q": "Cena se k FVG vrátí v 83 % případů. Co je potřeba vědět, než tomu přisoudíš váhu?",
      "opts": [
-      "Jak často se vrátí k náhodné úrovni ve stejné vzdálenosti",
       "Kolik bodů měl FVG",
+      "Jak často se vrátí k náhodné úrovni ve stejné vzdálenosti",
       "Kdo ten test zveřejnil"
      ],
      "ok": "Jak často se vrátí k náhodné úrovni ve stejné vzdálenosti",
@@ -951,9 +951,9 @@
     "quiz": {
      "q": "Proč mají semena slunečnice spirály s Fibonacciho počty?",
      "opts": [
-      "Nový zárodek roste tam, kde je nejvíc místa, z toho vyjde úhel asi 137,5°",
       "Rostlina si Fibonacciho čísla pamatuje v genech",
-      "Všechny spirály v přírodě jsou zlaté"
+      "Všechny spirály v přírodě jsou zlaté",
+      "Nový zárodek roste tam, kde je nejvíc místa, z toho vyjde úhel asi 137,5°"
      ],
      "ok": "Nový zárodek roste tam, kde je nejvíc místa, z toho vyjde úhel asi 137,5°",
      "why": "Fibonacciho počty jsou vedlejší produkt jednoduchého pravidla růstu. Neplatí u všech rostlin a nautilus zlatou spirálu nemá."
@@ -1009,9 +1009,9 @@
     "quiz": {
      "q": "Co ukázaly testy Fibonacciho úrovní proti náhodným?",
      "opts": [
+      "Úrovně fungují jen na NQ",
       "Rozdíl byl malý nebo žádný",
-      "Fibonacciho úrovně vyhrávají v 80 % případů",
-      "Úrovně fungují jen na NQ"
+      "Fibonacciho úrovně vyhrávají v 80 % případů"
      ],
      "ok": "Rozdíl byl malý nebo žádný",
      "why": "Testy od roku 1977 nenašly u Fibonacciho úrovní výhodu, která by po nákladech měla význam. Úrovně můžou pomoct s plánem, ne s předpovědí."
@@ -1092,9 +1092,9 @@
     "quiz": {
      "q": "Na čem investor dlouhodobě vydělává?",
      "opts": [
-      "Na tom, že firmy vydělávají a podíl na nich roste",
       "Na uhodnutí zítřejšího pohybu",
-      "Na častém nakupování a prodávání"
+      "Na častém nakupování a prodávání",
+      "Na tom, že firmy vydělávají a podíl na nich roste"
      ],
      "ok": "Na tom, že firmy vydělávají a podíl na nich roste",
      "why": "Investor drží podíl na firmách roky. Krátké pohyby pro něj nejsou podstatné."
@@ -1147,9 +1147,9 @@
     "quiz": {
      "q": "Co máš jako investor nejvíc pod kontrolou?",
      "opts": [
+      "Okamžik, kdy trh otočí",
       "Náklady a rozložení",
-      "Výnos v příštím roce",
-      "Okamžik, kdy trh otočí"
+      "Výnos v příštím roce"
      ],
      "ok": "Náklady a rozložení",
      "why": "Výnos ani načasování neovlivníš. Poplatky a šíři portfolia ano."
@@ -1174,9 +1174,9 @@
     "quiz": {
      "q": "Co ukázalo srovnání jednorázového vkladu a postupného investování větší částky?",
      "opts": [
-      "Jednorázový vklad dopadl lépe zhruba ve dvou třetinách případů",
       "Postupné investování vyhrálo skoro vždy",
-      "Výsledek byl pokaždé stejný"
+      "Výsledek byl pokaždé stejný",
+      "Jednorázový vklad dopadl lépe zhruba ve dvou třetinách případů"
      ],
      "ok": "Jednorázový vklad dopadl lépe zhruba ve dvou třetinách případů",
      "why": "Peníze investované dřív jsou na trhu déle. Postupné investování ale snižuje lítost z propadu hned po vkladu."
@@ -1203,8 +1203,8 @@
      "q": "Proč není Sell in May dobrý nástroj pro dlouhodobého investora?",
      "opts": [
       "Je to průměr, který v jednotlivém roce nemusí platit, a prodej stojí poplatky a daně",
-      "Protože léto je vždy ziskovější než zima",
-      "Protože sezonalitu nikdo nikdy nezkoumal"
+      "Protože sezonalitu nikdo nikdy nezkoumal",
+      "Protože léto je vždy ziskovější než zima"
      ],
      "ok": "Je to průměr, který v jednotlivém roce nemusí platit, a prodej stojí poplatky a daně",
      "why": "Efekt v datech je, ale slabý a nejistý. Vyskakování z trhu stojí víc, než kolik v průměru přinese."
@@ -1229,8 +1229,8 @@
     "quiz": {
      "q": "Co je pro dlouhodobého investora skutečné riziko?",
      "opts": [
-      "Že bude muset prodat ve špatnou chvíli",
       "Že cena během dne kolísá",
+      "Že bude muset prodat ve špatnou chvíli",
       "Že nekoupil na úplném dně"
      ],
      "ok": "Že bude muset prodat ve špatnou chvíli",
@@ -1256,9 +1256,9 @@
     "quiz": {
      "q": "Co ukázala studie nejaktivnějších domácností?",
      "opts": [
-      "Vydělaly výrazně méně než trh",
       "Vydělaly víc díky dobrému načasování",
-      "Dopadly stejně jako trh"
+      "Dopadly stejně jako trh",
+      "Vydělaly výrazně méně než trh"
      ],
      "ok": "Vydělaly výrazně méně než trh",
      "why": "Časté obchodování výnos snižovalo. Méně rozhodování bývá pro investora lepší."
@@ -1284,8 +1284,8 @@
      "q": "Jak dlouho musíš cenný papír držet, aby byl příjem z prodeje osvobozený časovým testem?",
      "opts": [
       "Déle než tři roky",
-      "Jeden rok",
-      "Deset let"
+      "Deset let",
+      "Jeden rok"
      ],
      "ok": "Déle než tři roky",
      "why": "Časový test u cenných papírů je tři roky. Vedle něj existuje roční limit 100 000 Kč příjmů z prodeje."
@@ -1318,9 +1318,9 @@
    {
     "q": "Která trojice nejlíp vystihuje, na čem stojí dlouhodobé investování?",
     "opts": [
+     "Tipy, zprávy a rychlé reakce",
      "Dlouhý horizont, rozložení rizika a nízké náklady",
-     "Načasování, páka a časté obchody",
-     "Tipy, zprávy a rychlé reakce"
+     "Načasování, páka a časté obchody"
     ],
     "ok": "Dlouhý horizont, rozložení rizika a nízké náklady",
     "why": "Horizont, rozložení a náklady máš pod kontrolou. Načasování a tipy ne."
@@ -1328,9 +1328,9 @@
    {
     "q": "Vkládáš 3 000 Kč měsíčně. Proč je po 30 letech na účtu víc než dvojnásobek částky po 20 letech, i když jsi vložil jen o polovinu víc?",
     "opts": [
-     "Výnosy z dřívějších let vydělávají další výnosy",
+     "Banka přidává bonus za věrnost",
      "Poslední roky mají vždy vyšší výnos",
-     "Banka přidává bonus za věrnost"
+     "Výnosy z dřívějších let vydělávají další výnosy"
     ],
     "ok": "Výnosy z dřívějších let vydělávají další výnosy",
     "why": "To je složené úročení. Největší část růstu přichází na konci."
@@ -1348,8 +1348,8 @@
    {
     "q": "Co ti dá široký indexový fond a co ne?",
     "opts": [
-     "Sníží riziko jedné firmy, ale ne propad celého trhu",
      "Ochrání tě před jakoukoli ztrátou",
+     "Sníží riziko jedné firmy, ale ne propad celého trhu",
      "Zaručí vyšší výnos než jednotlivé akcie"
     ],
     "ok": "Sníží riziko jedné firmy, ale ne propad celého trhu",
@@ -1358,9 +1358,9 @@
    {
     "q": "Při pravidelných nákupech za stejnou částku koupíš při nízké ceně…",
     "opts": [
-     "víc kusů, takže průměrná nákupní cena vyjde pod průměrem cen",
      "míň kusů, protože je trh rizikovější",
-     "stejný počet kusů jako vždy"
+     "stejný počet kusů jako vždy",
+     "víc kusů, takže průměrná nákupní cena vyjde pod průměrem cen"
     ],
     "ok": "víc kusů, takže průměrná nákupní cena vyjde pod průměrem cen",
     "why": "Stejná částka koupí při nižší ceně víc kusů. Proto průměrná nákupní cena vychází níž."
@@ -1378,9 +1378,9 @@
    {
     "q": "Jak se má dlouhodobý investor dívat na Sell in May?",
     "opts": [
+     "Jako na pověru, ke které neexistují žádná data",
      "Jako na slabý a nejistý průměr, na kterém se plán nestaví",
-     "Jako na spolehlivý signál k prodeji každé jaro",
-     "Jako na pověru, ke které neexistují žádná data"
+     "Jako na spolehlivý signál k prodeji každé jaro"
     ],
     "ok": "Jako na slabý a nejistý průměr, na kterém se plán nestaví",
     "why": "Efekt v datech je, ale v jednotlivém roce platit nemusí a prodej stojí poplatky a daně."
@@ -1388,9 +1388,9 @@
    {
     "q": "Tvoje portfolio spadlo o 35 %. Co odpovídá plánu napsanému předem?",
     "opts": [
-     "Držet se zvoleného poměru a pokračovat v pravidelných vkladech",
      "Všechno prodat a počkat, až se trh uklidní",
-     "Zdvojnásobit vklady z půjčených peněz"
+     "Zdvojnásobit vklady z půjčených peněz",
+     "Držet se zvoleného poměru a pokračovat v pravidelných vkladech"
     ],
     "ok": "Držet se zvoleného poměru a pokračovat v pravidelných vkladech",
     "why": "Propady k akciím patří. Nebezpečný je prodej v panice a investování na dluh."
@@ -1399,8 +1399,8 @@
     "q": "Co zjistila studie domácností, které obchodovaly nejčastěji?",
     "opts": [
      "Vydělaly výrazně méně než trh",
-     "Porazily trh díky zkušenostem",
-     "Dopadly stejně jako ty nejméně aktivní"
+     "Dopadly stejně jako ty nejméně aktivní",
+     "Porazily trh díky zkušenostem"
     ],
     "ok": "Vydělaly výrazně méně než trh",
     "why": "Nejaktivnější domácnosti vydělaly kolem 10 % ročně, trh ve stejné době přes 17 %."
@@ -1408,9 +1408,9 @@
    {
     "q": "Prodal jsi letos ETF za 150 000 Kč se ziskem 5 000 Kč a držel jsi je dva roky. Jak je to s osvobozením od daně?",
     "opts": [
+     "Je osvobozeno, protože ETF se nedaní nikdy",
      "Nesplnil jsi časový test ani limit 100 000 Kč, zisk se daní",
-     "Je osvobozeno, protože zisk je pod 100 000 Kč",
-     "Je osvobozeno, protože ETF se nedaní nikdy"
+     "Je osvobozeno, protože zisk je pod 100 000 Kč"
     ],
     "ok": "Nesplnil jsi časový test ani limit 100 000 Kč, zisk se daní",
     "why": "Limit 100 000 Kč se počítá z příjmů z prodeje, ne ze zisku, a časový test vyžaduje víc než tři roky."
@@ -1440,9 +1440,9 @@
     "quiz": {
      "q": "Proč se cena bitcoinu hýbe víc než cena akcií?",
      "opts": [
-      "Nestojí za ním zisky firmy, cena závisí jen na poptávce",
       "Protože ho řídí centrální banka",
-      "Protože jich je neomezené množství"
+      "Protože jich je neomezené množství",
+      "Nestojí za ním zisky firmy, cena závisí jen na poptávce"
      ],
      "ok": "Nestojí za ním zisky firmy, cena závisí jen na poptávce",
      "why": "Bitcoin nemá zisky ani dividendy a jeho počet je omezený. Cenu určuje jen to, kolik lidé zaplatí."
@@ -1494,9 +1494,9 @@
     "quiz": {
      "q": "Proč je čtyřletý cyklus bitcoinu slabý podklad pro rozhodování?",
      "opts": [
+      "Protože bitcoin nikdy nerostl",
       "Stojí jen na několika opakováních v různých podmínkách",
-      "Protože halving neexistuje",
-      "Protože bitcoin nikdy nerostl"
+      "Protože halving neexistuje"
      ],
      "ok": "Stojí jen na několika opakováních v různých podmínkách",
      "why": "Čtyři nebo pět cyklů je malý vzorek. Vzorec se může kdykoli změnit."
@@ -1521,9 +1521,9 @@
     "quiz": {
      "q": "Kdo ovládá kryptoměnu, kterou necháš na burze?",
      "opts": [
-      "Burza, protože drží soukromé klíče",
       "Ty, protože máš heslo k účtu",
-      "Nikdo, je uložená v blockchainu"
+      "Nikdo, je uložená v blockchainu",
+      "Burza, protože drží soukromé klíče"
      ],
      "ok": "Burza, protože drží soukromé klíče",
      "why": "Na burze máš jen nárok vůči burze. Skutečnou kontrolu má ten, kdo drží klíč."
@@ -1575,9 +1575,9 @@
     "quiz": {
      "q": "Podle čeho nejspíš poznáš podvod?",
      "opts": [
+      "Vyžaduje ověření totožnosti",
       "Slibuje zaručený výnos bez rizika",
-      "Má vysoké poplatky",
-      "Vyžaduje ověření totožnosti"
+      "Má vysoké poplatky"
      ],
      "ok": "Slibuje zaručený výnos bez rizika",
      "why": "Zaručený výnos neexistuje. Poplatky a ověření totožnosti jsou u legálních služeb běžné."
@@ -1602,9 +1602,9 @@
     "quiz": {
      "q": "Co se u hodnotového testu 100 000 Kč počítá?",
      "opts": [
-      "Celé příjmy z prodeje za rok, ne jen zisk",
       "Jen zisk po odečtení nákupní ceny",
-      "Jen prodeje za koruny nad milion"
+      "Jen prodeje za koruny nad milion",
+      "Celé příjmy z prodeje za rok, ne jen zisk"
      ],
      "ok": "Celé příjmy z prodeje za rok, ne jen zisk",
      "why": "Limit se posuzuje podle příjmů z prodeje. Kdo prodá za 150 000 Kč se ziskem 5 000 Kč, limit překročil."
@@ -1638,8 +1638,8 @@
     "q": "Kolik bitcoinů může nejvýš vzniknout?",
     "opts": [
      "21 milionů",
-     "Neomezené množství",
-     "100 milionů"
+     "100 milionů",
+     "Neomezené množství"
     ],
     "ok": "21 milionů",
     "why": "Počet je omezený na 21 milionů."
@@ -1647,9 +1647,9 @@
    {
     "q": "Co je halving?",
     "opts": [
+     "Pokles ceny o polovinu",
      "Snížení odměny těžařům na polovinu zhruba každé čtyři roky",
-     "Rozdělení každého bitcoinu na dva",
-     "Pokles ceny o polovinu"
+     "Rozdělení každého bitcoinu na dva"
     ],
     "ok": "Snížení odměny těžařům na polovinu zhruba každé čtyři roky",
     "why": "Halving snižuje tempo, jakým přibývají nové bitcoiny. O ceně sám nic neříká."
@@ -1657,9 +1657,9 @@
    {
     "q": "Proč je čtyřletý cyklus slabý podklad pro plán?",
     "opts": [
-     "Stojí na čtyřech až pěti opakováních v různých podmínkách",
      "Protože ho vymyslely burzy",
-     "Protože platí jen pro ethereum"
+     "Protože platí jen pro ethereum",
+     "Stojí na čtyřech až pěti opakováních v různých podmínkách"
     ],
     "ok": "Stojí na čtyřech až pěti opakováních v různých podmínkách",
     "why": "Pár opakování je malý vzorek a vzorec se může kdykoli změnit."
@@ -1668,8 +1668,8 @@
     "q": "Chceš do krypta vložit 50 000 Kč. Kolik by zbylo po propadu kolem 80 %, jaký přišel v minulých cyklech?",
     "opts": [
      "Asi 10 000 Kč",
-     "Asi 40 000 Kč",
-     "Asi 25 000 Kč"
+     "Asi 25 000 Kč",
+     "Asi 40 000 Kč"
     ],
     "ok": "Asi 10 000 Kč",
     "why": "Po propadu o 80 % zbude pětina. S tím má počítat velikost pozice."
@@ -1677,9 +1677,9 @@
    {
     "q": "Co je seed a jak s ním zacházet?",
     "opts": [
+     "Veřejná adresa, na kterou ti chodí platby",
      "Záloha klíče z 12 nebo 24 slov, kterou nikdy nefotíš a nikam nezadáváš",
-     "Heslo k burze, které se posílá podpoře",
-     "Veřejná adresa, na kterou ti chodí platby"
+     "Heslo k burze, které se posílá podpoře"
     ],
     "ok": "Záloha klíče z 12 nebo 24 slov, kterou nikdy nefotíš a nikam nezadáváš",
     "why": "Kdo zná seed, má tvoje peníze. Kdo ho ztratí, přišel o ně."
@@ -1687,9 +1687,9 @@
    {
     "q": "Co znamená „not your keys, not your coins“?",
     "opts": [
-     "Krypto na burze ovládá burza, ty máš jen nárok vůči ní",
+     "Klíče musíš sdílet s burzou",
      "Bez hardwarové peněženky nejde krypto koupit",
-     "Klíče musíš sdílet s burzou"
+     "Krypto na burze ovládá burza, ty máš jen nárok vůči ní"
     ],
     "ok": "Krypto na burze ovládá burza, ty máš jen nárok vůči ní",
     "why": "Skutečnou kontrolu má ten, kdo drží soukromý klíč."
@@ -1707,9 +1707,9 @@
    {
     "q": "Proč je páka u krypta zvlášť nebezpečná?",
     "opts": [
+     "Protože zvyšuje poplatky za úschovu",
      "Pokles o 30 % za týden je běžný a pozici smaže dřív, než se trh otočí",
-     "Protože je páka v kryptu zakázaná",
-     "Protože zvyšuje poplatky za úschovu"
+     "Protože je páka v kryptu zakázaná"
     ],
     "ok": "Pokles o 30 % za týden je běžný a pozici smaže dřív, než se trh otočí",
     "why": "U tak rozkolísaného aktiva stačí k likvidaci pozice běžný pohyb."
@@ -1717,9 +1717,9 @@
    {
     "q": "Co je u krypta důležitější než den nákupu?",
     "opts": [
-     "Velikost pozice vůči tomu, co můžeš celé ztratit",
      "Počet tokenů v portfoliu",
-     "Barva svíčky v den nákupu"
+     "Barva svíčky v den nákupu",
+     "Velikost pozice vůči tomu, co můžeš celé ztratit"
     ],
     "ok": "Velikost pozice vůči tomu, co můžeš celé ztratit",
     "why": "Rozhoduje, kolik peněz riziku vystavíš."
@@ -1759,9 +1759,9 @@
     "quiz": {
      "q": "Kolik lidí z těch, kteří v brazilské studii vydrželi obchodovat déle než 300 dní, prodělalo?",
      "opts": [
+      "10 %",
       "97 %",
-      "Asi polovina",
-      "10 %"
+      "Asi polovina"
      ],
      "ok": "97 %",
      "why": "Prodělalo 97 % a jen 1,1 % vydělalo víc než minimální mzdu."
@@ -1786,9 +1786,9 @@
     "quiz": {
      "q": "Proč průměrný intradenní obchodník prodělává?",
      "opts": [
-      "Zisky a ztráty se mezi obchodníky vyrovnají a navíc všichni platí poplatky",
       "Protože trh vždy klesá",
-      "Protože burza obchody ruší"
+      "Protože burza obchody ruší",
+      "Zisky a ztráty se mezi obchodníky vyrovnají a navíc všichni platí poplatky"
      ],
      "ok": "Zisky a ztráty se mezi obchodníky vyrovnají a navíc všichni platí poplatky",
      "why": "Před náklady je to hra s nulovým součtem, po poplatcích a spreadu se záporným."

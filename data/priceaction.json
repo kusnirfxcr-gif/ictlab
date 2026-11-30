@@ -253,8 +253,8 @@
    "q": "Cena udělala vyšší high, ale potom nižší low než minule. Je to uptrend?",
    "opts": [
     "Ne, uptrend potřebuje vyšší high i vyšší low",
-    "Ano, stačí vyšší high",
-    "Ano, pokud je poslední svíčka zelená"
+    "Ano, pokud je poslední svíčka zelená",
+    "Ano, stačí vyšší high"
    ],
    "ok": "Ne, uptrend potřebuje vyšší high i vyšší low",
    "why": "Uptrend jsou stoupající vrcholy i dna. Nižší low znamená, že struktura je narušená."
@@ -431,8 +431,8 @@
   "check": {
    "q": "V uptrendu cena zavře pod posledním vyšším low. Co to je?",
    "opts": [
-    "MSS, zlom struktury",
     "BOS, pokračování trendu",
+    "MSS, zlom struktury",
     "Sweep"
    ],
    "ok": "MSS, zlom struktury",
@@ -600,9 +600,9 @@
   "check": {
    "q": "Knot svíčky projde pod staré low a svíčka zavře zpět nad ním. Co se stalo?",
    "opts": [
-    "Sweep, výběr likvidity",
+    "BOS",
     "Průraz dolů",
-    "BOS"
+    "Sweep, výběr likvidity"
    ],
    "ok": "Sweep, výběr likvidity",
    "why": "Sweep úroveň jen vybere a vrátí se. Průraz za ní zůstane."
@@ -990,9 +990,9 @@
   "check": {
    "q": "První svíčka má low 110, třetí má high 107. Co mezi nimi vzniklo?",
    "opts": [
+    "Order block",
     "Bearish FVG mezi 107 a 110",
-    "Bullish FVG",
-    "Order block"
+    "Bullish FVG"
    ],
    "ok": "Bearish FVG mezi 107 a 110",
    "why": "Když high třetí svíčky nedosáhne na low první, zůstane bearish mezera."
@@ -1179,9 +1179,9 @@
   "check": {
    "q": "Cena zavře pod bullish FVG. Jak se na tu zónu díváš dál?",
    "opts": [
-    "Jako na možný odpor",
+    "Jako na cíl pro nákup",
     "Pořád jako na podporu",
-    "Jako na cíl pro nákup"
+    "Jako na možný odpor"
    ],
    "ok": "Jako na možný odpor",
    "why": "Proražená mezera mění roli. Z podpory je odpor."
@@ -1474,9 +1474,9 @@
   "check": {
    "q": "Cena se vrátí do bearish order blocku. Co model čeká?",
    "opts": [
+    "Nic, blok je jen kresba",
     "Reakci dolů",
-    "Průraz nahoru",
-    "Nic, blok je jen kresba"
+    "Průraz nahoru"
    ],
    "ok": "Reakci dolů",
    "why": "Bearish blok má fungovat jako odpor. Jistota to ale není."
@@ -1651,9 +1651,9 @@
   "check": {
    "q": "Z čeho vzniká breaker?",
    "opts": [
-    "Z order blocku, který cena prorazila",
     "Z fair value gapu",
-    "Z každého swingu"
+    "Z každého swingu",
+    "Z order blocku, který cena prorazila"
    ],
    "ok": "Z order blocku, který cena prorazila",
    "why": "Selhaný blok změní roli stejně jako proražená mezera."
@@ -2113,9 +2113,9 @@
   "check": {
    "q": "Jaké je správné pořadí?",
    "opts": [
+    "Vstup, sweep, MSS, FVG",
     "Sweep, MSS, FVG, vstup",
-    "FVG, sweep, vstup, MSS",
-    "Vstup, sweep, MSS, FVG"
+    "FVG, sweep, vstup, MSS"
    ],
    "ok": "Sweep, MSS, FVG, vstup",
    "why": "Nejdřív výběr likvidity, potom zlom struktury, mezera a teprve vstup."
@@ -2265,9 +2265,9 @@
   "check": {
    "q": "Čím se CISD liší od MSS?",
    "opts": [
-    "Sleduje otevírací cenu série svíček, ne swing",
     "Ničím, je to totéž",
-    "Platí jen na denním grafu"
+    "Platí jen na denním grafu",
+    "Sleduje otevírací cenu série svíček, ne swing"
    ],
    "ok": "Sleduje otevírací cenu série svíček, ne swing",
    "why": "MSS potřebuje průraz swingu. CISD stačí zavření přes open série svíček."
@@ -2411,8 +2411,8 @@
    "q": "Co je immediate rebalance?",
    "opts": [
     "Třetí svíčka se knotem hned vrátí k první, takže mezera nezůstane",
-    "Velká mezera, která se nikdy nevyplní",
-    "Jiný název pro order block"
+    "Jiný název pro order block",
+    "Velká mezera, která se nikdy nevyplní"
    ],
    "ok": "Třetí svíčka se knotem hned vrátí k první, takže mezera nezůstane",
    "why": "Cena nerovnováhu dorovná okamžitě a pokračuje."
@@ -2586,8 +2586,8 @@
   "check": {
    "q": "Co je BPR?",
    "opts": [
-    "Překryv bullish a bearish FVG",
     "Dvě mezery stejným směrem",
+    "Překryv bullish a bearish FVG",
     "Rozpětí celého dne"
    ],
    "ok": "Překryv bullish a bearish FVG",
@@ -2899,9 +2899,9 @@
   "check": {
    "q": "Kam patří stop u nákupu podle Modelu 2022?",
    "opts": [
-    "Pod knot sweepu",
     "Do poloviny FVG",
-    "Nad vstup"
+    "Nad vstup",
+    "Pod knot sweepu"
    ],
    "ok": "Pod knot sweepu",
    "why": "Pod knotem sweepu přestává myšlenka obchodu platit."
@@ -3499,9 +3499,9 @@
   "check": {
    "q": "Je 12:30 newyorského času a cena se půl hodiny převaluje v úzkém pásmu. Co je nejrozumnější?",
    "opts": [
+    "Obchodovat každý dotek hrany pásma",
     "Počkat, kolem poledne bývá objem nízký",
-    "Zvětšit pozici, průraz přijde každou chvíli",
-    "Obchodovat každý dotek hrany pásma"
+    "Zvětšit pozici, průraz přijde každou chvíli"
    ],
    "ok": "Počkat, kolem poledne bývá objem nízký",
    "why": "Kolem oběda objem klesá a pohyby se často nedotahují. Počkat není chyba."
@@ -3714,9 +3714,9 @@
   "check": {
    "q": "Denní graf míří nahoru a nad trhem je PDH. Ráno hodinová svíčka zavře pod včerejším low. Co s plánem na long?",
    "opts": [
-    "Plán padá, dnes long nehledám",
+    "Přikoupím, cena je teď výhodnější",
     "Nic se nemění, bias platí dál",
-    "Přikoupím, cena je teď výhodnější"
+    "Plán padá, dnes long nehledám"
    ],
    "ok": "Plán padá, dnes long nehledám",
    "why": "Zavření pod úrovní, která měla plán zrušit, je přesně ten případ, pro který ji máš napsanou."
@@ -4007,8 +4007,8 @@
    "q": "NQ udělá vyšší high nad PDH, ES své PDH nepřekoná. Co to je?",
    "opts": [
     "Medvědí SMT divergence",
-    "Býčí SMT divergence",
-    "BOS na obou indexech"
+    "BOS na obou indexech",
+    "Býčí SMT divergence"
    ],
    "ok": "Medvědí SMT divergence",
    "why": "Jeden index vzal likviditu nad vrcholem, druhý ne. U vrcholu je to varování před obratem dolů, ne signál."
@@ -4224,8 +4224,8 @@
   "check": {
    "q": "Jsi v longu, cena jde proti tobě a blíží se ke stopu. Co uděláš?",
    "opts": [
-    "Nic, stop je součást plánu",
     "Posunu stop níž, ať má obchod prostor",
+    "Nic, stop je součást plánu",
     "Přikoupím za lepší cenu"
    ],
    "ok": "Nic, stop je součást plánu",
@@ -4443,9 +4443,9 @@
   "check": {
    "q": "Máš za sebou dvě ztráty po sobě a vidíš další příležitost. Co říká pravidlo?",
    "opts": [
-    "Pro dnešek konec, nebo aspoň 30 minut pauza",
     "Vzít ji s dvojnásobnou pozicí",
-    "Vzít ji, třetí pokus většinou vyjde"
+    "Vzít ji, třetí pokus většinou vyjde",
+    "Pro dnešek konec, nebo aspoň 30 minut pauza"
    ],
    "ok": "Pro dnešek konec, nebo aspoň 30 minut pauza",
    "why": "Po ztrátách lidé často riskují víc, než plánovali. Pravidlo rozhoduje za tebe, dokud nejsi v klidu."
@@ -4639,8 +4639,8 @@
    "q": "Od rána cena dvakrát vybrala high i low úzkého pásma a pokaždé se vrátila dovnitř. Displacement žádný. Co s tím?",
    "opts": [
     "Zůstat venku a čekat na zlom s displacementem",
-    "Obchodovat každý další dotek hrany",
-    "Vstoupit uprostřed pásma s větší pozicí"
+    "Vstoupit uprostřed pásma s větší pozicí",
+    "Obchodovat každý další dotek hrany"
    ],
    "ok": "Zůstat venku a čekat na zlom s displacementem",
    "why": "Bez displacementu nevznikne FVG ani platný zlom struktury. Model nemá z čeho vzniknout."

@@ -6413,6 +6413,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
             const sc = qz.filter((x, k) => cur[k] === Number(x.correct)).length;
             lp.quiz[l.id] = {score: sc, total: qz.length, answers: cur, ts: new Date().toISOString()};
             lp.read[l.id] = true; persistLaura();
+            try { if (typeof weakNote === "function") qz.forEach((x, k) => { const ok = cur[k] === Number(x.correct); if (!ok) weakNote("l-" + l.id + "|" + k, x.q, x.options, x.options[Number(x.correct)], x.why, (l.n ? "Lekce " + l.n + ": " : "") + (l.title || ""), false); }); } catch(e){}
           }
           renderLesson();
         });
@@ -6431,6 +6432,13 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
       const again = el("button", null, "Zkusit znovu"); again.type = "button";
       again.addEventListener("click", () => { delete quizFix[l.id]; attempt[l.id] = qz.map(() => null); renderLesson(); });
       row.appendChild(again); wrap.appendChild(row);
+      if (miss && glossary.length){ try { const lt = (Array.isArray(l.terms) ? l.terms : []).map(id => glossary.find(g => g && g.id === id && g.def)).filter(Boolean), hit = {};
+          qz.forEach((x, k) => { if (ans[k] === Number(x.correct)) return; const tx = (x.q + " " + x.options[Number(x.correct)] + " " + (x.why || "")).toLowerCase(); lt.forEach(g => { if (String(g.term || "").toLowerCase() && tx.includes(String(g.term).toLowerCase())) hit[g.id] = 1; }); });
+          const gs = lt.some(g => hit[g.id]) ? lt.filter(g => hit[g.id]) : lt;
+          if (gs.length){ const rv = el("div","l-terms l-miss"), k = el("span","l-terms-k", en ? "Worth a second look:" : "Zopakuj si:"); if (en && k.firstChild) k.firstChild.__en = k.firstChild.nodeValue; rv.appendChild(k);
+            gs.slice(0, 4).forEach(g => { const b = el("button","glt l-tc", g.term || g.id); b.type = "button"; b.dataset.g = g.id; b.setAttribute("aria-haspopup", "dialog"); b.setAttribute("aria-expanded", "false"); b.title = en ? "What does it mean?" : "Co to znamená?"; rv.appendChild(b); });
+            wrap.appendChild(rv);
+            if (!fx){ const nt = el("p","small muted", en ? "Missed questions are saved in Weak spots under Training. They leave once you get them right twice in a row." : "Chybné otázky se uložily do Slabých míst v Tréninku. Zmizí, až je dvakrát po sobě dáš správně."); if (en && nt.firstChild) nt.firstChild.__en = nt.firstChild.nodeValue; wrap.appendChild(nt); } } } catch(e){} }
       if (fx){ const nt = el("p","small muted", en ? "Mistakes retried. Your saved score stays from the full quiz." : "Opakování chyb. Uložené skóre zůstává z celého kvízu."); if (en && nt.firstChild) nt.firstChild.__en = nt.firstChild.nodeValue; wrap.appendChild(nt); }
     }
     box.appendChild(wrap);
@@ -10657,6 +10665,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
         if (k === "t-"){ const t = pa.find(x => x.id === key); if (t && t.check){ q = t.check.q; o = t.check.opts; a = t.check.ok; why = t.check.why; src = t.title; } }
         else if (k === "s-"){ const x = study && study.model2022 && (study.model2022.steps || []).find(y => String(y.n) === key); if (x && x.quiz){ q = x.quiz.q; o = x.quiz.opts; a = x.quiz.ok; why = x.quiz.why; src = x.title; } }
         else if (k === "a-"){ const x = study && [].concat((study.adv || {}).lessons || [], (study.invest || {}).lessons || [], (study.crypto || {}).lessons || [], (study.start || {}).lessons || []).find(y => String(y.id) === key); if (x && x.quiz){ q = x.quiz.q; o = x.quiz.opts; a = x.quiz.ok; why = x.quiz.why; src = x.title; } }
+        else if (k === "l-"){ const p = key.lastIndexOf("|"), l = lessons.find(y => String(y.id) === key.slice(0, p)), x = l && quizOf(l)[Number(key.slice(p + 1))]; if (x){ q = x.q; o = x.options; a = x.options[Number(x.correct)]; why = x.why; src = (l.n ? "Lekce " + l.n + ": " : "") + (l.title || ""); } }
         else if (k === "c-"){ let l = null; if (course) course.weeks.forEach(wk => wk.lessons.forEach(x => { if (String(x.id) === key) l = x; })); if (l && l.q){ q = l.q.q; o = l.q.o; a = l.q.o[l.q.ok]; why = l.q.why; src = l.title; } }
         if (q && Array.isArray(o) && o.length && a) return {q: q, o: o, a: a, why: why || "", src: src || ""};
       } catch(e){} return w; }
@@ -11596,7 +11605,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
     const w = el("div","mo-tailin"), rem = el("div","box pa-rem"); rem.appendChild(el("b", null, "Zapamatuj si")); rem.appendChild(el("span", null, t.remember)); w.appendChild(rem);
     if (t.traps && t.traps.length){ const u = el("ul","mo-traps"); t.traps.forEach(x => u.appendChild(el("li", null, x))); const d = el("div","mo-trapbox"); d.appendChild(el("b", null, "Pozor")); d.appendChild(u); w.appendChild(d); }
     if (t.check){ const q = el("div","mo-q"), fb = el("p","small"), opts = el("div","mo-opts"); q.appendChild(el("b", null, "Kontrolní otázka")); q.appendChild(el("p", null, t.check.q));
-      t.check.opts.forEach((o, i) => { const b = el("button", null, o); b.type = "button"; b.addEventListener("click", () => { Array.prototype.forEach.call(opts.children, x => { x.disabled = true; }); const ok = i === t.check.ok; b.classList.add(ok ? "ok" : "no"); if (!ok) opts.children[t.check.ok].classList.add("ok"); fb.textContent = (ok ? "Správně. " : "Ne. ") + t.check.why; }); opts.appendChild(b); });
+      shuffled(t.check.opts.map((o, i) => [o, i])).forEach(([o, i]) => { const b = el("button", null, o); b.dataset.i = i; b.type = "button"; b.addEventListener("click", () => { Array.prototype.forEach.call(opts.children, x => { x.disabled = true; }); const ok = i === t.check.ok; b.classList.add(ok ? "ok" : "no"); if (!ok){ const r = opts.querySelector('[data-i="' + t.check.ok + '"]'); if (r) r.classList.add("ok"); } fb.textContent = (ok ? "Správně. " : "Ne. ") + t.check.why; }); opts.appendChild(b); });
       q.appendChild(opts); q.appendChild(fb); w.appendChild(q); }
     return w;
   }
