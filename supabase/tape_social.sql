@@ -71,6 +71,12 @@ drop policy if exists p_upd on public.tape_profiles; create policy p_upd on publ
 create or replace function public.tape_profiles_guard() returns trigger language plpgsql as $$
 begin
   if auth.role() = 'authenticated' then new.founder := old.founder; new.verified := old.verified; new.plan := old.plan; end if;
+  -- the Wraith set (frame, banner, profile edge) is the founder's only
+  if not coalesce(new.founder, false) then
+    if new.deco = 'wraith' then new.deco := null; end if;
+    if new.banner = 'fx:wraith' then new.banner := null; end if;
+    if new.links ? '_card' then new.links := new.links - '_card'; end if;
+  end if;
   new.updated_at := now(); return new;
 end $$;
 drop trigger if exists tape_profiles_guard on public.tape_profiles;
@@ -113,7 +119,13 @@ revoke all on function public.tape_mark(text, boolean, boolean) from public, ano
 
 -- a new profile takes its plan from tape_access right away
 create or replace function public.tape_profiles_new() returns trigger language plpgsql security definer set search_path = public as $$
-begin select plan into new.plan from public.tape_access where user_id = new.user_id; new.founder := coalesce(new.founder, false); return new; end $$;
+begin select plan into new.plan from public.tape_access where user_id = new.user_id; new.founder := coalesce(new.founder, false);
+  if not new.founder then
+    if new.deco = 'wraith' then new.deco := null; end if;
+    if new.banner = 'fx:wraith' then new.banner := null; end if;
+    if new.links ? '_card' then new.links := new.links - '_card'; end if;
+  end if;
+  return new; end $$;
 drop trigger if exists tape_profiles_new on public.tape_profiles;
 create trigger tape_profiles_new before insert on public.tape_profiles for each row execute function public.tape_profiles_new();
 update public.tape_profiles p set plan = a.plan from public.tape_access a where a.user_id = p.user_id;
