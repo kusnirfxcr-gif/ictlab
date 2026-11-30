@@ -7004,6 +7004,19 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
     s += '<text x="' + (x1 + 8) + '" y="' + (Y(last) + 4).toFixed(1) + '" class="brv f-' + c + '">' + esc(lbl) + '</text>';
     return figEl(svgWrap(H, s), unit === "$" ? "Vývoj čistého výsledku v dolarech, obchod po obchodu." : "Vývoj výsledku v R, obchod po obchodu.");
   }
+  // daily bars: net result of each trading day (the last 60 days with a trade)
+  function dayBarsFig(tr, unit){
+    const m = {}; tr.forEach(t => { const v = unit === "$" ? tNet(t) : Number(t.r) || 0, k = tDay(t); if (v == null || !k) return; m[k] = (m[k] || 0) + v; });
+    const all = Object.keys(m).sort(), ks = all.slice(-60), vs = ks.map(k => m[k]); if (ks.length < 3) return null;
+    const en = cfg.lang === "en", hi = Math.max(0, Math.max.apply(null, vs)), lo = Math.min(0, Math.min.apply(null, vs)), H = 140, x0 = 10, x1 = FW - 10, top = 16, bot = H - 22, sp = (hi - lo) || 1;
+    const Y = v => top + (hi - v) / sp * (bot - top), cw = (x1 - x0) / ks.length, bw = Math.max(1.5, Math.min(14, cw * .7)), dl = k => { const p = k.split("-"); return en ? (+p[1]) + "/" + (+p[2]) : +p[2] + "." + (+p[1]) + "."; };
+    let s = '<line x1="' + x0 + '" y1="' + Y(0).toFixed(1) + '" x2="' + x1 + '" y2="' + Y(0).toFixed(1) + '" class="gl"/>';
+    vs.forEach((v, i) => { const x = x0 + i * cw + (cw - bw) / 2, y = Math.min(Y(v), Y(0)), h = Math.max(1, Math.abs(Y(v) - Y(0))); s += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="1" class="' + (v > 0 ? "f-good" : v < 0 ? "f-bad" : "f-muted") + '"><title>' + esc(dl(ks[i]) + " " + fmtU(v, unit)) + '</title></rect>'; });
+    s += '<text x="' + x0 + '" y="' + (H - 6) + '" class="axt">' + esc(dl(ks[0])) + '</text><text x="' + x1 + '" y="' + (H - 6) + '" text-anchor="end" class="axt">' + esc(dl(ks[ks.length - 1])) + '</text>';
+    const w = vs.filter(v => v > 0).length, cap = en ? "Net result of each trading day" + (all.length > 60 ? ", the last 60 days with a trade" : "") + ". Green days " + w + " of " + ks.length + "." : "Výsledek jednotlivých obchodních dnů" + (all.length > 60 ? ", posledních 60 dnů s obchodem" : "") + ". Zelených dnů " + w + " z " + ks.length + ".";
+    const fg = figEl(svgWrap(H, s), cap), cp = fg.querySelector("figcaption"); if (en && cp && cp.firstChild) cp.firstChild.__en = cp.firstChild.nodeValue;
+    return fg;
+  }
   // underwater chart: how far below its previous high the result was after each trade
   function ddFig(tr, unit){
     const vals = unit === "$" ? tr.map(tNet).filter(v => v != null) : tr.map(t => Number(t.r) || 0);
@@ -7041,7 +7054,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
         r.appendChild(el("td", null, x.k)); r.appendChild(el("td","num", s.n)); r.appendChild(el("td","num", Math.round(s.winrate) + " %"));
         r.appendChild(el("td","num", fmtU(s.avg, unit))); r.appendChild(el("td","num", s.pf == null ? "–" : fnum(Math.round(s.pf * 100) / 100))); const c = el("td","num", fmtU(s.total, unit)); c.style.color = s.total >= 0 ? "var(--good)" : "var(--bad)"; r.appendChild(c); Array.prototype.forEach.call(r.children, d => d.setAttribute("role", "cell")); bd.appendChild(r); });
       hs.forEach((h, j) => { if (!j || !h.firstChild || !h.querySelector(".gt-ar")) return; const on = o && o[0] === j; h.setAttribute("aria-sort", on ? (o[1] > 0 ? "descending" : "ascending") : "none"); h.querySelector(".gt-ar").textContent = on ? (o[1] > 0 ? "↓" : "↑") : "↕"; h.classList.toggle("on", !!on); }); };
-    [title, "Počet", "Winrate", "Průměr", "PF", "Celkem"].forEach((h, j) => { const c = el("th"); c.setAttribute("role", "columnheader"); hs.push(c); hr.appendChild(c); if (h === "PF") c.title = "Profit factor"; if (!j || rows.length < 2){ c.textContent = h; return; }
+    [title, "Počet", "Winrate", "Průměr", "PF", "Celkem"].forEach((h, j) => { const c = el("th"); c.setAttribute("role", "columnheader"); hs.push(c); hr.appendChild(c); if (h === "PF") c.title = "Profit factor"; if (!j){ c.textContent = h; return; }
       const b = el("button","gt-sb"), a = el("span","gt-ar", "↕"); b.type = "button"; b.appendChild(el("span", null, h)); a.setAttribute("aria-hidden", "true"); b.appendChild(a);
       b.title = cfg.lang === "en" ? "Sort by this column" : "Seřadit podle tohoto sloupce";
       b.addEventListener("click", () => { const o = gtSort[title]; gtSort[title] = !o || o[0] !== j ? [j, 1] : o[1] > 0 ? [j, -1] : null; draw(); }); c.appendChild(b); });
@@ -7733,7 +7746,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
   // ---------- install and offline ----------
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").then(rg => { const chk = () => { try { rg.update(); } catch(e){} }; document.addEventListener("visibilitychange", () => { if (!document.hidden) chk(); }); setInterval(chk, 10 * 60 * 1000); }).catch(() => {});
     // a new release takes over the page as soon as it is installed: reload once so nobody keeps looking at the old version
-    { const had = !!navigator.serviceWorker.controller; let done = false; navigator.serviceWorker.addEventListener("controllerchange", () => { if (!had || done) return; done = true; const busy = document.querySelector(".ob input:focus, .ob textarea:focus"); if (busy) return; location.reload(); }); }
+    if ("serviceWorker" in navigator){ const had = !!navigator.serviceWorker.controller; let done = false; navigator.serviceWorker.addEventListener("controllerchange", () => { if (!had || done) return; done = true; const busy = document.querySelector(".ob input:focus, .ob textarea:focus"); if (busy) return; location.reload(); }); }
   let deferred = null;
   window.addEventListener("beforeinstallprompt", ev => { ev.preventDefault(); deferred = ev; $("pwa").hidden = false; });
   $("pwa").addEventListener("click", () => { if (deferred){ deferred.prompt(); deferred = null; $("pwa").hidden = true; } });
@@ -8492,7 +8505,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
           if (xEn && fp.firstChild) fp.firstChild.__en = fp.firstChild.nodeValue; box.appendChild(fp); } }
       const ebx = edgeBox(tr.map(t => Number(t.r) || 0), "obchodu"); if (ebx) box.appendChild(ebx);
       if (unit === "$" && st.n < tr.length) box.appendChild(el("p","small muted", pl(tr.length - st.n, "obchod nemá", "obchody nemají", "obchodů nemá") + " částku v dolarech a v tomto pohledu chybí."));
-      const eq = equityFig(tr, unit); if (eq) box.appendChild(eq); const ddf = ddFig(tr, unit); if (ddf) box.appendChild(ddf);
+      const eq = equityFig(tr, unit); if (eq) box.appendChild(eq); const ddf = ddFig(tr, unit); if (ddf) box.appendChild(ddf); const dbf = dayBarsFig(tr, unit); if (dbf) box.appendChild(dbf);
       const mm = tr.filter(t => t.mfe != null && t.entry != null && t.stop != null && t.entry !== t.stop);
       if (mm.length >= 5){ const rk = t => Math.abs(t.entry - t.stop), mfe = mm.reduce((s, t) => s + t.mfe / rk(t), 0) / mm.length, got = mm.reduce((s, t) => s + (Number(t.r) || 0), 0) / mm.length, ma = mm.filter(t => t.mae != null), g2 = el("div","tiles");
         g2.appendChild(tile("Průměrné MFE", n2(mfe) + " R")); g2.appendChild(tile("Z toho získáno", sgn(got) + " R")); if (ma.length) g2.appendChild(tile("Průměrné MAE", n2(ma.reduce((s, t) => s + t.mae / rk(t), 0) / ma.length) + " R"));
