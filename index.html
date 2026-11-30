@@ -7666,7 +7666,7 @@ label:has(>.dtf-x){align-self:start}
       if (!isFinite(r)){ const risk = num(jr.risk); if (isFinite(u) && isFinite(risk) && risk > 0) r = Math.round(u / risk * 100) / 100; }
       if (!isFinite(r)){ msg.textContent = "Doplň výsledek v R, nebo vstup, stop a výstup."; fR.focus(); return; }
       saveB.disabled = true;
-      const d = new Date(fTs.value), dx = fTsx.value ? new Date(fTsx.value) : null, id = editing ? src.id : "t" + Date.now().toString(36), nn = x => isFinite(x) ? x : null, arr = m => { const a = pickOn(m); return a.length ? a : null; };
+      const d = new Date(fTs.value), dx = fTsx.value ? new Date(fTsx.value) : null, _xw = dx && !isNaN(dx) && !isNaN(d) && dx < d ? (toast(LT("Čas výstupu je dřív než vstup. Zkontroluj den a časové pásmo.", "The exit time is before the entry. Check the day and the time zone.")), 1) : 0, id = editing ? src.id : "t" + Date.now().toString(36), nn = x => isFinite(x) ? x : null, arr = m => { const a = pickOn(m); return a.length ? a : null; };
       const out = Object.assign({}, editing ? src : {}, {id: id, ts: isNaN(d) ? new Date().toISOString() : d.toISOString(), tsx: dx && !isNaN(dx) ? dx.toISOString() : null, sym: fSym.value, dir: dir, setup: setupNow() || "Jiný", acct: fAcct.value,
         entry: nn(c.entry), stop: nn(c.stop), exit: nn(c.exit), qty: nn(c.qty), tp1: nn(c.tp1), tp1pct: nn(c.tp1pct), r: r, usd: nn(u), fee: nn(num(fFee.value)), mae: nn(num(fMae.value)), mfe: nn(num(fMfe.value)), tp: nn(num(fTp.value)),
         levels: fLev.value.trim().slice(0, 160), tags: pickOn(sNeg), emo: emo || null, grade: grade || null, note: fNote.value.trim().slice(0, 600), missed: missed.checked ? true : null,
@@ -7788,7 +7788,7 @@ label:has(>.dtf-x){align-self:start}
       (async () => { let px = null; try { px = await Promise.race([cardBars(t), new Promise(r => setTimeout(() => r(null), 9000))]); } catch(e){} if (!ch.isConnected) return; if (px && px.b && px.b.length){ try { await tdTfChart(t, px, ch); return; } catch(e){ if (window.console) console.error(e); } } clear(ch); ch.appendChild(tdRbar(t)); })(); }
     // levels, compact
     const lv = el("div","td-lv"), addL = (l, x, c) => { if (x == null) return; const d = el("div", c || null); d.appendChild(el("span", null, l)); d.appendChild(el("b", null, x)); lv.appendChild(d); };
-    addL("Vstup", f(t.entry)); addL("Stop", f(t.stop), "bad"); if (t.tp != null) addL("Cíl", f(t.tp), "good"); addL("Výstup", f(t.exit));
+    addL("Vstup", f(t.entry)); addL("Stop", f(t.stop), "bad"); if (t.tp != null) addL("Cíl", f(t.tp), "good"); addL("Výstup", f(t.exit) + (t.tsx && !isNaN(new Date(t.tsx)) ? " · " + tmLoc(t.tsx) : ""));
     if (lv.children.length) card.appendChild(lv);
     // everything else as a quiet list
     const g = el("dl","td-dl"), add = (l, x) => { if (x == null || x === "") return; g.appendChild(el("dt", null, l)); g.appendChild(el("dd", null, String(x))); };
@@ -10654,7 +10654,8 @@ label:has(>.dtf-x){align-self:start}
   function pxChart(g, t, px, cx, cy, cw, ch, style, col, fm){
     const F = cardFont, span = px.b[px.b.length - 1][0] - px.b[0][0], step = px.b.length > 1 ? Math.max(1, px.b[1][0] - px.b[0][0]) : 1;
     const tf = pxTfForce ? Math.max(step, pxTfForce) : [1, 2, 3, 5, 10, 15, 30, 60].find(v => v >= step && span / v <= 64) || 60, cs = pxAgg(px.b, tf), e = Number(t.entry), x = Number(t.exit), st = t.stop != null && isFinite(t.stop) ? Number(t.stop) : null, d = t.dir === "short" ? -1 : 1;
-    const lv = parseLevels(t.levels); let lo = Infinity, hi = -Infinity; cs.forEach(c => { lo = Math.min(lo, c[3]); hi = Math.max(hi, c[2]); }); [e, x].concat(st != null ? [st] : []).forEach(v => { lo = Math.min(lo, v); hi = Math.max(hi, v); });
+    const lv = parseLevels(t.levels); let lo = Infinity, hi = -Infinity; cs.forEach(c => { lo = Math.min(lo, c[3]); hi = Math.max(hi, c[2]); }); const tpR = pxColCandles && t.tp != null && isFinite(t.tp) ? Number(t.tp) : null, maeV = pxColCandles && t.mae != null && isFinite(t.mae) && Number(t.mae) > 0 ? e - d * Math.abs(Number(t.mae)) : null, mfeV = pxColCandles && t.mfe != null && isFinite(t.mfe) && Number(t.mfe) > 0 ? e + d * Math.abs(Number(t.mfe)) : null;
+    [e, x].concat(st != null ? [st] : [], tpR != null ? [tpR] : [], maeV != null ? [maeV] : [], mfeV != null ? [mfeV] : []).forEach(v => { lo = Math.min(lo, v); hi = Math.max(hi, v); });
     lv.forEach(l => { if (l.v > lo - (hi - lo) * .3 && l.v < hi + (hi - lo) * .3){ lo = Math.min(lo, l.v); hi = Math.max(hi, l.v); } }); const pad = (hi - lo) * .08 || 1; lo -= pad; hi += pad;
     const L = cx + 26, R = cx + cw - 200, T = cy + 26, B = cy + ch - 62, n = cs.length, sl = (R - L) / n, X = mn => L + ((mn - cs[0][0]) / tf + .5) * sl, Y = v => T + (hi - v) / (hi - lo) * (B - T);
     g.save(); rr(g, cx, cy, cw, ch, 30); g.clip(); if (pxColCandles && pxMono){ g.fillStyle = "#000"; g.fillRect(cx, cy, cw, ch); } if (pxColCandles){ g.beginPath(); g.rect(cx, cy, R + 8 - cx, ch); g.clip(); }
@@ -10665,6 +10666,8 @@ label:has(>.dtf-x){align-self:start}
         if (s2 - s1 > 70){ g.fillStyle = "#5c5c66"; g.font = F(600, 15); g.fillText(LT(q[2], q[2] === "Asie" ? "Asia" : q[2] === "Po zavření" ? "After hours" : q[2]).toUpperCase(), s1 + 9, cy + 22); } }); }
     const xE = X(Math.floor(px.em / tf) * tf), xX = px.xm != null ? X(Math.floor(px.xm / tf) * tf) : Math.min(R - sl, xE + sl * 8), bx0 = xE - sl * .5, bw = Math.max(xX - xE + sl, sl * 2);
     const zone = (v1, v2, fill, edge) => { const y1 = Y(Math.max(v1, v2)), y2 = Y(Math.min(v1, v2)); g.fillStyle = fill; g.fillRect(bx0, y1, bw, Math.max(2, y2 - y1)); g.fillStyle = edge; g.fillRect(bx0, y1, 3, Math.max(2, y2 - y1)); };
+    // the planned target as its own lighter box, so it is clear where the take profit would have been hit
+    if (tpR != null && d * (tpR - e) > 0){ const y1 = Y(Math.max(e, tpR)), y2 = Y(Math.min(e, tpR)); g.fillStyle = "rgba(61,220,151,.07)"; g.fillRect(bx0, y1, bw, Math.max(2, y2 - y1)); g.strokeStyle = "rgba(61,220,151,.55)"; g.lineWidth = 2; g.setLineDash([6, 6]); g.strokeRect(bx0 + 1, y1 + 1, bw - 2, Math.max(2, y2 - y1) - 2); g.setLineDash([]); }
     if (d * (x - e) > 0) zone(e, x, "rgba(61,220,151,.16)", "rgba(61,220,151,.5)");
     const lossTo = st != null ? (d * (x - st) < 0 ? x : st) : (d * (x - e) < 0 ? x : null); if (lossTo != null) zone(e, lossTo, "rgba(255,107,107,.15)", "rgba(255,107,107,.5)");
     lv.forEach(l => { const y = Y(l.v); if (y < T - 4 || y > B + 4) return; g.strokeStyle = "rgba(242,181,96,.7)"; g.lineWidth = 2; g.setLineDash([4, 8]); g.beginPath(); g.moveTo(cx, y); g.lineTo(R + 6, y); g.stroke(); g.setLineDash([]); });
@@ -10678,6 +10681,9 @@ label:has(>.dtf-x){align-self:start}
       cs.forEach(c => { const xc = X(c[0]), up = c[4] >= c[1], y1 = Y(Math.max(c[1], c[4])), y2 = Y(Math.min(c[1], c[4])); g.strokeStyle = g.fillStyle = pxColCandles ? (pxMono ? (up ? "#ededf0" : "#4a4a52") : up ? "#3ddc97" : "#ff6b6b") : up ? "#e9e9ee" : "#6e6e7a";
         g.lineWidth = Math.max(1.5, Math.min(3, sl * .12)); g.beginPath(); g.moveTo(xc, Y(c[2])); g.lineTo(xc, Y(c[3])); g.stroke(); g.fillRect(xc - bwid / 2, y1, bwid, Math.max(2, y2 - y1)); });
     }
+    // MAE and MFE: the worst and best point of the trade as short marks across the trade box
+    [[maeV, "MAE", "255,107,107"], [mfeV, "MFE", "61,220,151"]].forEach(q => { if (q[0] == null) return; const yy = Y(q[0]); g.strokeStyle = "rgba(" + q[2] + ",.85)"; g.lineWidth = 2; g.setLineDash([2, 5]); g.beginPath(); g.moveTo(bx0, yy); g.lineTo(bx0 + bw, yy); g.stroke(); g.setLineDash([]);
+      g.font = "700 20px Inter, system-ui, sans-serif"; const tw = g.measureText(q[1]).width + 16; g.fillStyle = "rgba(" + q[2] + ",.9)"; const dn = q[0] < e; rr(g, bx0 + 6, yy + (dn ? 6 : -32), tw, 26, 8); g.fill(); g.fillStyle = "#0b0b0e"; g.textBaseline = "middle"; g.fillText(q[1], bx0 + 14, yy + (dn ? 19 : -19)); g.textBaseline = "alphabetic"; });
     const tpv = pxColCandles && t.tp != null && isFinite(t.tp) && Math.abs(Number(t.tp) - x) > 1e-9 ? Number(t.tp) : null, lEnd = pxColCandles ? bx0 + bw : R + 6;
     [[e, "#f5f5f6", [10, 8]], [x, col, [10, 8]]].concat(st != null ? [[st, "#ff6b6b", [6, 8]]] : [], tpv != null ? [[tpv, "#3ddc97", [6, 8]]] : []).forEach(it => { const y = Y(it[0]); g.strokeStyle = it[1]; g.globalAlpha = .55; g.lineWidth = 2; g.setLineDash(it[2]); g.beginPath(); g.moveTo(bx0, y); g.lineTo(lEnd, y); g.stroke(); g.setLineDash([]); g.globalAlpha = 1;
       if (pxColCandles){ g.globalAlpha = .8; g.fillStyle = it[1]; g.fillRect(R - 2, y - 1.5, 10, 3); g.globalAlpha = 1; } });
