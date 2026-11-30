@@ -3512,6 +3512,10 @@ a.brand:hover .cd{height:.8em;margin-top:.04em;transform:rotate(-6deg) scale(1.0
 .acc-pwh.ok{color:var(--good)}
 .acc-pwh.ok svg{opacity:1}
 @media (prefers-reduced-motion:reduce){.acc-pwh,.acc-pwh svg{transition:none}}
+.pw-wrap{position:relative;display:block;width:100%}.pw-wrap>input{width:100%;padding-right:50px}
+.pw-wrap>.pw-eye,.gate-slot form .pw-wrap>.pw-eye{position:absolute;top:50%;right:3px;transform:translateY(-50%);width:44px;height:44px;min-height:0;min-width:0;padding:0;margin:0;display:grid;place-items:center;border:0;border-radius:10px;background:none;box-shadow:none;color:var(--muted);cursor:pointer}
+.pw-eye svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pw-wrap>.pw-eye:hover,.pw-wrap>.pw-eye[aria-pressed="true"],.gate-slot form .pw-wrap>.pw-eye:hover{color:var(--ink);background:none}.pw-wrap>.pw-eye:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .gate-slot>.card{margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;display:flex;flex-direction:column;gap:12px}
 .gate-slot>.card::before,.gate-slot>.card::after{display:none!important}
 .gate-slot>.card>h2,.gate-slot>.card>p.small.muted,.gate-slot .pf-th{display:none!important}
@@ -8997,6 +9001,10 @@ html[data-tk="l"] .hl-steps .hl-q button.primary{background:linear-gradient(135d
     } catch(e){ if (auth) accMsg = e.status === 404 ? "Účet funguje, ale úložiště dat ještě není připravené." : "Synchronizace se nepovedla. Zkusím to znovu."; }
     syncing = false; document.body.classList.remove("sync-wait"); accRender();
   }
+  // a password field with an eye button, so a password typed on a phone can be checked before it is sent
+  function pwEye(p){ const w = el("div","pw-wrap"), b = el("button","pw-eye"), en = cfg.lang === "en";
+    const set = on => { p.type = on ? "text" : "password"; b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>' + (on ? '<path d="M4 4l16 16"/>' : "") + "</svg>"; b.setAttribute("aria-pressed", String(on)); b.setAttribute("aria-label", on ? (en ? "Hide password" : "Skrýt heslo") : (en ? "Show password" : "Zobrazit heslo")); b.title = b.getAttribute("aria-label"); };
+    b.type = "button"; b.addEventListener("click", () => set(p.type === "password")); set(false); w.appendChild(p); w.appendChild(b); return w; }
   function accRender(){
     clear(accBox); let pfOk = false; if (auth && accMode !== "newpass"){ try { accProfile(accBox); pfOk = true; } catch(e){} } if (!pfOk) accBox.appendChild(el("h2", null, "Účet"));
     const msg = el("p","small"), run = (b, fn) => b.addEventListener("click", async ev => { ev.preventDefault(); if (accBusy) return; accBusy = true; b.disabled = true; accMsg = ""; try { await fn(); } catch(e){ accMsg = accErr(e); } accBusy = false; accRender(); });
@@ -9005,7 +9013,7 @@ html[data-tk="l"] .hl-steps .hl-q button.primary{background:linear-gradient(135d
       accBox.appendChild(el("p","small muted","Nastav si nové heslo k účtu " + (auth.email || "") + "."));
       const p = inp("password", "", "Nové heslo"), b = btn("primary","Uložit heslo"); p.autocomplete = "new-password"; p.setAttribute("aria-label","Nové heslo");
       run(b, async () => { if (p.value.length < 8){ accMsg = "Heslo musí mít aspoň 8 znaků."; return; } await sbAuth("user", {password: p.value}, await accToken(), "PUT"); accMode = "in"; accMsg = "Heslo je změněné."; setTimeout(syncNow, 50); });
-      accBox.appendChild(p); accBox.appendChild(b);
+      accBox.appendChild(pwEye(p)); accBox.appendChild(b);
     } else if (auth){
       if (!pfOk) accBox.appendChild(el("p","small muted","Přihlášen jako " + (auth.email || "") + ". Deník, postup v učení a nastavení se ukládají k účtu a načtou se i na jiném zařízení.")); else { const sh = el("h3","pf-h", LT("Synchronizace", "Sync")); accBox.appendChild(sh); }
       if (accConflict){
@@ -9020,7 +9028,7 @@ html[data-tk="l"] .hl-steps .hl-q button.primary{background:linear-gradient(135d
       accBox.appendChild(el("p","small muted", accMode === "up" ? "Založ si účet. Deník a postup v učení se pak uloží k němu a načtou se na telefonu i počítači." : accMode === "reset" ? "Napiš e-mail účtu. Pošleme ti odkaz, přes který si nastavíš nové heslo." : "Přihlas se a tvoje data budou na všech zařízeních. Bez účtu zůstávají jen v tomhle prohlížeči."));
       const f = el("form","tform"), e = inp("email", "", "E-mail"), p = inp("password", "", "Heslo"), b = el("button","primary", accMode === "up" ? "Založit účet" : accMode === "reset" ? "Poslat odkaz" : "Přihlásit se"), links = el("div","rp-ctl");
       e.autocomplete = "email"; e.required = true; e.setAttribute("aria-label","E-mail"); try { e.value = localStorage.getItem("tape-last-email") || ""; } catch(err){} p.autocomplete = accMode === "up" ? "new-password" : "current-password"; p.setAttribute("aria-label","Heslo"); b.type = "submit"; f.noValidate = true;
-      f.appendChild(e); if (accMode !== "reset") f.appendChild(p);
+      f.appendChild(e); if (accMode !== "reset") f.appendChild(pwEye(p));
       // a new account: say the password rule before the first try, and tick it once it is met
       if (accMode === "up"){ const ph = el("span","acc-pwh"); ph.id = "acc-pwh"; ph.setAttribute("aria-live","polite"); ph.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7.5"/></svg>'; ph.appendChild(el("span", null, "Aspoň 8 znaků")); p.setAttribute("aria-describedby","acc-pwh"); const pc = () => ph.classList.toggle("ok", p.value.length >= 8); p.addEventListener("input", pc); pc(); f.appendChild(ph); }
       f.appendChild(b); f.addEventListener("submit", ev => ev.preventDefault());
