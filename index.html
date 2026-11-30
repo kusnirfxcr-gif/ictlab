@@ -4863,6 +4863,10 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
 .lv-av.has-deco .avx>.cmp-deco{width:158%;height:158%}
 .soc-post .soc-av.has-deco,.soc-conv .soc-av.has-deco,.soc-nb .soc-av.has-deco,.soc-comp .soc-av.has-deco{margin:8px 12px 8px 10px}
 .soc-comp .soc-av>.cmp-deco{width:calc(var(--s) * 1.56);height:calc(var(--s) * 1.56)}
+
+.accpop:has(.pf-hd.bnr) .accx{top:30px;right:28px;width:30px;height:30px;border-radius:50%;background:color-mix(in srgb,var(--surface) 72%,transparent);border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);color:var(--ink);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:8}
+.accpop:has(.pf-hd.bnr) .accx svg{width:12px;height:12px;stroke-width:2.2}
+.accpop:has(.pf-hd.bn-wraith) .accx,.accpop:has(.pf-hd.bnr:not(.bn-theme)) .accx{background:rgba(8,8,10,.55);border-color:rgba(255,255,255,.22);color:#fff}
 </style>
 </head>
 <body>
@@ -9321,6 +9325,10 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
   // the Wraith set belongs to the founder only: the flag comes from the server (tape_mark), cached per account for offline starts
   function isFdr(){ try { if (!auth || !auth.id) return false; if (SOC.me && SOC.me.user_id === auth.id) return !!SOC.me.founder; return localStorage.getItem("tape-fdr") === auth.id; } catch(e){ return false; } }
   function pfv(){ const pf = profile || {}; if (isFdr() || (pf.deco !== "wraith" && !pf.bnFx && !pf.cardFx)) return pf; const o = Object.assign({}, pf); if (o.deco === "wraith") o.deco = "none"; delete o.bnFx; delete o.cardFx; return o; }
+  function fdrCheck(){ if (!auth || !auth.id) return Promise.resolve(false); if (SOC.fdrP) return SOC.fdrP; const was = isFdr();
+    SOC.fdrP = socRest("tape_profiles?select=user_id,founder,verified&user_id=eq." + auth.id, "GET").then(r => { const me = r && r[0]; try { if (me && me.founder) localStorage.setItem("tape-fdr", auth.id); else localStorage.removeItem("tape-fdr"); } catch(e){} const now = isFdr();
+      if (now !== was){ try { renderAccBtn(); } catch(e){} try { if (lvCard) lvCard.dataset.sig = ""; lvPaint(); } catch(e){} try { cmProfile(); } catch(e){} } return now; }).catch(() => { SOC.fdrP = null; return isFdr(); }); return SOC.fdrP; }
+  setTimeout(() => { try { fdrCheck(); } catch(e){} }, 1200);
   function decoNow(){ const pf = pfv(), k = CMP_OLD[pf.deco] || pf.deco; return k && k !== "none" ? k : ""; }
   function avWrap(node, cls){ const k = decoNow(); if (!k || !node) return node; const w = el("span","avx fx-host has-deco" + (cls ? " " + cls : "")); try { const z = node.style.getPropertyValue("--sz"); if (z) w.style.setProperty("--sz", z); } catch(e){} w.appendChild(node); const d = el("i","cmp-deco"); d.setAttribute("aria-hidden","true"); d.innerHTML = cmpFrame(k); w.appendChild(d); return w; }
   function wrDress(hd){ if (!hd) return; const pf = pfv(); hd.querySelectorAll(":scope > .wr-bg, :scope > .cf-fr").forEach(n => n.remove()); hd.classList.toggle("bn-wraith", pf.bnFx === "wraith"); hd.classList.toggle("bf-wraith", pf.cardFx === "wraith");
@@ -12063,12 +12071,13 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
     const s2 = sec(LT("Rámeček", "Frame"), LT("Rámeček kolem banneru a profilovky. Základní ladí s motivem aplikace, materiály odemykáš levelem.", "A frame around the banner and your avatar. The basic one follows the app theme, materials unlock with levels.")), g2 = el("div","rw-grid");
     Object.keys(RW_FR).forEach(k => { const it = RW_FR[k], lock = !rwHave(it, L, m), a = el("span","rw-bn rw-fr" + (k === "none" ? "" : k === "theme" ? " bt-theme ft-theme" : " ft-" + k));
       tile(g2, rwFr() === k && !pfv().cardFx, lock, rwNeed(it), a, LT(it.n[0], it.n[1]), () => { pick("frame", k); avRedraw(); if (hdEl) hdEl.className = hdEl.className.replace(/ ?bfx?-\w+/g, "") + (k === "theme" ? " bfx-theme" : k === "none" ? "" : " bf-" + k); again(); }); });
-    if (isFdr()) { const a = el("span","rw-bn rw-fr rw-wrf"); a.appendChild(cmpCardFr()); tile(g2, !!(profile && profile.cardFx === "wraith"), false, "", a, LT("Přízrak", "Wraith"), () => { wrPick("fr"); avRedraw(); again(); }); }
+    const addWrF = () => { if (g2.querySelector(".rw-wrf")) return; const a = el("span","rw-bn rw-fr rw-wrf"); a.appendChild(cmpCardFr()); tile(g2, !!(profile && profile.cardFx === "wraith"), false, "", a, LT("Přízrak", "Wraith"), () => { wrPick("fr"); avRedraw(); again(); }); };
     s2.appendChild(g2);
     const s3 = sec(LT("Banner profilu", "Profile banner"), LT("Pozadí karty profilu. Základní ladí s motivem aplikace, materiály jsou odměna za level.", "The background of your profile card. The basic one follows the app theme, materials are level rewards.")), g3 = el("div","rw-grid");
     Object.keys(RW_BN).forEach(k => { const it = RW_BN[k], lock = !rwHave(it, L, m), d = el("span","rw-bn bt-" + k);
       tile(g3, ((profile && profile.banner) || "theme") === k && !pfv().bnFx, lock, rwNeed(it), d, LT(it.n[0], it.n[1]), () => { pick("banner", k); if (hdEl) hdEl.className = hdEl.className.replace(/ ?bn-\w+/g, "") + " bn-" + k; again(); }); });
-    if (isFdr()) { const d = el("span","rw-bn rw-wrb"); d.innerHTML = WR.banner(); tile(g3, !!(profile && profile.bnFx === "wraith"), false, "", d, LT("Přízrak", "Wraith"), () => { wrPick("bn"); again(); }); }
+    const addWrB = () => { if (g3.querySelector(".rw-wrb")) return; const d = el("span","rw-bn rw-wrb"); d.innerHTML = WR.banner(); tile(g3, !!(profile && profile.bnFx === "wraith"), false, "", d, LT("Přízrak", "Wraith"), () => { wrPick("bn"); again(); }); };
+    if (isFdr()){ addWrF(); addWrB(); } else fdrCheck().then(ok => { if (ok){ addWrF(); addWrB(); try { avRedraw(); } catch(e){} } });
     s3.appendChild(g3);
   }
   const LV = [[0, "Retail", "Retail", "Retail Rick"], [150, "Student", "Apprentice", "Larper"], [400, "Čtenář grafu", "Chart Reader", "Prop Firm Donor"], [800, "Lovec likvidity", "Liquidity Hunter", "Breakeven Bob"], [1400, "Stratég", "Strategist", "Demo Demon"], [2200, "Sniper", "Sniper", "Sweep Sniper"], [3300, "Risk manažer", "Risk Manager", "Funded Chad"], [4800, "Profík", "Pro", "Payout Enjoyer"], [6800, "Mentor", "Mentor", "Market Wizard"], [9500, "Smart Money", "Smart Money", "The Algorithm"]];
