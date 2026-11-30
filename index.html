@@ -353,6 +353,7 @@ form.inline input{flex:1;min-width:0}
 .ck-row.on label{color:var(--muted)}
 button.ck-del{padding:2px 9px;border-radius:8px;font-size:15px;line-height:1.2;color:var(--muted);background:transparent;border-color:transparent}
 button.ck-del:hover{color:var(--bad);border-color:var(--line)}
+@media (pointer:coarse){.ck-row>button.ck-del{min-width:40px;min-height:40px;margin:-8px -8px -8px 0;font-size:18px}}
 .ck-row input[type=checkbox]{appearance:none;-webkit-appearance:none;width:22px;height:22px;margin:2px 0 0;padding:0;border-radius:7px;border:1.5px solid #3a3a43;background:#0d0d10;display:grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s,transform .15s}
 .ck-row input[type=checkbox]::after{content:"";width:10px;height:5px;margin-top:-2px;border-left:2px solid var(--bg);border-bottom:2px solid var(--bg);transform:rotate(-45deg) scale(0);transition:transform .2s cubic-bezier(.2,.8,.2,1)}
 .ck-row input[type=checkbox]:checked{background:var(--ink);border-color:var(--ink)}
@@ -6726,7 +6727,8 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
       const row = el("div","ck-row" + (ckOn[it.id] ? " on" : "")), cb = el("input"), lb = el("label", null, it.text), del = el("button","ck-del","×");
       cb.type = "checkbox"; cb.id = "ck-" + it.id; cb.checked = !!ckOn[it.id]; lb.htmlFor = cb.id; del.type = "button"; del.setAttribute("aria-label", "Smazat otázku");
       cb.addEventListener("change", () => { ckOn[it.id] = cb.checked; row.classList.toggle("on", cb.checked); ckVerdict(); try { ptWarnPaint(); } catch(e){} });
-      del.addEventListener("click", () => { ck.items = ck.items.filter(x => x.id !== it.id); delete ckOn[it.id]; ckStore(); renderCk(); });
+      del.addEventListener("click", () => { const was = ck.items.slice(), wasOn = !!ckOn[it.id], en = cfg.lang === "en"; ck.items = ck.items.filter(x => x.id !== it.id); delete ckOn[it.id]; ckStore(); renderCk(); try { ptWarnPaint(); } catch(e){}
+        toast(en ? "Question deleted." : "Otázka smazána.", [en ? "Undo" : "Vrátit", () => { if (ck.items.some(x => x.id === it.id)) return; const at = was.findIndex(x => x.id === it.id); ck.items.splice(Math.min(at < 0 ? ck.items.length : at, ck.items.length), 0, it); if (wasOn) ckOn[it.id] = true; ckStore(); renderCk(); try { ptWarnPaint(); } catch(e){} }]); });
       row.appendChild(cb); row.appendChild(lb); row.appendChild(del); box.appendChild(row);
     });
     ckVerdict();
