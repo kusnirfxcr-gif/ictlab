@@ -1,9 +1,9 @@
 {
   "state": {
-    "lastRun": "2026-11-29T05:58:00Z",
+    "lastRun": "2026-11-30T05:58:00Z",
     "modelVersion": "1.0",
-    "runCount": 20,
-    "lastReport": "Skaut přidal poznatek o Zeussym z veřejné přednášky o cyklech: konsolidace v jednom cyklu a velká expanze v Asii jsou pro něj signál k opatrnosti. Učitel napsal lekci 20 o order blocku a přidal k ní dva poznatky z ověřených zdrojů. Vizionář navrhl varování v Premium po velké Asii a klidném cyklu. Zpravodaj doplnil listopadovou PCE 23. 12., kterou BEA potvrdila. Gems a Architekt beze změny."
+    "runCount": 21,
+    "lastReport": "Skaut přidal poznatek, jak odlišit breaker od mitigation blocku: rozhoduje sweep před obratem. O Zeussym dnes nic nového a doloženého nenašel. Učitel napsal lekci 21 o breakeru a přidal k ní dva poznatky z ověřených zdrojů. Vizionář navrhl v deníku otázku na sweep u breakeru. Zpravodaj doplnil výsledky Broadcomu 9. 12., které firma potvrdila. Gems a Architekt beze změny."
   },
   "model": {
     "version": "1.0",
@@ -86,8 +86,8 @@
       "order": 1,
       "name": "Skaut",
       "role": "hledá nový ICT obsah",
-      "lastRun": "2026-11-29T05:58:00Z",
-      "lastReport": "Nový poznatek: Zeussy bere klidný cyklus a velkou Asii jako varování."
+      "lastRun": "2026-11-30T05:58:00Z",
+      "lastReport": "Nový poznatek: breaker, nebo mitigation block rozhoduje sweep."
     },
     {
       "id": "gems",
@@ -110,16 +110,16 @@
       "order": 4,
       "name": "Učitel",
       "role": "připravuje denní lekce pro Lauru",
-      "lastRun": "2026-11-29T05:58:00Z",
-      "lastReport": "Lekce 20: order block, poslední svíčka před odjezdem."
+      "lastRun": "2026-11-30T05:58:00Z",
+      "lastReport": "Lekce 21: breaker, order block, který selhal."
     },
     {
       "id": "vizionar",
       "order": 5,
       "name": "Vizionář",
       "role": "navrhuje vylepšení aplikace",
-      "lastRun": "2026-11-29T05:58:00Z",
-      "lastReport": "Nápad: varování v Premium po velké Asii a klidném cyklu."
+      "lastRun": "2026-11-30T05:58:00Z",
+      "lastReport": "Nápad: v deníku otázka na sweep u breakeru."
     }
   ],
   "versions": [

@@ -1,5 +1,18 @@
 [
   {
+    "id": "20261130-01",
+    "ts": "2026-11-30T05:58:00Z",
+    "date": "2026-11-30",
+    "bot": "skaut",
+    "concept": "struktura",
+    "title": "Breaker, nebo mitigation block: rozhoduje sweep",
+    "source": "LuxAlgo Library, heslo Mitigation Block; IQ Option blog, Breaker Blocks Explained",
+    "url": "https://www.luxalgo.com/library/concept/mitigation-block/",
+    "simple": "Breaker i mitigation block vznikají z order blocku, který selhal, a oba přicházejí se zlomem struktury. Liší se posledním swingem před obratem. Když cena nejdřív vybere předchozí low nebo high a teprve pak se otočí, je to breaker. Když k předchozímu extrému nedojde a otočí se dřív, je to mitigation block.",
+    "takeaway": "Před obchodem z proraženého bloku se podívej, jestli obratu předcházel sweep. Většina výkladů bere breaker se sweepem jako silnější, ale definice se mezi autory liší a žádný z nich nedokládá statistiku úspěšnosti.",
+    "effect": "Model beze změny. Použito v dnešní lekci o breakeru a v nápadu na kontrolu sweepu v deníku."
+  },
+  {
     "id": "20261129-01",
     "ts": "2026-11-29T05:58:00Z",
     "date": "2026-11-29",

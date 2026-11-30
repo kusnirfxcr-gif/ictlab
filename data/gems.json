@@ -552,6 +552,24 @@
 "url": "https://sozai.app/transcript/2022-ict-mentorship-episode-4/"
 }
 ],
+"20261130-L21": [
+{
+"t": "breaker",
+"te": "breaker",
+"cs": "Breaker je order block, přes který cena zavřela tělem a který potom testuje z druhé strany. Spolehlivá statistika úspěšnosti k němu neexistuje.",
+"en": "A breaker is an order block price closed a body through and later retests from the other side. There is no reliable success-rate statistic for it.",
+"src": "The Right Trader · Breaker block",
+"url": "https://therighttrader.com/learn/smart-money-concepts/breaker-block"
+},
+{
+"t": "mitigation block",
+"te": "mitigation block",
+"cs": "Breaker od mitigation blocku odliší poslední swing: když cena před obratem vybere předchozí extrém, je to breaker; když k němu nedojde, je to mitigation block.",
+"en": "The last swing tells a breaker from a mitigation block: when price takes the previous extreme before the reversal it is a breaker; when it falls short, it is a mitigation block.",
+"src": "LuxAlgo Library · Mitigation Block",
+"url": "https://www.luxalgo.com/library/concept/mitigation-block/"
+}
+],
 "20261129-L20": [
 {
 "t": "mean threshold",

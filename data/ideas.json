@@ -1,5 +1,17 @@
 [
   {
+    "id": "denik-breaker-sweep",
+    "ts": "2026-11-30T05:58:00Z",
+    "date": "2026-11-30",
+    "title": "Deník: u breakeru otázka na sweep",
+    "area": "denik",
+    "value": 2,
+    "effort": 1,
+    "status": "new",
+    "what": "Když v zápisu obchodu vybereš setup Breaker nebo order block, Tape přidá jednu otázku: vybrala cena před obratem předchozí extrém? Ve statistikách pak porovná obchody se sweepem a bez něj.",
+    "why": "Výklady se shodují, že sweep dělá z proraženého bloku silnější breaker, ale nikdo k tomu nedává čísla. Tvoje vlastní data ukážou, jestli to platí i u tebe."
+  },
+  {
     "id": "premium-varovani-asie-konsolidace",
     "ts": "2026-11-29T05:58:00Z",
     "date": "2026-11-29",
