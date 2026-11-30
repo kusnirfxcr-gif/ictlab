@@ -7708,7 +7708,9 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
   })();
 
   // ---------- install and offline ----------
-  if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+  if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").then(rg => { const chk = () => { try { rg.update(); } catch(e){} }; document.addEventListener("visibilitychange", () => { if (!document.hidden) chk(); }); setInterval(chk, 10 * 60 * 1000); }).catch(() => {});
+    // a new release takes over the page as soon as it is installed: reload once so nobody keeps looking at the old version
+    { const had = !!navigator.serviceWorker.controller; let done = false; navigator.serviceWorker.addEventListener("controllerchange", () => { if (!had || done) return; done = true; const busy = document.querySelector(".ob input:focus, .ob textarea:focus"); if (busy) return; location.reload(); }); }
   let deferred = null;
   window.addEventListener("beforeinstallprompt", ev => { ev.preventDefault(); deferred = ev; $("pwa").hidden = false; });
   $("pwa").addEventListener("click", () => { if (deferred){ deferred.prompt(); deferred = null; $("pwa").hidden = true; } });
