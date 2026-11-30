@@ -4361,16 +4361,14 @@ html body .topbar .tb-up.tb-pb{height:34px;padding:0 13px 0 10px;font-size:13px}
 @media (max-width:389px){html body .topbar .tb-up.tb-pb{width:34px!important;padding:0;justify-content:center}}
 @media (prefers-reduced-motion:reduce){html body .tb-up.tb-pb .sh{animation:none!important}}
 /* Ultra: the same piece of card as in Plans (graphite, vertical grooves, silver edge and lettering, rainbow in the grooves) */
-html body .tb-up.t-ultra{background:repeating-linear-gradient(90deg,rgba(255,255,255,.075) 0 1px,transparent 1px 4px),linear-gradient(100deg,transparent 22%,rgba(255,255,255,.11) 44%,rgba(255,255,255,.02) 56%,transparent 76%),linear-gradient(160deg,#26272c,#0b0c0e 72%)!important;color:#eceef1!important;letter-spacing:.06em;box-shadow:0 0 0 1px rgba(0,0,0,.35),0 12px 26px -10px rgba(0,0,0,.55),0 8px 30px -12px rgba(220,225,240,.55)!important}
+html body .tb-up.t-ultra{background:repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 1px,transparent 1px 5px),radial-gradient(120% 120% at 80% -20%,rgba(236,238,242,.2),transparent 60%),linear-gradient(160deg,#2a2b30,#0c0d0f 75%)!important;color:#eceef1!important;letter-spacing:.06em;box-shadow:0 0 0 1px rgba(0,0,0,.35),0 12px 26px -10px rgba(0,0,0,.55),0 8px 30px -12px rgba(220,225,240,.55)!important}
 html body .tb-up.t-ultra .gv{display:none}
 html body .tb-up.t-ultra .rim{z-index:3;padding:1.5px;box-shadow:none;background:linear-gradient(135deg,#f4f5f7,#7d8188 28%,#d9dce1 52%,#5f6268 76%,#eceef1);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-html body .tb-up.t-ultra .ho{opacity:calc(.3 + var(--hh) * .6);background:linear-gradient(115deg,transparent 0%,#ff5fa2 calc(var(--px) - 30%),#ffd36a calc(var(--px) - 15%),#7cf7a8 var(--px),#62c6ff calc(var(--px) + 15%),#b48bff calc(var(--px) + 30%),transparent 100%);
-  -webkit-mask:repeating-linear-gradient(90deg,#000 0 1px,rgba(0,0,0,.12) 1px 2px,transparent 2px 4px),radial-gradient(60% 120% at var(--px) var(--py),#000 0%,rgba(0,0,0,.35) 55%,transparent 100%);-webkit-mask-composite:source-in;
-  mask:repeating-linear-gradient(90deg,#000 0 1px,rgba(0,0,0,.12) 1px 2px,transparent 2px 4px) intersect,radial-gradient(60% 120% at var(--px) var(--py),#000 0%,rgba(0,0,0,.35) 55%,transparent 100%);mix-blend-mode:color-dodge}
-html body .tb-up.t-ultra .sh{display:block;z-index:2;background:radial-gradient(40% 90% at var(--px) var(--py),rgba(255,255,255,calc(.05 + var(--hh) * .14)),transparent 70%);mix-blend-mode:screen;animation:none!important;opacity:1}
+html body .tb-up.t-ultra .ho{opacity:calc(.1 + var(--hh) * .25);filter:saturate(.55);background:linear-gradient(115deg,transparent 0%,transparent calc(var(--px) - 22%),#ffb3d9 calc(var(--px) - 13%),#ffe7b0 calc(var(--px) - 6%),#c8ffe0 var(--px),#b8e6ff calc(var(--px) + 6%),#d9c8ff calc(var(--px) + 13%),transparent calc(var(--px) + 22%),transparent 100%);-webkit-mask:repeating-linear-gradient(90deg,#000 0 1px,transparent 1px 5px);mask:repeating-linear-gradient(90deg,#000 0 1px,transparent 1px 5px);mix-blend-mode:screen}
+html body .tb-up.t-ultra .sh{display:none!important}
 html body .tb-up.t-ultra .nm{background:linear-gradient(100deg,#8e9299 0%,#f4f5f7 30%,#aeb2b9 50%,#ffffff 68%,#8e9299 100%);background-size:220% 100%;background-position:calc(100% - var(--px)) 0;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;font-weight:800}
 html body .tb-up.t-ultra .ic{color:#e3e5e9}
-html body .tb-up.t-ultra:not(:hover) .ho{animation:pbDrift 7s ease-in-out infinite}
+html body .tb-up.t-ultra:not(:hover) .ho{animation:pbDrift 14s ease-in-out infinite}
 @property --px{syntax:"<percentage>";inherits:true;initial-value:50%}
 @keyframes pbDrift{0%,100%{--px:15%}50%{--px:85%}}
 /* the other plans get the same kind of edge and a soft glow behind */
