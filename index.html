@@ -623,6 +623,11 @@ input.gnum{width:54px;padding:5px 6px;text-align:center}
 #j-tables td.num,#j-cmp td.num{font-size:13px}
 @media (max-width:520px){#j-tables th,#j-cmp th{white-space:normal;letter-spacing:.02em}#j-tables th,#j-tables td,#j-cmp th,#j-cmp td{padding:7px 4px}}
 #j-tables td:first-child{overflow-wrap:anywhere}
+#j-tables th button.gt-sb{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:3px;min-height:32px;padding:0 2px;margin:-6px -2px;cursor:pointer;border-radius:6px;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;-webkit-tap-highlight-color:transparent}
+#j-tables th button.gt-sb:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+#j-tables th .gt-ar{opacity:.45;font-size:10px}
+#j-tables th.on{color:var(--ink)}
+#j-tables th.on .gt-ar{opacity:1}
 
 /* ---------- v9: clock, study, home ---------- */
 .clkbox{display:flex;flex-direction:column;gap:8px}
@@ -5002,7 +5007,7 @@ html[data-tk="l"] .hl-steps .hl-q button.primary{background:linear-gradient(135d
       <div class="card"><div class="row"><h2>Přehled</h2><div class="chips" id="j-unit"><button class="chip" type="button" data-u="R">R</button><button class="chip" type="button" data-u="$">$</button></div></div><div class="list" id="j-stats"></div></div>
       <div class="card"><h2>Tento měsíc proti minulému</h2><div class="list" id="j-cmp"></div></div>
       <div class="card"><h2>Rozdělení výsledků</h2><div class="list" id="j-hist"></div></div>
-      <div class="card"><h2>Rozpady</h2><p class="small muted">Kde se výsledek tvoří a kde se ztrácí. Platí pro obchody vybrané filtrem nahoře.</p><div class="list" id="j-tables"></div></div>
+      <div class="card"><h2>Rozpady</h2><p class="small muted">Kde se výsledek tvoří a kde se ztrácí. Platí pro obchody vybrané filtrem nahoře. Klepnutím na záhlaví sloupce tabulku seřadíš.</p><div class="list" id="j-tables"></div></div>
       <div class="card"><div class="calbox"></div></div>
       <div class="card"><h2>Týdenní souhrn</h2><div class="list" id="wk"></div></div>
       <div class="card"><h2>Cíle procesu na tento měsíc</h2><p class="small muted">Cíle na to, jak obchoduješ, ne kolik vyděláš.</p><div id="j-goals"></div></div>
@@ -6503,16 +6508,24 @@ html[data-tk="l"] .hl-steps .hl-q button.primary{background:linear-gradient(135d
     return figEl(svgWrap(H, s), unit === "$" ? "Vývoj čistého výsledku v dolarech, obchod po obchodu." : "Vývoj výsledku v R, obchod po obchodu.");
   }
   function tile(label, value, cls){ const d = el("div","tile"); d.appendChild(el("span", null, label)); d.appendChild(el("b", cls || null, value)); return d; }
+  var gtSort = {};
   function groupTable(title, tr, keyFn, order, unit){
     const g = {}; tr.forEach(t => { const k = keyFn(t); if (k == null) return; (Array.isArray(k) ? k : [k]).forEach(x => { (g[x] = g[x] || []).push(t); }); });
     const keys = Object.keys(g); if (!keys.length) return null;
     if (order) keys.sort((a, b) => order.indexOf(a) - order.indexOf(b)); else keys.sort((a, b) => g[b].length - g[a].length);
     const wrap = el("div","tablebox"), tb = el("table"), th = el("thead"), hr = el("tr"), bd = el("tbody");
-    [title, "Počet", "Winrate", "Průměr", "Celkem"].forEach(h => hr.appendChild(el("th", null, h))); th.appendChild(hr); tb.appendChild(th);
-    keys.forEach(k => { const s = jStats(g[k], unit), r = el("tr");
-      r.appendChild(el("td", null, k)); r.appendChild(el("td","num", s.n)); r.appendChild(el("td","num", Math.round(s.winrate) + " %"));
-      r.appendChild(el("td","num", fmtU(s.avg, unit))); const c = el("td","num", fmtU(s.total, unit)); c.style.color = s.total >= 0 ? "var(--good)" : "var(--bad)"; r.appendChild(c); bd.appendChild(r); });
-    tb.appendChild(bd); wrap.appendChild(tb); return wrap;
+    // tap a column header to sort by it (highest first, then lowest first, then back to the default order); kept across re-renders
+    const rows = keys.map((k, i) => ({k: k, i: i, s: jStats(g[k], unit)})), sv = [null, x => x.s.n, x => x.s.winrate, x => x.s.avg, x => x.s.total], hs = [];
+    const draw = () => { const o = gtSort[title] || null; clear(bd);
+      rows.slice().sort((a, b) => o ? (o[1] * (sv[o[0]](b) - sv[o[0]](a)) || a.i - b.i) : a.i - b.i).forEach(x => { const s = x.s, r = el("tr");
+        r.appendChild(el("td", null, x.k)); r.appendChild(el("td","num", s.n)); r.appendChild(el("td","num", Math.round(s.winrate) + " %"));
+        r.appendChild(el("td","num", fmtU(s.avg, unit))); const c = el("td","num", fmtU(s.total, unit)); c.style.color = s.total >= 0 ? "var(--good)" : "var(--bad)"; r.appendChild(c); bd.appendChild(r); });
+      hs.forEach((h, j) => { if (!j || !h.firstChild || !h.querySelector(".gt-ar")) return; const on = o && o[0] === j; h.setAttribute("aria-sort", on ? (o[1] > 0 ? "descending" : "ascending") : "none"); h.querySelector(".gt-ar").textContent = on ? (o[1] > 0 ? "↓" : "↑") : "↕"; h.classList.toggle("on", !!on); }); };
+    [title, "Počet", "Winrate", "Průměr", "Celkem"].forEach((h, j) => { const c = el("th"); hs.push(c); hr.appendChild(c); if (!j || rows.length < 2){ c.textContent = h; return; }
+      const b = el("button","gt-sb"), a = el("span","gt-ar", "↕"); b.type = "button"; b.appendChild(el("span", null, h)); a.setAttribute("aria-hidden", "true"); b.appendChild(a);
+      b.title = cfg.lang === "en" ? "Sort by this column" : "Seřadit podle tohoto sloupce";
+      b.addEventListener("click", () => { const o = gtSort[title]; gtSort[title] = !o || o[0] !== j ? [j, 1] : o[1] > 0 ? [j, -1] : null; draw(); }); c.appendChild(b); });
+    th.appendChild(hr); tb.appendChild(th); tb.appendChild(bd); draw(); wrap.appendChild(tb); return wrap;
   }
 
   // result per calendar month, newest first (only when the trades span more than one month)

@@ -2497,5 +2497,6 @@
  "Indikátor v TradingView hlídá tvoje vlastní pravidla a Tape ti krok po kroku ukáže, kde v checklistu jsi. Není to signál ani rada.": "An indicator in TradingView watches your own rules and Tape shows you step by step where you are in your checklist. It is not a signal or advice.",
  "Otevřít Hlídač": "Open the watcher",
  "Indikátor v TradingView": "Indicator in TradingView",
- "Hlídač": "Watcher"
+ "Hlídač": "Watcher",
+ "Kde se výsledek tvoří a kde se ztrácí. Platí pro obchody vybrané filtrem nahoře. Klepnutím na záhlaví sloupce tabulku seřadíš.": "Where the result is made and where it is lost. Applies to the trades selected by the filter above. Tap a column header to sort the table."
 }
