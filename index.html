@@ -6243,7 +6243,9 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
   // Laura: daily lessons, quizzes, glossary, questions for Claude
   let lessons = [], glossary = [], curLesson = null, saveLaura = null, lessonsLoaded = false;
   let lp = {read:{}, quiz:{}};
-  const attempt = {}, quizFix = {};
+  const attempt = {}, quizFix = {}, quizSeed = Math.floor(Math.random() * 1e9);
+  // answer order shown in lesson quizzes: mixed per question so the right one is not always in the same place, stable within one visit
+  const quizOrder = (id, i, n) => { let h = quizSeed ^ (i * 2654435761); String(id).split("").forEach(c => { h = Math.imul(h ^ c.charCodeAt(0), 16777619); }); const o = []; for (let k = 0; k < n; k++) o.push(k); for (let k = n - 1; k > 0; k--){ h = Math.imul(h ^ (h >>> 15), 2246822507) ^ k; const r = (h >>> 0) % (k + 1), t = o[k]; o[k] = o[r]; o[r] = t; } return o; };
   const LS_LAURA = "ictlab-laura";
   try { const v = JSON.parse(localStorage.getItem(LS_LAURA) || "null"); if (v && typeof v === "object") lp = Object.assign({}, v, {read: v.read || {}, quiz: v.quiz || {}, seen: v.seen || {}}); } catch(e){}
   function persistLaura(){
@@ -6350,7 +6352,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
       const qd = el("div","q");
       qd.appendChild(el("p", null, (i + 1) + ". " + q.q));
       const opts = el("div","opts");
-      q.options.forEach((t, j) => {
+      quizOrder(l.id, i, q.options.length).forEach(j => { const t = q.options[j];
         const b = el("button","opt", t); b.type = "button";
         if (done){
           b.disabled = true;
