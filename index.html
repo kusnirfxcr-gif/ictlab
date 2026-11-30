@@ -440,6 +440,7 @@ body[data-view="prehled"] .rail{display:flex}
 .fgrid .wide{grid-column:1/-1}
 .tagx{color:var(--amber)}
 .item.bad::before{background:var(--bad)} .item.c-good::before{background:var(--good)} .item.c-bad::before{background:var(--bad)} .item.c-warn::before{background:var(--amber)}
+.fcard.flip{cursor:pointer;-webkit-tap-highlight-color:transparent}.fcard.flip:focus-visible{outline:2px solid var(--accent,#8b5cf6);outline-offset:2px}
 .fcard{border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#15151a,#0e0e12);padding:26px 18px;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;animation:rise .35s ease both}
 .fterm{font-size:26px;font-weight:800;letter-spacing:-.02em}
 .fdef{font-size:16px;line-height:1.55;max-width:52ch;animation:fade .35s ease both}
@@ -6742,6 +6743,9 @@ html[data-tk="l"] .hl-steps .hl-q button.primary{background:linear-gradient(135d
     if (g.en && g.en !== g.term) card.appendChild(el("span","small muted", g.en));
     { const df = el("p","fdef", g.def || ""); card.appendChild(df); const tp = topicFor(g); let tb = null; if (tp){ tb = el("button", null, "Ukázat v obrázcích"); tb.type = "button"; tb.addEventListener("click", () => openTopic(tp.id)); card.appendChild(tb); }
       if (!fcOpen){ df.style.visibility = "hidden"; df.style.animation = "none"; df.setAttribute("aria-hidden","true"); if (tb){ tb.style.visibility = "hidden"; tb.tabIndex = -1; } } }
+    if (!fcOpen){ card.classList.add("flip"); card.tabIndex = 0; card.setAttribute("role", "button"); card.setAttribute("aria-label", (g.term || g.id) + LT(", ukázat význam", ", show meaning"));   // tap the card itself to turn it over, like a paper card
+      const flip = ev => { if (ev && ev.type === "keydown"){ if (ev.key !== "Enter" && ev.key !== " ") return; ev.preventDefault(); } fcOpen = true; renderFc(); try { const nb = $("fc-body").querySelector(".pa-ctl button"); if (nb && ev && ev.type === "keydown") nb.focus({preventScroll: true}); } catch(e){} };
+      card.addEventListener("click", flip); card.addEventListener("keydown", flip); }
     box.appendChild(card);
     { const sig = box.clientWidth + ":" + fcQueue.length + ":" + (fcQueue[0] ? fcQueue[0].id : "") + ":" + document.body.classList.contains("sakura");   // one height for the whole set, measured once
       if (box.clientWidth && sig !== fcW){ fcW = sig; fcH = 0; const pr = el("div","fcard"), k = el("span","pa-kicker","Kartička 00 z 00"), kt = el("span","fc-tag"), tm = el("b","fterm"), en = el("span","small muted"), df = el("p","fdef"), tb = el("button", null, "Ukázat v obrázcích");
