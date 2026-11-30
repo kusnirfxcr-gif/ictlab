@@ -1826,6 +1826,8 @@ body.sakura .copop::before{background:conic-gradient(from var(--ra),#ff5fa2,#ffc
 .pl-ladder .e{border-color:rgba(232,194,106,.45);background:rgba(232,194,106,.08)}.pl-ladder .e span{color:#e8c26a}
 .pl-ladder .d span{color:#3ddc97}.pl-ladder .m span{color:#ff8f8f}
 .pl-a textarea{border-left:3px solid #3ddc97}.pl-b textarea{border-left:3px solid #f2b560}
+@media (max-width:520px){.pl-a textarea,.pl-b textarea{min-height:90px}}
+@media (max-width:340px){.pl-a textarea,.pl-b textarea{min-height:114px}}
 .pl-sleep .chip{min-width:44px;justify-content:center}
 #pl-news .nrow{margin:0}#pl-news .pl-none{font-size:13.5px;color:var(--muted)}
 .pl-eve{background:linear-gradient(180deg,transparent,rgba(99,102,241,.06));border-radius:16px}
@@ -10055,9 +10057,10 @@ label:has(>.dtf-x){align-self:start}
   }
 
   // ---------- results calendar: units, week totals, month stats, day detail ----------
-  { let calU = "r", calSel = null;
+  { let calU = "r", calSel = null, calMan = false;
     renderCal = function(){
       const byDay = {}; jSorted().forEach(t => { const k = tDay(t); (byDay[k] = byDay[k] || []).push(t); });
+      if (!calMan){ const ks = Object.keys(byDay).sort(), last = ks[ks.length - 1], cur = dayKey().slice(0, 7), to = last && last.slice(0, 7) < cur ? last : dayKey(); calM.setFullYear(Number(to.slice(0, 4)), Number(to.slice(5, 7)) - 1, 1); }
       const hasUsd = jSorted().some(t => tNet(t) != null); if (!hasUsd) calU = "r";
       const val = t => calU === "usd" ? (tNet(t) || 0) : (Number(t.r) || 0), fmt = v => calU === "usd" ? usd(v) : sgn(Math.round(v * 10) / 10) + " R", sum = a => a.reduce((p, t) => p + val(t), 0);
       const y = calM.getFullYear(), m = calM.getMonth(), first = (new Date(y, m, 1).getDay() + 6) % 7, days = new Date(y, m + 1, 0).getDate();
@@ -10066,7 +10069,7 @@ label:has(>.dtf-x){align-self:start}
       document.querySelectorAll(".calbox").forEach(box => { clear(box);
         const head = el("div","row"), nav = el("div","rp-ctl"), ttl = el("h2", null, calM.toLocaleDateString(LOCD, {month: "long", year: "numeric"}));
         if (hasUsd){ const u = el("div","calu"); [["r","R"],["usd","$"]].forEach(o => { const b = el("button", calU === o[0] ? "on" : null, o[1]); b.type = "button"; b.setAttribute("aria-label", o[0] === "r" ? "Ukázat v R" : "Ukázat v dolarech"); b.addEventListener("click", () => { calU = o[0]; renderCal(); }); u.appendChild(b); }); nav.appendChild(u); }
-        [["‹", -1], ["›", 1]].forEach(o => { const b = el("button","calb", o[0]); b.type = "button"; b.setAttribute("aria-label", o[1] < 0 ? "Předchozí měsíc" : "Další měsíc"); b.addEventListener("click", () => { calM.setMonth(calM.getMonth() + o[1]); calSel = null; renderCal(); }); nav.appendChild(b); });
+        [["‹", -1], ["›", 1]].forEach(o => { const b = el("button","calb", o[0]); b.type = "button"; b.setAttribute("aria-label", o[1] < 0 ? "Předchozí měsíc" : "Další měsíc"); b.addEventListener("click", () => { calMan = true; calM.setMonth(calM.getMonth() + o[1]); calSel = null; renderCal(); }); nav.appendChild(b); });
         head.appendChild(ttl); head.appendChild(nav); box.appendChild(head);
         if (!cnt) box.appendChild(el("span","small muted","V tomto měsíci žádný obchod."));
         else { const st = el("div","calst"), w = ds.filter(d => d.s > 0).length, l = ds.filter(d => d.s < 0).length, best = ds.reduce((p, d) => d.s > p.s ? d : p, ds[0]), worst = ds.reduce((p, d) => d.s < p.s ? d : p, ds[0]);
@@ -10250,8 +10253,8 @@ label:has(>.dtf-x){align-self:start}
       fees: fees, gross: gross, noTop: sum - (n > 3 ? top3 : 0), dd: dd, ser: ser, from: tr[0].t.slice(0, 10), to: tr[n - 1].t.slice(0, 10)};
   }
   function tvVerdict(s){
-    if (s.n < 30) return ["", "Na hodnocení je to zatím málo obchodů", "Z " + pl(s.n, "obchodu", "obchodů", "obchodů") + " se výhoda poznat nedá. Smysl to začíná mít od 30 obchodů, spolehlivě od zhruba 200."];
-    const lo = s.mean - 1.96 * s.se, hi = s.mean + 1.96 * s.se, rng = "S 95% jistotou je skutečný průměr mezi " + usd(lo) + " a " + usd(hi) + " na obchod.";
+    if (s.n < 30) return ["", "Na hodnocení je to zatím málo obchodů", cfg.lang === "en" ? "From " + s.n + (s.n === 1 ? " trade" : " trades") + " no edge can be told. It starts to make sense from 30 trades, reliably from about 200." : "Z " + pl(s.n, "obchodu", "obchodů", "obchodů") + " se výhoda poznat nedá. Smysl to začíná mít od 30 obchodů, spolehlivě od zhruba 200."];
+    const lo = s.mean - 1.96 * s.se, hi = s.mean + 1.96 * s.se, rng = cfg.lang === "en" ? "With 95% confidence the true average is between " + usd(lo) + " and " + usd(hi) + " per trade." : "S 95% jistotou je skutečný průměr mezi " + usd(lo) + " a " + usd(hi) + " na obchod.";
     if (s.t >= 2) return ["good", "Průměr je statisticky nad nulou", rng + " Pozor: když jsi zkoušel hodně nastavení, jedno takové vyjde i náhodou. Ověř ho na období, na kterém jsi neladil."];
     if (s.t <= -2) return ["bad", "Strategie je statisticky ztrátová", rng + " Tohle už není smůla, pravidla v téhle podobě prodělávají."];
     return ["", "Výhoda zatím není prokázaná", rng + " Výsledek se od nuly neliší víc, než dokáže náhoda."];
