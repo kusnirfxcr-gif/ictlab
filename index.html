@@ -440,6 +440,7 @@ body[data-view="prehled"] .rail{display:flex}
 .fgrid .wide{grid-column:1/-1}
 .tagx{color:var(--amber)}
 .item.bad::before{background:var(--bad)} .item.c-good::before{background:var(--good)} .item.c-bad::before{background:var(--bad)} .item.c-warn::before{background:var(--amber)}
+.fc-keys{display:none;margin:8px 0 0;text-align:center}@media (hover:hover) and (pointer:fine){.fc-keys{display:block}}
 .fcard.flip{cursor:pointer;-webkit-tap-highlight-color:transparent}.fcard.flip:focus-visible{outline:2px solid var(--accent,#8b5cf6);outline-offset:2px}
 .fcard{border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#15151a,#0e0e12);padding:26px 18px;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;animation:rise .35s ease both}
 .fterm{font-size:26px;font-weight:800;letter-spacing:-.02em}
@@ -6799,7 +6800,7 @@ label:has(>.dtf-x){align-self:start}
     const g = fcQueue[fcIdx], card = el("div","fcard" + (fcOpen ? " open" : ""));
     { const k = el("span","pa-kicker", "Kartička " + (fcIdx + 1) + " z " + fcQueue.length); k.appendChild(el("span","fc-tag", fcTag(g))); card.appendChild(k); }
     card.appendChild(el("b","fterm", g.term || g.id));
-    if (g.en && g.en !== g.term) card.appendChild(el("span","small muted", g.en));
+    if (g.en && String(g.en).toLowerCase() !== String(g.term || "").toLowerCase()) card.appendChild(el("span","small muted", g.en));
     { const df = el("p","fdef", g.def || ""); card.appendChild(df); const tp = topicFor(g); let tb = null; if (tp){ tb = el("button", null, "Ukázat v obrázcích"); tb.type = "button"; tb.addEventListener("click", () => openTopic(tp.id)); card.appendChild(tb); }
       if (!fcOpen){ df.style.visibility = "hidden"; df.style.animation = "none"; df.setAttribute("aria-hidden","true"); if (tb){ tb.style.visibility = "hidden"; tb.tabIndex = -1; } } }
     if (!fcOpen){ card.classList.add("flip"); card.tabIndex = 0; card.setAttribute("role", "button"); card.setAttribute("aria-label", (g.term || g.id) + LT(", ukázat význam", ", show meaning"));   // tap the card itself to turn it over, like a paper card
@@ -6809,24 +6810,31 @@ label:has(>.dtf-x){align-self:start}
     { const sig = box.clientWidth + ":" + fcQueue.length + ":" + (fcQueue[0] ? fcQueue[0].id : "") + ":" + document.body.classList.contains("sakura");   // one height for the whole set, measured once
       if (box.clientWidth && sig !== fcW){ fcW = sig; fcH = 0; const pr = el("div","fcard"), k = el("span","pa-kicker","Kartička 00 z 00"), kt = el("span","fc-tag"), tm = el("b","fterm"), en = el("span","small muted"), df = el("p","fdef"), tb = el("button", null, "Ukázat v obrázcích");
         box.style.position = "relative"; pr.style.cssText = "position:absolute;left:0;right:0;top:0;visibility:hidden;animation:none;min-height:0"; df.style.animation = "none"; [k, tm, en, df, tb].forEach(x => pr.appendChild(x)); box.appendChild(pr);
-        k.appendChild(kt); fcQueue.forEach(q => { kt.textContent = fcTag(q); tm.textContent = q.term || q.id; en.textContent = q.en || ""; en.style.display = q.en && q.en !== q.term ? "" : "none"; df.textContent = q.def || ""; tb.style.display = topicFor(q) ? "" : "none"; fcH = Math.max(fcH, pr.offsetHeight); }); pr.remove(); }
+        k.appendChild(kt); fcQueue.forEach(q => { kt.textContent = fcTag(q); tm.textContent = q.term || q.id; en.textContent = q.en || ""; en.style.display = q.en && String(q.en).toLowerCase() !== String(q.term || "").toLowerCase() ? "" : "none"; df.textContent = q.def || ""; tb.style.display = topicFor(q) ? "" : "none"; fcH = Math.max(fcH, pr.offsetHeight); }); pr.remove(); }
       if (box.clientWidth && fcH) card.style.minHeight = fcH + "px"; }
     const shown = Date.now();
     const ctl = el("div","pa-ctl");
     if (!fcOpen){ const b = el("button","primary","Ukázat význam"); b.type = "button"; b.addEventListener("click", () => { fcOpen = true; renderFc(); }); ctl.appendChild(el("span")); ctl.appendChild(b); }
     else [["Ještě neumím", false, ""], ["Umím", true, "primary"]].forEach(o => {
       const b = el("button", o[2], o[0]); b.type = "button";
-      b.addEventListener("click", () => {
+      b.addEventListener("click", ev => {
         if (Date.now() - shown < 280) return;
         const c = lp.cards[g.id] || {box: 0}; c.box = o[1] ? Math.min((c.box || 0) + 1, 5) : 0; if (!o[1]){ c.fails = (c.fails || 0) + 1; if (fcMiss.indexOf(g) < 0) fcMiss.push(g); }
         c.due = Date.now() + (c.box ? FC_DAYS[c.box] * 864e5 : 5 * 6e4); lp.cards[g.id] = c;
-        fcNote = (g.term || g.id) + (c.box ? " se vrátí za " + pl(FC_DAYS[c.box], "den", "dny", "dní") + "." : " se vrátí ještě dnes.");
+        fcNote = (g.term || g.id) + (c.box ? (cfg.lang === "en" ? " comes back in " + FC_DAYS[c.box] + (FC_DAYS[c.box] === 1 ? " day." : " days.") : " se vrátí za " + pl(FC_DAYS[c.box], "den", "dny", "dní") + ".") : " se vrátí ještě dnes.");
         fcIdx++; fcOpen = false; touchDay(); persistLaura(); renderFc();
+        if (ev && ev.detail === 0){ try { const nc = $("fc-body").querySelector(".fcard.flip") || $("fc-body").querySelector(".pa-ctl button"); if (nc) nc.focus({preventScroll: true}); } catch(e){} }   // rated from the keyboard: keep going from the keyboard
       });
       ctl.appendChild(b);
     });
     box.appendChild(ctl);
+    box.appendChild(el("p","small muted fc-keys", fcOpen ? LT("Klávesy: 1 ještě neumím, 2 umím", "Keys: 1 don't know yet, 2 I know it") : LT("Klávesy: mezerník nebo Enter otočí kartičku", "Keys: Space or Enter turns the card over")));
   }
+  $("fc-body").addEventListener("keydown", ev => {   // 1 / 2 rate the open card while focus is inside the flashcards
+    if (ev.ctrlKey || ev.metaKey || ev.altKey || (ev.key !== "1" && ev.key !== "2")) return;
+    ev.preventDefault(); ev.stopPropagation(); if (!fcOpen) return;   // inside the flashcards 1 and 2 rate the card instead of switching pages
+    const bs = $("fc-body").querySelectorAll(".pa-ctl button"); const b = bs[ev.key === "1" ? 0 : 1]; if (b) b.click();
+  });
 
   // ---------- weekly exam (built from the glossary terms of that week) ----------
   function examQuestions(n){
