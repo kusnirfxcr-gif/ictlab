@@ -4737,7 +4737,7 @@ html[data-tk="l"] .soc-n.pn-founder{background:linear-gradient(100deg,#0369a1,#7
 .soc-pav .soc-avi{box-shadow:0 0 0 4px var(--surface)}
 .soc-pav:has(.has-deco){margin-left:26px}
 .soc-plate{margin-top:-16px;position:relative;z-index:3;padding:5px 12px;border-radius:8px;font:900 14px/1 Inter,system-ui,sans-serif;letter-spacing:.12em;color:var(--ink);background:var(--surface2);box-shadow:inset 0 0 0 1.5px var(--line)}
-.soc-plate.founder{color:#03263d;background:linear-gradient(135deg,#e0f7ff,#7dd3fc 45%,#38bdf8 70%,#c7f0ff);box-shadow:0 0 0 2px #0b0b0e,0 10px 26px -10px rgba(56,189,248,.9);text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.soc-plate.founder{color:#03263d;background:linear-gradient(135deg,#e0f7ff,#7dd3fc 45%,#38bdf8 70%,#c7f0ff);box-shadow:0 0 0 2px var(--surface),0 10px 26px -10px rgba(56,189,248,.9);text-shadow:0 1px 0 rgba(255,255,255,.6)}
 .soc-plate.founder.sm{font-size:10px;padding:4px 9px;margin-top:-12px}
 .soc-plate.pp-ultra{color:#141518;background:linear-gradient(135deg,#f6f7f9,#b4b8bf 55%,#e2e4e8)}
 .soc-plate.pp-smart{color:#1a1205;background:linear-gradient(135deg,#f7d774,#e0a43a)}
@@ -4788,6 +4788,11 @@ html[data-tk="l"] .soc-n.pn-founder{background:linear-gradient(100deg,#0369a1,#7
 .soc-chat{display:flex;flex-direction:column}.soc-chat .soc-msgs{flex:1;height:auto}
 .soc-ptop{padding:0 14px;margin-top:-52px}.soc-pacts{padding-bottom:12px}.soc-pacts .soc-fol,.soc-pbtn{height:38px;min-height:38px!important;padding:0 14px!important;font-size:13.5px}
 .soc-pav:has(.has-deco){margin-left:20px}}
+
+.cmp-name.pn-founder{background:linear-gradient(100deg,#7dd3fc,#e0f2ff 35%,#a78bfa 70%,#7dd3fc);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1,#7c3aed);-webkit-background-clip:text;background-clip:text}
+.cmp-nm .soc-ver{width:20px;height:20px}
+.cmp-avw .soc-plate.founder.sm{font-size:10.5px}
 </style>
 </head>
 <body>
@@ -9199,7 +9204,8 @@ html[data-tk="l"] .soc-n.pn-founder{background:linear-gradient(100deg,#0369a1,#7
     if (SOC.me && SOC.me.founder){ avw.appendChild(el("span","soc-plate founder sm","FOUNDER")); } else if (bt){ const b = el("span","cmp-badge" + (bd !== "lv" && plan && plan.id !== "beginner" ? " pb-" + plan.id : ""), bt); avw.appendChild(b); } top.appendChild(avw);
     const acts = el("div","cmp-acts"), ed = el("button","cmp-btn", LT("Upravit profil", "Edit profile")); ed.type = "button"; ed.addEventListener("click", cmpEdit); acts.appendChild(ed);
     const lk = el("a","cmp-btn ghost"); lk.href = "#nastaveni"; lk.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2a10 10 0 000 20c1 0 1.8-.8 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a5 5 0 005-5C22 6 17.5 2 12 2z"/></svg>'; lk.title = LT("Banner, rámeček a fotka", "Banner, frame and photo"); lk.setAttribute("aria-label", lk.title); acts.appendChild(lk); top.appendChild(acts); box.appendChild(top);
-    const id = el("div","cmp-id"), nr = el("div","cmp-nm"); nr.addEventListener("click", () => { if (auth && SOC.ok) socProfile(auth.id); }); nr.style.cursor = "pointer"; const nmB = el("b", "cmp-name" + (plan && plan.id !== "beginner" ? " pn-" + plan.id : ""), nickOf() || cmpHandle()); nr.appendChild(nmB);
+    const id = el("div","cmp-id"), nr = el("div","cmp-nm"); nr.addEventListener("click", () => { if (auth && SOC.ok) socProfile(auth.id); }); nr.style.cursor = "pointer"; const nmB = el("b", "cmp-name" + (SOC.me && SOC.me.founder ? " pn-founder" : plan && plan.id !== "beginner" ? " pn-" + plan.id : ""), nickOf() || cmpHandle()); nr.appendChild(nmB);
+    if (SOC.me && (SOC.me.verified || SOC.me.founder)){ const v = el("i","soc-ver"); v.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 1.8 3-.2 1 2.8 2.6 1.6-.8 2.9.8 2.9-2.6 1.6-1 2.8-3-.2L12 22l-2.4-1.8-3 .2-1-2.8L3 15.8l.8-2.9L3 10l2.6-1.6 1-2.8 3 .2z"/><path d="M8.2 12.2l2.6 2.6 5-5.2" fill="none"/></svg>'; nr.appendChild(v); }
     if (L){ const g = el("span","cmp-gem"); g.innerHTML = gemSvg(L.n, false); g.title = "Level " + L.n + " · " + L.name; nr.appendChild(g); nr.appendChild(el("span","cmp-lv", "LV " + L.n)); }
     id.appendChild(nr);
     const first = tr.length ? new Date(tr[0].ts) : null, since = pf.since ? new Date(pf.since) : first, sub = el("p","cmp-sub", "@" + cmpHandle() + (since && !isNaN(since) ? " · " + LT("Na Tape od " + ["ledna","února","března","dubna","května","června","července","srpna","září","října","listopadu","prosince"][since.getMonth()] + " " + since.getFullYear(), "On Tape since " + since.toLocaleDateString("en-GB", {month: "long", year: "numeric"})) : "")); id.appendChild(sub);
@@ -9249,7 +9255,7 @@ html[data-tk="l"] .soc-n.pn-founder{background:linear-gradient(100deg,#0369a1,#7
   async function socSyncMe(force){ if (!auth || SOC.ok === false) return null; const pf = profile || {}, tr = jSorted(), cnt = {}; tr.forEach(t => { const s2 = String(t.sym || "").toUpperCase(); if (s2) cnt[s2] = (cnt[s2] || 0) + 1; });
     const row = {user_id: auth.id, handle: cmpHandle().slice(0, 24).padEnd(2, "_"), name: (nickOf() || "").slice(0, 30) || null, bio: (pf.bio || "").slice(0, 160) || null, avatar: pf.avatar && pf.avatar.length < 120000 ? pf.avatar : null, banner: pf.bnImg && pf.bnImg.length < 260000 ? pf.bnImg : null, deco: pf.deco || null, badge: pf.badge || null, links: pf.links || {}, markets: Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]).slice(0, 3)};
     const sig = JSON.stringify(row); if (!force && SOC.sig === sig && SOC.me) return SOC.me;
-    for (let k = 0; k < 3; k++){ try { const r = await socRest("tape_profiles?on_conflict=user_id", "POST", row, "resolution=merge-duplicates,return=representation"); SOC.ok = true; SOC.me = r && r[0]; SOC.sig = sig; return SOC.me; }
+    for (let k = 0; k < 3; k++){ try { const r = await socRest("tape_profiles?on_conflict=user_id", "POST", row, "resolution=merge-duplicates,return=representation"); SOC.ok = true; const was = SOC.me ? (SOC.me.founder ? 1 : 0) + (SOC.me.verified ? 2 : 0) : -1; SOC.me = r && r[0]; SOC.sig = sig; const now = SOC.me ? (SOC.me.founder ? 1 : 0) + (SOC.me.verified ? 2 : 0) : -1; if (was !== now) try { cmProfile(); } catch(e){} return SOC.me; }
       catch(e){ if (e.status === 404 || (e.body && /tape_profiles/.test(e.body) && /does not exist|schema cache/.test(e.body))){ SOC.ok = false; return null; } if (e.status === 409){ row.handle = (row.handle.slice(0, 19) + "_" + Math.floor(Math.random() * 9000 + 1000)); continue; } throw e; } } return null; }
   async function socFollows(){ if (!auth) return; try { const r = await socRest("tape_follows?select=followee&follower=eq." + auth.id); SOC.follows = new Set((r || []).map(x => x.followee)); } catch(e){} }
   async function socFollow(uid, on){ if (!auth) return; try { if (on){ await socRest("tape_follows", "POST", {follower: auth.id, followee: uid}, "return=minimal"); SOC.follows.add(uid); } else { await socRest("tape_follows?follower=eq." + auth.id + "&followee=eq." + uid, "DELETE", null, "return=minimal"); SOC.follows.delete(uid); } } catch(e){ toast(LT("Sledování se nepodařilo uložit.", "Could not save the follow.")); } }
