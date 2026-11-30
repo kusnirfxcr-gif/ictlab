@@ -4958,6 +4958,31 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
 .co-risk{margin:10px 2px 0;line-height:1.5}
 .hl-req{margin:10px 0 4px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 70%,transparent);font-size:13px;line-height:1.5}
 .hl-req b{display:block;margin-bottom:4px;font-size:13px}.hl-req ul{margin:0;padding-left:18px;display:grid;gap:4px}
+
+.hl-hist .hl-hsub{margin:2px 0 10px}
+.hl-hi{display:grid;grid-template-columns:14px 1fr;gap:10px;padding:11px 0;border-top:1px solid var(--line)}
+.hl-hi:first-of-type{border-top:0}
+.hl-hd{width:10px;height:10px;border-radius:50%;margin-top:5px;background:var(--muted);box-shadow:0 0 0 3px color-mix(in srgb,var(--muted) 18%,transparent)}
+.hl-hi-tap .hl-hd{background:#f5b84a;box-shadow:0 0 0 3px rgba(245,184,74,.2)}
+.hl-hi-cisd .hl-hd{background:var(--accent,#8b5cf6);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent,#8b5cf6) 22%,transparent)}
+.hl-hi-x .hl-hd{background:#ef4444;box-shadow:0 0 0 3px rgba(239,68,68,.18)}
+.hl-ht{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.hl-ht b{font-size:14.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.hl-ht b .hl-demo{margin:0}
+.hl-ht .small{flex:none}
+.hl-hb>p{margin:3px 0 0}
+.hl-hb .hl-q{margin-top:9px}
+.hl-htk{display:inline-flex;margin-top:8px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;color:#16a34a;background:rgba(22,163,74,.12)}
+.hl-hmore{margin-top:6px;width:100%;font-weight:700}
+
+.hl-man{margin:12px 0 6px;border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.hl-man summary{cursor:pointer;font-weight:700;font-size:14px}
+.hl-man>p{margin:8px 0 10px}
+.hl-mf{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hl-mf label{display:grid;gap:4px;font-size:12px;color:var(--muted);font-weight:600}
+.hl-mf input{width:100%;box-sizing:border-box}
+.hl-mdir{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hl-mdir button{font-weight:700}.hl-mdir button.on{border-color:var(--accent,#8b5cf6);background:color-mix(in srgb,var(--accent,#8b5cf6) 14%,transparent)}
+.hl-mf>.primary{grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -13473,7 +13498,26 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
     const SIM_K = "tape-hlidac-sim", SIM_DEF_R = 1.5, simLoad = () => { try { const v = JSON.parse(localStorage.getItem(SIM_K) || "null"); return v && Array.isArray(v.t) ? v : {t: []}; } catch(e){ return {t: []}; } }, simSave = v => { try { localStorage.setItem(SIM_K, JSON.stringify(v)); } catch(e){} };
     function simTake(r){ if (!r) return false; if (!isFinite(r.entry) || !isFinite(r.stop) || r.entry === r.stop){ try { toast(LT("Do simulovaného účtu to nejde zapsat: ze zprávy chybí vstup nebo stop.", "Cannot log it to the simulated account: the message has no entry or stop.")); } catch(e){} return false; } const v = simLoad(); if (v.t.some(x => x.run === r.ts)) return true;
       const rm = Number(hl.r) > 0 ? Number(hl.r) : SIM_DEF_R, long = r.dir !== "short", risk = Math.abs(r.entry - r.stop);
-      v.t.push({id: "s" + Date.now().toString(36), run: r.ts, ts: Date.now(), sym: r.sym || "", dir: long ? "long" : "short", lvl: r.lvl || "", entry: r.entry, stop: r.stop, tp: r.entry + (long ? 1 : -1) * rm * risk, rm: rm, res: null, demo: !!r.demo}); v.t = v.t.slice(-300); simSave(v); try { toast(r.demo ? LT("Zkouška zapsaná do simulovaného účtu. Do výsledků se nepočítá.", "Test logged to the simulated account. It does not count in the results.") : LT("Setup zapsaný do simulovaného účtu.", "Setup logged to the simulated account.")); } catch(e){} return true; }
+      v.t.push({id: "s" + Date.now().toString(36), run: r.ts, ts: r.ts && r.ts < Date.now() + 60000 ? r.ts : Date.now(), sym: r.sym || "", dir: long ? "long" : "short", lvl: r.lvl || "", entry: r.entry, stop: r.stop, tp: r.entry + (long ? 1 : -1) * rm * risk, rm: rm, res: null, demo: !!r.demo}); v.t = v.t.slice(-300); simSave(v); try { toast(r.demo ? LT("Zkouška zapsaná do simulovaného účtu. Do výsledků se nepočítá.", "Test logged to the simulated account. It does not count in the results.") : LT("Setup zapsaný do simulovaného účtu.", "Setup logged to the simulated account.")); } catch(e){} return true; }
+    function hlgCard(){ const all = hlgLoad().slice().reverse(); if (!(hlOk() && hl.ok)) return null;
+      const c = el("div","card hl-hist"), hd = el("div","row"); hd.appendChild(el("h2", null, LT("Upozornění z TradingView", "Alerts from TradingView"))); if (all.length) hd.appendChild(el("span","small muted", LT("posledních " + Math.min(all.length, 20), "last " + Math.min(all.length, 20)))); c.appendChild(hd);
+      if (!all.length){ c.appendChild(el("p","small muted", LT("Zatím nic nepřišlo. Každá zpráva z indikátoru se tu uloží, i když Tape zrovna nemáš otevřený.", "Nothing has arrived yet. Every message from the indicator is saved here, even when Tape is closed."))); return c; }
+      c.appendChild(el("p","small muted hl-hsub", LT("Přišel setup, když jsi Tape neměl otevřený? Najdeš ho tady a SMT potvrdíš dodatečně.", "Did a setup come while Tape was closed? You will find it here and can confirm the SMT afterwards.")));
+      const sim = simLoad(), today = new Date().toDateString(), list = hlMore ? all.slice(0, 10) : all.slice(0, 3);
+      list.forEach(e => { const d = e.d || {}, st = String(d.s || ""), long = d.dir !== "short", it = el("div","hl-hi hl-hi-" + (st || "msg")), dot = el("i","hl-hd"); it.appendChild(dot);
+        const body = el("div","hl-hb"), top = el("div","hl-ht"), dt = new Date(e.ts), ago = Math.round((Date.now() - e.ts) / 60000);
+        const title = st === "tap" ? LT("Dotek levelu", "Level tap") + (d.lvl ? " " + d.lvl : "") : st === "cisd" ? "CISD" + (d.lvl ? " · " + d.lvl : "") : st === "x" ? LT("Zrušeno", "Cancelled") + (d.why ? " · " + String(d.why).slice(0, 40) : "") : String(d.text || JSON.stringify(d)).slice(0, 70);
+        const tb = el("b", null, title); if (d.demo) tb.appendChild(el("span","hl-demo", LT("Zkouška", "Test"))); top.appendChild(tb);
+        top.appendChild(el("span","small muted", (ago < 1 ? LT("právě teď", "just now") : ago < 60 ? LT("před " + ago + " min", ago + " min ago") : dt.toDateString() === today ? dt.toLocaleTimeString(LOCD, {hour: "2-digit", minute: "2-digit"}) : dt.toLocaleString(LOCD, {day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit"})))); body.appendChild(top);
+        if (st === "tap" || st === "cisd"){ const parts = [(d.sym ? String(d.sym).slice(0, 16) + " · " : "") + (long ? "Long" : "Short")]; if (st === "cisd"){ if (isFinite(Number(d.entry))) parts.push(LT("Vstup ", "Entry ") + hlNum(Number(d.entry))); if (isFinite(Number(d.stop))) parts.push("Stop " + hlNum(Number(d.stop))); const smt = d.smt === true || d.smt === "true" ? LT("SMT podle indikátoru ano", "SMT by the indicator: yes") : d.smt === false || d.smt === "false" ? LT("SMT podle indikátoru ne", "SMT by the indicator: no") : ""; if (smt) parts.push(smt); } else if (isFinite(Number(d.px))) parts.push(LT("Cena ", "Price ") + hlNum(Number(d.px))); body.appendChild(el("p","small muted", parts.join(" · "))); }
+        if (st === "cisd"){ const taken = sim.t.some(x => x.run === e.ts);
+          if (taken) body.appendChild(el("span","hl-htk", LT("Zapsáno v simulovaném účtu", "Logged in the simulated account")));
+          else { const q = el("div","hl-q"), y = el("button","primary", LT("SMT tam je · vzít", "The SMT is there · take it")); y.type = "button";
+            y.addEventListener("click", () => { const r = {ts: e.ts, sym: String(d.sym || "").slice(0, 16), dir: long ? "long" : "short", lvl: String(d.lvl || "").slice(0, 24), entry: Number(d.entry), stop: Number(d.stop), demo: !!d.demo};
+              if (simTake(r)){ if (hl.run && hl.run.ts === e.ts && hl.run.stage === 2){ hl.run.stage = 3; hlSave(); } hlRender(); } }); q.appendChild(y); body.appendChild(q); } }
+        it.appendChild(body); c.appendChild(it); });
+      if (all.length > 3){ const mb = el("button","hl-hmore", hlMore ? LT("Ukázat méně", "Show less") : LT("Ukázat dalších " + (Math.min(all.length, 10) - 3), "Show " + (Math.min(all.length, 10) - 3) + " more")); mb.type = "button"; mb.addEventListener("click", () => { hlMore = !hlMore; hlRender(); }); c.appendChild(mb); }
+      return c; }
     function simCard(){ const v = simLoad(), c = el("div","card hl-sim"), hd = el("div","row"); hd.appendChild(el("h2", null, LT("Simulovaný účet", "Simulated account"))); hd.appendChild(el("span","hl-simtag", LT("bez peněz", "no money"))); c.appendChild(hd);
       const done = v.t.filter(x => x.res && !x.demo), R = x => x.res === "tp" ? x.rm : x.res === "sl" ? -1 : 0, tot = done.reduce((a, x) => a + R(x), 0), wins = done.filter(x => x.res === "tp").length, dec = done.filter(x => x.res !== "be").length;
       if (done.length){ const big = el("div","hl-sbig"); big.appendChild(el("b", tot > 0 ? "pos" : tot < 0 ? "neg" : null, (tot > 0 ? "+" : "") + hlNum(Math.round(tot * 100) / 100) + " R")); big.appendChild(el("span", null, LT("z " + done.length + (done.length === 1 ? " setupu" : " setupů"), "from " + done.length + (done.length === 1 ? " setup" : " setups")))); c.appendChild(big);
@@ -13495,12 +13539,27 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
       const shown = v.t.filter(x => x.res); if (shown.length){ c.appendChild(el("p","kick", LT("Poslední výsledky", "Latest results"))); shown.slice(-8).reverse().forEach(x => c.appendChild(row(x, false)));
         const rs = el("button","hl-simrs", LT("Vynulovat simulovaný účet", "Reset the simulated account")); rs.type = "button"; let arm = false;
         rs.addEventListener("click", () => { if (!arm){ arm = true; rs.textContent = LT("Opravdu? Klikni znovu", "Sure? Click again"); setTimeout(() => { arm = false; rs.textContent = LT("Vynulovat simulovaný účet", "Reset the simulated account"); }, 3000); return; } simSave({t: []}); hlRender(); }); c.appendChild(rs); }
+      // a setup the indicator showed on the chart but whose alert never reached Tape can be logged by hand
+      { const det = el("details","hl-man"), sm = el("summary", null, LT("Zapsat setup ručně", "Log a setup by hand")); det.appendChild(sm);
+        det.appendChild(el("p","small muted", LT("Indikátor setup ukázal, ale upozornění do Tape nedorazilo? Opiš vstup a stop z grafu.", "The indicator showed a setup but the alert never reached Tape? Copy the entry and stop from the chart.")));
+        const f = el("div","hl-mf"), dirW = el("div","hl-mdir"); let dir = "long"; ["long", "short"].forEach(k => { const b = el("button", k === dir ? "on" : null, k === "long" ? "Long" : "Short"); b.type = "button"; b.addEventListener("click", () => { dir = k; dirW.querySelectorAll("button").forEach(z => z.classList.toggle("on", z === b)); }); dirW.appendChild(b); }); f.appendChild(dirW);
+        const inp = (ph, im) => { const l = el("label"), sp = el("span", null, ph), i = el("input"); i.type = "text"; i.inputMode = im || "decimal"; i.autocomplete = "off"; l.appendChild(sp); l.appendChild(i); f.appendChild(l); return i; };
+        const sy = inp(LT("Trh", "Market"), "text"), en = inp(LT("Vstup", "Entry")), stp = inp("Stop"), lv = inp(LT("Level (nepovinné)", "Level (optional)"), "text"); sy.value = "NQ";
+        const go = el("button","primary", LT("Zapsat do simulace", "Log to the simulation")); go.type = "button";
+        go.addEventListener("click", () => { const num = v => Number(String(v).replace(/\s/g, "").replace(",", ".")), e1 = num(en.value), s1 = num(stp.value);
+          if (!isFinite(e1) || !isFinite(s1) || !en.value.trim() || !stp.value.trim()){ toast(LT("Vyplň vstup i stop.", "Fill in the entry and the stop.")); return; }
+          if ((dir === "long" && s1 >= e1) || (dir === "short" && s1 <= e1)){ toast(dir === "long" ? LT("U longu musí být stop pod vstupem.", "For a long the stop must be below the entry.") : LT("U shortu musí být stop nad vstupem.", "For a short the stop must be above the entry.")); return; }
+          if (simTake({ts: Date.now(), sym: sy.value.trim().slice(0, 16).toUpperCase(), dir: dir, lvl: lv.value.trim().slice(0, 24), entry: e1, stop: s1})) hlRender(); });
+        f.appendChild(go); det.appendChild(f); c.appendChild(det); }
       c.appendChild(el("p","small muted", LT("Simulace bez skutečných peněz. Výsledky nanečisto neznamenají, že by obchod na účtu dopadl stejně.", "A simulation with no real money. Paper results do not mean a real trade would end the same way.")));
       return c; }
     const hlKey = () => { if (!/^[a-f0-9]{32}$/.test(hl.k || "")){ const a = new Uint8Array(16); crypto.getRandomValues(a); hl.k = [...a].map(x => x.toString(16).padStart(2, "0")).join(""); hlSave(); } return hl.k; };
     const hlUrl = () => location.origin + "/api/hook?k=" + hlKey(), hlNum = v => v == null || !isFinite(v) ? "–" : Number(v).toLocaleString(LT("cs-CZ", "en-GB"), {maximumFractionDigits: 2});
     const HL_WARN = () => LT("Není to investiční doporučení ani signál. Hlídač jen kontroluje pravidla, která sis nastavil sám. Obchodování futures je rizikové a můžeš přijít o peníze.", "This is not investment advice or a signal. The watcher only checks the rules you set yourself. Trading futures is risky and you can lose money.");
-    let hlCode = "", hlErr = "", hlLog = [], hlTimer = 0, hlBusy = false, hlOpened = false, hlFirst = true;
+    let hlCode = "", hlErr = "", hlLog = [], hlTimer = 0, hlBusy = false, hlOpened = false, hlFirst = true, hlMore = false;
+    // every message TradingView sent stays on this device (last 20), so a setup that came while Tape was closed can still be taken
+    const HLG = "tape-hlidac-log", hlgLoad = () => { try { const v = JSON.parse(localStorage.getItem(HLG) || "null"); return v && v.k === hl.k && Array.isArray(v.ev) ? v.ev : []; } catch(e){ return []; } };
+    const hlgAdd = ev => { if (!ev || !ev.length) return; const cur = hlgLoad(), ids = new Set(cur.map(e => e.id + ":" + e.ts)); ev.forEach(e => { if (e && e.id && !ids.has(e.id + ":" + e.ts)) cur.push({id: e.id, ts: e.ts, d: e.d || {}}); }); cur.sort((a, b) => a.ts - b.ts); try { localStorage.setItem(HLG, JSON.stringify({k: hl.k, ev: cur.slice(-20)})); } catch(e){} };
     async function hlOpen(again){ const t = await accToken(); if (!t){ hlErr = LT("Přihlas se.", "Sign in."); return false; }
       const r = await fetch("/api/hook/open", {method: "POST", headers: {"Authorization": "Bearer " + t, "Content-Type": "application/json"}, body: JSON.stringify({k: hlKey()})});
       if (r.status === 401 && !again){ try { auth.exp = 0; } catch(e){} return hlOpen(true); }   // a stale token: refresh it once and try again
@@ -13518,9 +13577,9 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
       try { if (window.Notification && Notification.permission === "granted" && document.hidden && navigator.serviceWorker) navigator.serviceWorker.ready.then(reg => reg.showNotification(LT("Tape Hlídač", "Tape Watcher"), {body: txt + " " + LT("Není investiční doporučení. Hrozí ztráta peněz.", "Not investment advice. You can lose money."), tag: "tape-hlidac", icon: "icon-192.png"})).catch(() => {}); } catch(e){} }
     async function hlPoll(){ if (hlBusy || !hl.on || !hl.ok || !hlOk() || document.hidden) return; hlBusy = true;
       try { if (!hlOpened && !(await hlOpen())){ hlBusy = false; hlRender(); return; }
-        let r = await fetch("/api/hook/events?k=" + hlKey() + "&after=" + (hl.last || 0), {cache: "no-store"});
+        let r = await fetch("/api/hook/events?k=" + hlKey() + "&after=" + (hlFirst ? 0 : hl.last || 0), {cache: "no-store"});
         if (r.status === 404){ hlOpened = false; if (await hlOpen()) r = await fetch("/api/hook/events?k=" + hlKey() + "&after=0", {cache: "no-store"}); }
-        if (r.ok){ const j = await r.json(), ev = (j.ev || []).filter(e => e.id > (hl.last || 0)); hlErr = "";
+        if (r.ok){ const j = await r.json(); try { hlgAdd(j.ev || []); } catch(e){} const ev = (j.ev || []).filter(e => e.id > (hl.last || 0)); hlErr = ""; if (hlFirst && !ev.length) hlRender();
           if (ev.length){ const fresh = ev.filter(e => (j.now || Date.now()) - e.ts < HL_OLD); (fresh.length ? fresh : []).forEach(hlApply); hl.last = ev[ev.length - 1].id; hlSave(); try { localStorage.setItem("tape-hlidac-seen", String(ev[ev.length - 1].ts)); } catch(e){} if (fresh.length && !hlFirst) hlPing(); hlRender(); }
           hlFirst = false; }
         else if (r.status !== 404) hlErr = LT("Server Hlídače teď neodpovídá.", "The watcher server is not responding right now."); }
@@ -13571,7 +13630,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
         res.appendChild(el("p","hl-warn", LT("Jestli a jak obchodovat, rozhoduješ jen ty. Splněná pravidla neznamenají zisk. Není to investiční doporučení a hrozí ztráta peněz.", "Whether and how to trade is only your decision. Met rules do not mean profit. This is not investment advice and you can lose money.")));
         const cl = el("button", null, LT("Hotovo, vyčistit", "Done, clear")); cl.type = "button"; cl.addEventListener("click", () => { hl.run = null; hlSave(); hlRender(); }); res.appendChild(el("p","small hl-simnote", LT("Setup běží v simulovaném účtu níž. Až skončí, řekni, jestli vyšel.", "The setup is running in the simulated account below. When it ends, say whether it worked.")));
         res.appendChild(cl); }
-      box.appendChild(live); if (tkt) box.appendChild(tkt); box.appendChild(simCard());
+      box.appendChild(live); if (tkt) box.appendChild(tkt); try { const hc = hlgCard(); if (hc) box.appendChild(hc); } catch(e){ if (window.console) console.error(e); } box.appendChild(simCard());
       // the user's own numbers
       const setc = el("div","card"), rIn = inp("text", hl.r || "", LT("tvoje hodnota", "your value"), "decimal"), rl = el("label","hl-f"); setc.appendChild(el("h2", null, LT("Moje čísla", "My numbers")));
       rl.appendChild(el("span", null, LT("Cíl jako násobek rizika (R)", "Target as a multiple of risk (R)"))); rl.appendChild(rIn); setc.appendChild(rl);
@@ -13593,7 +13652,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
         setTimeout(async () => { await hlSend({s: "cisd", dir: "long", lvl: "-1", sym: "TEST", entry: 21012.5, stop: 20994.25, smt: true, tick: 0.25, demo: true}); tb.disabled = false; }, 6000); toast(LT("Zkouška odeslaná. Za chvíli přijde dotek a po něm CISD.", "Test sent. A tap arrives shortly, then a CISD.")); });
       nk.addEventListener("click", () => { if (!window.confirm(LT("Vytvořit nový klíč? Stará adresa přestane fungovat a v TradingView ji budeš muset vyměnit.", "Create a new key? The old address stops working and you will have to replace it in TradingView."))) return; hl.k = ""; hl.last = 0; hl.run = null; hlOpened = false; hlKey(); hlLoop(); hlRender(); });
       const br = el("div","hl-btns"); br.appendChild(tb); br.appendChild(nk); con.appendChild(br); box.appendChild(con);
-      if (hlLog.length){ const lg = el("div","card"); lg.appendChild(el("h2", null, LT("Poslední zprávy", "Latest messages"))); hlLog.forEach(x => { const pz = el("p","small hl-lg"); pz.appendChild(el("span", null, new Date(x.ts).toLocaleTimeString(LOCD, {hour: "2-digit", minute: "2-digit", second: "2-digit"}))); pz.appendChild(document.createTextNode(" " + x.t)); lg.appendChild(pz); }); box.appendChild(lg); }
+      if (false && hlLog.length){ const lg = el("div","card"); lg.appendChild(el("h2", null, LT("Poslední zprávy", "Latest messages"))); hlLog.forEach(x => { const pz = el("p","small hl-lg"); pz.appendChild(el("span", null, new Date(x.ts).toLocaleTimeString(LOCD, {hour: "2-digit", minute: "2-digit", second: "2-digit"}))); pz.appendChild(document.createTextNode(" " + x.t)); lg.appendChild(pz); }); box.appendChild(lg); }
     }
     window.addEventListener("hashchange", () => { if (document.body.dataset.view === "hlidac") setTimeout(hlRender, 0); });
     document.addEventListener("visibilitychange", () => { if (!document.hidden) hlPoll(); });
