@@ -6559,7 +6559,7 @@ label:has(>.dtf-x){align-self:start}
   const tAcct = t => t.acct || "main";
   const tNet = t => (t.usd == null || !isFinite(Number(t.usd))) ? null : Number(t.usd) - (Number(t.fee) || 0);
   const usd = v => (v < 0 ? "−" : "+") + "$" + Math.abs(Math.round(v)).toLocaleString(NLOC());
-  const fmtU = (v, unit) => unit === "$" ? usd(v) : sgn(v) + " R";
+  const fmtU = (v, unit) => unit === "$" ? usd(v) : sgn(v).replace(/^-/, "−") + " R";
   function jStats(tr, unit){
     const rs = unit === "$" ? tr.map(tNet).filter(v => v != null) : tr.map(t => Number(t.r) || 0);
     const n = rs.length, wins = rs.filter(r => r > 0), losses = rs.filter(r => r < 0);
@@ -7040,9 +7040,10 @@ label:has(>.dtf-x){align-self:start}
     else head = mean > 0 ? "Zatím to vypadá dobře, ale ještě to není jisté" : "Výhoda zatím není vidět";
     box.className = "tv-verdict" + (cls ? " " + cls : ""); box.appendChild(el("b", null, head));
     const lines = [];
-    if (n >= 20){ const ciLo = sgn(Math.round((mean - 1.96 * se) * 100) / 100), ciHi = sgn(Math.round((mean + 1.96 * se) * 100) / 100);
+    if (n >= 20){ const ciLo = sgn(Math.round((mean - 1.96 * se) * 100) / 100).replace(/^-/, "−"), ciHi = sgn(Math.round((mean + 1.96 * se) * 100) / 100).replace(/^-/, "−");
       lines.push(cfg.lang === "en" ? {en: "With 95% confidence the true average " + (what === "tohoto setupu" ? "for this setup" : "per trade") + " is between " + ciLo + " R and " + ciHi + " R."} : "S 95% jistotou je skutečný průměr " + (what || "obchodu") + " mezi " + ciLo + " R a " + ciHi + " R."); }
-    if (be != null && w.length && l.length) lines.push("Úspěšnost " + Math.round(100 * w.length / n) + " %, na nulu stačí " + Math.round(be) + " % (průměrná výhra +" + r2(aw) + " R, ztráta −" + r2(al) + " R).");
+    if (be != null && w.length && l.length){ const bN = l.filter(v => v === 0).length; if (!bN) lines.push("Úspěšnost " + Math.round(100 * w.length / n) + " %, na nulu stačí " + Math.round(be) + " % (průměrná výhra +" + r2(aw) + " R, ztráta −" + r2(al) + " R).");
+      else lines.push(cfg.lang === "en" ? {en: "Win rate " + Math.round(100 * w.length / n) + " %, break-even needs " + Math.round(be) + " % (average win +" + r2(aw) + " R, average of the other trades −" + r2(al) + " R, including " + bN + " at breakeven)."} : "Úspěšnost " + Math.round(100 * w.length / n) + " %, na nulu stačí " + Math.round(be) + " % (průměrná výhra +" + r2(aw) + " R, ostatní obchody v průměru −" + r2(al) + " R včetně " + bN + " na nule)."); }
     if (n < 20) lines.push("Teď " + pl(n, "obchod", "obchody", "obchodů") + ". Verdikt se ukáže od 20, spolehlivý bývá kolem 50 až 100.");
     else if (tt < 2 && need && need > n) lines.push("Kdyby se průměr udržel, na potvrzení by bylo potřeba asi " + pl(need, "obchod", "obchody", "obchodů") + ", chybí " + (need - n) + ".");
     lines.forEach(x => { const sp = el("span","small", x.en || x); if (x.en && sp.firstChild) sp.firstChild.__en = sp.firstChild.nodeValue; box.appendChild(sp); });
@@ -8003,13 +8004,14 @@ label:has(>.dtf-x){align-self:start}
         if (dV.length >= 3){ const dW = dV.filter(v => v > 0), dL = dV.filter(v => v < 0), dAv = a => a.reduce((x, y) => x + y, 0) / a.length, g4 = el("div","tiles");
           g4.appendChild(xT(xEn ? "Winning days" : "Ziskové dny", dW.length + (xEn ? " of " : " z ") + dV.length + " (" + Math.round(100 * dW.length / dV.length) + " %)"));
           g4.appendChild(xT(xEn ? "Average winning day" : "Průměrný ziskový den", dW.length ? fmtU(dAv(dW), unit) : "–", dW.length ? "pos" : null)); g4.appendChild(xT(xEn ? "Average losing day" : "Průměrný ztrátový den", dL.length ? fmtU(dAv(dL), unit) : "–", dL.length ? "neg" : null));
+          g4.appendChild(xT(xEn ? "Best day" : "Nejlepší den", dW.length ? fmtU(Math.max.apply(null, dW), unit) : "–", dW.length ? "pos" : null)); g4.appendChild(xT(xEn ? "Worst day" : "Nejhorší den", dL.length ? fmtU(Math.min.apply(null, dL), unit) : "–", dL.length ? "neg" : null));
           box.appendChild(g4); const dp = el("p","small muted", dW.length && dL.length && -dAv(dL) > dAv(dW) * 1.5 ? (xEn ? "Your average losing day is clearly bigger than your average winning day. A daily loss limit keeps one bad day from erasing several good ones." : "Průměrný ztrátový den je výrazně větší než průměrný ziskový. Denní limit ztráty pomůže, aby jeden špatný den nesmazal několik dobrých.") : (xEn ? "Results added up per trading day. Days without a trade are not counted." : "Výsledky sečtené po obchodních dnech. Dny bez obchodu se nepočítají."));
           if (xEn && dp.firstChild) dp.firstChild.__en = dp.firstChild.nodeValue; box.appendChild(dp); } }
       // stop discipline: losses that went past the planned 1 R risk (small slippage allowed)
       { const sL = tr.filter(t => (Number(t.r) || 0) < 0), sB = sL.filter(t => Number(t.r) < -1.1), sX = sB.reduce((a, t) => a + Number(t.r) + 1, 0);
         if (sL.length >= 5){ const g5 = el("div","tiles");
           g5.appendChild(xT(xEn ? "Losses beyond 1 R" : "Ztráty nad 1 R", sB.length + (xEn ? " of " : " z ") + sL.length + " (" + Math.round(100 * sB.length / sL.length) + " %)", sB.length ? "neg" : "pos"));
-          g5.appendChild(xT(xEn ? "Cost beyond the stop" : "Navíc nad stop", sB.length ? sgn(sX) + " R" : "–", sB.length ? "neg" : null));
+          g5.appendChild(xT(xEn ? "Cost beyond the stop" : "Navíc nad stop", sB.length ? fmtU(sX, "R") : "–", sB.length ? "neg" : null));
           box.appendChild(g5); const sp = el("p","small muted", sB.length ? (xEn ? sB.length + (sB.length === 1 ? " loss was" : " losses were") + " bigger than the planned risk and together cost " + fnum(Math.round(-sX * 100) / 100) + " R more than exits at the stop would have. Common causes are a moved or missing stop, or slippage in fast markets." : pl(sB.length, "ztráta byla větší", "ztráty byly větší", "ztrát bylo větších") + " než plánované riziko a dohromady stály o " + fnum(Math.round(-sX * 100) / 100) + " R víc, než kdyby skončily na stopu. Častá příčina je posunutý nebo chybějící stop, nebo skluz v rychlém trhu.") : (xEn ? "Every loss stayed within the planned 1 R risk. You respect your stop." : "Všechny ztráty se vešly do plánovaného rizika 1 R. Stop držíš."));
           if (xEn && sp.firstChild) sp.firstChild.__en = sp.firstChild.nodeValue; box.appendChild(sp); } }
       // fees: total paid, result before fees and how much of the gross profit they took
