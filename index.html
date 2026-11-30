@@ -10266,13 +10266,13 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
     if (kind === "compound"){
       const ns = "http://www.w3.org/2000/svg", sv = document.createElementNS(ns, "svg"), out = el("div","inv-out"), W = 320, H = 150; sv.setAttribute("viewBox", "0 0 " + W + " " + H); sv.setAttribute("class", "inv-ch"); sv.setAttribute("role", "img");
       const mk = (lab, min, max, step, val, fmt) => { const r = el("label","inv-in"), t = el("span", null, lab), b = el("b"), i = el("input"); i.type = "range"; i.min = String(min); i.max = String(max); i.step = String(step); i.value = String(val); i.setAttribute("aria-label", lab); r.appendChild(t); r.appendChild(b); r.appendChild(i); i.addEventListener("input", draw); i._fmt = () => { b.textContent = fmt(Number(i.value)); }; w.appendChild(r); return i; };
-      function draw(){ [iA, iY, iR].forEach(i => i._fmt()); const a = Number(iA.value), y = Number(iY.value), r = Number(iR.value) / 100 / 12, pts = [], dep = []; let v = 0;
-        for (let m = 0; m <= y * 12; m++){ if (m){ v = v * (1 + r) + a; } if (m % 12 === 0){ pts.push(v); dep.push(a * m); } }
+      function draw(){ [iS, iA, iY, iR].forEach(i => i._fmt()); const s0 = Number(iS.value), a = Number(iA.value), y = Number(iY.value), r = Number(iR.value) / 100 / 12, pts = [], dep = []; let v = s0;
+        for (let m = 0; m <= y * 12; m++){ if (m){ v = v * (1 + r) + a; } if (m % 12 === 0){ pts.push(v); dep.push(s0 + a * m); } }
         const top = Math.max(pts[pts.length - 1], 1), X = i => 4 + (W - 8) * i / (pts.length - 1), Y = q => H - 6 - (H - 16) * q / top, line = arr => arr.map((q, i) => (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(q).toFixed(1)).join(" ");
         sv.innerHTML = '<path class="inv-a1" d="' + line(pts) + " L" + X(pts.length - 1).toFixed(1) + " " + (H - 6) + " L4 " + (H - 6) + ' Z"/><path class="inv-a2" d="' + line(dep) + " L" + X(dep.length - 1).toFixed(1) + " " + (H - 6) + " L4 " + (H - 6) + ' Z"/><path class="inv-l1" d="' + line(pts) + '"/><path class="inv-l2" d="' + line(dep) + '"/>';
-        const end = pts[pts.length - 1], put = a * y * 12; clear(out); [[LT("Vloženo", "Deposited"), put, "d"], [LT("Výnosy", "Returns"), Math.max(0, end - put), "g"], [LT("Hodnota na konci", "Value at the end"), end, "t"]].forEach(q => { const c = el("div","inv-kv " + q[2]); c.appendChild(el("span", null, q[0])); c.appendChild(el("b", null, num(Math.round(q[1] / 1000) * 1000) + " " + LT("Kč", "CZK"))); out.appendChild(c); });
+        const end = pts[pts.length - 1], put = s0 + a * y * 12; clear(out); [[LT("Vloženo", "Deposited"), put, "d"], [LT("Výnosy", "Returns"), Math.max(0, end - put), "g"], [LT("Hodnota na konci", "Value at the end"), end, "t"]].forEach(q => { const c = el("div","inv-kv " + q[2]); c.appendChild(el("span", null, q[0])); c.appendChild(el("b", null, num(Math.round(q[1] / 1000) * 1000) + " " + LT("Kč", "CZK"))); out.appendChild(c); });
         sv.setAttribute("aria-label", LT("Vklady a hodnota účtu v čase", "Deposits and account value over time")); }
-      const iA = mk(LT("Měsíční vklad", "Monthly deposit"), 500, 20000, 500, 3000, v => num(v) + " " + LT("Kč", "CZK")), iY = mk(LT("Počet let", "Years"), 5, 40, 1, 20, v => String(v)), iR = mk(LT("Průměrný roční výnos", "Average yearly return"), 0, 10, 0.5, 6, v => num(v, 1) + " %");
+      const iS = mk(LT("Počáteční vklad", "Starting amount"), 0, 500000, 10000, 0, v => num(v) + " " + LT("Kč", "CZK")), iA = mk(LT("Měsíční vklad", "Monthly deposit"), 500, 20000, 500, 3000, v => num(v) + " " + LT("Kč", "CZK")), iY = mk(LT("Počet let", "Years"), 5, 40, 1, 20, v => String(v)), iR = mk(LT("Průměrný roční výnos", "Average yearly return"), 0, 10, 0.5, 6, v => num(v, 1) + " %");
       w.appendChild(sv); w.appendChild(out); w.appendChild(el("p","small muted", LT("Ilustrace s rovnoměrným výnosem. Skutečný trh kolísá a výnos není zaručený. Není to investiční doporučení.", "Illustration with an even return. The real market swings and a return is not guaranteed. This is not investment advice."))); draw(); return w; }
     if (kind === "dca"){
       const ns = "http://www.w3.org/2000/svg", sv = document.createElementNS(ns, "svg"), out = el("div","inv-out"), row = el("div","fib-row"), cap = el("p","small muted"), W = 320, H = 150, N = 24; sv.setAttribute("viewBox", "0 0 " + W + " " + H); sv.setAttribute("class", "inv-ch"); sv.setAttribute("role", "img");
@@ -11206,7 +11206,8 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
       while (at >= 0){ const ok = (!a0 || !isL(out[at - 1])) && (!a1 || !isL(out[at + k.length])) && (k.length >= 7 || enShortOk(out, at, k.length)); res += out.slice(from, at) + (ok ? v : k); from = at + k.length; at = out.indexOf(k, from); }
       out = res + out.slice(from); if (!EN_CZ.test(out)) break; }
     return out; }
-  function trEn(str, card){
+  function trEn(str, card){ const r = trEn0(str, card); return EN && typeof r === "string" && r.indexOf("%") > 0 ? r.replace(/(\d)[\u00a0\u202f ]%/g, "$1%") : r; }
+  function trEn0(str, card){
     if (!EN || !str) return str; const raw = String(str), t = raw.trim(); if (!t || !/[A-Za-zÁ-ž]/.test(t)) return card ? raw.replace(/(\d),(\d)/g, "$1.$2").replace(/(\d)[   ](\d{3})\b/g, "$1,$2") : raw;
     const mk = (card ? "1" : "0") + t; if (enMemo.has(mk)){ const r = enMemo.get(mk); return r === t ? raw : raw.replace(t, () => r); }
     let out = EN[t]; if (out == null && card && EN_D2[t]) out = EN_D2[t];
