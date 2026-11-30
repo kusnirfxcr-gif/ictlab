@@ -6953,6 +6953,25 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
     s += '<text x="' + (x1 + 8) + '" y="' + (Y(last) + 4).toFixed(1) + '" class="brv f-' + c + '">' + esc(lbl) + '</text>';
     return figEl(svgWrap(H, s), unit === "$" ? "Vývoj čistého výsledku v dolarech, obchod po obchodu." : "Vývoj výsledku v R, obchod po obchodu.");
   }
+  // underwater chart: how far below its previous high the result was after each trade
+  function ddFig(tr, unit){
+    const vals = unit === "$" ? tr.map(tNet).filter(v => v != null) : tr.map(t => Number(t.r) || 0);
+    if (vals.length < 5) return null;
+    let eq = 0, pk = 0; const pts = [0]; vals.forEach(v => { eq += v; pk = Math.max(pk, eq); pts.push(eq - pk); });
+    const lo = Math.min.apply(null, pts); if (!(lo < 0)) return null;
+    const en = cfg.lang === "en", mi = pts.indexOf(lo), lbl = fmtU(lo, unit), H = 110, x0 = 10, x1 = FW - Math.max(unit === "$" ? 62 : 44, Math.ceil(lbl.length * 7.2) + 12);
+    const X = i => x0 + i / (pts.length - 1) * (x1 - x0), Y = v => 12 + v / lo * (H - 30);
+    const d = pts.map((v, i) => (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1)).join(" ");
+    let s = '<line x1="' + x0 + '" y1="' + Y(0).toFixed(1) + '" x2="' + x1 + '" y2="' + Y(0).toFixed(1) + '" class="gl"/>';
+    s += '<path d="' + d + " L" + X(pts.length - 1).toFixed(1) + " " + Y(0).toFixed(1) + " L" + x0 + " " + Y(0).toFixed(1) + ' Z" class="eqa f-bad"/>';
+    s += '<g class="mk aw" style="--d:150"><path d="' + d + '" pathLength="1" class="ar eq s-bad"/></g>';
+    s += '<line x1="' + X(mi).toFixed(1) + '" y1="' + Y(lo).toFixed(1) + '" x2="' + x1 + '" y2="' + Y(lo).toFixed(1) + '" class="gl" stroke-dasharray="3 3"/>';
+    s += '<circle cx="' + X(mi).toFixed(1) + '" cy="' + Y(lo).toFixed(1) + '" r="3.5" class="f-bad"/>';
+    s += '<text x="' + (x1 + 8) + '" y="' + (Y(lo) + 4).toFixed(1) + '" class="brv f-bad">' + esc(lbl) + '</text>';
+    const fg = figEl(svgWrap(H, s), en ? "Drawdown: how far below its previous high the result was, trade by trade. The deepest dip came after trade " + mi + " of " + vals.length + "." : "Drawdown: o kolik byl výsledek pod svým předchozím maximem, obchod po obchodu. Nejhlubší pokles přišel po " + mi + ". obchodu z " + vals.length + ".");
+    const cp = fg.querySelector("figcaption"); if (en && cp && cp.firstChild) cp.firstChild.__en = cp.firstChild.nodeValue;
+    return fg;
+  }
   function tile(label, value, cls){ const d = el("div","tile"); d.appendChild(el("span", null, label)); d.appendChild(el("b", cls || null, value)); return d; }
   var gtSort = {};
   function groupTable(title, tr, keyFn, order, unit){
@@ -8420,7 +8439,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
           if (xEn && fp.firstChild) fp.firstChild.__en = fp.firstChild.nodeValue; box.appendChild(fp); } }
       const ebx = edgeBox(tr.map(t => Number(t.r) || 0), "obchodu"); if (ebx) box.appendChild(ebx);
       if (unit === "$" && st.n < tr.length) box.appendChild(el("p","small muted", pl(tr.length - st.n, "obchod nemá", "obchody nemají", "obchodů nemá") + " částku v dolarech a v tomto pohledu chybí."));
-      const eq = equityFig(tr, unit); if (eq) box.appendChild(eq);
+      const eq = equityFig(tr, unit); if (eq) box.appendChild(eq); const ddf = ddFig(tr, unit); if (ddf) box.appendChild(ddf);
       const mm = tr.filter(t => t.mfe != null && t.entry != null && t.stop != null && t.entry !== t.stop);
       if (mm.length >= 5){ const rk = t => Math.abs(t.entry - t.stop), mfe = mm.reduce((s, t) => s + t.mfe / rk(t), 0) / mm.length, got = mm.reduce((s, t) => s + (Number(t.r) || 0), 0) / mm.length, ma = mm.filter(t => t.mae != null), g2 = el("div","tiles");
         g2.appendChild(tile("Průměrné MFE", n2(mfe) + " R")); g2.appendChild(tile("Z toho získáno", sgn(got) + " R")); if (ma.length) g2.appendChild(tile("Průměrné MAE", n2(ma.reduce((s, t) => s + t.mae / rk(t), 0) / ma.length) + " R"));
