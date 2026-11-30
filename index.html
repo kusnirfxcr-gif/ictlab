@@ -4625,10 +4625,46 @@ html[data-tk="l"] .cmp-name.pn-ultra{background:linear-gradient(100deg,#2a2b30,#
 .cmpe-fb small{font-size:11.5px;color:var(--ink);font-weight:600}
 .cmpe-fa{position:relative;width:40px;height:40px;margin:10px 0 8px}
 .cmpe-fa b{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:linear-gradient(135deg,#a78bfa,#6d28d9);color:#fff;font-weight:800;font-size:16px}
-.cmpe-fa i{position:absolute;left:50%;top:50%;width:67px;height:67px;transform:translate(-50%,-50%)}
+.cmpe-fa i{position:absolute;left:50%;top:50%;width:67px;height:67px;pointer-events:none;transform:translate(-50%,-50%)}
 .cmpe-fa i svg{width:100%;height:100%;display:block}
 
 .cmp-avw:has(.has-deco){margin:0 6px 0 22px}
+
+.cmpe-h{position:sticky;top:-1px;z-index:5;box-shadow:0 -30px 0 var(--surface);display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-4px -4px 0;padding:4px 4px 10px;background:var(--surface)}
+.cmpe-h h2{margin:0!important;font-size:19px}
+.cmpe-h .td-x{width:38px;height:38px;min-height:38px!important}
+.cmp-avb{padding:0!important;border:0!important;background:none!important;box-shadow:none!important;min-height:0;border-radius:50%!important;cursor:pointer}
+
+.fx{overflow:visible}
+.fx *{transform-box:view-box}
+.fx .fx-fl{animation:fxFl 1s ease-in-out infinite alternate;animation-play-state:paused}
+.fx .fx-fl.fx-back{opacity:.85}
+.fx .fx-ember{opacity:0;animation:fxEm 2.4s linear infinite;animation-play-state:paused}
+.fx .fx-glow{opacity:.55;transition:opacity .4s}
+.fx .fx-tw{animation:fxTw 2.4s ease-in-out infinite;animation-play-state:paused}
+.fx .fx-sweep{animation:fxSw 2.6s ease-in-out infinite;animation-play-state:paused}
+.fx .fx-shine{animation:fxSh 2.8s ease-in-out infinite;animation-play-state:paused}
+.fx .fx-bolt{opacity:.25;animation:fxBolt 1.6s steps(1) infinite;animation-play-state:paused}
+.fx .fx-spin{transform-origin:100px 100px;animation:fxSpin 14s linear infinite;animation-play-state:paused}
+.fx .fx-spin.rev{animation-direction:reverse}.fx .fx-spin.slow{animation-duration:26s}
+.fx .fx-pulse{animation:fxPu 1.8s ease-in-out infinite;animation-play-state:paused}
+.fx .fx-star{animation:fxSt 2.5s ease-in-out infinite;animation-play-state:paused}
+.fx-live .fx *,.fx-host:hover .fx *,.fx-host:focus-visible .fx *,.fx-host.play .fx *{animation-play-state:running!important}
+.fx-host:hover .fx .fx-glow,.fx-host.play .fx .fx-glow{opacity:1}
+.fx-host:hover .fx .fx-spin,.fx-host.play .fx .fx-spin{animation-duration:5s}.fx-host:hover .fx .fx-spin.slow,.fx-host.play .fx .fx-spin.slow{animation-duration:9s}
+@keyframes fxFl{0%{transform:scale(1,.86) skewX(0)}50%{transform:scale(1.04,1.08) skewX(3deg)}100%{transform:scale(.96,1.14) skewX(-3deg)}}
+@keyframes fxEm{0%{opacity:0;transform:translateY(6px)}15%{opacity:1}100%{opacity:0;transform:translateY(-22px)}}
+@keyframes fxTw{0%,100%{opacity:.35;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(45deg)}}
+@keyframes fxSw{0%{opacity:0;transform:skewX(-20deg) translateX(0)}20%{opacity:.9}60%{opacity:.9}100%{opacity:0;transform:skewX(-20deg) translateX(320px)}}
+@keyframes fxSh{0%{transform:translateX(0)}100%{transform:translateX(300px)}}
+@keyframes fxBolt{0%{opacity:.35}12%{opacity:1}18%{opacity:.3}24%{opacity:1}30%,100%{opacity:.35}}
+@keyframes fxSpin{to{transform:rotate(360deg)}}
+@keyframes fxPu{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes fxSt{0%,100%{opacity:.25}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.fx *{animation:none!important}}
+
+.cmpe-frg{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))!important}
+.cmpe-fb{overflow:visible}
 </style>
 </head>
 <body>
@@ -8953,51 +8989,79 @@ html[data-tk="l"] .cmp-name.pn-ultra{background:linear-gradient(100deg,#2a2b30,#
   let cmF = "all", cmPick = "";
 
   // ---------- trader profile at the top of the community ----------
-  // decorative avatar frames, viewBox 0 0 200 200, the photo is a circle r=60 at the centre
+  // detailed avatar decorations, viewBox 0 0 200 200, the photo is a circle r=60 at the centre; animated on hover
+  let cmpFid = 0;
   function cmpFrame(kind){
-    const C = 100, P = (r, a) => [C + r * Math.cos(a), C + r * Math.sin(a)], f = v => v.toFixed(1);
-    let rnd = 7; const rand = () => { rnd = (rnd * 9301 + 49297) % 233280; return rnd / 233280; };
-    let d = "", body = "";
-    if (kind === "ice"){
-      // crystal shards around the ring, longer at the top and bottom
-      body += '<defs><linearGradient id="fi1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#bfe6ff"/><stop offset="1" stop-color="#5aa9e6"/></linearGradient></defs>';
-      for (let i = 0; i < 26; i++){ const a = i / 26 * Math.PI * 2 + rand() * .12, top = Math.abs(Math.sin(a)), len = 14 + top * 22 + rand() * 12, w = .07 + rand() * .06;
-        const b1 = P(61, a - w), b2 = P(61, a + w), tip = P(61 + len, a + (rand() - .5) * .08), mid = P(61 + len * .55, a + w * 1.6);
-        body += '<path d="M' + f(b1[0]) + " " + f(b1[1]) + "L" + f(tip[0]) + " " + f(tip[1]) + "L" + f(mid[0]) + " " + f(mid[1]) + "L" + f(b2[0]) + " " + f(b2[1]) + 'Z" fill="url(#fi1)" opacity="' + (.7 + rand() * .3).toFixed(2) + '" stroke="#e9f6ff" stroke-width=".6"/>'; }
-      body += '<circle cx="100" cy="100" r="61" fill="none" stroke="#dff2ff" stroke-width="3"/><circle cx="100" cy="100" r="64.5" fill="none" stroke="#7cc4f2" stroke-width="1.2" opacity=".8"/>';
-    }
+    const C = 100, u = "f" + (++cmpFid), P = (r, a) => [C + r * Math.cos(a), C + r * Math.sin(a)], f = v => v.toFixed(1); let rs = 11; const rnd = () => { rs = (rs * 9301 + 49297) % 233280; return rs / 233280; };
+    let b = "";
     if (kind === "fire"){
-      body += '<defs><linearGradient id="ff1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff3d1f"/><stop offset=".55" stop-color="#ff9a1f"/><stop offset="1" stop-color="#ffe27a"/></linearGradient></defs>';
-      for (let i = 0; i < 18; i++){ const a = i / 18 * Math.PI * 2 + rand() * .1, len = 16 + rand() * 18 + (Math.sin(a) < -.3 ? 10 : 0), w = .16 + rand() * .05;
-        const b1 = P(60, a - w), b2 = P(60, a + w), tip = P(60 + len, a + .18), c1 = P(60 + len * .6, a - w * .3), c2 = P(60 + len * .45, a + w * 1.1);
-        body += '<path d="M' + f(b1[0]) + " " + f(b1[1]) + "Q" + f(c1[0]) + " " + f(c1[1]) + " " + f(tip[0]) + " " + f(tip[1]) + "Q" + f(c2[0]) + " " + f(c2[1]) + " " + f(b2[0]) + " " + f(b2[1]) + 'Z" fill="url(#ff1)" opacity=".92"/>'; }
-      body += '<circle cx="100" cy="100" r="61" fill="none" stroke="#ffb347" stroke-width="3"/>';
+      b += '<defs><radialGradient id="' + u + 'g" cx=".5" cy=".5" r=".5"><stop offset=".55" stop-color="#ff5a1f" stop-opacity=".0"/><stop offset=".66" stop-color="#ff5a1f" stop-opacity=".55"/><stop offset="1" stop-color="#ff2a00" stop-opacity="0"/></radialGradient>'
+        + '<linearGradient id="' + u + 'a" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#7a0a00"/><stop offset=".5" stop-color="#e3260b"/><stop offset="1" stop-color="#ff7a1a"/></linearGradient>'
+        + '<linearGradient id="' + u + 'b" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff4d12"/><stop offset=".55" stop-color="#ffa51f"/><stop offset="1" stop-color="#fff1a8"/></linearGradient>'
+        + '<filter id="' + u + 'h" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.4"/></filter></defs>';
+      b += '<circle class="fx-glow" cx="100" cy="100" r="92" fill="url(#' + u + 'g)"/>';
+      const flame = (n, r0, lmin, lmax, grad, cls, off) => { for (let i = 0; i < n; i++){ const a = (i + off) / n * Math.PI * 2, up = Math.max(0, -Math.sin(a)), len = lmin + rnd() * (lmax - lmin) + up * 14, w = .2 + rnd() * .06, lean = .22 + rnd() * .12;
+        const b1 = P(r0, a - w), b2 = P(r0, a + w), tip = P(r0 + len, a + lean), c1 = P(r0 + len * .55, a - w * .4), c2 = P(r0 + len * .62, a + w * 1.25), base = P(r0, a);
+        b += '<path class="' + cls + '" style="transform-origin:' + f(base[0]) + "px " + f(base[1]) + "px;animation-delay:-" + (rnd() * 1.2).toFixed(2) + "s;animation-duration:" + (.7 + rnd() * .6).toFixed(2) + 's" d="M' + f(b1[0]) + " " + f(b1[1]) + "Q" + f(c1[0]) + " " + f(c1[1]) + " " + f(tip[0]) + " " + f(tip[1]) + "Q" + f(c2[0]) + " " + f(c2[1]) + " " + f(b2[0]) + " " + f(b2[1]) + 'Z" fill="url(#' + u + grad + ')"/>'; } };
+      flame(16, 58, 20, 34, "a", "fx-fl fx-back", .5); flame(20, 59, 12, 24, "b", "fx-fl", 0);
+      b += '<g filter="url(#' + u + 'h)">'; for (let i = 0; i < 10; i++){ const a = rnd() * 6.28, p = P(70 + rnd() * 14, a); b += '<circle class="fx-ember" style="animation-delay:-' + (rnd() * 2.4).toFixed(2) + 's" cx="' + f(p[0]) + '" cy="' + f(p[1]) + '" r="' + (1 + rnd() * 1.6).toFixed(1) + '" fill="#ffd27a"/>'; } b += "</g>";
+      b += '<circle cx="100" cy="100" r="61" fill="none" stroke="#ffcf6b" stroke-width="2.6"/><circle cx="100" cy="100" r="63.4" fill="none" stroke="#b81d00" stroke-width="1.4"/>';
+    }
+    if (kind === "ice"){
+      b += '<defs><linearGradient id="' + u + 'a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".4" stop-color="#cfeeff"/><stop offset="1" stop-color="#4f9fe0"/></linearGradient><linearGradient id="' + u + 'b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset="1" stop-color="#a7dcff" stop-opacity=".25"/></linearGradient>'
+        + '<radialGradient id="' + u + 'g" cx=".5" cy=".5" r=".5"><stop offset=".6" stop-color="#8fd3ff" stop-opacity="0"/><stop offset=".7" stop-color="#8fd3ff" stop-opacity=".45"/><stop offset="1" stop-color="#8fd3ff" stop-opacity="0"/></radialGradient>'
+        + '<linearGradient id="' + u + 's" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
+        + '<clipPath id="' + u + 'c"><rect x="0" y="0" width="200" height="200"/></clipPath></defs>';
+      b += '<circle class="fx-glow" cx="100" cy="100" r="94" fill="url(#' + u + 'g)"/><g class="fx-shards">';
+      for (let i = 0; i < 24; i++){ const a = i / 24 * Math.PI * 2 + rnd() * .1, ud = Math.abs(Math.sin(a)), len = 12 + ud * 24 + rnd() * 14, w = .07 + rnd() * .06;
+        const b1 = P(60, a - w), b2 = P(60, a + w), tip = P(60 + len, a + (rnd() - .5) * .1), mid = P(60 + len * .52, a + w * 1.7), ridge = P(60 + len * .5, a);
+        b += '<path d="M' + f(b1[0]) + " " + f(b1[1]) + "L" + f(tip[0]) + " " + f(tip[1]) + "L" + f(mid[0]) + " " + f(mid[1]) + "L" + f(b2[0]) + " " + f(b2[1]) + 'Z" fill="url(#' + u + 'a)" stroke="#f2fbff" stroke-width=".5" opacity="' + (.78 + rnd() * .22).toFixed(2) + '"/>';
+        b += '<path d="M' + f(b1[0]) + " " + f(b1[1]) + "L" + f(tip[0]) + " " + f(tip[1]) + "L" + f(ridge[0]) + " " + f(ridge[1]) + 'Z" fill="url(#' + u + 'b)" opacity=".55"/>'; }
+      b += '</g><rect class="fx-sweep" x="-60" y="0" width="50" height="200" fill="url(#' + u + 's)" opacity=".0" transform="skewX(-20)"/>';
+      b += '<circle cx="100" cy="100" r="61" fill="none" stroke="#e8f7ff" stroke-width="3"/><circle cx="100" cy="100" r="64.5" fill="none" stroke="#6fb8ee" stroke-width="1" stroke-dasharray="1 3" opacity=".9"/>';
+      const flake = (x, y, s, d) => { b += '<g class="fx-tw" style="transform-origin:' + f(x) + "px " + f(y) + "px;animation-delay:-" + d + 's"><path d="M' + f(x - s) + " " + f(y) + "H" + f(x + s) + "M" + f(x) + " " + f(y - s) + "V" + f(y + s) + "M" + f(x - s * .7) + " " + f(y - s * .7) + "L" + f(x + s * .7) + " " + f(y + s * .7) + "M" + f(x + s * .7) + " " + f(y - s * .7) + "L" + f(x - s * .7) + " " + f(y + s * .7) + '" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></g>'; };
+      flake(40, 52, 6, .2); flake(166, 64, 5, 1.1); flake(150, 160, 6.5, .6); flake(46, 150, 4.5, 1.6); flake(100, 18, 5, 2.1);
+    }
+    if (kind === "storm"){
+      b += '<defs><linearGradient id="' + u + 'a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0d7ff"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#38bdf8"/></linearGradient><radialGradient id="' + u + 'g" cx=".5" cy=".5" r=".5"><stop offset=".6" stop-color="#8b5cf6" stop-opacity="0"/><stop offset=".7" stop-color="#8b5cf6" stop-opacity=".55"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></radialGradient><filter id="' + u + 'h" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
+      b += '<circle class="fx-glow" cx="100" cy="100" r="94" fill="url(#' + u + 'g)"/><circle cx="100" cy="100" r="62" fill="none" stroke="url(#' + u + 'a)" stroke-width="4" filter="url(#' + u + 'h)"/><circle class="fx-spin" cx="100" cy="100" r="68" fill="none" stroke="#c4b5fd" stroke-width="1.4" stroke-dasharray="3 6 16 6" opacity=".9"/>';
+      for (let i = 0; i < 9; i++){ const a = i / 9 * Math.PI * 2 + rnd() * .25; let r = 63, pts = [P(r, a)], aa = a; const n = 3 + Math.floor(rnd() * 2); for (let k = 0; k < n; k++){ r += 5 + rnd() * 5; aa += (k % 2 ? -1 : 1) * (.07 + rnd() * .07); pts.push(P(r, aa)); }
+        const d = "M" + pts.map(q => f(q[0]) + " " + f(q[1])).join("L"), dl = (rnd() * 1.6).toFixed(2);
+        b += '<g class="fx-bolt" style="animation-delay:-' + dl + 's"><path d="' + d + '" fill="none" stroke="#a78bfa" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" opacity=".6" filter="url(#' + u + 'h)"/><path d="' + d + '" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></g>'; }
     }
     if (kind === "laurel"){
-      body += '<defs><linearGradient id="fl1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#f2c14e"/><stop offset="1" stop-color="#b9821c"/></linearGradient></defs>';
-      [-1, 1].forEach(sd => { for (let i = 0; i < 9; i++){ const a = Math.PI / 2 + sd * (0.35 + i * .27), p = P(71, a), rot = (a * 180 / Math.PI) + (sd > 0 ? 50 : -50) + 90;
-        body += '<ellipse cx="' + f(p[0]) + '" cy="' + f(p[1]) + '" rx="5.2" ry="12" transform="rotate(' + f(rot) + " " + f(p[0]) + " " + f(p[1]) + ')" fill="url(#fl1)" stroke="#8a5a0c" stroke-width=".6"/>'; } });
-      body += '<circle cx="100" cy="100" r="61" fill="none" stroke="url(#fl1)" stroke-width="3.2"/><path d="M92 168l8-6 8 6-8 5z" fill="url(#fl1)"/>';
+      b += '<defs><linearGradient id="' + u + 'a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6cf"/><stop offset=".45" stop-color="#f2c14e"/><stop offset="1" stop-color="#a8700f"/></linearGradient><linearGradient id="' + u + 's" x1="0" y1="0" x2="200" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
+        + '<mask id="' + u + 'm"><g fill="#fff">';
+      let leaves = ""; [-1, 1].forEach(sd => { for (let i = 0; i < 10; i++){ const a = Math.PI / 2 + sd * (.3 + i * .25), p = P(72 - i * .4, a), rot = a * 180 / Math.PI + (sd > 0 ? 55 : -55) + 90, sz = 1 - i * .035;
+        leaves += '<ellipse cx="' + f(p[0]) + '" cy="' + f(p[1]) + '" rx="' + f(5.4 * sz) + '" ry="' + f(12.5 * sz) + '" transform="rotate(' + f(rot) + " " + f(p[0]) + " " + f(p[1]) + ')"/>'; const q = P(66, a); leaves += '<circle cx="' + f(q[0]) + '" cy="' + f(q[1]) + '" r="1.6"/>'; } });
+      b += leaves + '<circle cx="100" cy="100" r="61" fill="none" stroke="#fff" stroke-width="3.4"/></g></mask></defs>';
+      b += '<g fill="url(#' + u + 'a)" stroke="#7a4d08" stroke-width=".6">' + leaves + '</g><circle cx="100" cy="100" r="61" fill="none" stroke="url(#' + u + 'a)" stroke-width="3.4"/>';
+      b += '<path d="M91 166l9-7 9 7-9 6z" fill="url(#' + u + 'a)" stroke="#7a4d08" stroke-width=".6"/><g class="fx-tw" style="transform-origin:100px 26px"><path d="M100 18l2.4 5.6 5.6 2.4-5.6 2.4-2.4 5.6-2.4-5.6-5.6-2.4 5.6-2.4z" fill="#fff8d6"/></g>';
+      b += '<rect class="fx-shine" x="-80" y="0" width="80" height="200" fill="url(#' + u + 's)" mask="url(#' + u + 'm)"/>';
     }
     if (kind === "neon"){
-      body += '<defs><filter id="fn1" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.6"/></filter><linearGradient id="fn2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f472b6"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs>';
-      body += '<g filter="url(#fn1)" opacity=".9"><circle cx="100" cy="100" r="66" fill="none" stroke="url(#fn2)" stroke-width="5"/></g><circle cx="100" cy="100" r="66" fill="none" stroke="url(#fn2)" stroke-width="2.4"/><circle cx="100" cy="100" r="74" fill="none" stroke="url(#fn2)" stroke-width="1.4" stroke-dasharray="18 10 4 10" opacity=".85"/>';
-      for (let i = 0; i < 4; i++){ const p = P(74, i * Math.PI / 2 + .4); body += '<circle cx="' + f(p[0]) + '" cy="' + f(p[1]) + '" r="3" fill="#fff"/>'; }
+      b += '<defs><linearGradient id="' + u + 'a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f472b6"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient><filter id="' + u + 'h" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter></defs>';
+      b += '<g class="fx-pulse" filter="url(#' + u + 'h)"><circle cx="100" cy="100" r="65" fill="none" stroke="url(#' + u + 'a)" stroke-width="6"/></g><circle cx="100" cy="100" r="65" fill="none" stroke="url(#' + u + 'a)" stroke-width="2.2"/>';
+      b += '<g class="fx-spin"><circle cx="100" cy="100" r="74" fill="none" stroke="url(#' + u + 'a)" stroke-width="1.6" stroke-dasharray="26 12 4 12" stroke-linecap="round"/>'; for (let i = 0; i < 4; i++){ const p = P(74, i * Math.PI / 2 + .35); b += '<circle cx="' + f(p[0]) + '" cy="' + f(p[1]) + '" r="2.8" fill="#fff"/>'; } b += "</g>";
+      b += '<g class="fx-spin rev"><circle cx="100" cy="100" r="81" fill="none" stroke="#f472b6" stroke-width=".8" stroke-dasharray="1 6" opacity=".7"/></g>';
     }
-    if (kind === "spikes"){
-      body += '<defs><linearGradient id="fs1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6e8ec"/><stop offset=".5" stop-color="#6b6f77"/><stop offset="1" stop-color="#2a2b30"/></linearGradient></defs>';
-      for (let i = 0; i < 16; i++){ const a = i / 16 * Math.PI * 2, b1 = P(62, a - .13), b2 = P(62, a + .13), tip = P(90, a); body += '<path d="M' + f(b1[0]) + " " + f(b1[1]) + "L" + f(tip[0]) + " " + f(tip[1]) + "L" + f(b2[0]) + " " + f(b2[1]) + 'Z" fill="url(#fs1)" stroke="#1b1c20" stroke-width=".8"/>'; }
-      body += '<circle cx="100" cy="100" r="62" fill="none" stroke="url(#fs1)" stroke-width="5"/>';
+    if (kind === "galaxy"){
+      b += '<defs><linearGradient id="' + u + 'a" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c4b5fd" stop-opacity=".1"/><stop offset=".5" stop-color="#e0e7ff"/><stop offset="1" stop-color="#7dd3fc" stop-opacity=".1"/></linearGradient></defs>';
+      b += '<circle cx="100" cy="100" r="62" fill="none" stroke="#e6e8ec" stroke-width="2.4"/>';
+      b += '<g class="fx-spin slow"><ellipse cx="100" cy="100" rx="88" ry="28" fill="none" stroke="url(#' + u + 'a)" stroke-width="1.8" transform="rotate(-24 100 100)"/><circle r="4" fill="#fff"><animateMotion dur="6s" repeatCount="indefinite" path="M188 100a88 28 0 1 1-176 0a88 28 0 1 1 176 0" rotate="0"/></circle></g>';
+      b += '<g class="fx-spin rev slow"><ellipse cx="100" cy="100" rx="82" ry="22" fill="none" stroke="#7dd3fc" stroke-width="1.1" opacity=".75" transform="rotate(34 100 100)"/></g>';
+      for (let i = 0; i < 16; i++){ const p = P(68 + rnd() * 26, rnd() * 6.28); b += '<circle class="fx-star" style="animation-delay:-' + (rnd() * 2.5).toFixed(2) + 's" cx="' + f(p[0]) + '" cy="' + f(p[1]) + '" r="' + (.7 + rnd() * 1.6).toFixed(1) + '" fill="#fff"/>'; }
     }
-    if (kind === "orbit"){
-      body += '<defs><linearGradient id="fo1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>';
-      body += '<circle cx="100" cy="100" r="62" fill="none" stroke="#e6e8ec" stroke-width="2.5"/><ellipse cx="100" cy="100" rx="88" ry="30" fill="none" stroke="#c4b5fd" stroke-width="1.6" transform="rotate(-24 100 100)" opacity=".9"/><ellipse cx="100" cy="100" rx="84" ry="24" fill="none" stroke="#7dd3fc" stroke-width="1.2" transform="rotate(32 100 100)" opacity=".8"/>';
-      for (let i = 0; i < 14; i++){ const p = P(70 + rand() * 24, rand() * 6.28), r = .8 + rand() * 1.8; body += '<circle cx="' + f(p[0]) + '" cy="' + f(p[1]) + '" r="' + r.toFixed(1) + '" fill="#fff" opacity="' + (.5 + rand() * .5).toFixed(2) + '"/>'; }
+    if (kind === "obsidian"){
+      b += '<defs><linearGradient id="' + u + 'a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6e8ec"/><stop offset=".45" stop-color="#5b5f67"/><stop offset="1" stop-color="#16171a"/></linearGradient><radialGradient id="' + u + 'g" cx=".5" cy=".5" r=".5"><stop offset=".6" stop-color="#ff2d55" stop-opacity="0"/><stop offset=".72" stop-color="#ff2d55" stop-opacity=".5"/><stop offset="1" stop-color="#ff2d55" stop-opacity="0"/></radialGradient></defs>';
+      b += '<circle class="fx-glow red" cx="100" cy="100" r="94" fill="url(#' + u + 'g)"/><g class="fx-spin slow">'; for (let i = 0; i < 14; i++){ const a = i / 14 * Math.PI * 2, b1 = P(62, a - .14), b2 = P(62, a + .14), tip = P(88, a), m = P(74, a + .02);
+        b += '<path d="M' + f(b1[0]) + " " + f(b1[1]) + "L" + f(tip[0]) + " " + f(tip[1]) + "L" + f(b2[0]) + " " + f(b2[1]) + 'Z" fill="url(#' + u + 'a)" stroke="#0b0b0e" stroke-width=".8"/><path d="M' + f(b1[0]) + " " + f(b1[1]) + "L" + f(tip[0]) + " " + f(tip[1]) + "L" + f(m[0]) + " " + f(m[1]) + 'Z" fill="#fff" opacity=".18"/>'; }
+      b += '</g><circle cx="100" cy="100" r="62" fill="none" stroke="url(#' + u + 'a)" stroke-width="5"/><circle class="fx-pulse" cx="100" cy="100" r="62" fill="none" stroke="#ff2d55" stroke-width="1.2" opacity=".0"/>';
     }
-    return '<svg viewBox="0 0 200 200" aria-hidden="true">' + body + "</svg>";
+    return '<svg class="fx fx-' + kind + '" viewBox="0 0 200 200" aria-hidden="true">' + b + "</svg>";
   }
-  const CMP_FR = [["none", "Bez ozdoby", "None"], ["ice", "Led", "Ice"], ["fire", "Oheň", "Fire"], ["laurel", "Vavřín", "Laurel"], ["neon", "Neon", "Neon"], ["spikes", "Ostny", "Spikes"], ["orbit", "Orbit", "Orbit"]];
-  function cmpAv(sz){ const pf = profile || {}, w = el("div","cmp-av" + (pf.deco && pf.deco !== "none" ? " has-deco" : "")); w.style.setProperty("--s", sz + "px"); w.appendChild(avEl(sz)); if (pf.deco && pf.deco !== "none"){ const d = el("i","cmp-deco"); d.innerHTML = cmpFrame(pf.deco); w.appendChild(d); } return w; }
+  const CMP_FR = [["none", "Bez ozdoby", "None"], ["fire", "Inferno", "Inferno"], ["ice", "Mráz", "Frost"], ["storm", "Bouře", "Storm"], ["laurel", "Šampion", "Champion"], ["neon", "Neon", "Neon"], ["galaxy", "Galaxie", "Galaxy"], ["obsidian", "Obsidián", "Obsidian"]], CMP_OLD = {spikes: "obsidian", orbit: "galaxy"};
+  function cmpAv(sz){ const pf = profile || {}; if (CMP_OLD[pf.deco]) pf.deco = CMP_OLD[pf.deco]; const w = el("div","cmp-av fx-host" + (pf.deco && pf.deco !== "none" ? " has-deco" : "")); w.style.setProperty("--s", sz + "px"); w.appendChild(avEl(sz)); if (pf.deco && pf.deco !== "none"){ const d = el("i","cmp-deco"); d.innerHTML = cmpFrame(pf.deco); w.appendChild(d); } return w; }
   // a photo of the user's own: cut to 3:1, shrunk and kept as a JPEG data URL
   function cmpBanner(file){ return new Promise((ok, no) => { const r = new FileReader(); r.onerror = no; r.onload = () => { const im = new Image(); im.onerror = no; im.onload = () => { const W = 1200, H = 400, c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d"), k = Math.max(W / im.width, H / im.height), w = im.width * k, h = im.height * k; g.drawImage(im, (W - w) / 2, (H - h) / 2, w, h); let q = .78, u = c.toDataURL("image/jpeg", q); while (u.length > 180000 && q > .4){ q -= .1; u = c.toDataURL("image/jpeg", q); } ok(u); }; im.src = r.result; }; r.readAsDataURL(file); }); }
   const CMP_LINKS = [["ig", "Instagram", "instagram.com/"], ["yt", "YouTube", "youtube.com/@"], ["dc", "Discord", ""], ["x", "X", "x.com/"], ["tv", "TradingView", "tradingview.com/u/"], ["web", "Web", ""]];
@@ -9006,7 +9070,7 @@ html[data-tk="l"] .cmp-name.pn-ultra{background:linear-gradient(100deg,#2a2b30,#
   const cmpHandle = () => { const pf = profile || {}; const h = String(pf.handle || nickOf() || (auth && auth.email ? String(auth.email).split("@")[0] : "trader")).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9_.]/g, ""); return h || "trader"; };
   function cmProfile(){ const box = $("cm-prof"); if (!box) return; clear(box); const pf = profile || {}, tr = jSorted(), L = (() => { try { return lvOf(xpCalc().xp); } catch(e){ return null; } })(), plan = (() => { try { return planShown(); } catch(e){ return null; } })();
     const bn = el("div","cmp-bn" + (pf.bnImg ? " own" : rwBannerCls())); if (pf.bnImg) bn.style.backgroundImage = "url(" + pf.bnImg + ")"; bn.appendChild(el("i","cmp-bnf")); box.appendChild(bn);
-    const top = el("div","cmp-top"), avw = el("div","cmp-avw"); avw.appendChild(cmpAv(innerWidth < 560 ? 72 : 84));
+    const top = el("div","cmp-top"), avw = el("div","cmp-avw"), avB = el("button","cmp-avb"); avB.type = "button"; avB.setAttribute("aria-label", LT("Změnit profilovou fotku", "Change profile picture")); avB.title = avB.getAttribute("aria-label"); avB.appendChild(cmpAv(innerWidth < 560 ? 72 : 84)); avB.addEventListener("click", () => avPick(() => {})); avw.appendChild(avB); { const hst = avB.querySelector(".fx-host"); if (hst){ avB.addEventListener("touchstart", () => { hst.classList.add("play"); clearTimeout(hst._t); hst._t = setTimeout(() => hst.classList.remove("play"), 3500); }, {passive: true}); } }
     const bd = pf.badge || "plan", bt = bd === "none" ? "" : bd === "lv" ? (L ? lvTag() : "") : (plan && plan.id !== "beginner" ? plan.name : (L ? lvTag() : ""));
     if (bt){ const b = el("span","cmp-badge" + (bd !== "lv" && plan && plan.id !== "beginner" ? " pb-" + plan.id : ""), bt); avw.appendChild(b); } top.appendChild(avw);
     const acts = el("div","cmp-acts"), ed = el("button","cmp-btn", LT("Upravit profil", "Edit profile")); ed.type = "button"; ed.addEventListener("click", cmpEdit); acts.appendChild(ed);
@@ -9023,7 +9087,7 @@ html[data-tk="l"] .cmp-name.pn-ultra{background:linear-gradient(100deg,#2a2b30,#
     [[String(mine.length), LT("příspěvků", "posts")], [String(tr.length), LT("obchodů", "trades")], [tr.length ? Math.round(wins / tr.length * 100) + " %" : "–", LT("úspěšnost", "win rate")], [(tot > 0 ? "+" : "") + fnum(Math.round(tot * 10) / 10) + " R", LT("celkem", "total")]].forEach(q => { const d = el("div"); d.appendChild(el("b", null, q[0])); d.appendChild(el("span", null, q[1])); st.appendChild(d); }); id.appendChild(st);
     box.appendChild(id); if (!pf.bnImg) try { rwFrameEl(bn); } catch(e){} }
   function cmpEdit(){ const o = overlay("cmpe"), c = o.card, pf = profile || (profile = {}), ln = Object.assign({}, pf.links || {});
-    const hd = el("div","row"), x = el("button","td-x"); x.type = "button"; x.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'; x.setAttribute("aria-label", LT("Zavřít", "Close")); x.addEventListener("click", o.close); hd.appendChild(el("h2", null, LT("Upravit profil", "Edit profile"))); hd.appendChild(x); c.appendChild(hd);
+    const hd = el("div","cmpe-h"), x = el("button","td-x"); x.type = "button"; x.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'; x.setAttribute("aria-label", LT("Zavřít", "Close")); x.addEventListener("click", o.close); hd.appendChild(el("h2", null, LT("Upravit profil", "Edit profile"))); hd.appendChild(x); c.appendChild(hd);
     const f = el("div","fgrid cmpe-f"), field = (lab, inpEl, cls) => { const l = el("label", cls || null, lab); l.appendChild(inpEl); f.appendChild(l); return inpEl; }, mkI = (v, ph, max) => { const i = el("input"); i.value = v || ""; i.placeholder = ph || ""; if (max) i.maxLength = max; return i; };
     const iName = field(LT("Jméno", "Name"), mkI(pf.name, LT("Jak ti mají říkat", "What people call you"), 30)), iH = field(LT("Uživatelské jméno", "Username"), mkI(pf.handle || cmpHandle(), "trader", 24));
     const iBio = el("textarea"); iBio.rows = 3; iBio.maxLength = 160; iBio.value = pf.bio || ""; iBio.placeholder = LT("Co obchoduješ, jak dlouho, co tě baví", "What you trade, how long, what you enjoy"); field(LT("O mně", "About me"), iBio, "wide");
@@ -9035,8 +9099,8 @@ html[data-tk="l"] .cmp-name.pn-ultra{background:linear-gradient(100deg,#2a2b30,#
       up.addEventListener("click", () => fi.click()); fi.addEventListener("change", async () => { const fl = fi.files && fi.files[0]; if (!fl) return; up.disabled = true; try { bnNew = await cmpBanner(fl); show(); } catch(e){ try { toast(LT("Obrázek se nepodařilo načíst.", "Could not read the image.")); } catch(_){} } up.disabled = false; fi.value = ""; });
       rm.addEventListener("click", () => { bnNew = ""; show(); }); show(); w.appendChild(el("span","cmpe-k", LT("Banner", "Banner"))); w.appendChild(pv); const r2 = el("div","cmpe-r"); r2.appendChild(up); r2.appendChild(rm); w.appendChild(r2); w.appendChild(fi); c.insertBefore(w, null); }
     { const w = el("div","cmpe-fr"), g = el("div","cmpe-frg"); w.appendChild(el("span","cmpe-k", LT("Ozdoba kolem fotky", "Photo decoration")));
-      CMP_FR.forEach(q => { const b = el("button","cmpe-fb" + (deco === q[0] ? " on" : "")); b.type = "button"; const a = el("span","cmpe-fa"); a.appendChild(el("b", null, (nickOf() || "T").charAt(0).toUpperCase())); if (q[0] !== "none"){ const d = el("i"); d.innerHTML = cmpFrame(q[0]); a.appendChild(d); } b.appendChild(a); b.appendChild(el("small", null, LT(q[1], q[2])));
-        b.addEventListener("click", () => { deco = q[0]; g.querySelectorAll(".cmpe-fb").forEach(x => x.classList.toggle("on", x === b)); }); g.appendChild(b); }); w.appendChild(g); c.appendChild(w); }
+      CMP_FR.forEach(q => { const b = el("button","cmpe-fb fx-host" + (deco === q[0] ? " on play" : "")); b.type = "button"; const a = el("span","cmpe-fa"); a.appendChild(el("b", null, (nickOf() || "T").charAt(0).toUpperCase())); if (q[0] !== "none"){ const d = el("i"); d.innerHTML = cmpFrame(q[0]); a.appendChild(d); } b.appendChild(a); b.appendChild(el("small", null, LT(q[1], q[2])));
+        b.addEventListener("click", () => { deco = q[0]; g.querySelectorAll(".cmpe-fb").forEach(x => { x.classList.toggle("on", x === b); x.classList.toggle("play", x === b); }); }); g.appendChild(b); }); w.appendChild(g); c.appendChild(w); }
     c.appendChild(f); c.appendChild(el("p","small muted", LT("Profilovou fotku a banner z odměn změníš v Nastavení. Odkazy uvidí každý, komu pošleš příspěvek.", "Change the profile photo and reward banners in Settings. Links are visible to anyone you send a post to.")));
     const row = el("div","rp-ctl"), sv = el("button","primary", LT("Uložit", "Save")); sv.type = "button"; row.appendChild(sv); c.appendChild(row);
     sv.addEventListener("click", () => { pf.name = iName.value.trim().slice(0, 30); pf.handle = iH.value.trim().toLowerCase().replace(/^@/, "").replace(/[^a-z0-9_.]/g, "").slice(0, 24); pf.bio = iBio.value.trim().slice(0, 160); pf.badge = sel.value; pf.deco = deco; if (bnNew) pf.bnImg = bnNew; else delete pf.bnImg; const nl = {}; CMP_LINKS.forEach(q => { const v = lins[q[0]].value.trim(); if (v) nl[q[0]] = v.slice(0, 120); }); pf.links = nl; if (!pf.since){ const t0 = jSorted()[0]; if (t0) pf.since = t0.ts; }
@@ -11626,9 +11690,15 @@ html[data-tk="l"] .cmp-name.pn-ultra{background:linear-gradient(100deg,#2a2b30,#
   function profSave(){ try { localStorage.setItem("knot-profile", JSON.stringify(profile)); } catch(e){ toast(LT("Profil se nepodařilo uložit.", "Could not save the profile.")); } }
   const AV_CAM = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/></svg>';
   function avEl(sz){ const a = el("span","av" + rwFrameCls()), pf = profile || {}; a.style.setProperty("--sz", sz + "px"); if (pf.avk && RW_AV[pf.avk]){ a.classList.add("av-g"); a.innerHTML = rwSvg(pf.avk); return a; } if (pf.avatar){ const i = el("img"); i.src = pf.avatar; i.alt = ""; a.appendChild(i); } else a.appendChild(el("b", null, (nickOf() || "T").charAt(0).toUpperCase())); return a; }
-  function avPick(done){ const f = el("input"); f.type = "file"; f.accept = "image/*"; f.addEventListener("change", () => { const file = f.files && f.files[0]; if (!file) return; const im = new Image(), url = URL.createObjectURL(file);
-      im.onload = () => { try { const S2 = 192, cv = document.createElement("canvas"), m = Math.min(im.naturalWidth, im.naturalHeight); cv.width = cv.height = S2; cv.getContext("2d").drawImage(im, (im.naturalWidth - m) / 2, (im.naturalHeight - m) / 2, m, m, 0, 0, S2, S2); if (!profile) profile = {sym: "NQ", syms: ["NQ"], goal: 10, level: "start"}; profile.avatar = cv.toDataURL("image/jpeg", .85); profSave(); toast(LT("Profilová fotka je uložená.", "Profile picture saved.")); done && done(); } catch(e){ toast(LT("Obrázek se nepodařilo načíst.", "Could not read the image.")); } URL.revokeObjectURL(url); };
-      im.onerror = () => { toast(LT("Tenhle soubor není obrázek, který umím načíst.", "This file is not an image I can read.")); URL.revokeObjectURL(url); }; im.src = url; }); f.click(); }
+  // the picker input stays in the page until it answers: iOS drops the change event of a detached input
+  function avPick(done){ const old = document.getElementById("av-pick"); if (old) old.remove(); const f = el("input"); f.type = "file"; f.accept = "image/*"; f.id = "av-pick"; f.style.cssText = "position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0"; document.body.appendChild(f);
+    const fail = () => toast(LT("Tenhle soubor není obrázek, který umím načíst. Zkus JPG nebo PNG.", "This file is not an image I can read. Try JPG or PNG."));
+    f.addEventListener("change", async () => { const file = f.files && f.files[0]; f.remove(); if (!file) return; const S2 = 256;
+      const draw = (src, w, h) => { const cv = document.createElement("canvas"), m = Math.min(w, h); cv.width = cv.height = S2; const g = cv.getContext("2d"); g.imageSmoothingQuality = "high"; g.drawImage(src, (w - m) / 2, (h - m) / 2, m, m, 0, 0, S2, S2); return cv.toDataURL("image/jpeg", .86); };
+      const save = d => { if (!profile) profile = {sym: "NQ", syms: ["NQ"], goal: 10, level: "start"}; profile.avatar = d; profSave(); toast(LT("Profilová fotka je uložená.", "Profile picture saved.")); try { done && done(); } catch(e){} try { renderCommunity(); } catch(e){} };
+      try { if (window.createImageBitmap){ const bm = await createImageBitmap(file); const d = draw(bm, bm.width, bm.height); try { bm.close(); } catch(e){} save(d); return; } } catch(e){}
+      const im = new Image(), url = URL.createObjectURL(file); im.onload = () => { try { save(draw(im, im.naturalWidth, im.naturalHeight)); } catch(e){ fail(); } URL.revokeObjectURL(url); }; im.onerror = () => { fail(); URL.revokeObjectURL(url); }; im.src = url; });
+    f.click(); }
   const lvName = n => LT(LV[n - 1][1], LV[n - 1][2]);
   const thName = t => { try { return cfg.lang === "en" ? (trEn(t[1]) || t[1]) : t[1]; } catch(e){ return t[1]; } };
   const lvTier = n => n >= 10 ? 4 : n >= 7 ? 3 : n >= 4 ? 2 : 1;
