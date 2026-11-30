@@ -10113,7 +10113,7 @@ html[data-tk="l"] .hl-steps .hl-q button.primary{background:linear-gradient(135d
   // ---------- welcome on every visit and a nickname ----------
   const nickOf = () => String((profile && profile.name) || "").trim();
   function nickSave(v){ const pf = profile || {sym: "NQ", syms: ["NQ"], goal: 10, level: "start"}; pf.name = String(v).trim().slice(0, 20); profile = pf; try { localStorage.setItem("knot-profile", JSON.stringify(pf)); } catch(e){} try { if (typeof pushProgress === "function") pushProgress(); } catch(e){} }
-  const hiWord = () => { const h = new Date().getHours(); return h < 5 ? "Dobrou noc" : h < 11 ? "Dobré ráno" : h < 18 ? "Ahoj" : "Dobrý večer"; };
+  const hiWord = () => { const h = new Date().getHours(); return h < 5 ? "Ahoj" : h < 11 ? "Dobré ráno" : h < 18 ? "Ahoj" : "Dobrý večer"; };
   function nickForm(onDone, label){
     const f = el("form"), i = el("input"); i.maxLength = 20; i.placeholder = "Tvoje přezdívka"; i.value = nickOf(); i.setAttribute("aria-label", label || "Přezdívka"); i.autocomplete = "nickname";
     const b = el("button","primary","Uložit"); b.type = "submit"; f.appendChild(i); f.appendChild(b);
