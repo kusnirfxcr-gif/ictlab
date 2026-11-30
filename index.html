@@ -6168,6 +6168,10 @@ html[data-tk="l"] .hl-steps .hl-q button.primary{background:linear-gradient(135d
   let paAllOpen = false;
   // Practice: tap the candle that answers the question
   let pr = [], prLoaded = false, prOrder = [], prPos = 0, prRight = 0, prPicked = null, prUI = null, prMiss = [], prRev = false;
+  // a hint before answering: the picture topic behind the task and its one-line rule
+  function prHintSet(on){ if (!prUI || !prUI.hint) return; const t = pr[prOrder[prPos]], tp = t && pa.find(x => x.id === t.topic);
+    prUI.hintBtn.hidden = !(t && t.topic) || on || prPicked != null; prUI.hint.classList.toggle("on", !!(on && tp)); clear(prUI.hint); if (!on || !tp) return;
+    prUI.hint.appendChild(el("b", null, LT("Nápověda", "Hint"))); const sp = el("span"); sp.appendChild(el("strong", null, tp.title)); if (tp.remember){ sp.appendChild(document.createTextNode(" · ")); sp.appendChild(el("span", null, tp.remember)); } prUI.hint.appendChild(sp); }
   function prShuffle(){
     prOrder = pr.map((x, i) => i);
     for (let i = prOrder.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)), t = prOrder[i]; prOrder[i] = prOrder[j]; prOrder[j] = t; }
@@ -6179,11 +6183,11 @@ html[data-tk="l"] .hl-steps .hl-q button.primary{background:linear-gradient(135d
     prUI.kick.textContent = "Úloha " + (prPos + 1) + " z " + prOrder.length;
     prUI.score.textContent = "Správně " + prRight;
     prUI.svg.innerHTML = safeChart({candles: t.candles, n: t.candles.length, lo: t.lo, hi: t.hi, h: t.h || 240, pick: true});
-    prUI.fb.classList.remove("on"); prUI.next.style.visibility = "hidden";
+    prUI.fb.classList.remove("on"); prUI.next.style.visibility = "hidden"; prHintSet(false);
   }
   function prAnswer(i){
     if (prPicked != null || !prUI) return;
-    const t = pr[prOrder[prPos]], ans = Array.isArray(t.answer) ? t.answer : [], ok = ans.includes(i); prPicked = i;
+    const t = pr[prOrder[prPos]], ans = Array.isArray(t.answer) ? t.answer : [], ok = ans.includes(i); prPicked = i; if (prUI.hintBtn) prUI.hintBtn.hidden = true;
     if (ok) prRight++; else prMiss.push(prOrder[prPos]);
     const marks = (Array.isArray(t.reveal) ? t.reveal : []).map(m => Object.assign({}, m, {fresh: true}));
     const hiOf = k => (t.candles[k] ? t.candles[k][1] : 0);
@@ -6230,11 +6234,13 @@ html[data-tk="l"] .hl-steps .hl-q button.primary{background:linear-gradient(135d
     const q = el("p","pr-q"), fig = el("figure","fig pa-fig"), bar = el("div","pa-bar"), kick = el("span","pa-kicker"), score = el("span","pr-score"), svg = el("div","pa-svg");
     bar.appendChild(kick); bar.appendChild(score); fig.appendChild(bar); fig.appendChild(svg);
     const fb = el("div","pr-fb"), ctl = el("div","pa-ctl"), next = el("button","primary","Další úloha"); next.type = "button";
-    ctl.appendChild(el("span")); ctl.appendChild(next);
-    box.appendChild(q); box.appendChild(fig); box.appendChild(fb); box.appendChild(ctl);
+    const hint = el("div","box pa-rem pr-hint"), hintBtn = el("button", null, LT("Nápověda", "Hint")); hintBtn.type = "button"; hint.setAttribute("aria-live", "polite");
+    hintBtn.title = LT("Ukáže téma, ke kterému úloha patří, a jeho pravidlo", "Shows the topic this task belongs to and its rule"); hintBtn.addEventListener("click", () => prHintSet(true));
+    const hw = el("span"); hw.appendChild(hintBtn); ctl.appendChild(hw); ctl.appendChild(next);
+    box.appendChild(q); box.appendChild(fig); box.appendChild(hint); box.appendChild(fb); box.appendChild(ctl);
     svg.addEventListener("click", ev => { const v = ev.target && ev.target.getAttribute ? ev.target.getAttribute("data-i") : null; if (v != null) prAnswer(Number(v)); });
     next.addEventListener("click", prNext);
-    prUI = {q: q, kick: kick, score: score, svg: svg, fb: fb, next: next};
+    prUI = {q: q, kick: kick, score: score, svg: svg, fb: fb, next: next, hint: hint, hintBtn: hintBtn};
     if (lp.practice && lp.practice.best) $("pr-count").textContent = "Nejlepší výsledek " + lp.practice.best + " z " + pr.length;
     prShuffle(); prShow();
   }
