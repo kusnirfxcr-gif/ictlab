@@ -4915,6 +4915,10 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
 .cf-mid.cf-t{top:3px}.cf-mid.cf-b{bottom:3px;transform:translateX(-50%) scaleY(-1)}
 .pf-hd>.cf-fr .cf-mid.cf-b{display:none}
 .rw-mini>.cf-fr .cf-mid{width:min(110px,40%)}
+
+.co-risk{margin:10px 2px 0;line-height:1.5}
+.hl-req{margin:10px 0 4px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 70%,transparent);font-size:13px;line-height:1.5}
+.hl-req b{display:block;margin-bottom:4px;font-size:13px}.hl-req ul{margin:0;padding-left:18px;display:grid;gap:4px}
 </style>
 </head>
 <body>
@@ -5020,6 +5024,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
       <div class="chips" id="co-quick"></div>
       <div class="chat" id="co-log"></div>
       <div class="askrow"><textarea id="co-box" rows="2" placeholder="Třeba: Zhodnoť moje obchody z tohoto týdne"></textarea><button class="primary" id="co-send" type="button">Odeslat</button></div>
+      <p class="co-risk small muted">Kouč hodnotí tvůj proces z deníku. Nedává obchodní signály ani investiční doporučení a o vstupech rozhoduješ jen ty. Obchodování futures nese vysoké riziko ztráty.</p>
       <div class="row"><button type="button" id="co-copy">Zkopírovat podklady pro Claude</button><span class="small muted" id="co-msg"></span></div>
       <details class="ans co-set"><summary><svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.3"/><circle cx="9" cy="17" r="2.3"/></svg><span>Nastavení AI</span><svg class="cs-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary>
         <p class="small muted">Aby kouč odpovídal přímo tady, potřebuje API klíč od Anthropic. Platí se podle spotřeby. Klíč se uloží jen v tomto prohlížeči a posílá se jen na api.anthropic.com spolu s daty z deníku. Rozhovor si kouč pamatuje v tomto prohlížeči.</p>
@@ -7775,7 +7780,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
     const box = $("co-find"); clear(box);
     coachFindings().forEach(f => { const it = el("div","item c-" + f.c); it.appendChild(el("h3", null, f.t)); it.appendChild(el("p","small", f.d)); box.appendChild(it); });
   }
-  const COACH_SYS = "Jsi kouč obchodníka v aplikaci Tape (deník a škola price action pro futures NQ a ES). Mluvíš česky, stručně a věcně, tykáš. Hodnotíš proces podle deníku: dodržení plánu a seznamu před vstupem, výběr setupů, čas, opakované chyby a velikost ztrát. Opírej se jen o data níže. U každého závěru řekni, z kolika obchodů plyne, a při malém vzorku to otevřeně přiznej. Nedáváš obchodní signály, neříkáš, co koupit nebo prodat, nepředpovídáš trh a neslibuješ zisk. Odpověď zakonči nejvýš třemi konkrétními kroky na příští seanci.";
+  const COACH_SYS = "Jsi kouč obchodníka v aplikaci Tape (deník a škola price action pro futures NQ a ES). Mluvíš česky, stručně a věcně, tykáš. Hodnotíš proces podle deníku: dodržení plánu a seznamu před vstupem, výběr setupů, čas, opakované chyby a velikost ztrát. Opírej se jen o data níže. U každého závěru řekni, z kolika obchodů plyne, a při malém vzorku to otevřeně přiznej. Nedáváš obchodní signály, neříkáš, co koupit nebo prodat, nepředpovídáš trh a neslibuješ zisk. Když se uživatel ptá, jestli teď vstoupit, kam dát stop nebo kolik kontraktů zobchodovat, nerozhoduješ za něj: vrať ho k jeho vlastnímu plánu a pravidlům z deníku a připomeň, že rozhodnutí je jen jeho. Nedoporučuješ konkrétní brokery, prop firmy ani produkty. Nejsi investiční poradce a tvoje odpovědi nejsou investiční doporučení; obchodování futures nese vysoké riziko ztráty. Odpověď zakonči nejvýš třemi konkrétními kroky na příští seanci.";
   function coachContext(){
     const tr = jSorted(), st = jStats(tr), p = planToday();
     const rows = tr.slice(-50).map(t => [String(t.ts).slice(0, 16), t.sym || "", t.dir, t.setup || "", "R=" + t.r, t.ck ? "seznam " + t.ck.k + "/" + t.ck.n : "bez seznamu", (t.tags || []).join("+"), t.note || ""].join(" | "));
@@ -13459,6 +13464,8 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
       box.appendChild(setc);
       // connection
       const con = el("details","card hl-con"), sm = el("summary", null, LT("Připojení k TradingView", "Connecting TradingView")); con.appendChild(sm); if (!hl.last) con.open = true;
+      { const rq = el("div","hl-req"); rq.appendChild(el("b", null, LT("Co k tomu potřebuješ", "What you need")));
+        const ul = el("ul"); [LT("Placený tarif TradingView, který umí webhooky. Na tarifu zdarma upozornění na Webhook URL poslat nejde.", "A paid TradingView plan with webhooks. The free plan cannot send alerts to a Webhook URL."), LT("Zapnuté dvoufázové ověření (2FA) v TradingView. Bez něj TradingView webhooky neodešle.", "Two-factor authentication (2FA) turned on in TradingView. Without it TradingView will not send webhooks."), LT("U nižších tarifů upozornění po čase vyprší. Když zprávy přestanou chodit, zkontroluj v TradingView, jestli upozornění pořád běží.", "On lower plans alerts expire after a while. If messages stop coming, check in TradingView that the alert is still active.")].forEach(t => ul.appendChild(el("li", null, t))); rq.appendChild(ul); con.appendChild(rq); }
       const ol = el("ol","hl-how"); [[LT("Do grafu v TradingView si přidej indikátor Tape Watcher. Otevři ho tlačítkem níž, dej Přidat k oblíbeným a pak ho najdeš v Indikátorech. Graf 30 s nebo 1 min, režim ETH.", "Add the Tape Watcher indicator to your TradingView chart. Open it with the button below, add it to favourites and you will find it under Indicators. Chart 30 s or 1 min, ETH session.")], [LT("V jeho nastavení si vyplň vlastní pravidla.", "Fill in your own rules in its settings.")], [LT("Vytvoř upozornění: podmínka je indikátor a volba „Any alert() function call“. Do pole Webhook URL vlož adresu níž.", "Create an alert: the condition is the indicator with “Any alert() function call”. Paste the address below into the Webhook URL field.")], [LT("Nech Tape otevřený. Zprávy sem chodí samy, obvykle do pár vteřin.", "Keep Tape open. Messages arrive by themselves, usually within seconds.")]].forEach(x => ol.appendChild(el("li", null, x[0]))); con.appendChild(ol);
       { const tv = el("a","hl-tv"); tv.href = "https://www.tradingview.com/script/OH6gwuxI-Tape-Watcher-beta/"; tv.target = "_blank"; tv.rel = "noopener";
         tv.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-6 4 4 5-7 4 5"/><path d="M14 3h7v7"/></svg>'; tv.appendChild(el("span", null, LT("Otevřít indikátor v TradingView", "Open the indicator in TradingView"))); con.insertBefore(tv, ol.nextSibling); }
