@@ -3445,7 +3445,8 @@ html body .wel-rc.cta b{font:600 18px/1.25 Inter;letter-spacing:-.02em}
 html body .wel-rc.cta p{margin:0}
 html body .wel-rc.cta .wel-b{align-self:flex-start;margin-top:4px}
 html body .wel-end{position:relative;display:grid;place-items:center;min-height:620px;padding:80px 0;text-align:center;overflow:hidden}
-html body .wel-end>i{position:absolute;inset:-4% 0;background:url(assets/bg/nocni-hreben.webp) center 30%/cover;transform:translate3d(0,var(--py,0),0) scale(1.08);will-change:transform}
+html body .wel-end>i{position:absolute;inset:-4% 0;background:url(assets/bg/t-nocni-hreben.webp) center 30%/cover;transform:translate3d(0,var(--py,0),0) scale(1.08);will-change:transform}
+html body .wel-end.bg>i{background-image:url(assets/bg/nocni-hreben.webp),url(assets/bg/t-nocni-hreben.webp)}
 html body .wel-end::after{content:"";position:absolute;inset:0;background:linear-gradient(#07070a,rgba(7,7,10,.15) 28%,rgba(7,7,10,.1) 62%,#07070a)}
 html body .wel-end .ww{position:relative;z-index:1}
 html body .wel-end h2{font-size:clamp(44px,10vw,96px);text-shadow:0 10px 40px rgba(0,0,0,.55)}
@@ -13044,6 +13045,8 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
     welPlanPaint(w);
     // the nav gets a hairline once the page moves; the mountains drift a little slower than the page
     const end = w.querySelector(".wel-end>i"); let st = 0;
+    // the big mountain photo loads only when the page nears the end; until then a 2 kB preview keeps the first load light
+    if (end){ const eio = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)){ end.parentNode.classList.add("bg"); eio.disconnect(); } }, {root: w, rootMargin: "1600px 0px"}); eio.observe(end.parentNode); }
     w.addEventListener("scroll", () => { if (st) return; st = requestAnimationFrame(() => { st = 0; w.classList.toggle("scrolled", w.scrollTop > 8); if (end && !rm){ const r = end.parentNode.getBoundingClientRect(), vh = innerHeight; if (r.top < vh && r.bottom > 0) end.style.setProperty("--py", ((r.top + r.height / 2 - vh / 2) * -.08).toFixed(1) + "px"); } }); }, {passive: true});
     welRibbon(w, rm);
     const esc = ev => { if (ev.key === "Escape" && welEl === w) go("in"); }; document.addEventListener("keydown", esc); w._esc = esc;
