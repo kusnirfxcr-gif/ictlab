@@ -2992,7 +2992,7 @@ html[data-tk="d"] body:not(.sakura)[data-group="uceni"] .subnav a[aria-current="
 html[data-tk="d"] body:not(.sakura) #lr .lr-go{color:color-mix(in srgb,var(--th-glow) 60%,#000)}
 /* trade detail */
 .td-hb{display:flex;align-items:center;gap:8px}
-@media (max-width:520px){.card .row:has(>.td-hb){flex-wrap:wrap!important;row-gap:12px}.row:has(>.td-hb)>.tdh{order:2;flex:1 0 100%!important;width:100%;max-width:none!important}.row:has(>.td-hb)>.td-hb{order:1;margin-left:auto}}
+@media (max-width:520px){.card .row:has(>.td-hb){flex-wrap:nowrap!important;gap:10px}.row:has(>.td-hb)>.tdh{min-width:0;flex:1 1 auto}.row:has(>.td-hb)>.tdh h2{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.td-share span{display:none}.td-share{padding:0!important;width:40px;justify-content:center}}
 button.td-share{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;flex:none;min-height:0;padding:9px 15px 9px 12px!important;border-radius:99px!important;font-size:13.5px;font-weight:700;background:var(--accent)!important;color:var(--bg)!important;border:0!important;box-shadow:0 8px 22px -10px var(--accent)}
 button.td-share:active{transform:scale(.96)}
 button.td-share svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -4480,6 +4480,43 @@ html[data-tk="l"] .hl-steps .hl-q button.primary{background:linear-gradient(135d
 .td-shm svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .td-shm b{display:block;font-size:14px;font-weight:700}
 .td-shm small{display:block;font-size:12px;color:var(--muted);margin-top:1px;font-weight:500}
+
+.td-x{display:grid;place-items:center;width:40px;height:40px;min-height:40px!important;padding:0!important;border-radius:50%!important;background:var(--surface2)!important;border:1px solid var(--line)!important;color:var(--muted)!important;box-shadow:none!important;flex:none}
+.td-x:hover{color:var(--ink)!important}
+.td-x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.td-hb .td-share{height:40px;min-height:40px}
+.rp-ctl:has(.td-del){display:flex;align-items:center;justify-content:space-between}
+.rp-ctl .td-del{background:transparent!important;border:0!important;box-shadow:none!important;color:var(--muted)!important;font-weight:600;padding:0 6px!important}
+.rp-ctl .td-del:hover,.rp-ctl .td-del.arm{color:var(--bad)!important}
+.td-skel{position:relative;height:200px;border-radius:16px;border:1px solid var(--line);background:var(--surface2);display:grid;place-items:center;overflow:hidden;color:var(--muted);font-size:13px}
+.td-skel i{position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,color-mix(in srgb,var(--ink) 6%,transparent) 50%,transparent 70%) -100% 0/200% 100% no-repeat;animation:tdSk 1.3s linear infinite}
+@keyframes tdSk{to{background-position:100% 0}}
+.td-rbf{padding:18px 16px 12px}
+.td-rb{position:relative;height:10px;margin:46px 22px 50px;border-radius:6px;background:color-mix(in srgb,var(--line) 80%,transparent)}
+.td-rbs{position:absolute;top:0;bottom:0;border-radius:6px}
+.td-rbs.risk{background:color-mix(in srgb,var(--bad) 18%,transparent)}
+.td-rbs.mae{background:color-mix(in srgb,var(--bad) 45%,transparent)}
+.td-rbs.mfe{background:color-mix(in srgb,var(--good) 28%,transparent)}
+.td-rbs.res.pos{background:var(--good)}.td-rbs.res.neg{background:var(--bad)}
+.td-rbm{position:absolute;display:flex;flex-direction:column;align-items:center;transform:translateX(-50%);white-space:nowrap;line-height:1.2}
+.td-rbm::before{content:"";position:absolute;left:50%;width:2px;height:22px;margin-left:-1px;border-radius:2px;background:currentColor}
+.td-rbm.up{bottom:20px}.td-rbm.up::before{bottom:-26px}
+.td-rbm.up.far{bottom:46px}.td-rbm.up.far::before{height:48px;bottom:-52px}
+.td-rbm.dn{top:20px}.td-rbm.dn::before{top:-26px}
+.td-rbm b{font-size:12.5px;font-weight:700}
+.td-rbm small{font:600 11.5px ui-monospace,"SF Mono",Menlo,monospace;color:var(--muted)}
+.td-rbm.stop{color:var(--bad)}.td-rbm.ent{color:var(--muted)}.td-rbm.tp{color:var(--good)}.td-rbm.ex.pos{color:var(--good)}.td-rbm.ex.neg{color:var(--bad)}
+.td-rbm.ent b{color:var(--ink)}
+
+.td-hl:not(:has(.td-grade)){grid-template-columns:1fr}
+
+/* market badge: own design, a small tile per index */
+html body .symb{width:34px;height:34px;border-radius:11px;font:800 11px/1 Inter,system-ui,sans-serif;letter-spacing:-.01em;color:#fff;position:relative;overflow:hidden}
+html body .symb::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.22),transparent 48%);pointer-events:none}
+html body .symb.nq{background:linear-gradient(145deg,#2aa8e6,#0a6db8 70%,#085a9a);box-shadow:0 6px 14px -8px rgba(14,120,200,.9),inset 0 0 0 1px rgba(255,255,255,.14)}
+html body .symb.es{background:linear-gradient(145deg,#f0644f,#c22e1d 70%,#a3241a);box-shadow:0 6px 14px -8px rgba(200,50,30,.85),inset 0 0 0 1px rgba(255,255,255,.14)}
+html body .symb.ot{background:linear-gradient(145deg,#4a4a55,#2a2a31)}
+html body .rt-sym .symb,html body .rtrade .symb{width:26px;height:26px;border-radius:8px;font-size:9px}
 </style>
 </head>
 <body>
@@ -6863,7 +6900,7 @@ html[data-tk="l"] .hl-steps .hl-q button.primary{background:linear-gradient(135d
       top.appendChild(el("b", "rt-val " + (v >= 0 ? "pos" : "neg"), net != null ? usd(net) : sgn(v) + " R"));
       const d = new Date(t.ts), age = (Date.now() - d) / 864e5, hm = isNaN(d) ? "" : d.toLocaleTimeString(LOCD, {hour: "2-digit", minute: "2-digit"});
       const when = isNaN(d) ? "" : (age < 6 && age >= 0 ? (w => w.charAt(0).toUpperCase() + w.slice(1))(d.toLocaleDateString(LOCD, {weekday: "long"})) : d.toLocaleDateString(LOCD, {day: "numeric", month: en ? "short" : "numeric"})) + " " + hm;
-      const s1 = el("span","rt-set"); s1.appendChild(el("span","rt-sn", t.setup || (en ? "No setup" : "Bez setupu"))); s1.appendChild(el("em", v >= 0 ? "pos" : "neg", "· " + sgn(v) + "R")); bot.appendChild(s1); bot.appendChild(el("span","rt-when", when));
+      const s1 = el("span","rt-set"); s1.appendChild(el("span","rt-sn", t.setup || (en ? "No setup" : "Bez setupu"))); if (net != null) s1.appendChild(el("em", v >= 0 ? "pos" : "neg", "· " + sgn(v) + "R")); bot.appendChild(s1); bot.appendChild(el("span","rt-when", when));
       r.appendChild(top); r.appendChild(bot); r.setAttribute("aria-label", (t.sym || "") + " " + (t.dir === "short" ? "Short" : "Long") + ", " + sgn(v) + " R, " + when);
       r.addEventListener("click", () => { try { openTrade(t); } catch(e){} }); T.appendChild(r); });
   }
@@ -7617,7 +7654,19 @@ html[data-tk="l"] .hl-steps .hl-q button.primary{background:linear-gradient(135d
 
   // ---------- trade detail ----------
   // a drawing of the trade: real candles when Tape has price data for that day, otherwise a sketch through entry, worst point, best point and exit
-  function tdChart(t, px){ const W = 520, H = 190, P = {l: 8, r: 92, t: 14, b: 14}, e = +t.entry, x = +t.exit, st = t.stop != null ? +t.stop : null, tp = t.tp != null ? +t.tp : null, sh = t.dir === "short", sg = sh ? -1 : 1;
+  // without price data: the trade on one R axis (stop, entry, exit, target, MAE and MFE), not a made-up price path
+  function tdRbar(t){ const e = +t.entry, x = +t.exit, st = t.stop != null ? +t.stop : null, risk = st != null ? Math.abs(e - st) : 0, sh = t.dir === "short", sg = sh ? -1 : 1;
+    const R = v => risk ? (v - e) * sg / risk : null, rx = R(x) != null ? R(x) : (Number(t.r) || 0), rtp = t.tp != null && risk ? R(+t.tp) : null, rmae = t.mae != null && risk ? -Math.abs(+t.mae) / risk : null, rmfe = t.mfe != null && risk ? Math.abs(+t.mfe) / risk : null;
+    const lo = Math.min(-1, rx, rmae != null ? rmae : 0) - .2, hi = Math.max(1, rx, rtp != null ? rtp : 0, rmfe != null ? rmfe : 0) + .2, P = v => ((v - lo) / (hi - lo) * 100).toFixed(2) + "%", c = rx >= 0 ? "pos" : "neg", rf = v => (v > 0 ? "+" : v < 0 ? "−" : "") + fnum(Math.abs(Math.round(v * 100) / 100)) + " R";
+    const w = el("figure","td-fig td-rbf"), tr = el("div","td-rb"), seg = (a, b2, cls) => { const s2 = el("i","td-rbs " + cls); s2.style.left = P(Math.min(a, b2)); s2.style.width = "calc(" + P(Math.max(a, b2)) + " - " + P(Math.min(a, b2)) + ")"; tr.appendChild(s2); };
+    seg(-1, 0, "risk"); if (rmae != null) seg(rmae, 0, "mae"); if (rmfe != null) seg(0, rmfe, "mfe"); seg(0, rx, "res " + c);
+    const near = Math.abs((rx - 0) / (hi - lo)) < .18, mk = (v, lab, cls, pos) => { const m = el("span","td-rbm " + cls + " " + pos); m.style.left = P(v); m.appendChild(el("b", null, lab[0])); m.appendChild(el("small", null, lab[1])); tr.appendChild(m); };
+    mk(-1, [LT("Stop", "Stop"), "−1 R"], "stop", "dn"); mk(0, [LT("Vstup", "Entry"), "0 R"], "ent", "up");
+    if (rtp != null) mk(rtp, [LT("Cíl", "Target"), rf(rtp)], "tp", "dn");
+    mk(rx, [LT("Výstup", "Exit"), rf(rx)], "ex " + c, near ? (rtp != null && Math.abs((rx - rtp) / (hi - lo)) < .18 ? "up far" : "dn") : "up");
+    w.appendChild(tr);
+    w.appendChild(el("figcaption", null, LT("Cenová data k tomuhle dni nejsou k dispozici, proto obchod ukazujeme na ose R: stop, vstup a výstup" + (rmae != null || rmfe != null ? ", světlejší pruhy jsou nejhorší a nejlepší bod" : "") + ".", "No price data for this day, so the trade is shown on an R axis: stop, entry and exit" + (rmae != null || rmfe != null ? "; the lighter bars are the worst and best point" : "") + "."))); return w; }
+  function tdChart(t, px){ if (!(px && px.b && px.b.length)) return tdRbar(t); const W = 520, H = 190, P = {l: 8, r: 92, t: 14, b: 14}, e = +t.entry, x = +t.exit, st = t.stop != null ? +t.stop : null, tp = t.tp != null ? +t.tp : null, sh = t.dir === "short", sg = sh ? -1 : 1;
     let pts = [], bars = null;
     if (px && px.b && px.b.length){ bars = px.b; }
     else { const mae = t.mae != null ? +t.mae : Math.abs(e - (st != null ? st : e)) * .35, mfe = t.mfe != null ? +t.mfe : Math.max(Math.abs(x - e), mae) * 1.05;
@@ -7680,7 +7729,7 @@ html[data-tk="l"] .hl-steps .hl-q button.primary{background:linear-gradient(135d
   }
   function openTrade(t){
     const o = overlay("tdetail"), card = o.card, r = Number(t.r) || 0, net = tNet(t);
-    const head = el("div","row"), ttl = el("div","tdh"), xb = el("button","ck-del","Zavřít"), hb = el("div","td-hb"); xb.type = "button"; xb.addEventListener("click", o.close);
+    const head = el("div","row"), ttl = el("div","tdh"), xb = el("button","td-x"), hb = el("div","td-hb"); xb.type = "button"; xb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'; xb.setAttribute("aria-label", LT("Zavřít", "Close")); xb.title = LT("Zavřít", "Close"); xb.addEventListener("click", o.close);
     if (!t.missed){ const sb = el("button","td-share"); sb.type = "button"; sb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="18.5" r="2.6"/><path d="M8.3 10.8l7.4-4M8.3 13.2l7.4 4"/></svg>'; sb.appendChild(el("span", null, "Sdílet")); sb.setAttribute("aria-label", LT("Sdílet obchod jako kartu", "Share the trade as a card")); sb.setAttribute("aria-haspopup", "menu"); sb.addEventListener("click", ev => { ev.stopPropagation(); let m = hb.querySelector(".td-shm"); if (m){ m.remove(); return; } m = el("div","td-shm"); m.setAttribute("role","menu");
         const it = (ic, t1, t2, fn) => { const b = el("button"); b.type = "button"; b.setAttribute("role","menuitem"); b.innerHTML = '<i><svg viewBox="0 0 24 24" aria-hidden="true">' + ic + "</svg></i>"; const tx = el("span"); tx.appendChild(el("b", null, t1)); tx.appendChild(el("small", null, t2)); b.appendChild(tx); b.addEventListener("click", () => { m.remove(); fn(); }); m.appendChild(b); };
         it('<circle cx="9" cy="9" r="3"/><circle cx="16.6" cy="9.6" r="2.4"/><path d="M3.5 19c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5M15 14.8c2.4-.2 4.4 1 5.3 3.4"/>', LT("Do komunity Tape", "To the Tape community"), LT("Příspěvek s grafem a tvým postupem", "A post with the chart and how you took it"), () => { o.close(); try { cmPick = t.id; } catch(e){} location.hash = "#komunita"; setTimeout(() => { try { renderCommunity(); const f = $("cm-form"); if (f){ f.scrollIntoView({behavior: "smooth", block: "center"}); setTimeout(() => { try { $("cm-bias").focus({preventScroll: true}); } catch(e){} }, 450); } } catch(e){} }, 120); });
@@ -7697,12 +7746,13 @@ html[data-tk="l"] .hl-steps .hl-q button.primary{background:linear-gradient(135d
     const f = x => x == null ? null : fnum(x), rk = t.entry != null && t.stop != null ? Math.abs(t.entry - t.stop) : 0, inR = x => rk ? Math.round(x / rk * 100) / 100 : null, tmLoc = iso => new Date(iso).toLocaleTimeString(LOCD, {hour: "2-digit", minute: "2-digit"});
     // highlights: grade and MAE (with MFE) next to each other
     const hl = el("div","td-hl");
-    if (t.grade){ const gn = gradeName(t.grade), gb = el("div","td-grade g" + t.grade); gb.appendChild(el("b", null, gn)); gb.appendChild(el("span", null, "Hodnocení")); hl.appendChild(gb); }
+    if (t.grade && gradeName(t.grade)){ const gn = gradeName(t.grade), gb = el("div","td-grade g" + t.grade); gb.appendChild(el("b", null, gn)); gb.appendChild(el("span", null, "Hodnocení")); hl.appendChild(gb); }
     if (t.mae != null || t.mfe != null){ const mb = el("div","td-ex"); [["MAE", t.mae, "bad", "proti tobě"], ["MFE", t.mfe, "good", "ve tvůj prospěch"]].forEach(q => { if (q[1] == null) return; const rv = inR(q[1]), row = el("div","td-exr " + q[2]), top = el("div","td-exk"), bar = el("span","td-exb"), fill = el("i");
         top.appendChild(el("b", null, q[0])); top.appendChild(el("span", null, fnum(q[1]) + " b." + (rv != null ? " · " + fnum(rv) + " R" : ""))); row.appendChild(top); fill.style.width = Math.max(3, Math.min(100, (rv != null ? rv / (q[0] === "MAE" ? 1 : Math.max(1, Math.abs(r), rv)) : .5) * 100)) + "%"; bar.appendChild(fill); row.appendChild(bar); row.appendChild(el("span","td-exs", q[0] === "MAE" ? (rv != null ? "Z rizika využito " + Math.round(Math.min(rv, 9.99) * 100) + " %" : "Nejhorší bod obchodu") : "Nejlepší bod obchodu")); mb.appendChild(row); }); hl.appendChild(mb); }
     if (hl.children.length) card.appendChild(hl);
     // what the trade looked like
-    if (t.entry != null && t.exit != null){ const ch = el("div","td-chart"); card.appendChild(ch); ch.appendChild(tdChart(t, null)); (async () => { try { const px = await cardBars(t); if (px && ch.isConnected) await tdTfChart(t, px, ch); } catch(e){ if (window.console) console.error(e); } })(); }
+    if (t.entry != null && t.exit != null){ const ch = el("div","td-chart"), sk = el("div","td-skel"); sk.appendChild(el("i")); sk.appendChild(el("span", null, LT("Načítám graf toho dne…", "Loading the chart for that day…"))); ch.appendChild(sk); card.appendChild(ch);
+      (async () => { let px = null; try { px = await Promise.race([cardBars(t), new Promise(r => setTimeout(() => r(null), 9000))]); } catch(e){} if (!ch.isConnected) return; if (px && px.b && px.b.length){ try { await tdTfChart(t, px, ch); return; } catch(e){ if (window.console) console.error(e); } } clear(ch); ch.appendChild(tdRbar(t)); })(); }
     // levels, compact
     const lv = el("div","td-lv"), addL = (l, x, c) => { if (x == null) return; const d = el("div", c || null); d.appendChild(el("span", null, l)); d.appendChild(el("b", null, x)); lv.appendChild(d); };
     addL("Vstup", f(t.entry)); addL("Stop", f(t.stop), "bad"); if (t.tp != null) addL("Cíl", f(t.tp), "good"); addL("Výstup", f(t.exit));
@@ -7722,7 +7772,7 @@ html[data-tk="l"] .hl-steps .hl-q button.primary{background:linear-gradient(135d
     if (t.note){ const b = el("div","box"); b.appendChild(el("b", null, "Poznámka")); b.appendChild(el("span", null, t.note)); card.appendChild(b); }
     const act = el("div","rp-ctl"), mk = (txt, fn, cls) => { const b = el("button", cls || null, txt); b.type = "button"; if (fn) b.addEventListener("click", fn); act.appendChild(b); return b; };
     mk("Upravit", () => { o.close(); openTradeForm(t); }, "primary");
-    twoStep(mk("Smazat", null, "danger"), "Smazat", () => { o.close(); deleteTrade(t); });
+    { const db = mk("Smazat", null, "td-del"); twoStep(db, "Smazat", () => { o.close(); deleteTrade(t); }); }
     card.appendChild(act);
   }
 
@@ -11041,7 +11091,7 @@ html[data-tk="l"] .hl-steps .hl-q button.primary{background:linear-gradient(135d
     lab.forEach(l => { ly = Math.max(Y(l[0]) + 3, ly + 11); g += '<text class="tt ' + l[1] + '" x="' + (W - 58) + '" y="' + Math.min(H - 3, ly).toFixed(1) + '"><tspan class="tk-k">' + (l[2] === "Vstup" ? "E" : l[2] === "Stop" ? "SL" : "X") + '</tspan> ' + f(l[0]) + '</text>'; });
     return g + "</svg>";
   }
-  { const _tkR = tkRow; tkRow = function(t){ const b = _tkR(t), old = b.querySelector(".symb"); if (old){ const fl = el("span","tk-flag"); fl.innerHTML = US_FLAG; fl.title = "USA · CME"; old.replaceWith(fl); }
+  { const _tkR = tkRow; tkRow = function(t){ const b = _tkR(t);
       const c = tkChart(t); if (c){ const w = el("div","tk-ch"); w.innerHTML = c; b.appendChild(w); b.classList.add("has-ch"); } return b; }; try { renderHomeTrades(); } catch(e){} }
 
   // ---------- journal list: the same clean tickets as on the home page, compact, with a small price line ----------
