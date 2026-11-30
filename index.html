@@ -12996,7 +12996,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
     const w = el("div", "wel wl2"); w.setAttribute("role", "dialog"); w.setAttribute("aria-modal", "true"); w.setAttribute("aria-label", "Tape"); w.lang = en ? "en" : "cs";
     w.innerHTML =
       '<header class="wel-nav"><a class="wel-br" href="#" data-a="top" aria-label="Tape"><i aria-hidden="true"></i>tape</a>'
-      + '<a class="wel-nl" href="#" data-a="how">' + esc(T.how) + '</a><a class="wel-nl" href="#" data-a="plans">' + esc(T.plans) + '</a>'
+      + '<a class="wel-nl" href="#" data-a="how">' + esc(T.how) + '</a><a class="wel-nl" href="#plany" data-a="plans">' + esc(T.plans) + '</a>'
       + '<div class="wel-lg" role="group" aria-label="' + esc(T.lang) + '"><button type="button" data-l="cs" lang="cs" aria-pressed="' + !en + '">CZ</button><button type="button" data-l="en" lang="en" aria-pressed="' + en + '">EN</button></div>'
       + '<button type="button" class="wel-b" data-a="in">' + esc(T.login) + '</button><button type="button" class="wel-b pri" data-a="up">' + esc(T.start) + '</button></header>'
       + '<section class="wel-hero"><canvas class="wel-rib" aria-hidden="true"></canvas><div class="ww"><div>'
@@ -13028,7 +13028,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
       + '</div></div></section>'
       + welPlansHtml(T, esc, arrow)
       + '<section class="wel-end"><i aria-hidden="true"></i><div class="ww"><h2 class="rv ws">' + esc(T.e1) + "<br>" + esc(T.e2) + '</h2><p class="wel-p rv">' + esc(T.ep) + '</p><div class="wel-cta rv"><button type="button" class="wel-b pri" data-a="up">' + esc(T.go) + arrow + '</button></div></div></section>'
-      + '<footer class="wel-ft"><div class="ww"><b>Tape</b> ' + esc(T.ft) + '<div class="wel-lk"><a href="#" data-a="plans">' + esc(T.plans) + '</a>' + T.lk.map(l => '<a href="#" data-legal="' + l[1] + '">' + esc(l[0]) + '</a>').join("") + '</div></div></footer>';
+      + '<footer class="wel-ft"><div class="ww"><b>Tape</b> ' + esc(T.ft) + '<div class="wel-lk"><a href="#plany" data-a="plans">' + esc(T.plans) + '</a>' + T.lk.map(l => '<a href="#" data-legal="' + l[1] + '">' + esc(l[0]) + '</a>').join("") + '</div></div></footer>';
     // headings: every word blurs in on its own, one after another
     w.querySelectorAll(".ws").forEach(h => { let k = 0; const walk = n => { [...n.childNodes].forEach(c => { if (c.nodeType === 3 && c.textContent.trim()){ const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (!t.trim()){ f.appendChild(document.createTextNode(t)); return; } const sp = document.createElement("span"); sp.className = "w"; sp.style.transitionDelay = Math.min(k++ * 80, 1000) + "ms"; sp.textContent = t; f.appendChild(sp); }); c.replaceWith(f); } else if (c.nodeType === 1 && !c.classList.contains("sf") && c.tagName !== "BR") walk(c); }); }; walk(h); });
     return w;
@@ -13067,6 +13067,10 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
     if (end){ const eio = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)){ end.parentNode.classList.add("bg"); eio.disconnect(); } }, {root: w, rootMargin: "1600px 0px"}); eio.observe(end.parentNode); }
     w.addEventListener("scroll", () => { if (st) return; st = requestAnimationFrame(() => { st = 0; w.classList.toggle("scrolled", w.scrollTop > 8); if (end && !rm){ const r = end.parentNode.getBoundingClientRect(), vh = innerHeight; if (r.top < vh && r.bottom > 0) end.style.setProperty("--py", ((r.top + r.height / 2 - vh / 2) * -.08).toFixed(1) + "px"); } }); }, {passive: true});
     welRibbon(w, rm);
+    // a shared link to the prices (gettapelab.com/#plany, #plans, #cenik) opens the welcome page right at the plans
+    if (/^#(plany|plans|cenik|pricing)$/i.test(location.hash)){ try { history.replaceState(history.state, "", location.pathname + location.search); } catch(e){}
+      const s = w.querySelector('[data-k="plans"]'); let y0 = -1; const to = () => { if (welEl !== w || !s || (y0 >= 0 && Math.abs(w.scrollTop - y0) > 2)) return; y0 = Math.max(0, s.offsetTop - 64); w.scrollTop = y0; };
+      requestAnimationFrame(to); setTimeout(to, 600); }
     const esc = ev => { if (ev.key === "Escape" && welEl === w) go("in"); }; document.addEventListener("keydown", esc); w._esc = esc;
     setTimeout(() => { const b = w.querySelector('.wel-cta [data-a="up"]'); if (b) try { b.focus({preventScroll: true}); } catch(e){} }, 300);
   }
