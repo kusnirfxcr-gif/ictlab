@@ -4560,6 +4560,48 @@ button.hl-chip:active{transform:scale(.96)}
 .dtf-q button.on{background:var(--accent)!important;border-color:var(--accent)!important;color:var(--bg)!important}
 .dtf-q .dtf-clr{background:transparent!important;border-color:transparent!important;color:var(--muted)!important;margin-left:auto}
 label:has(>.dtf-x){align-self:start}
+
+/* trader profile in the community */
+.cmp{padding:0!important;overflow:hidden;position:relative}
+.cmp-bn{position:relative;height:clamp(130px,22vw,190px);border-radius:0!important;padding:0!important;overflow:hidden;isolation:isolate}
+.cmp-bn::before{content:"";position:absolute;inset:0;z-index:-1}
+.cmp-bnf{position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,color-mix(in srgb,var(--surface) 70%,transparent) 85%,var(--surface));pointer-events:none}
+.cmp-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:0 20px;margin-top:-58px;position:relative;z-index:2}
+.cmp-avw{position:relative;display:flex;flex-direction:column;align-items:center}
+.cmp-avw .av{box-shadow:0 0 0 5px var(--surface),0 18px 40px -18px rgba(0,0,0,.7)}
+.cmp-badge{margin-top:-14px;position:relative;z-index:2;padding:5px 12px;border-radius:9px;font:900 11.5px/1 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);background:var(--surface2);box-shadow:inset 0 0 0 1.5px var(--line),0 8px 20px -10px rgba(0,0,0,.6)}
+.cmp-badge.pb-ultra{color:#141518;background:linear-gradient(135deg,#f6f7f9,#b4b8bf 55%,#e2e4e8);box-shadow:0 8px 22px -10px rgba(220,225,235,.8)}
+.cmp-badge.pb-smart{color:#1a1205;background:linear-gradient(135deg,#f7d774,#e0a43a)}
+.cmp-badge.pb-pro{color:#fff;background:linear-gradient(135deg,#9b6dff,#6d28d9)}
+.cmp-acts{display:flex;gap:8px;padding-bottom:30px}
+.cmp-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;min-height:42px!important;padding:0 18px!important;border-radius:999px!important;font-weight:700;font-size:14px;background:var(--ink)!important;color:var(--bg)!important;border:0!important;text-decoration:none;box-shadow:0 10px 24px -14px rgba(0,0,0,.6)}
+.cmp-btn.ghost{width:42px;padding:0!important;background:var(--surface2)!important;color:var(--ink)!important;box-shadow:inset 0 0 0 1px var(--line)!important}
+.cmp-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cmp-id{padding:12px 20px 20px}
+.cmp-nm{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cmp-name{font-size:clamp(24px,4.6vw,30px);font-weight:800;letter-spacing:-.025em;line-height:1.1}
+.cmp-name.pn-ultra{background:linear-gradient(100deg,#9aa0a8 0%,#f4f5f7 30%,#b4b8bf 50%,#ffffff 68%,#9aa0a8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+html[data-tk="l"] .cmp-name.pn-ultra{background:linear-gradient(100deg,#2a2b30,#7b7f87 45%,#1c1d22);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.cmp-name.pn-smart{background:linear-gradient(100deg,#c98a1f,#f2c14e 45%,#e0a43a);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.cmp-gem{width:26px;height:26px;display:inline-grid}.cmp-gem svg{width:100%;height:100%}
+.cmp-lv{font:800 11px/1 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.06em;padding:4px 7px;border-radius:7px;border:1px solid var(--line);color:var(--muted)}
+.cmp-sub{margin:6px 0 0;color:var(--muted);font-size:14px}
+.cmp-mk{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.cmp-mc{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px 0 5px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);font-size:13px}
+.cmp-mc .symb{width:24px!important;height:24px!important;border-radius:8px!important;font-size:8.5px!important}
+.cmp-bio{margin:14px 0 0;font-size:15px;line-height:1.55;white-space:pre-line}
+.cmp-add{margin-top:12px;background:transparent!important;border:1px dashed var(--line)!important;color:var(--muted)!important;border-radius:12px!important;min-height:40px;box-shadow:none!important;font-weight:600}
+.cmp-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.cmp-ln{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:13px;font-weight:600;transition:border-color .2s,background .2s}
+.cmp-ln:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.cmp-ln svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cmp-st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.cmp-st div{display:flex;flex-direction:column;gap:2px}
+.cmp-st b{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.cmp-st span{font-size:12.5px;color:var(--muted)}
+.cmpe .row{display:flex;align-items:center;justify-content:space-between}
+.cmpe-f{margin-top:10px}
+@media (max-width:520px){.cmp-top{padding:0 16px}.cmp-id{padding:10px 16px 18px}.cmp-st b{font-size:17px}.cmp-acts{padding-bottom:26px}}
 </style>
 </head>
 <body>
@@ -4698,6 +4740,7 @@ label:has(>.dtf-x){align-self:start}
   <section class="view" id="v-premium"><div class="list" id="prem"></div></section>
 
   <section class="view" id="v-komunita">
+    <div class="card cmp" id="cm-prof"></div>
     <div class="card cm-share">
       <div class="cm-shh"><div><h2>Sdílej obchod</h2><p class="small muted">Vyber obchod z deníku, napiš, jak jsi ho vzal, a pošli ho odkazem.</p></div><span class="cm-note">Sdílení odkazem</span></div>
       <p class="small muted" id="cm-empty">Nejdřív zapiš obchod do deníku. Příspěvek se tvoří z něj.</p>
@@ -8879,7 +8922,43 @@ label:has(>.dtf-x){align-self:start}
     c.appendChild(act); return c;
   }
   let cmF = "all", cmPick = "";
+
+  // ---------- trader profile at the top of the community ----------
+  const CMP_LINKS = [["ig", "Instagram", "instagram.com/"], ["yt", "YouTube", "youtube.com/@"], ["dc", "Discord", ""], ["x", "X", "x.com/"], ["tv", "TradingView", "tradingview.com/u/"], ["web", "Web", ""]];
+  const CMP_IC = {ig: '<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r=".9"/>', yt: '<rect x="3" y="6" width="18" height="12" rx="4"/><path d="M10.5 9.5l4 2.5-4 2.5z"/>', dc: '<path d="M5 17V8a3 3 0 013-3h8a3 3 0 013 3v6a3 3 0 01-3 3h-6l-4 3z"/>', x: '<path d="M5 5l14 14M19 5L5 19"/>', tv: '<path d="M3 17l5-6 4 4 5-7 4 5"/>', web: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6-2.6 14.4 0 17"/>'};
+  const cmpUrl = (k, v) => { v = String(v || "").trim(); if (!v) return ""; if (/^https?:\/\//i.test(v)) return v; const d = CMP_LINKS.find(q => q[0] === k); if (k === "web") return "https://" + v.replace(/^\/+/, ""); if (k === "dc") return /^discord\.(gg|com)\//i.test(v) ? "https://" + v : ""; return d && d[2] ? "https://" + d[2] + v.replace(/^@/, "") : ""; };
+  const cmpHandle = () => { const pf = profile || {}; const h = String(pf.handle || nickOf() || (auth && auth.email ? String(auth.email).split("@")[0] : "trader")).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9_.]/g, ""); return h || "trader"; };
+  function cmProfile(){ const box = $("cm-prof"); if (!box) return; clear(box); const pf = profile || {}, tr = jSorted(), L = (() => { try { return lvOf(xpCalc().xp); } catch(e){ return null; } })(), plan = (() => { try { return planShown(); } catch(e){ return null; } })();
+    const bn = el("div","cmp-bn" + rwBannerCls()); bn.appendChild(el("i","cmp-bnf")); box.appendChild(bn);
+    const top = el("div","cmp-top"), avw = el("div","cmp-avw"); avw.appendChild(avEl(104));
+    const bd = pf.badge || "plan", bt = bd === "none" ? "" : bd === "lv" ? (L ? lvTag() : "") : (plan && plan.id !== "beginner" ? plan.name : (L ? lvTag() : ""));
+    if (bt){ const b = el("span","cmp-badge" + (bd !== "lv" && plan && plan.id !== "beginner" ? " pb-" + plan.id : ""), bt); avw.appendChild(b); } top.appendChild(avw);
+    const acts = el("div","cmp-acts"), ed = el("button","cmp-btn", LT("Upravit profil", "Edit profile")); ed.type = "button"; ed.addEventListener("click", cmpEdit); acts.appendChild(ed);
+    const lk = el("a","cmp-btn ghost"); lk.href = "#nastaveni"; lk.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2a10 10 0 000 20c1 0 1.8-.8 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a5 5 0 005-5C22 6 17.5 2 12 2z"/></svg>'; lk.title = LT("Banner, rámeček a fotka", "Banner, frame and photo"); lk.setAttribute("aria-label", lk.title); acts.appendChild(lk); top.appendChild(acts); box.appendChild(top);
+    const id = el("div","cmp-id"), nr = el("div","cmp-nm"), nmB = el("b", "cmp-name" + (plan && plan.id !== "beginner" ? " pn-" + plan.id : ""), nickOf() || cmpHandle()); nr.appendChild(nmB);
+    if (L){ const g = el("span","cmp-gem"); g.innerHTML = gemSvg(L.n, false); g.title = "Level " + L.n + " · " + L.name; nr.appendChild(g); nr.appendChild(el("span","cmp-lv", "LV " + L.n)); }
+    id.appendChild(nr);
+    const first = tr.length ? new Date(tr[0].ts) : null, since = pf.since ? new Date(pf.since) : first, sub = el("p","cmp-sub", "@" + cmpHandle() + (since && !isNaN(since) ? " · " + LT("Na Tape od " + ["ledna","února","března","dubna","května","června","července","srpna","září","října","listopadu","prosince"][since.getMonth()] + " " + since.getFullYear(), "On Tape since " + since.toLocaleDateString("en-GB", {month: "long", year: "numeric"})) : "")); id.appendChild(sub);
+    const cnt = {}; tr.forEach(t => { const s2 = String(t.sym || "").toUpperCase(); if (s2) cnt[s2] = (cnt[s2] || 0) + 1; }); const mk = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]).slice(0, 3);
+    if (mk.length){ const mr = el("div","cmp-mk"); mk.forEach(s2 => { const c = el("span","cmp-mc"); c.appendChild(symBadge(s2)); c.appendChild(el("b", null, s2)); mr.appendChild(c); }); id.appendChild(mr); }
+    if (pf.bio) id.appendChild(el("p","cmp-bio", pf.bio)); else { const hint = el("button","cmp-add", LT("+ Přidat pár slov o sobě", "+ Add a few words about you")); hint.type = "button"; hint.addEventListener("click", cmpEdit); id.appendChild(hint); }
+    const ln = pf.links || {}, lr = el("div","cmp-links"); CMP_LINKS.forEach(q => { const u = cmpUrl(q[0], ln[q[0]]); if (!u) return; const a = el("a","cmp-ln"); a.href = u; a.target = "_blank"; a.rel = "noopener nofollow"; a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + CMP_IC[q[0]] + "</svg>"; a.appendChild(el("span", null, q[1])); lr.appendChild(a); }); if (lr.children.length) id.appendChild(lr);
+    const mine = posts.filter(x => !x.saved), wins = tr.filter(t => (Number(t.r) || 0) > 0).length, tot = tr.reduce((a, t) => a + (Number(t.r) || 0), 0), st = el("div","cmp-st");
+    [[String(mine.length), LT("příspěvků", "posts")], [String(tr.length), LT("obchodů", "trades")], [tr.length ? Math.round(wins / tr.length * 100) + " %" : "–", LT("úspěšnost", "win rate")], [(tot > 0 ? "+" : "") + fnum(Math.round(tot * 10) / 10) + " R", LT("celkem", "total")]].forEach(q => { const d = el("div"); d.appendChild(el("b", null, q[0])); d.appendChild(el("span", null, q[1])); st.appendChild(d); }); id.appendChild(st);
+    box.appendChild(id); try { rwFrameEl(bn); } catch(e){} }
+  function cmpEdit(){ const o = overlay("cmpe"), c = o.card, pf = profile || (profile = {}), ln = Object.assign({}, pf.links || {});
+    const hd = el("div","row"), x = el("button","td-x"); x.type = "button"; x.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'; x.setAttribute("aria-label", LT("Zavřít", "Close")); x.addEventListener("click", o.close); hd.appendChild(el("h2", null, LT("Upravit profil", "Edit profile"))); hd.appendChild(x); c.appendChild(hd);
+    const f = el("div","fgrid cmpe-f"), field = (lab, inpEl, cls) => { const l = el("label", cls || null, lab); l.appendChild(inpEl); f.appendChild(l); return inpEl; }, mkI = (v, ph, max) => { const i = el("input"); i.value = v || ""; i.placeholder = ph || ""; if (max) i.maxLength = max; return i; };
+    const iName = field(LT("Jméno", "Name"), mkI(pf.name, LT("Jak ti mají říkat", "What people call you"), 30)), iH = field(LT("Uživatelské jméno", "Username"), mkI(pf.handle || cmpHandle(), "trader", 24));
+    const iBio = el("textarea"); iBio.rows = 3; iBio.maxLength = 160; iBio.value = pf.bio || ""; iBio.placeholder = LT("Co obchoduješ, jak dlouho, co tě baví", "What you trade, how long, what you enjoy"); field(LT("O mně", "About me"), iBio, "wide");
+    const sel = el("select"); [["plan", LT("Můj plán", "My plan")], ["lv", LT("Titul z levelu", "Level title")], ["none", LT("Bez odznaku", "No badge")]].forEach(q => { const op = el("option", null, q[1]); op.value = q[0]; if ((pf.badge || "plan") === q[0]) op.selected = true; sel.appendChild(op); }); field(LT("Odznak pod fotkou", "Badge under the photo"), sel);
+    const lins = {}; CMP_LINKS.forEach(q => { lins[q[0]] = field(q[1], mkI(ln[q[0]], q[0] === "dc" ? "discord.gg/…" : q[0] === "web" ? "tvuj-web.cz" : LT("uživatelské jméno", "username"), 120)); });
+    c.appendChild(f); c.appendChild(el("p","small muted", LT("Banner, rámeček a profilovou fotku změníš v Nastavení. Odkazy uvidí každý, komu pošleš příspěvek.", "Change the banner, frame and profile photo in Settings. Links are visible to anyone you send a post to.")));
+    const row = el("div","rp-ctl"), sv = el("button","primary", LT("Uložit", "Save")); sv.type = "button"; row.appendChild(sv); c.appendChild(row);
+    sv.addEventListener("click", () => { pf.name = iName.value.trim().slice(0, 30); pf.handle = iH.value.trim().toLowerCase().replace(/^@/, "").replace(/[^a-z0-9_.]/g, "").slice(0, 24); pf.bio = iBio.value.trim().slice(0, 160); pf.badge = sel.value; const nl = {}; CMP_LINKS.forEach(q => { const v = lins[q[0]].value.trim(); if (v) nl[q[0]] = v.slice(0, 120); }); pf.links = nl; if (!pf.since){ const t0 = jSorted()[0]; if (t0) pf.since = t0.ts; }
+      try { localStorage.setItem("knot-profile", JSON.stringify(profile)); } catch(e){} try { if (typeof syncSoon === "function") syncSoon(); } catch(e){} o.close(); try { renderCommunity(); } catch(e){} try { toast(LT("Profil uložený.", "Profile saved.")); } catch(e){} }); }
   function renderCommunity(){
+    try { cmProfile(); } catch(e){ if (window.console) console.error(e); }
     const box = $("cm-feed"), pick = $("cm-trade"), tr = jSorted().reverse().slice(0, 60), pk = $("cm-picks"); clear(box);
     if (document.activeElement !== pick){ const cur = pick.value; clear(pick); tr.forEach(t => { const o = el("option", null, fmtDateTime(t.ts) + " · " + (t.sym || "") + " " + (t.dir === "short" ? "short" : "long") + " · " + sgn(Number(t.r) || 0) + " R"); o.value = t.id; pick.appendChild(o); }); if (cur && tr.some(t => t.id === cur)) pick.value = cur; }
     $("cm-empty").hidden = !!tr.length;
