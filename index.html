@@ -634,6 +634,14 @@ input.gnum{width:54px;padding:5px 6px;text-align:center}
 #j-tables .dh-c b{display:block;font-size:12.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
 #j-tables .dh-c .dh-n{display:block;font-size:10px;opacity:.6}
 #j-tables .dh-c .dh-0{opacity:.3}
+#j-tables .dh-tz{gap:6px}
+#j-tables .dh-go{cursor:pointer;-webkit-tap-highlight-color:transparent}
+#j-tables .dh-go:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+#j-tables .dh-go:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+#j-tables .dh-go.on{box-shadow:inset 0 0 0 2px var(--accent)}
+#j-tables table.dh-t td.dh-c{padding:7px 3px}
+#j-tables tr.gt-few td{opacity:.5}
+#j-tables .gt-fn{margin:6px 0 0}
 #j-tables th button.gt-sb{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:3px;min-height:32px;padding:0 2px;margin:-6px -2px;cursor:pointer;border-radius:6px;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;-webkit-tap-highlight-color:transparent}
 #j-tables th button.gt-sb:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 #j-tables th .gt-ar{opacity:.45;font-size:10px}
@@ -6633,8 +6641,10 @@ label:has(>.dtf-x){align-self:start}
     const wrap = el("div","tablebox"), tb = el("table"), th = el("thead"), hr = el("tr"), bd = el("tbody");
     // tap a column header to sort by it (highest first, then lowest first, then back to the default order); kept across re-renders
     const rows = keys.map((k, i) => ({k: k, i: i, s: jStats(g[k], unit)})), sv = [null, x => x.s.n, x => x.s.winrate, x => x.s.avg, x => x.s.total], hs = [];
+    // rows with fewer than 5 trades are dimmed once the selection has enough trades to compare (a note under the table says why)
+    const fewOn = tr.length >= 10 && rows.some(x => x.s.n >= 5) && rows.some(x => x.s.n < 5);
     const draw = () => { const o = gtSort[title] || null; clear(bd);
-      rows.slice().sort((a, b) => o ? (o[1] * (sv[o[0]](b) - sv[o[0]](a)) || a.i - b.i) : a.i - b.i).forEach(x => { const s = x.s, r = el("tr");
+      rows.slice().sort((a, b) => o ? (o[1] * (sv[o[0]](b) - sv[o[0]](a)) || a.i - b.i) : a.i - b.i).forEach(x => { const s = x.s, r = el("tr"); if (fewOn && s.n < 5) r.className = "gt-few";
         r.appendChild(el("td", null, x.k)); r.appendChild(el("td","num", s.n)); r.appendChild(el("td","num", Math.round(s.winrate) + " %"));
         r.appendChild(el("td","num", fmtU(s.avg, unit))); const c = el("td","num", fmtU(s.total, unit)); c.style.color = s.total >= 0 ? "var(--good)" : "var(--bad)"; r.appendChild(c); bd.appendChild(r); });
       hs.forEach((h, j) => { if (!j || !h.firstChild || !h.querySelector(".gt-ar")) return; const on = o && o[0] === j; h.setAttribute("aria-sort", on ? (o[1] > 0 ? "descending" : "ascending") : "none"); h.querySelector(".gt-ar").textContent = on ? (o[1] > 0 ? "↓" : "↑") : "↕"; h.classList.toggle("on", !!on); }); };
@@ -6642,30 +6652,47 @@ label:has(>.dtf-x){align-self:start}
       const b = el("button","gt-sb"), a = el("span","gt-ar", "↕"); b.type = "button"; b.appendChild(el("span", null, h)); a.setAttribute("aria-hidden", "true"); b.appendChild(a);
       b.title = cfg.lang === "en" ? "Sort by this column" : "Seřadit podle tohoto sloupce";
       b.addEventListener("click", () => { const o = gtSort[title]; gtSort[title] = !o || o[0] !== j ? [j, 1] : o[1] > 0 ? [j, -1] : null; draw(); }); c.appendChild(b); });
-    th.appendChild(hr); tb.appendChild(th); tb.appendChild(bd); draw(); wrap.appendChild(tb); return wrap;
+    th.appendChild(hr); tb.appendChild(th); tb.appendChild(bd); draw(); wrap.appendChild(tb);
+    if (fewOn){ const fn = el("p","small muted gt-fn", cfg.lang === "en" ? "Dimmed rows have fewer than 5 trades, so take them with a grain of salt." : "Ztlumené řádky mají méně než 5 obchodů, ber je s rezervou."); if (cfg.lang === "en" && fn.firstChild) fn.firstChild.__en = fn.firstChild.nodeValue; wrap.appendChild(fn); }
+    return wrap;
   }
 
   // day × hour grid: total result for each weekday and entry hour, so the good and bad times show at a glance
+  // weekday (0 = Monday) and entry hour of a trade, in local time or in New York time
+  var dhNy = false; try { dhNy = localStorage.getItem("tape-dh-ny") === "1"; } catch(e){}
+  let dhFmt = null;
+  function dhOf(t, ny){
+    const d = new Date(t.ts); if (isNaN(d)) return null; if (!ny) return [(d.getDay() + 6) % 7, d.getHours()];
+    try { if (!dhFmt) dhFmt = new Intl.DateTimeFormat("en-US", {timeZone: "America/New_York", weekday: "short", hour: "2-digit", hourCycle: "h23"}); const p = {}; dhFmt.formatToParts(d).forEach(x => { p[x.type] = x.value; });
+      const w = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].indexOf(p.weekday), h = Number(p.hour) % 24; return w < 0 || isNaN(h) ? null : [w, h]; } catch(e){ return null; }
+  }
+  function dhLabel(){ if (!jf.dh) return ""; const a = jf.dh.split("|"); return DAYS7()[Number(a[0])] + " " + String(a[1]).padStart(2, "0") + ":00" + (a[2] === "1" ? " NY" : ""); }
   function dayHourTable(tr, unit){
-    const en = cfg.lang === "en", D = DAYS7(), g = {}, hs = {}, ds = {};
-    tr.forEach(t => { const d = new Date(t.ts), h = d.getHours(), v = unit === "$" ? tNet(t) : Number(t.r) || 0; if (isNaN(h) || v == null) return; const w = (d.getDay() + 6) % 7, k = w + "|" + h;
+    const en = cfg.lang === "en", D = DAYS7(), g = {}, hs = {}, ds = {}, ny = dhNy;
+    tr.forEach(t => { const x = dhOf(t, ny), v = unit === "$" ? tNet(t) : Number(t.r) || 0; if (!x || v == null) return; const w = x[0], h = x[1], k = w + "|" + h;
       const c = g[k] = g[k] || {n: 0, s: 0}; c.n++; c.s += v; hs[h] = 1; ds[w] = 1; });
     const hk = Object.keys(hs).map(Number).sort((a, b) => a - b), dk = Object.keys(ds).map(Number).sort((a, b) => a - b);
     if (tr.length < 10 || hk.length < 2 || dk.length < 2) return null;
     const mx = Object.keys(g).reduce((m, k) => Math.max(m, Math.abs(g[k].s)), 0) || 1, tx = n => { if (en && n.firstChild) n.firstChild.__en = n.firstChild.nodeValue; return n; };
     const short = v => unit === "$" ? (v < 0 ? "−" : "+") + "$" + (Math.abs(v) >= 1000 ? fnum(Math.round(Math.abs(v) / 100) / 10) + "k" : Math.abs(Math.round(v)).toLocaleString(NLOC())) : (v > 0 ? "+" : "") + fnum(Math.round(v * 10) / 10);
-    const box = el("div","dh-box"), wrap = el("div","tablebox"), tb = el("table","dh-t"), th = el("thead"), hr = el("tr"), bd = el("tbody");
+    const box = el("div","dh-box"), wrap = el("div","tablebox"), tb = el("table","dh-t"), th = el("thead"), hr = el("tr"), bd = el("tbody"), tz = el("div","chips dh-tz");
+    [[false, en ? "Local time" : "Místní čas"], [true, "New York"]].forEach(o => { const b = tx(el("button","chip", o[1])); b.type = "button"; b.setAttribute("aria-pressed", String(o[0] === ny));
+      b.addEventListener("click", () => { if (dhNy === o[0]) return; dhNy = o[0]; try { localStorage.setItem("tape-dh-ny", dhNy ? "1" : "0"); } catch(e){} renderStats(); }); tz.appendChild(b); });
+    tz.setAttribute("aria-label", en ? "Time zone of the grid" : "Časové pásmo mřížky"); box.appendChild(tz);
+    const pick = (w, h) => { jf.dh = w + "|" + h + "|" + (ny ? "1" : "0"); listMax = 40; setJTab("obchody"); };
     hr.appendChild(tx(el("th", null, en ? "Day and hour" : "Den a hodina"))); dk.forEach(w => hr.appendChild(el("th","num", D[w]))); th.appendChild(hr); tb.appendChild(th);
     hk.forEach(h => { const r = el("tr"), hl = String(h).padStart(2, "0") + ":00"; r.appendChild(el("td", null, hl));
       dk.forEach(w => { const c = g[w + "|" + h], td = el("td","num dh-c");
+        if (c){ td.tabIndex = 0; td.setAttribute("role", "button"); td.classList.add("dh-go"); if (jf.dh === w + "|" + h + "|" + (ny ? "1" : "0")) td.classList.add("on");
+          td.addEventListener("click", () => pick(w, h)); td.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); pick(w, h); } }); }
         if (!c){ td.appendChild(el("span","dh-0", "·")); td.setAttribute("aria-label", D[w] + " " + hl + (en ? ": no trades" : ": bez obchodů")); }
         else { const a = Math.round(8 + 42 * Math.abs(c.s) / mx) / 100; td.style.background = c.s > 0 ? "rgba(34,197,94," + a + ")" : c.s < 0 ? "rgba(239,68,68," + a + ")" : "";
           td.appendChild(el("b", null, short(c.s))); td.appendChild(el("span","dh-n", c.n + "×"));
-          const lb = D[w] + " " + hl + ": " + (en ? c.n + (c.n === 1 ? " trade, " : " trades, ") : pl(c.n, "obchod", "obchody", "obchodů") + ", ") + fmtU(c.s, unit); td.setAttribute("aria-label", lb); td.title = lb; }
+          const lb = D[w] + " " + hl + ": " + (en ? c.n + (c.n === 1 ? " trade, " : " trades, ") : pl(c.n, "obchod", "obchody", "obchodů") + ", ") + fmtU(c.s, unit) + (en ? ". Show these trades" : ". Ukázat tyto obchody"); td.setAttribute("aria-label", lb); td.title = lb; }
         r.appendChild(td); });
       bd.appendChild(r); });
     tb.appendChild(bd); wrap.appendChild(tb); box.appendChild(wrap);
-    box.appendChild(tx(el("p","small muted", en ? "Total result by weekday and entry hour" + (unit === "$" ? " in dollars after fees" : " in R") + ". Green made money, red lost it, and the stronger the colour, the bigger the amount. The small number is how many trades. A cell with one or two trades is not a pattern yet." : "Celkový výsledek podle dne a hodiny vstupu" + (unit === "$" ? " v dolarech po poplatcích" : " v R") + ". Zelená vydělává, červená ztrácí a čím sytější barva, tím větší částka. Malé číslo je počet obchodů. Políčko s jedním nebo dvěma obchody ještě není vzorec.")));
+    box.appendChild(tx(el("p","small muted", en ? "Total result by weekday and entry hour" + (ny ? " in New York time" : " in your local time") + (unit === "$" ? ", in dollars after fees" : ", in R") + ". Green made money, red lost it, and the stronger the colour, the bigger the amount. The small number is how many trades. A cell with one or two trades is not a pattern yet. Tap a cell to see its trades." : "Celkový výsledek podle dne a hodiny vstupu" + (ny ? " v newyorském čase" : " v tvém místním čase") + (unit === "$" ? ", v dolarech po poplatcích" : ", v R") + ". Zelená vydělává, červená ztrácí a čím sytější barva, tím větší částka. Malé číslo je počet obchodů. Políčko s jedním nebo dvěma obchody ještě není vzorec. Klepnutím na políčko uvidíš jeho obchody.")));
     return box;
   }
 
@@ -7884,7 +7911,7 @@ label:has(>.dtf-x){align-self:start}
   }
 
   // ---------- filters and lists ----------
-  const jf = {per: "all", sym: "", setup: "", dir: "", res: "", tag: "", q: ""};
+  const jf = {per: "all", sym: "", setup: "", dir: "", res: "", tag: "", q: "", dh: ""};
   const PERIODS = [["all","Celé období"],["today","Dnes"],["7","Posledních 7 dní"],["30","Posledních 30 dní"],["month","Tento měsíc"],["prev","Minulý měsíc"],["year","Letos"]];
   function inPeriod(t, per){
     const d = new Date(t.ts), n = new Date();
@@ -7895,13 +7922,13 @@ label:has(>.dtf-x){align-self:start}
     if (per === "year") return d.getFullYear() === n.getFullYear();
     return true;
   }
-  function jFiltered(){
-    const q = jf.q.trim().toLowerCase(), R = t => Number(t.r) || 0;
-    return jSorted().filter(t => inPeriod(t, jf.per) && (!jf.sym || (t.sym || "") === jf.sym) && (!jf.setup || (t.setup || "Jiný") === jf.setup) && (!jf.dir || (t.dir === "short" ? "short" : "long") === jf.dir)
+  function jFiltered(noDh){
+    const q = jf.q.trim().toLowerCase(), R = t => Number(t.r) || 0, dhA = !noDh && jf.dh ? jf.dh.split("|") : null, dhOk = t => { const x = dhOf(t, dhA[2] === "1"); return !!x && x[0] === Number(dhA[0]) && x[1] === Number(dhA[1]); };
+    return jSorted().filter(t => inPeriod(t, jf.per) && (!dhA || dhOk(t)) && (!jf.sym || (t.sym || "") === jf.sym) && (!jf.setup || (t.setup || "Jiný") === jf.setup) && (!jf.dir || (t.dir === "short" ? "short" : "long") === jf.dir)
       && (!jf.res || (jf.res === "win" ? R(t) > 0 : R(t) < 0)) && (!jf.tag || (t.tags || []).indexOf(jf.tag) >= 0)
       && (!q || [t.sym, t.setup, t.note, t.levels, (t.tags || []).join(" "), fmtDateTime(t.ts)].some(v => String(v || "").toLowerCase().indexOf(q) >= 0)));
   }
-  const jfActive = () => jf.per !== "all" || jf.sym || jf.setup || jf.dir || jf.res || jf.tag || jf.q.trim();
+  const jfActive = () => jf.per !== "all" || jf.sym || jf.setup || jf.dir || jf.res || jf.tag || jf.q.trim() || jf.dh;
   function tradeRow(t){
     const r = Number(t.r) || 0, b = el("button","trow " + (t.missed ? "miss" : r >= 0 ? "w" : "l")), a = el("div","tinfo"), c = el("div","tres"), net = tNet(t), n = shotKeys(t).length;
     b.type = "button"; a.appendChild(el("b", null, (t.sym || "") + " · " + (t.dir === "short" ? "Short" : "Long") + (t.missed ? " · zmeškaný" : "")));
@@ -7923,12 +7950,13 @@ label:has(>.dtf-x){align-self:start}
       const s = sel(f[1], jf[f[0]]); s.setAttribute("aria-label", f[2]); if (jf[f[0]] && f[0] !== "per" || (f[0] === "per" && jf.per !== "all")) s.classList.add("on");
       s.addEventListener("change", () => { jf[f[0]] = s.value; listMax = 40; refreshAll(); }); box.appendChild(s); });
     const q = inp("search", jf.q, "Hledat v obchodech"); q.setAttribute("aria-label","Hledat v obchodech"); q.addEventListener("input", () => { jf.q = q.value; listMax = 40; renderTradeList(); renderStats(); }); box.appendChild(q);
-    if (jfActive()){ const b = el("button","ck-del","Zrušit filtry"); b.type = "button"; b.addEventListener("click", () => { jf.per = "all"; jf.sym = jf.setup = jf.dir = jf.res = jf.tag = jf.q = ""; refreshAll(); }); box.appendChild(b); }
+    if (jf.dh){ const d = el("button","chip on dh-f", dhLabel() + " ×"); d.type = "button"; d.title = cfg.lang === "en" ? "Remove the day and hour filter" : "Zrušit filtr dne a hodiny"; d.setAttribute("aria-label", d.title + ": " + dhLabel()); d.addEventListener("click", () => { jf.dh = ""; listMax = 40; refreshAll(); }); box.appendChild(d); }
+    if (jfActive()){ const b = el("button","ck-del","Zrušit filtry"); b.type = "button"; b.addEventListener("click", () => { jf.per = "all"; jf.sym = jf.setup = jf.dir = jf.res = jf.tag = jf.q = jf.dh = ""; refreshAll(); }); box.appendChild(b); }
   }
   let listMax = 40;
   function renderTradeList(){
     const list = $("j-list"), tr = jFiltered().reverse(); clear(list);
-    $("j-count").textContent = tr.length ? (jfActive() ? pl(tr.length, "obchod odpovídá", "obchody odpovídají", "obchodů odpovídá") + " filtru" : pl(tr.length, "obchod", "obchody", "obchodů")) : "";
+    $("j-count").textContent = tr.length ? (jfActive() ? pl(tr.length, "obchod odpovídá", "obchody odpovídají", "obchodů odpovídá") + (cfg.lang === "en" ? " the filter" : " filtru") : pl(tr.length, "obchod", "obchody", "obchodů")) : "";
     if (!tr.length){ list.appendChild(jr.trades.length ? emptyState("chart", "Filtru neodpovídá žádný obchod.", "Zkus filtry zrušit nebo změnit období.") : emptyState("journal", "Zatím tu není žádný obchod.", "Zapiš první obchod. Stačí směr, setup a výsledek v R, ostatní můžeš doplnit později.", "Zapsat první obchod", () => openTradeForm())); }
     tr.slice(0, listMax).forEach(t => list.appendChild(tradeRow(t)));
     if (tr.length > listMax){ const b = el("button", null, "Zobrazit další (" + (tr.length - listMax) + ")"); b.type = "button"; b.addEventListener("click", () => { listMax += 40; renderTradeList(); }); list.appendChild(b); }
@@ -8094,7 +8122,7 @@ label:has(>.dtf-x){align-self:start}
     if (tr.length){ const D = DAYS7(), hold = t => { if (!t.tsx) return null; const m = (new Date(t.tsx) - new Date(t.ts)) / 60000; return m < 0 ? null : m < 5 ? "do 5 min" : m < 15 ? "5–15 min" : m < 60 ? "15–60 min" : "přes hodinu"; };
       const bias = t => { const p = jr.plans[tDay(t)]; if (!p || !p.bias || p.bias === "none") return "Bez plánu"; return (p.bias === "long") === (t.dir !== "short") ? "Ve směru plánu" : "Proti plánu"; };
       [groupTable("Setup", tr, t => t.setup || "Jiný", null, unit), symsOf(tr) > 1 ? groupTable("Trh", tr, t => t.sym || "–", null, unit) : null, monthTable(tr, unit), groupTable("Den", tr, t => D[(new Date(t.ts).getDay() + 6) % 7], D, unit),
-       groupTable("Hodina", tr, t => { const h = new Date(t.ts).getHours(); return isNaN(h) ? null : String(h).padStart(2, "0") + ":00"; }, Array.from({length: 24}, (x, i) => String(i).padStart(2, "0") + ":00"), unit), dayHourTable(tr, unit), rankTable(tr, unit), cntTable(tr, unit), prevTable(tr, unit), gapTable(tr, unit), prevDayTable(tr, unit), tgtTable(tr, unit), stopTable(tr, unit), qtyTable(tr, unit),
+       groupTable("Hodina", tr, t => { const h = new Date(t.ts).getHours(); return isNaN(h) ? null : String(h).padStart(2, "0") + ":00"; }, Array.from({length: 24}, (x, i) => String(i).padStart(2, "0") + ":00"), unit), dayHourTable(jf.dh ? planTrim(jFiltered(true)) : tr, unit), rankTable(tr, unit), cntTable(tr, unit), prevTable(tr, unit), gapTable(tr, unit), prevDayTable(tr, unit), tgtTable(tr, unit), stopTable(tr, unit), qtyTable(tr, unit),
        premOn() ? groupTable("Cyklus (New York)", tr, tradeCycle, CYCN.concat(["Londýn", "Asie", "Mimo cykly"]), unit) : null, groupTable("Směr", tr, t => t.dir === "short" ? "Short" : "Long", null, unit), groupTable("Plán dne", tr, bias, ["Ve směru plánu","Proti plánu","Bez plánu"], unit),
        groupTable("Seznam", tr, t => t.ck ? (t.ck.k === t.ck.n ? "Splněný" : "Nesplněný") : null, null, unit), groupTable("Chyba", tr, t => (t.tags && t.tags.length) ? t.tags : null, null, unit),
        groupTable("Před vstupem", tr, t => t.emo || null, EMO, unit), groupTable("Hodnocení", tr, t => t.grade ? gradeName(t.grade) : null, GRADES.map(x => x[1]), unit),
