@@ -3539,9 +3539,9 @@ a.brand:hover .cd{height:.8em;margin-top:.04em;transform:rotate(-6deg) scale(1.0
 .acc-pwh.ok svg{opacity:1}
 @media (prefers-reduced-motion:reduce){.acc-pwh,.acc-pwh svg{transition:none}}
 .pw-wrap{position:relative;display:block;width:100%}.pw-wrap>input{width:100%;padding-right:50px}
-.pw-wrap>.pw-eye,.gate-slot form .pw-wrap>.pw-eye{position:absolute;top:50%;right:3px;transform:translateY(-50%);width:44px;height:44px;min-height:0;min-width:0;padding:0;margin:0;display:grid;place-items:center;border:0;border-radius:10px;background:none;box-shadow:none;color:var(--muted);cursor:pointer}
+.pw-wrap>.pw-eye,.gate-slot form .pw-wrap>.pw-eye{position:absolute;top:0;bottom:0;right:3px;margin:auto 0!important;transform:none!important;width:44px;height:44px;min-height:0;min-width:0;padding:0;display:grid;place-items:center;border:0;border-radius:10px;background:none;box-shadow:none;color:var(--muted);cursor:pointer}
 .pw-eye svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.pw-wrap>.pw-eye:hover,.pw-wrap>.pw-eye[aria-pressed="true"],.gate-slot form .pw-wrap>.pw-eye:hover{color:var(--ink);background:none}.pw-wrap>.pw-eye:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.pw-wrap>.pw-eye:hover,.pw-wrap>.pw-eye:active,.pw-wrap>.pw-eye:focus,.pw-wrap>.pw-eye[aria-pressed="true"]{color:var(--ink);background:none!important;box-shadow:none!important}.pw-wrap>.pw-eye:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .gate-slot>.card{margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;display:flex;flex-direction:column;gap:12px}
 .gate-slot>.card::before,.gate-slot>.card::after{display:none!important}
 .gate-slot>.card>h2,.gate-slot>.card>p.small.muted,.gate-slot .pf-th{display:none!important}
@@ -11892,7 +11892,7 @@ html[data-tk="l"] .cmp-name.pn-ultra{background:linear-gradient(100deg,#2a2b30,#
     // password
     box.appendChild(el("h3","pf-h", LT("Přihlášení", "Sign-in")));
     const pw = el("div","pf-pw"), pb = el("button", null, LT("Změnit heslo", "Change password")); pb.type = "button"; pw.appendChild(pb); box.appendChild(pw);
-    pb.addEventListener("click", () => { clear(pw); const f = el("form","pf-form"), mk = (lab, auto) => { const l = el("label","pf-f"), i = el("input"); i.type = "password"; i.autocomplete = auto; i.minLength = 8; l.appendChild(el("span", null, lab)); l.appendChild(i); f.appendChild(l); return i; };
+    pb.addEventListener("click", () => { clear(pw); const f = el("form","pf-form"), mk = (lab, auto) => { const l = el("label","pf-f"), i = el("input"); i.type = "password"; i.autocomplete = auto; i.minLength = 8; l.appendChild(el("span", null, lab)); l.appendChild(pwEye(i)); f.appendChild(l); return i; };
       const a = mk(LT("Nové heslo", "New password"), "new-password"), b2 = mk(LT("Nové heslo znovu", "New password again"), "new-password"), rw = el("div","pf-row"), ok = el("button","primary", LT("Uložit heslo", "Save password")), st = el("span","small pf-note"); ok.type = "submit"; rw.appendChild(ok); rw.appendChild(st); f.appendChild(rw); pw.appendChild(f); try { a.focus({preventScroll: true}); } catch(e){}
       f.addEventListener("submit", async ev => { ev.preventDefault(); st.className = "small pf-note bad";
         if (a.value.length < 8){ st.textContent = LT("Heslo musí mít aspoň 8 znaků.", "The password needs at least 8 characters."); return; } if (a.value !== b2.value){ st.textContent = LT("Hesla se neshodují.", "The passwords do not match."); return; }
