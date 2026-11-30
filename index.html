@@ -4409,10 +4409,10 @@ html[data-tk="l"] .hl-tv{background:linear-gradient(135deg,#6d28d9,#9b6dff);colo
 
 /* ---------- Hlídač, design A: Ultra hero and ticket, timeline steps ---------- */
 .hl-ul{--ux:30%;position:relative;isolation:isolate;overflow:hidden;border-radius:24px;padding:20px;color:#eceef1;margin-bottom:var(--gap,14px);
-  background:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 1px,transparent 1px 4px),linear-gradient(100deg,transparent 20%,rgba(255,255,255,.09) 44%,transparent 70%),linear-gradient(160deg,#23242a,#0b0c0e 75%);
-  box-shadow:0 30px 60px -34px rgba(0,0,0,.8),0 20px 60px -40px rgba(210,215,235,.6)}
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 5px),radial-gradient(120% 90% at 85% -10%,rgba(236,238,242,.16),transparent 55%),linear-gradient(100deg,transparent 18%,rgba(226,229,234,.08) 42%,rgba(255,255,255,.02) 55%,transparent 72%),linear-gradient(160deg,#26272c,#0c0d0f 75%);
+  box-shadow:0 30px 60px -34px rgba(0,0,0,.8),0 20px 60px -40px rgba(210,215,235,.5)}
 .hl-ul::before{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;padding:1.5px;pointer-events:none;background:linear-gradient(135deg,#f4f5f7,#7d8188 28%,#d9dce1 52%,#5f6268 76%,#eceef1);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-.hl-ul .hl-holo{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.2;background:linear-gradient(115deg,transparent 0%,#ff5fa2 calc(var(--ux) - 26%),#ffd36a calc(var(--ux) - 13%),#7cf7a8 var(--ux),#62c6ff calc(var(--ux) + 13%),#b48bff calc(var(--ux) + 26%),transparent 100%);-webkit-mask:repeating-linear-gradient(90deg,#000 0 1px,transparent 1px 4px);mask:repeating-linear-gradient(90deg,#000 0 1px,transparent 1px 4px);mix-blend-mode:color-dodge;animation:hlDrift 9s ease-in-out infinite}
+.hl-ul .hl-holo{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.09;filter:saturate(.55);background:linear-gradient(115deg,transparent 0%,transparent calc(var(--ux) - 16%),#ffb3d9 calc(var(--ux) - 10%),#ffe7b0 calc(var(--ux) - 5%),#c8ffe0 var(--ux),#b8e6ff calc(var(--ux) + 5%),#d9c8ff calc(var(--ux) + 10%),transparent calc(var(--ux) + 16%),transparent 100%);-webkit-mask:repeating-linear-gradient(90deg,#000 0 1px,transparent 1px 4px);mask:repeating-linear-gradient(90deg,#000 0 1px,transparent 1px 4px);mix-blend-mode:screen;animation:hlDrift 14s ease-in-out infinite}
 @property --ux{syntax:"<percentage>";inherits:true;initial-value:30%}
 @keyframes hlDrift{0%,100%{--ux:15%}50%{--ux:85%}}
 .hl-ul>*:not(.hl-holo){position:relative;z-index:1;text-shadow:0 1px 8px rgba(0,0,0,.85)}
