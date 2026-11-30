@@ -3338,6 +3338,45 @@ html body .wel-facts span{display:block;margin-top:4px;font:400 12.5px/1.35 Inte
 html body .wel-fine{margin:14px 0 0;font:400 11.5px/1.5 Inter;color:#64646e}
 html body .wel-ok{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 0;padding:0;list-style:none;font:500 12.5px/1.4 Inter;color:#c9c9d1}
 html body .wel-ok li{display:inline-flex;align-items:center;gap:6px}
+/* welcome: plans with a buy button right on the landing, and common questions */
+html body .wel-per{display:inline-flex;gap:4px;margin-top:28px;padding:4px;border-radius:999px;border:1px solid var(--wel);background:rgba(255,255,255,.03)}
+html body .wel.wl2 .wel-per button{min-height:0!important;height:38px!important;padding:0 16px!important;border:0!important;border-radius:999px!important;background:transparent!important;color:#a9a9b3!important;font:600 13.5px/38px Inter,system-ui,sans-serif!important;cursor:pointer;white-space:nowrap}
+html body .wel.wl2 .wel-per button[aria-pressed="true"]{background:#f4f4f6!important;color:#0a0a0d!important}
+html body .wel-per em{margin-left:6px;font-style:normal;font-weight:700;color:var(--weg)}
+html body .wel-per button[aria-pressed="true"] em{color:#0f8a5f}
+html body .wel-plg{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:26px}
+html body .wel-pc{position:relative;display:flex;flex-direction:column;gap:12px;padding:24px 22px 22px;border-radius:22px;border:1px solid var(--wel);background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.008))}
+html body .wel-pc.best{border-color:rgba(167,139,250,.55);background:linear-gradient(180deg,rgba(167,139,250,.14),rgba(167,139,250,.02) 60%);box-shadow:0 24px 60px -30px rgba(167,139,250,.7)}
+html body .wel-pc .t{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+html body .wel-pc h3{margin:0;font:650 19px/1.2 Inter;letter-spacing:-.02em;color:#f4f4f6}
+html body .wel-pc .bd{position:absolute;top:-11px;left:20px;padding:5px 10px;border-radius:999px;background:#a78bfa;color:#0a0a0d;font:700 11px/1 Inter;letter-spacing:.02em;white-space:nowrap}
+html body .wel-pc.soon .bd{background:#26262c;color:#c9c9d1;border:1px solid rgba(255,255,255,.12)}
+html body .wel-pc .tg{margin:0;font:400 13.5px/1.45 Inter;color:var(--wem)}
+html body .wel-pc .pr{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;min-height:44px}
+html body .wel-pc .pr b{font:700 34px/1 Inter;letter-spacing:-.04em;color:#f4f4f6;font-variant-numeric:tabular-nums}
+html body .wel-pc .pr span{font:400 13px/1.35 Inter;color:var(--wem)}
+html body .wel-pc ul{display:grid;gap:9px;margin:4px 0 6px;padding:0;list-style:none;flex:1}
+html body .wel-pc li{display:flex;gap:9px;font:400 13.5px/1.45 Inter;color:#c9c9d1}
+html body .wel-pc li svg{flex:none;width:15px;height:15px;margin-top:2px;fill:none;stroke:var(--weg);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+html body .wel-pc .nt{margin:0;font:400 11.5px/1.45 Inter;color:#64646e}
+html body .wel.wl2 .wel-pc .wel-b{width:100%;justify-content:center}
+html body .wel.wl2 .wel-pc .wel-b.pri{padding:0 7px 0 20px!important;justify-content:space-between}
+html body .wel-pn{max-width:640px;margin:18px 0 0;font:400 13px/1.55 Inter;color:var(--wem)}
+html body .wel-fq{display:grid;gap:10px;max-width:760px;margin-top:30px}
+html body .wel-fq details{border:1px solid var(--wel);border-radius:16px;background:rgba(255,255,255,.025)}
+html body .wel-fq summary{display:flex;align-items:center;gap:12px;min-height:56px;padding:14px 18px;list-style:none;cursor:pointer;font:600 15.5px/1.35 Inter;letter-spacing:-.01em;color:#f4f4f6}
+html body .wel-fq summary::-webkit-details-marker{display:none}
+html body .wel-fq summary::after{content:"+";margin-left:auto;flex:none;font:500 22px/1 Inter;color:var(--wem);transition:transform .2s}
+html body .wel-fq details[open] summary::after{transform:rotate(45deg)}
+html body .wel-fq p{margin:0;padding:0 18px 16px;font:400 14.5px/1.6 Inter;color:#a9a9b3}
+@media (min-width:700px){html body .wel-plg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1100px){html body .wel-plg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){html body .wel-fq summary::after{transition:none}}
+.gate-buy{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:11px 12px 11px 14px;border-radius:14px;border:1px solid rgba(167,139,250,.5);background:rgba(167,139,250,.1);font-size:.86rem;line-height:1.4;color:var(--ink)}
+.gate-buy[hidden]{display:none}
+.gate-buy span{flex:1;min-width:0}
+.gate-buy b{font-weight:700}
+.gate-buy button{flex:none;min-height:36px;padding:0 12px;border-radius:10px;font-size:.8rem}
 html body .wel-ok svg{width:14px;height:14px;flex:none;fill:none;stroke:var(--weg);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 html body .wel-stack{position:relative;height:300px;margin-top:44px;max-width:400px}
 html body .wel-ins{position:absolute;width:min(300px,82%);padding:16px 18px;border-radius:20px;background:linear-gradient(180deg,rgba(28,28,35,.94),rgba(18,18,23,.94));border:1px solid rgba(255,255,255,.1);box-shadow:0 30px 60px -30px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.06)}
@@ -12840,6 +12879,8 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
     const seg = el("div", "gate-seg"); seg.setAttribute("role", "tablist");
     [["up", "Nový účet", "New account", "zdarma", "free"], ["in", "Mám účet", "I have an account", "", ""]].forEach(o => { const b = el("button"), t = el("b", null, LT(o[1], o[2])); b.type = "button"; b.dataset.m = o[0]; b.setAttribute("role", "tab"); if (t.firstChild) t.firstChild.__en = t.textContent; b.appendChild(t); if (o[3]){ const sm = el("small", null, LT(o[3], o[4])); if (sm.firstChild) sm.firstChild.__en = sm.textContent; b.appendChild(sm); }
       b.addEventListener("click", () => { if (accMode === o[0]) return; accMode = o[0]; accMsg = ""; accRender(); }); seg.appendChild(b); });
+    // the plan picked on the welcome page, named above the form so the person knows payment comes right after
+    { const bb = el("div", "gate-buy"), x = gT("button", null, "Zrušit", "Remove"); bb.hidden = true; bb.appendChild(el("span")); x.type = "button"; x.addEventListener("click", planIntentDrop); bb.appendChild(x); g._buy = bb; card.appendChild(bb); }
     g._seg = seg; card.appendChild(seg);
     g._h = el("h2"); g._s = el("p", "gate-cs"); g._slot = slot; card.appendChild(g._h); card.appendChild(g._s);
     // what a new account costs and keeps, said before the form (shown only on the sign-up tab)
@@ -12849,7 +12890,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
     { const en = (cfg.lang || "cs") === "en", lb = el("button", "gate-lang"); lb.type = "button"; lb.lang = en ? "cs" : "en"; lb.setAttribute("aria-label", en ? "Přepnout do češtiny" : "Switch to English"); lb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>'; const ls = el("span", null, en ? "Čeština" : "English"); if (ls.firstChild) ls.firstChild.__en = ls.textContent; lb.appendChild(ls);
       lb.addEventListener("click", () => { cfg.lang = en ? "cs" : "en"; cfgStore(); location.reload(); }); inn.appendChild(lb); }
     inn.appendChild(head); inn.appendChild(card); inn.appendChild(more); g.appendChild(inn); g.setAttribute("role", "dialog"); g.setAttribute("aria-modal", "true"); g.setAttribute("aria-label", LT("Přihlášení do Tape", "Sign in to Tape"));
-    document.body.appendChild(g); return g;
+    document.body.appendChild(g); setTimeout(() => { try { gateBuyPaint(); } catch(e){} }, 0); return g;
   }
   function gateNums(g, k){ const box = g && g._gn; if (!box || !box.isConnected && k > 0) return;
     try { const en = cfg.lang === "en", L = course && course.weeks ? course.weeks.reduce((n, w) => n + w.lessons.length, 0) : 0, cz = (n, f) => n === 1 ? f[0] : n >= 2 && n <= 4 ? f[1] : f[2];
@@ -12864,11 +12905,15 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
     n.textContent = planLock ? LT("Placený plán zrušíš kdykoli a první platbu ti do 14 dnů na požádání vrátíme.", "You can cancel a paid plan at any time and we refund the first payment within 14 days on request.") : LT("Placené plány spouštíme postupně. Do té doby máš s účtem odemčené všechno.", "We are launching the paid plans step by step. Until then your account has everything unlocked."); if (n.firstChild) n.firstChild.__en = n.textContent; }
   // ---------- welcome page: what a visitor sees first, before the sign-in; CZ or EN right at the top ----------
   const WEL_TX = {cs: {
-      eb: "Česky · NQ a ES futures · zdarma na začátek", login: "Přihlásit", start: "Začít", how: "Jak to funguje", plans: "Plány", go: "Začít zdarma",
+      eb: "Česky · NQ a ES futures · základ zdarma napořád", login: "Přihlásit", start: "Začít", how: "Jak to funguje", plans: "Plány", go: "Začít zdarma",
       h1a: "Přestaň", h1b: "být likviditou.", tag: "ty", sub: "Nauč se číst cenu. Zapisuj, co děláš. Uvidíš, proč vyhráváš a proč prohráváš.",
       lead1: "Deník obchodů a škola ICT price action", lead2: " v jedné aplikaci. Kurz na 12 týdnů, deník, který si všimne tvých chyb, a replay na trénink bez rizika.",
       f: [["týdnů kurzu"], ["témat price action"], ["pojmů ve slovníčku"]], fine: "Vzdělávací nástroj. Žádné signály ani investiční doporučení.", ok: ["Beginner zdarma napořád", "Bez platební karty", "Deník si kdykoli stáhneš"],
-      c1: ["Tvůj nejlepší setup", "Sweep + MSS + FVG v NY AM"], c2: ["Tvůj nejdražší zvyk", "Obchody mimo plán dne. Deník ti je spočítá sám."], c3: ["Plán dne napsaný", "Bias, levely, kdy končíš"], demo: "ukázka",
+      c1: ["Tvůj nejlepší setup", "Sweep + MSS + FVG v NY AM"], c2: ["Tvůj nejdražší zvyk", "Obchody mimo plán dne. Deník ti je spočítá sám."], c3: ["Plán dne napsaný", "Bias, levely, kdy končíš"], demo: "ukázka", r1: "+14,2 R", r2: "−6,8 R",
+      k5: "Plány", h5a: "Začni zdarma.", h5b: " Plán si kup rovnou tady.", p5: "Vybereš plán, založíš si účet a hned pokračuješ k platbě. Platba je od první chvíle spojená s tvým účtem.",
+      pm: "Měsíčně", py: "Ročně", pyx: "2 měsíce zdarma", mo: "měsíčně", yr: "ročně", free: "Zdarma", freeS: "napořád, bez karty", rec: "Doporučujeme", soonB: "Připravujeme", startB: "Začít zdarma", buyB: "Koupit", pickB: "Vybrat", wantB: "Mám zájem",
+      pnOn: "Po založení účtu tě pošleme rovnou k platbě přes Stripe. Předplatné zrušíš kdykoli a první platbu ti do 14 dnů na požádání vrátíme.", pnOff: "Placené plány spouštíme postupně. Do té doby máš s účtem odemčené všechno a výběrem nám řekneš, o co máš zájem.",
+      k6: "Časté otázky", h6: "Než začneš.", fq: [["Potřebuju na začátek platební kartu?", "Ne. Beginner je zdarma napořád a nechce žádné platební údaje."], ["Jak se koupený plán spojí s mým účtem?", "Plán vybereš tady, založíš si účet e-mailem nebo přes Google a hned pokračuješ k platbě. Platba nese tvůj účet, takže se plán zapne právě tobě."], ["Můžu předplatné zrušit?", "Ano, kdykoli v profilu. První platbu ti do 14 dnů na požádání vrátíme."], ["Co se stane s deníkem, když placený plán skončí?", "Obchody v deníku zůstanou a dál je můžeš zapisovat. V plánu Beginner ukazují statistiky posledních 30 dní. Zálohu deníku si můžeš kdykoli stáhnout."], ["Dává Tape obchodní signály?", "Ne. Tape učí číst graf a vést poctivý deník. Nedává signály ani investiční doporučení a neslibuje zisk."], ["Funguje to na telefonu i na počítači?", "Ano. Deník a postup v učení se ukládají k účtu a načtou se na obou."]],
       k1: "Co v Tape najdeš", h2a: "Jedno místo na učení", h2b: " i na obchodování.",
       t: [["Deník, který přemýšlí", "Zapíšeš obchod za pár vteřin. Tape spočítá R, najde tvoje nejdražší chyby a ukáže, co funguje."], ["Skutečné svíčky u obchodu", "Graf ukáže vstup, stop a výstup na 1m, 5m i 15m. Hned vidíš, kde jsi byl moc brzo."], ["Kurz na 12 týdnů", "Od struktury trhu po celý model. Krátké lekce, kvízy a procvičování na grafech."]], wk: "Týden",
       k2: "Import", h3a: "Nahraj jednou.", h3b: " Obchody se doplní samy.", p3: "Import obchodů z Tradovate. Data zůstávají ve tvém účtu, nikdo jiný je nevidí.", sync: "Import obchodů · v plánu Pro", soon: "Připravujeme další brokery",
@@ -12879,11 +12924,15 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
       ft: "je vzdělávací nástroj, ne investiční doporučení ani signální služba. Obchodování futures je rizikové, můžeš přijít o víc, než jsi vložil, a žádný model nezaručuje zisk. Čísla na kartách nahoře jsou ukázka, ne výsledky skutečných uživatelů.",
       lk: [["Rizika", "rizika"], ["Podmínky", "podminky"], ["Soukromí", "gdpr"]], lang: "Jazyk"},
     en: {
-      eb: "NQ and ES futures · free to start", login: "Sign in", start: "Start", how: "How it works", plans: "Plans", go: "Start for free",
+      eb: "NQ and ES futures · free plan forever", login: "Sign in", start: "Start", how: "How it works", plans: "Plans", go: "Start for free",
       h1a: "Stop", h1b: "being the liquidity.", tag: "you", sub: "Learn to read price. Log what you do. See why you win and why you lose.",
       lead1: "A trading journal and an ICT price action school", lead2: " in one app. A 12-week course, a journal that notices your mistakes, and replay to practise without risk.",
       f: [["course weeks"], ["price action topics"], ["glossary terms"]], fine: "An educational tool. No signals and no investment advice.", ok: ["Beginner free forever", "No payment card", "Download your journal any time"],
-      c1: ["Your best setup", "Sweep + MSS + FVG in NY AM"], c2: ["Your costliest habit", "Trades outside your daily plan. The journal counts them for you."], c3: ["Daily plan written", "Bias, levels, when you stop"], demo: "example",
+      c1: ["Your best setup", "Sweep + MSS + FVG in NY AM"], c2: ["Your costliest habit", "Trades outside your daily plan. The journal counts them for you."], c3: ["Daily plan written", "Bias, levels, when you stop"], demo: "example", r1: "+14.2 R", r2: "−6.8 R",
+      k5: "Plans", h5a: "Start free.", h5b: " Buy a plan right here.", p5: "Pick a plan, create your account and go straight on to payment. The payment is tied to your account from the first moment.",
+      pm: "Monthly", py: "Yearly", pyx: "2 months free", mo: "a month", yr: "a year", free: "Free", freeS: "forever, no card", rec: "Recommended", soonB: "Coming soon", startB: "Start for free", buyB: "Buy", pickB: "Choose", wantB: "I'm interested",
+      pnOn: "After you create your account we take you straight to payment with Stripe. You can cancel the subscription any time and we refund the first payment within 14 days on request.", pnOff: "We are launching the paid plans step by step. Until then your account has everything unlocked, and your choice tells us what you are interested in.",
+      k6: "Common questions", h6: "Before you start.", fq: [["Do I need a payment card to start?", "No. Beginner is free forever and asks for no payment details."], ["How is a bought plan tied to my account?", "You pick the plan here, create your account with e-mail or Google and go straight on to payment. The payment carries your account, so the plan switches on for you."], ["Can I cancel the subscription?", "Yes, any time in your profile. We refund the first payment within 14 days on request."], ["What happens to my journal when a paid plan ends?", "Your trades stay in the journal and you can keep logging. On Beginner the statistics show the last 30 days. You can download a backup of the journal at any time."], ["Does Tape give trade signals?", "No. Tape teaches you to read the chart and keep an honest journal. It gives no signals or investment recommendations and promises no profit."], ["Does it work on phone and computer?", "Yes. Your journal and learning progress are saved to the account and load on both."]],
       k1: "What's inside", h2a: "One place to learn", h2b: " and to trade.",
       t: [["A journal that thinks", "Log a trade in seconds. Tape works out R, finds your costliest mistakes and shows what works."], ["Real candles on every trade", "The chart shows entry, stop and exit on 1m, 5m and 15m. You see at once where you were early."], ["A 12-week course", "From market structure to the full model. Short lessons, quizzes and chart practice."]], wk: "Week",
       k2: "Import", h3a: "Upload once.", h3b: " Your trades fill in.", p3: "Trade import from Tradovate. Your data stays in your account and nobody else sees it.", sync: "Trade import · Pro plan", soon: "More brokers coming",
@@ -12916,9 +12965,9 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
       + '<div class="wel-facts rv">' + [nWk, nPa, nGl].map((n, i) => '<div><b data-n="' + n + '">' + n + '</b><span>' + esc(T.f[i][0]) + '</span></div>').join("") + '</div>'
       + '<p class="wel-fine rv">' + esc(T.fine) + '</p></div>'
       + '<div class="wel-stack rv" aria-hidden="true">'
-      + '<div class="wel-ins a wel-fl"><div class="r"><h4>' + esc(T.c1[0]) + '</h4><span class="wel-tagx">' + esc(T.demo) + '</span></div><p>' + esc(T.c1[1]) + '</p><div class="r"><span class="wel-ch">A+</span><span class="wel-ch g">+14,2 R</span></div></div>'
+      + '<div class="wel-ins a wel-fl"><div class="r"><h4>' + esc(T.c1[0]) + '</h4><span class="wel-tagx">' + esc(T.demo) + '</span></div><p>' + esc(T.c1[1]) + '</p><div class="r"><span class="wel-ch">A+</span><span class="wel-ch g">' + esc(T.r1) + '</span></div></div>'
       + '<div class="wel-ins c"><span class="wel-ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><h4 style="font-size:14px">' + esc(T.c3[0]) + '</h4><p style="margin:3px 0 0;font-size:12px">' + esc(T.c3[1]) + '</p></div></div>'
-      + '<div class="wel-ins b wel-fl"><div class="r"><h4>' + esc(T.c2[0]) + '</h4><span class="wel-tagx">' + esc(T.demo) + '</span></div><p>' + esc(T.c2[1]) + '</p><div class="r"><span class="wel-ch r">−6,8 R</span><span class="wel-ic"><svg viewBox="0 0 24 24"><path d="M4 19V10M10 19V5M16 19v-6M21 19H3"/></svg></span><span class="wel-ic"><svg viewBox="0 0 24 24"><path d="M4 8h16v11H4zM9 8V5h6v3"/></svg></span><span class="wel-ic"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c4 3 8 3 12 0v-5"/></svg></span></div></div>'
+      + '<div class="wel-ins b wel-fl"><div class="r"><h4>' + esc(T.c2[0]) + '</h4><span class="wel-tagx">' + esc(T.demo) + '</span></div><p>' + esc(T.c2[1]) + '</p><div class="r"><span class="wel-ch r">' + esc(T.r2) + '</span><span class="wel-ic"><svg viewBox="0 0 24 24"><path d="M4 19V10M10 19V5M16 19v-6M21 19H3"/></svg></span><span class="wel-ic"><svg viewBox="0 0 24 24"><path d="M4 8h16v11H4zM9 8V5h6v3"/></svg></span><span class="wel-ic"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c4 3 8 3 12 0v-5"/></svg></span></div></div>'
       + '</div></div></section>'
       + '<section class="wel-sec" data-k="how"><div class="ww"><p class="wel-k rv">' + esc(T.k1) + '</p><h2 class="rv ws">' + esc(T.h2a) + '<span class="m">' + esc(T.h2b) + '</span></h2><div class="wel-grid">'
       + '<div class="wel-tile rv"><h3>' + esc(T.t[0][0]) + '</h3><p>' + esc(T.t[0][1]) + '</p><div class="v wel-bars" aria-hidden="true">' + [40, 62, 0, 78, 55, 0, 92].map((h, i) => '<i' + (h ? "" : ' class="n"') + ' style="--h:' + (h || [30, 22][i % 2]) + '%"></i>').join("") + '</div></div>'
@@ -12933,6 +12982,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
       + [0, 1].map(k => '<div class="wel-rc rv" aria-hidden="true"><div class="who"><span class="av"></span><div style="flex:1;display:grid;gap:6px"><span class="ln" style="width:58%"></span><span class="ln" style="width:36%"></span></div></div><span class="ln"></span><span class="ln"' + (k ? ' style="width:62%"' : "") + '></span>' + (k ? "" : '<span class="ln" style="width:62%"></span>') + '<p>' + esc(T.slot) + '</p></div>').join("")
       + '<div class="wel-rc cta rv"><b>' + esc(T.rq) + '</b><p>' + esc(T.rp) + '</p><button type="button" class="wel-b pri" data-a="up">' + esc(T.rb) + arrow + '</button></div>'
       + '</div></div></section>'
+      + welPlansHtml(T, esc, arrow)
       + '<section class="wel-end"><i aria-hidden="true"></i><div class="ww"><h2 class="rv ws">' + esc(T.e1) + "<br>" + esc(T.e2) + '</h2><p class="wel-p rv">' + esc(T.ep) + '</p><div class="wel-cta rv"><button type="button" class="wel-b pri" data-a="up">' + esc(T.go) + arrow + '</button></div></div></section>'
       + '<footer class="wel-ft"><div class="ww"><b>Tape</b> ' + esc(T.ft) + '<div class="wel-lk"><a href="#" data-a="plans">' + esc(T.plans) + '</a>' + T.lk.map(l => '<a href="#" data-legal="' + l[1] + '">' + esc(l[0]) + '</a>').join("") + '</div></div></footer>';
     // headings: every word blurs in on its own, one after another
@@ -12954,15 +13004,19 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
       const tick = now => { const k = Math.max(0, Math.min(1, (now - t0) / d)); b.textContent = String(Math.round(n * (1 - Math.pow(1 - k, 3)))); if (k < 1 && welEl === w) requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
     // buttons
     const go = mode => { accMode = mode; accMsg = ""; try { accRender(); } catch(e){} try { gatePaint(); } catch(e){} welClose(); };
-    w.addEventListener("click", ev => { const a = ev.target.closest("[data-a],[data-l],[data-legal]"); if (!a) return;
+    w.addEventListener("click", ev => { const a = ev.target.closest("[data-a],[data-l],[data-legal],[data-per]"); if (!a) return;
+      if (a.dataset.per){ welPer(w, a.dataset.per === "y"); return; }
       if (a.dataset.legal){ ev.preventDefault(); welClose(); setTimeout(() => { try { gateLegal(a.dataset.legal); } catch(e){} }, 60); return; }
       if (a.dataset.l){ if ((cfg.lang || "cs") === a.dataset.l) return; cfg.lang = a.dataset.l; cfgStore(); try { sessionStorage.setItem("tape-wel", "lang"); } catch(e){} w.style.opacity = "0"; setTimeout(() => location.reload(), 160); return; }
       ev.preventDefault(); const k = a.dataset.a;
       if (k === "up" || k === "in") go(k);
       else if (k === "top") w.scrollTo({top: 0, behavior: rm ? "auto" : "smooth"});
       else if (k === "how"){ const s = w.querySelector('[data-k="how"]'); if (s) w.scrollTo({top: s.offsetTop - 64, behavior: rm ? "auto" : "smooth"}); }
-      // the prices without starting a sign-up: the sign-in screen opens on its price list with the plan contents unfolded
-      else if (k === "plans"){ go("up"); setTimeout(() => { const gp = gateEl && gateEl._gp; if (!gp) return; const d = gp.querySelector("details"); if (d) d.open = true; try { gp.scrollIntoView({block: "start", behavior: rm ? "auto" : "smooth"}); } catch(e){ gp.scrollIntoView(); } }, 450); } });
+      // the prices on the welcome page itself
+      else if (k === "plans"){ const s = w.querySelector('[data-k="plans"]'); if (s) w.scrollTo({top: s.offsetTop - 64, behavior: rm ? "auto" : "smooth"}); }
+      // a plan picked on the welcome page: remembered, then the sign-up opens with it, and payment follows the moment the account exists
+      else if (k === "buy"){ planIntentSet(a.dataset.plan, !!w._yr); go("up"); try { gateBuyPaint(); } catch(e){} } });
+    welPlanPaint(w);
     // the nav gets a hairline once the page moves; the mountains drift a little slower than the page
     const end = w.querySelector(".wel-end>i"); let st = 0;
     w.addEventListener("scroll", () => { if (st) return; st = requestAnimationFrame(() => { st = 0; w.classList.toggle("scrolled", w.scrollTop > 8); if (end && !rm){ const r = end.parentNode.getBoundingClientRect(), vh = innerHeight; if (r.top < vh && r.bottom > 0) end.style.setProperty("--py", ((r.top + r.height / 2 - vh / 2) * -.08).toFixed(1) + "px"); } }); }, {passive: true});
@@ -12972,6 +13026,47 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
   }
   // the phone's back gesture on the sign-in returns to the welcome page
   window.addEventListener("popstate", () => { if (!welEl && !auth && gateEl && !gateEl.hidden && !(history.state && history.state.wel === "gate")) try { welOpen(true); } catch(e){} });
+  // ---------- plans on the welcome page ----------
+  function welPlansHtml(T, esc, arrow){
+    const ck = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7.5"/></svg>', en = cfg.lang === "en", loc = en ? "en-GB" : "cs-CZ", cur = en ? " CZK" : " Kč", nf = v => v.toLocaleString(loc) + cur;
+    const cards = PLANS.map(p => {
+      const nm = esc(p.name), tg = esc(p.tag[en ? 1 : 0]), items = p.items.map(it => "<li>" + ck + "<span>" + esc(it[en ? 1 : 0]) + "</span></li>").join("");
+      const bd = p.soon ? '<span class="bd">' + esc(T.soonB) + "</span>" : p.best ? '<span class="bd">' + esc(T.rec) + "</span>" : "";
+      let pr, btn;
+      if (!p.price){ pr = "<b>" + esc(T.free) + "</b><span>" + esc(T.freeS) + "</span>"; btn = '<button type="button" class="wel-b" data-a="up">' + esc(T.startB) + "</button>"; }
+      else { const ym = Math.round(p.year / 12), yTxt = T.yr + " (" + (p.year % 12 ? "≈ " : "") + nf(ym) + (en ? "/mo" : "/měs.") + ")";
+        const mTxt = T.mo + (en ? " (≈\u00a0€" + Math.round(p.price / 24.5) + ")" : "");
+        pr = '<b data-m="' + esc(nf(p.price)) + '" data-y="' + esc(nf(p.year)) + '">' + esc(nf(p.price)) + '</b><span data-m="' + esc(mTxt) + '" data-y="' + esc(yTxt) + '">' + esc(mTxt) + "</span>";
+        btn = '<button type="button" class="wel-b' + (p.best ? " pri" : "") + '" data-a="buy" data-plan="' + p.id + '"><span class="lb">' + nm + "</span>" + (p.best ? arrow : "") + "</button>"; }
+      return '<div class="wel-pc rv' + (p.best ? " best" : "") + (p.soon ? " soon" : "") + '"><div class="t"><h3>' + nm + "</h3>" + bd + '</div><p class="tg">' + tg + '</p><div class="pr">' + pr + "</div><ul>" + items + "</ul>" + (p.note ? '<p class="nt">' + esc(p.note[en ? 1 : 0]) + "</p>" : "") + btn + "</div>"; }).join("");
+    return '<section class="wel-sec wel-pls" data-k="plans"><div class="ww"><p class="wel-k rv">' + esc(T.k5) + '</p><h2 class="rv ws">' + esc(T.h5a) + '<span class="m">' + esc(T.h5b) + '</span></h2><p class="wel-p rv">' + esc(T.p5) + "</p>"
+      + '<div class="wel-per rv" role="group" aria-label="' + esc(T.k5) + '"><button type="button" data-per="m" aria-pressed="true">' + esc(T.pm) + '</button><button type="button" data-per="y" aria-pressed="false">' + esc(T.py) + "<em>" + esc(T.pyx) + "</em></button></div>"
+      + '<div class="wel-plg">' + cards + '</div><p class="wel-pn rv"></p></div></section>'
+      + '<section class="wel-sec"><div class="ww"><p class="wel-k rv">' + esc(T.k6) + '</p><h2 class="rv ws">' + esc(T.h6) + '</h2><div class="wel-fq rv">'
+      + T.fq.map(q => "<details><summary>" + esc(q[0]) + "</summary><p>" + esc(q[1]) + "</p></details>").join("") + "</div></div></section>"; }
+  function welPer(w, yr){ w._yr = yr; w.querySelectorAll("[data-per]").forEach(b => b.setAttribute("aria-pressed", String((b.dataset.per === "y") === yr))); w.querySelectorAll(".wel-pc [data-m]").forEach(n => { n.textContent = yr ? n.dataset.y : n.dataset.m; }); welPlanPaint(w); }
+  // button labels follow the selling switch: Buy when the payment link exists, otherwise Choose (or I'm interested for a plan still being prepared)
+  function welPlanPaint(w){ w = w || welEl; if (!w) return; const T = WEL_TX[cfg.lang === "en" ? "en" : "cs"], st = siteNow(), pay = (st && st.pay) || {}, ok = v => /^https:\/\//.test(v || ""), on = !!planLock;
+    w.querySelectorAll('.wel-pc [data-a="buy"]').forEach(b => { const p = planOf(b.dataset.plan), lb = b.querySelector(".lb"); if (!p || !lb) return; const link = on && (ok(pay[p.id + (w._yr ? "_year" : "")]) || ok(pay[p.id]));
+      lb.textContent = p.soon && !link ? T.wantB : (link ? T.buyB : T.pickB) + " " + p.name; });
+    const n = w.querySelector(".wel-pn"); if (n) n.textContent = on && PLANS.some(p => ok(pay[p.id])) ? T.pnOn : T.pnOff; }
+  // the plan picked before the account exists: kept in this browser for a day, so it survives the Google redirect and the e-mail confirmation
+  // site.json is declared further down; reading it before that line throws, so ask through this
+  function siteNow(){ try { return site; } catch(e){ return null; } }
+  function planIntentGet(){ try { const v = JSON.parse(localStorage.getItem("tape-buy") || "null"); if (v && planOf(v.id) && Date.now() - (v.at || 0) < 864e5) return v; localStorage.removeItem("tape-buy"); } catch(e){} return null; }
+  function planIntentSet(id, yr){ try { if (planOf(id)) localStorage.setItem("tape-buy", JSON.stringify({id: id, y: !!yr, at: Date.now()})); } catch(e){} }
+  function planIntentDrop(){ try { localStorage.removeItem("tape-buy"); } catch(e){} try { gateBuyPaint(); } catch(e){} }
+  function gateBuyPaint(){ const b = gateEl && gateEl._buy; if (!b) return; const it = planIntentGet(), p = it && planOf(it.id); b.hidden = !p; if (!p) return;
+    const sp = b.querySelector("span"), en = cfg.lang === "en", pr = it.y ? p.year : p.price, amt = pr.toLocaleString(en ? "en-GB" : "cs-CZ") + (en ? " CZK " : " Kč ") + (it.y ? (en ? "a year" : "ročně") : (en ? "a month" : "měsíčně"));
+    sp.textContent = ""; sp.appendChild(document.createTextNode(en ? "Chosen plan: " : "Vybraný plán: ")); sp.appendChild(el("b", null, p.name + " · " + amt)); sp.appendChild(document.createTextNode(en ? ". Once your account exists you go straight on to payment." : ". Jakmile bude účet hotový, pokračuješ rovnou k platbě.")); }
+  // as soon as the person is signed in, the picked plan is recorded on the account and the payment opens with the account's id in it
+  function planIntentRun(){ const it = planIntentGet(); if (!it || !auth || GATE_OFF) return; const p = planOf(it.id); if (!p || !p.price){ planIntentDrop(); return; }
+    if (!planGet() || planGet().id !== p.id) planSet(p.id);
+    const st = siteNow(); if (!st || !st.pay) return; planIntentDrop();
+    const pay = st.pay, ok = v => /^https:\/\//.test(v || "") ? v : "", link = planLock ? (it.y ? ok(pay[p.id + "_year"]) || ok(pay[p.id]) : ok(pay[p.id])) : "";
+    setTimeout(() => { try { document.querySelectorAll(".plans").forEach(n => n.remove()); } catch(e){}
+      if (link) planPay(p, link); else toast(LT("Díky. Až půjde plán " + p.name + " koupit, ozveme se ti e-mailem.", "Thanks. We will e-mail you when the " + p.name + " plan can be bought.")); }, 500); }
+  function planPay(p, url){ payConsent(p, () => { planSet(p.id); try { sessionStorage.setItem("tape-pay", p.id); } catch(e){} window.open(payUrl(url), "_blank", "noopener"); toast(site && site.auto ? LT("Platba se otevřela v novém okně. Po zaplacení se plán zapne sám během pár vteřin.", "The payment opened in a new window. Once paid, the plan switches on by itself within seconds.") : LT("Platba se otevřela v novém okně. Přístup zapínáme po připsání platby, zpravidla do 24 hodin.", "The payment opened in a new window. We switch access on once the payment arrives, usually within 24 hours.")); }); }
   function welClose(){ const w = welEl; if (!w) return; try { if (!(history.state && history.state.wel === "gate")) history.pushState({wel: "gate"}, "", location.href); } catch(e){} welEl = null; cancelAnimationFrame(welRaf); if (w._esc) document.removeEventListener("keydown", w._esc); if (w._ro) w._ro.disconnect();
     try { sessionStorage.setItem("tape-wel", "done"); } catch(e){} document.body.classList.remove("wel-on"); w.classList.add("out"); setTimeout(() => w.remove(), 420);
     setTimeout(() => { const f = gateEl && gateEl._slot && gateEl._slot.querySelector('input[type="email"]'); if (f && matchMedia("(min-width:861px)").matches) try { f.focus({preventScroll: true}); } catch(e){} }, 440); }
@@ -13000,7 +13095,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
       if (!gateEl) gateEl = gateBuild(); if (accBox.parentNode !== gateEl._slot) gateEl._slot.appendChild(accBox); gatePaint(); if (!gatePeek){ gateEl.hidden = false; gateLock(true); } try { welOpen(); } catch(e){ if (window.console) console.error(e); } }
     else if (gateEl && (auth || GATE_OFF)) gateClose();
     if (auth){ try { localStorage.setItem("tape-had-acct", "1"); } catch(e){} }
-    if (auth && !GATE_OFF && accMode !== "newpass"){ planCheck(); accessLoad(); }    if (!accPending || welEl) document.documentElement.classList.remove("pre-wel");
+    if (auth && !GATE_OFF && accMode !== "newpass"){ try { planIntentRun(); } catch(e){} planCheck(); accessLoad(); }    if (!accPending || welEl) document.documentElement.classList.remove("pre-wel");
   }
   // the plan a person picked: kept in this browser and in the account, so it follows them to another device
   async function planCheck(){ if (planBusy || planSeen === auth.id) return; if (planGet() || document.body.classList.contains("sakura")){ planSeen = auth.id; return; }
@@ -13051,7 +13146,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
       let sub = el("p", "pl-plan"); if (mine && on && p.price && accRow && accRow.until){ sub.textContent = LT("Aktivní do ", "Active until ") + fmtDate(accRow.until); if (sub.firstChild) sub.firstChild.__en = sub.textContent; } else if (p.price && !link) sub = gT("p", "pl-plan", "Plánovaná cena", "Planned price"); c.appendChild(sub);
       p.items.forEach(it => { const li = el("li"); li.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7.5"/></svg>'; li.appendChild(gT("span", null, it[0], it[1])); ul.appendChild(li); }); c.appendChild(ul); if (p.note) c.appendChild(gT("p", "pl-note", p.note[0], p.note[1]));
       b.type = "button"; b.textContent = mine && on ? LT("Tvůj plán", "Your plan") : !p.price ? (on ? LT("Zůstat u Beginner", "Stay on Beginner") : LT("Začít zdarma", "Start free")) : link ? LT("Předplatit", "Subscribe") : LT("Mám zájem, dejte mi vědět", "I'm interested, let me know"); if (b.firstChild) b.firstChild.__en = b.textContent; if (mine && on) b.disabled = true;
-      const buy = url => payConsent(p, () => { planSet(p.id); try { sessionStorage.setItem("tape-pay", p.id); } catch(e){} window.open(payUrl(url), "_blank", "noopener"); toast(site && site.auto ? LT("Platba se otevřela v novém okně. Po zaplacení se plán zapne sám během pár vteřin.", "The payment opened in a new window. Once paid, the plan switches on by itself within seconds.") : LT("Platba se otevřela v novém okně. Přístup zapínáme po připsání platby, zpravidla do 24 hodin.", "The payment opened in a new window. We switch access on once the payment arrives, usually within 24 hours.")); });
+      const buy = url => planPay(p, url);
       b.addEventListener("click", () => { if (!p.price){ if (!on) { planSet(p.id); toast(LT("Plán Beginner je nastavený. Vítej v Tape.", "The Beginner plan is set. Welcome to Tape.")); } close(); return; }
         if (link){ buy(link); return; }
         planSet(p.id); toast(LT("Díky. Až půjde plán " + p.name + " koupit, ozveme se ti e-mailem.", "Thanks. We will e-mail you when the " + p.name + " plan can be bought.")); close(); });
@@ -13124,7 +13219,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
     const tick = async () => { n++; try { if (auth){ const was = planNow(); await accessLoad(true); const now = planNow(); if (now !== "beginner" && now !== was || (now !== "beginner" && n === 1)){ toast(LT("Díky! Plán ", "Thank you! The ") + planOf(now).name + LT(" je aktivní.", " plan is active.")); try { accRender(); } catch(e){} return; } } } catch(e){}
       if (n < 20) setTimeout(tick, 3000); else toast(LT("Platbu zatím nevidíme. Zkus to za chvíli v profilu, nebo nám napiš.", "We do not see the payment yet. Check again in your profile shortly, or write to us.")); };
     setTimeout(() => { toast(LT("Díky za platbu. Zapínáme plán…", "Thanks for paying. Switching your plan on…")); tick(); }, 1500); })();
-  function planSite(){ planLock = !!(site && site.lock); try { localStorage.setItem("tape-lock", planLock ? "1" : "0"); } catch(e){} try { gatePrice(gateEl); } catch(e){} planApply(); }
+  function planSite(){ planLock = !!(site && site.lock); try { localStorage.setItem("tape-lock", planLock ? "1" : "0"); } catch(e){} try { gatePrice(gateEl); } catch(e){} try { welPlanPaint(); } catch(e){} try { if (auth) planIntentRun(); } catch(e){} planApply(); }
   async function accessLoad(force){ if (!auth || GATE_OFF || accLoading) return; if (!force && Date.now() - accAt < 600000) return; accLoading = true; const uid = auth.id;
     try { const t = await accToken(); if (t && auth && auth.id === uid){ const r = await fetch(SB.url + "/rest/v1/tape_access?select=plan,valid_until&user_id=eq." + encodeURIComponent(uid), {headers: {"apikey": SB.key, "Authorization": "Bearer " + t}});
         if (r.status === 404) accTable = false; else if (r.ok){ accTable = true; const rows = await r.json(), x = rows && rows[0]; accRow = x && x.plan in RANK ? {uid: uid, plan: x.plan, until: x.valid_until || ""} : {uid: uid, plan: "beginner", until: ""}; try { localStorage.setItem(ACC_K, JSON.stringify(accRow)); } catch(e){} }
