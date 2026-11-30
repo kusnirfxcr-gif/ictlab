@@ -444,7 +444,8 @@ body[data-view="prehled"] .rail{display:flex}
 .fgrid .wide{grid-column:1/-1}
 .tagx{color:var(--amber)}
 .item.bad::before{background:var(--bad)} .item.c-good::before{background:var(--good)} .item.c-bad::before{background:var(--bad)} .item.c-warn::before{background:var(--amber)}
-.fc-keys{display:none;margin:8px 0 0;text-align:center}@media (hover:hover) and (pointer:fine){.fc-keys{display:block}}
+.fc-keys{display:none;margin:8px 0 0;text-align:center}
+.fc-revrow{display:flex;justify-content:center;margin-top:10px}.fc-revrow .chip{min-height:36px}.fterm.fc-q{opacity:.45}@media (hover:hover) and (pointer:fine){.fc-keys{display:block}}
 .fcard.flip{cursor:pointer;-webkit-tap-highlight-color:transparent}.fcard.flip:focus-visible{outline:2px solid var(--accent,#8b5cf6);outline-offset:2px}
 .fcard{border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#15151a,#0e0e12);padding:26px 18px;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;animation:rise .35s ease both}
 .fterm{font-size:26px;font-weight:800;letter-spacing:-.02em}
@@ -7309,6 +7310,12 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
   // ---------- flashcards ----------
   const FC_DAYS = [0, 1, 3, 7, 14, 30];
   let fcQueue = [], fcIdx = 0, fcOpen = false, fcNote = "", fcMiss = [];
+  let fcRev = false; try { fcRev = localStorage.getItem("tape-fc-rev") === "1"; } catch(e){}   // reversed cards: the meaning first, recall the term
+  const fcMask = g => { let t = String(g.def || ""); [g.term, g.en].forEach(n => { n = String(n || "").trim(); if (n.length < 2) return; try { t = t.replace(new RegExp("(?<![\\p{L}\\p{N}])" + n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "[\\p{L}]*", "giu"), "…"); } catch(e){} }); return t; };   // hide the term inside its own definition
+  function fcRevBtn(){ const b = el("button","chip fc-rev", LT("Obráceně: nejdřív význam", "Reversed: meaning first")); b.type = "button"; b.setAttribute("aria-pressed", String(fcRev));
+    b.title = LT("Uvidíš význam a vybavuješ si pojem", "You see the meaning and recall the term");
+    b.addEventListener("click", () => { fcRev = !fcRev; try { localStorage.setItem("tape-fc-rev", fcRev ? "1" : "0"); } catch(e){} fcOpen = false; renderFc(); try { const nb = $("fc-body").querySelector(".fc-rev"); if (nb) nb.focus({preventScroll: true}); } catch(e){} });
+    const r = el("div","fc-revrow"); r.appendChild(b); return r; }
   const fcDue = () => { lp.cards = lp.cards || {}; const now = Date.now(); return glossary.filter(g => { const c = lp.cards[g.id]; return !c || c.due <= now; }); };
   const fcKnown = () => Object.keys(lp.cards || {}).filter(k => lp.cards[k].box >= 3).length;
   function fcStart(){   // terms already in review come first, new terms follow the course order (week 1 first)
@@ -7337,16 +7344,18 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
         if (fcQueue.length && fcMiss.length){ const rb = el("button", due ? null : "primary", LT("Zopakovat neznámé hned (" + fcMiss.length + ")", "Review unknown now (" + fcMiss.length + ")")); rb.type = "button"; rb.addEventListener("click", fcRetry); r.appendChild(rb); } else r.appendChild(el("span"));
         if (due){ const b = el("button","primary", fcQueue.length ? "Další sada" : "Začít"); b.type = "button"; b.addEventListener("click", fcStart); r.appendChild(b); }
         box.appendChild(r); }
+      box.appendChild(fcRevBtn());
       return;
     }
     if (fcNote){ box.appendChild(el("p","small muted fcnote", fcNote)); }
     const g = fcQueue[fcIdx], card = el("div","fcard" + (fcOpen ? " open" : ""));
     { const k = el("span","pa-kicker", "Kartička " + (fcIdx + 1) + " z " + fcQueue.length); k.appendChild(el("span","fc-tag", fcTag(g))); card.appendChild(k); }
-    card.appendChild(el("b","fterm", g.term || g.id));
-    if (g.en && String(g.en).toLowerCase() !== String(g.term || "").toLowerCase()) card.appendChild(el("span","small muted", g.en));
-    { const df = el("p","fdef", g.def || ""); card.appendChild(df); const tp = topicFor(g); let tb = null; if (tp){ tb = el("button", null, "Ukázat v obrázcích"); tb.type = "button"; tb.addEventListener("click", () => openTopic(tp.id)); card.appendChild(tb); }
-      if (!fcOpen){ df.style.visibility = "hidden"; df.style.animation = "none"; df.setAttribute("aria-hidden","true"); if (tb){ tb.style.visibility = "hidden"; tb.tabIndex = -1; } } }
-    if (!fcOpen){ card.classList.add("flip"); card.tabIndex = 0; card.setAttribute("role", "button"); card.setAttribute("aria-label", (g.term || g.id) + LT(", ukázat význam", ", show meaning"));   // tap the card itself to turn it over, like a paper card
+    const rv = fcRev && !fcOpen;
+    card.appendChild(el("b","fterm" + (rv ? " fc-q" : ""), rv ? "?" : (g.term || g.id)));
+    if (g.en && String(g.en).toLowerCase() !== String(g.term || "").toLowerCase()){ const es = el("span","small muted", g.en); if (rv){ es.style.visibility = "hidden"; es.setAttribute("aria-hidden","true"); } card.appendChild(es); }
+    { const df = el("p","fdef", rv ? fcMask(g) : (g.def || "")); card.appendChild(df); const tp = topicFor(g); let tb = null; if (tp){ tb = el("button", null, "Ukázat v obrázcích"); tb.type = "button"; tb.addEventListener("click", () => openTopic(tp.id)); card.appendChild(tb); }
+      if (!fcOpen && !rv){ df.style.visibility = "hidden"; df.style.animation = "none"; df.setAttribute("aria-hidden","true"); if (tb){ tb.style.visibility = "hidden"; tb.tabIndex = -1; } } }
+    if (!fcOpen){ card.classList.add("flip"); card.tabIndex = 0; card.setAttribute("role", "button"); card.setAttribute("aria-label", rv ? LT("Který pojem to je? Ukázat pojem", "Which term is it? Show the term") : (g.term || g.id) + LT(", ukázat význam", ", show meaning"));   // tap the card itself to turn it over, like a paper card
       const flip = ev => { if (ev && ev.type === "keydown"){ if (ev.key !== "Enter" && ev.key !== " ") return; ev.preventDefault(); } fcOpen = true; renderFc(); try { const nb = $("fc-body").querySelector(".pa-ctl button"); if (nb && ev && ev.type === "keydown") nb.focus({preventScroll: true}); } catch(e){} };
       card.addEventListener("click", flip); card.addEventListener("keydown", flip); }
     box.appendChild(card);
@@ -7357,7 +7366,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
       if (box.clientWidth && fcH) card.style.minHeight = fcH + "px"; }
     const shown = Date.now();
     const ctl = el("div","pa-ctl");
-    if (!fcOpen){ const b = el("button","primary","Ukázat význam"); b.type = "button"; b.addEventListener("click", () => { fcOpen = true; renderFc(); }); ctl.appendChild(el("span")); ctl.appendChild(b); }
+    if (!fcOpen){ const b = el("button","primary", fcRev ? LT("Ukázat pojem", "Show the term") : "Ukázat význam"); b.type = "button"; b.addEventListener("click", () => { fcOpen = true; renderFc(); }); ctl.appendChild(el("span")); ctl.appendChild(b); }
     else [["Ještě neumím", false, ""], ["Umím", true, "primary"]].forEach(o => {
       const b = el("button", o[2], o[0]); b.type = "button";
       b.addEventListener("click", ev => {
@@ -7371,6 +7380,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
       ctl.appendChild(b);
     });
     box.appendChild(ctl);
+    box.appendChild(fcRevBtn());
     box.appendChild(el("p","small muted fc-keys", fcOpen ? LT("Klávesy: 1 ještě neumím, 2 umím", "Keys: 1 don't know yet, 2 I know it") : LT("Klávesy: mezerník nebo Enter otočí kartičku", "Keys: Space or Enter turns the card over")));
   }
   $("fc-body").addEventListener("keydown", ev => {   // 1 / 2 rate the open card while focus is inside the flashcards
