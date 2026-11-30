@@ -342,6 +342,9 @@ nav.more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transpa
 .pr-fb .pill{align-self:flex-start}
 .pr-fb > button{align-self:flex-start;min-height:44px}
 .pr-miss p{margin:0 0 6px}
+.pr-scope{margin-bottom:10px}
+.pr-scope .chip{min-height:36px}
+.pr-scope[hidden]{display:none}
 .pr-score{font-size:12px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 form.inline{display:flex;gap:10px;align-items:stretch}
 form.inline input{flex:1;min-width:0}
@@ -5459,9 +5462,11 @@ label:has(>.dtf-x){align-self:start}
 
     let grid = "";
     if (axis){
+      // an axis label right under the last-price tag would show through it, so leave that one out
+      let lpY = null; if (spec.last) for (let k = cs.length - 1; k >= 0; k--) if (cs[k]){ lpY = Y(cs[k][3]); break; }
       ticks(lo, hi).forEach(v => {
         const y = Y(v); if (y < padT - 10 || y > H - padB + 10) return;
-        grid += '<line x1="' + padL + '" y1="' + num(y) + '" x2="' + num(plotR) + '" y2="' + num(y) + '" class="gl"/><text x="' + num(plotR + 6) + '" y="' + num(y + 3.2) + '" class="axt">' + fmtP(v) + '</text>';
+        grid += '<line x1="' + padL + '" y1="' + num(y) + '" x2="' + num(plotR) + '" y2="' + num(y) + '" class="gl"/>' + (lpY != null && Math.abs(y - lpY) < 12 ? "" : '<text x="' + num(plotR + 6) + '" y="' + num(y + 3.2) + '" class="axt">' + fmtP(v) + '</text>');
       });
       grid += '<line x1="' + num(plotR) + '" y1="8" x2="' + num(plotR) + '" y2="' + (H - (TA ? 22 : 8)) + '" class="gl"/>';
     }
@@ -5803,8 +5808,10 @@ label:has(>.dtf-x){align-self:start}
   function persist(){
     try { localStorage.setItem(LS_KEY, JSON.stringify(done)); } catch(e){}
     if (saveDone) saveDone();
+    try { prScope(); } catch(e){}
   }
   function renderCourse(){
+    try { prScope(); } catch(e){}
     if (!course) return;
     $("c-intro").textContent = course.intro || "";
     courseRefs = {};
@@ -6252,15 +6259,23 @@ label:has(>.dtf-x){align-self:start}
   }
   let paAllOpen = false;
   // Practice: tap the candle that answers the question
-  let pr = [], prLoaded = false, prOrder = [], prPos = 0, prRight = 0, prPicked = null, prUI = null, prMiss = [], prRev = false;
+  let pr = [], prLoaded = false, prOrder = [], prPos = 0, prRight = 0, prPicked = null, prUI = null, prMiss = [], prRev = false, prHints = new Set(), prNoHint = false, prOnly = false;
+  // only the tasks whose topic belongs to course weeks you have reached (the week you are in counts)
+  const prWeekNow = () => { if (!course || !course.weeks) return 0; const f = course.weeks.find(w => w.lessons.some(l => !done[l.id])); return f ? f.n : 99; };
+  const prMine = () => { const wn = prWeekNow(); return pr.map((x, i) => i).filter(i => { const tp = pa.find(y => y.id === pr[i].topic); return tp && +tp.week && +tp.week <= wn; }); };
+  function prScope(){ if (!prUI || !prUI.scope) return; const box = prUI.scope, mine = prMine(), wn = prWeekNow(); clear(box);
+    if (!mine.length || mine.length >= pr.length || wn >= 99){ if (prOnly){ prOnly = false; } box.hidden = true; return; } box.hidden = false;
+    [[false, LT("Všechny úlohy (" + pr.length + ")", "All tasks (" + pr.length + ")")], [true, LT("Jen probrané, do " + wn + ". týdne (" + mine.length + ")", "Covered so far, up to week " + wn + " (" + mine.length + ")")]].forEach(o => {
+      const b = el("button","chip", o[1]); b.type = "button"; b.setAttribute("aria-pressed", String(prOnly === o[0]));
+      b.addEventListener("click", () => { if (prOnly === o[0]) return; prOnly = o[0]; prShuffle(); prUI.next.dataset.end = ""; prShow(); }); box.appendChild(b); }); }
   // a hint before answering: the picture topic behind the task and its one-line rule
   function prHintSet(on){ if (!prUI || !prUI.hint) return; const t = pr[prOrder[prPos]], tp = t && pa.find(x => x.id === t.topic);
-    prUI.hintBtn.hidden = !(t && t.topic) || on || prPicked != null; prUI.hint.classList.toggle("on", !!(on && tp)); clear(prUI.hint); if (!on || !tp) return;
+    prUI.hintBtn.hidden = !(t && t.topic) || prNoHint || on || prPicked != null; prUI.hint.classList.toggle("on", !!(on && tp)); clear(prUI.hint); if (!on || !tp) return; prHints.add(prOrder[prPos]);
     prUI.hint.appendChild(el("b", null, LT("Nápověda", "Hint"))); const sp = el("span"); sp.appendChild(el("strong", null, tp.title)); if (tp.remember){ sp.appendChild(document.createTextNode(" · ")); sp.appendChild(el("span", null, tp.remember)); } prUI.hint.appendChild(sp); }
   function prShuffle(){
-    prOrder = pr.map((x, i) => i);
+    prOrder = prOnly ? prMine() : []; if (!prOrder.length){ prOnly = false; prOrder = pr.map((x, i) => i); }
     for (let i = prOrder.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)), t = prOrder[i]; prOrder[i] = prOrder[j]; prOrder[j] = t; }
-    prPos = 0; prRight = 0; prMiss = []; prRev = false;
+    prPos = 0; prRight = 0; prMiss = []; prRev = false; prHints = new Set(); prNoHint = false;
   }
   function prShow(){
     const t = pr[prOrder[prPos]]; prPicked = null;
@@ -6268,7 +6283,7 @@ label:has(>.dtf-x){align-self:start}
     prUI.kick.textContent = "Úloha " + (prPos + 1) + " z " + prOrder.length;
     prUI.score.textContent = "Správně " + prRight;
     prUI.svg.innerHTML = safeChart({candles: t.candles, n: t.candles.length, lo: t.lo, hi: t.hi, h: t.h || 240, pick: true});
-    prUI.fb.classList.remove("on"); prUI.next.style.visibility = "hidden"; prHintSet(false);
+    prUI.fb.classList.remove("on"); prUI.next.style.visibility = "hidden"; prHintSet(false); prScope();
   }
   function prAnswer(i){
     if (prPicked != null || !prUI) return;
@@ -6290,12 +6305,13 @@ label:has(>.dtf-x){align-self:start}
   function prNext(){
     if (prPos < prOrder.length - 1){ prPos++; prShow(); return; }
     if (prUI.next.dataset.end === "1"){ prUI.next.dataset.end = ""; prShuffle(); prShow(); return; }
-    const wasRev = prRev, miss = prMiss.slice();
+    const wasRev = prRev, miss = prMiss.slice(), hintN = prHints.size;
     lp.practice = lp.practice || {best: 0, runs: 0};
-    if (!wasRev){ lp.practice.best = Math.max(lp.practice.best || 0, prRight); lp.practice.runs = (lp.practice.runs || 0) + 1; persistLaura(); }
+    if (!wasRev && !prOnly){ lp.practice.best = Math.max(lp.practice.best || 0, prRight); lp.practice.runs = (lp.practice.runs || 0) + 1; persistLaura(); }
     clear(prUI.fb);
     prUI.fb.appendChild(el("span","pill info","Hotovo"));
     if (wasRev) prUI.fb.appendChild(el("p", null, LT("Opakování chyb: správně " + prRight + " z " + prOrder.length + ".", "Mistakes review: " + prRight + " of " + prOrder.length + " correct.")));
+    else if (prOnly) prUI.fb.appendChild(el("p", null, LT("Probrané úlohy: správně " + prRight + " z " + prOrder.length + ". Do nejlepšího výsledku se počítá jen kolo se všemi úlohami.", "Covered tasks: " + prRight + " of " + prOrder.length + " correct. Only a round with all tasks counts towards your best result.")));
     else prUI.fb.appendChild(el("p", null, "Správně " + prRight + " z " + pr.length + ". Nejlepší výsledek: " + lp.practice.best + " z " + pr.length + ". Úlohy se příště zamíchají jinak."));
     if (miss.length){
       const tops = []; miss.forEach(k => { const id = pr[k] && pr[k].topic; if (id && !tops.includes(id)) tops.push(id); });
@@ -6306,8 +6322,14 @@ label:has(>.dtf-x){align-self:start}
         w.appendChild(ch); prUI.fb.appendChild(w);
       }
       const rb = el("button", null, LT("Zopakovat chybné (" + miss.length + ")", "Retry the mistakes (" + miss.length + ")")); rb.type = "button";
-      rb.addEventListener("click", () => { prOrder = miss; prPos = 0; prRight = 0; prMiss = []; prRev = true; prUI.next.dataset.end = ""; prShow(); try { arriveAt($("pr-card")); } catch(e){} });
+      rb.addEventListener("click", () => { prOrder = miss; prPos = 0; prRight = 0; prMiss = []; prRev = true; prHints = new Set(); prUI.next.dataset.end = ""; prShow(); try { arriveAt($("pr-card")); } catch(e){} });
       prUI.fb.appendChild(rb);
+    }
+    if (hintN){
+      prUI.fb.appendChild(el("p","small muted", LT("Nápověda ti pomohla u " + hintN + (hintN === 1 ? " úlohy" : " úloh") + ". Zkus teď kolo bez ní a uvidíš, co už poznáš.", "You used the hint on " + hintN + (hintN === 1 ? " task" : " tasks") + ". Now try a round without it to see what you can spot on your own.")));
+      const nb = el("button", null, LT("Kolo bez nápovědy", "Round without hints")); nb.type = "button";
+      nb.addEventListener("click", () => { prShuffle(); prNoHint = true; prUI.next.dataset.end = ""; prShow(); try { arriveAt($("pr-card")); } catch(e){} });
+      prUI.fb.appendChild(nb);
     }
     prUI.fb.classList.add("on");
     prUI.next.textContent = "Začít znovu"; prUI.next.dataset.end = "1";
@@ -6316,6 +6338,7 @@ label:has(>.dtf-x){align-self:start}
   function prBuild(){
     const box = $("pr-body"); clear(box);
     if (!pr.length){ box.appendChild(el("p","muted", prLoaded ? "Úlohy se nepodařilo načíst. Zkus stránku obnovit." : "Načítám úlohy…")); return; }
+    const scope = el("div","chips pr-scope"); scope.hidden = true; box.appendChild(scope);
     const q = el("p","pr-q"), fig = el("figure","fig pa-fig"), bar = el("div","pa-bar"), kick = el("span","pa-kicker"), score = el("span","pr-score"), svg = el("div","pa-svg");
     bar.appendChild(kick); bar.appendChild(score); fig.appendChild(bar); fig.appendChild(svg);
     const fb = el("div","pr-fb"), ctl = el("div","pa-ctl"), next = el("button","primary","Další úloha"); next.type = "button";
@@ -6325,7 +6348,7 @@ label:has(>.dtf-x){align-self:start}
     box.appendChild(q); box.appendChild(fig); box.appendChild(hint); box.appendChild(fb); box.appendChild(ctl);
     svg.addEventListener("click", ev => { const v = ev.target && ev.target.getAttribute ? ev.target.getAttribute("data-i") : null; if (v != null) prAnswer(Number(v)); });
     next.addEventListener("click", prNext);
-    prUI = {q: q, kick: kick, score: score, svg: svg, fb: fb, next: next, hint: hint, hintBtn: hintBtn};
+    prUI = {q: q, kick: kick, score: score, svg: svg, fb: fb, next: next, hint: hint, hintBtn: hintBtn, scope: scope};
     if (lp.practice && lp.practice.best) $("pr-count").textContent = "Nejlepší výsledek " + lp.practice.best + " z " + pr.length;
     prShuffle(); prShow();
   }
