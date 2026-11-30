@@ -3490,8 +3490,9 @@ a.brand:hover .cd{height:.8em;margin-top:.04em;transform:rotate(-6deg) scale(1.0
 .gate-price{margin:22px 0 0;max-width:34em;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
 .gate-price .gp-h{display:block;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .gate-price .gp-row{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:8px}
-@media (min-width:561px){.gate-price .gp-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 18px}}
+@media (min-width:561px){.gate-price .gp-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px}}
 .gate-price .gp-rec{align-self:flex-start;margin-top:3px;padding:1px 7px;border-radius:999px;font-size:.68rem;font-weight:700;letter-spacing:.02em;color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.gate-price .gp-p b .gp-rec{display:inline-block;margin:0 0 0 7px;vertical-align:2px;white-space:nowrap}.gate-price .gp-rec.gp-soon{color:var(--muted);background:color-mix(in srgb,var(--muted) 16%,transparent)}
 .gate-price .gp-p{display:flex;flex-direction:column;font-size:.86rem;color:var(--muted)}.gate-price .gp-p b{font-size:.95rem;color:var(--ink)}
 .gate-price .gp-yr{margin-top:2px;font-size:.78rem;color:var(--muted)}.gate-price .gp-yr em{font-style:normal;font-weight:700;color:var(--good);white-space:nowrap}.gate-price .gp-yr[hidden]{display:none}
 .gate-price .gp-n{margin:10px 0 0;font-size:.8rem;line-height:1.45;color:var(--muted)}
@@ -3500,7 +3501,7 @@ a.brand:hover .cd{height:.8em;margin-top:.04em;transform:rotate(-6deg) scale(1.0
 .gate-price .gp-more summary::-webkit-details-marker{display:none}
 .gate-price .gp-more summary::after{content:"";width:6px;height:6px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-2px) rotate(45deg)}
 .gate-price .gp-more[open] summary::after{transform:translateY(1px) rotate(-135deg)}
-.gate-price .gp-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 18px;margin-top:4px}
+.gate-price .gp-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin-top:4px}
 @media (max-width:560px){.gate-price .gp-list{grid-template-columns:1fr}}
 .gate-price .gp-pl b{display:block;font-size:.9rem;color:var(--ink)}
 .gate-price .gp-pl ul{margin:4px 0 0;padding:0 0 0 16px;color:var(--muted);line-height:1.4}
@@ -11888,11 +11889,12 @@ html[data-tk="l"] .hl-steps .hl-q button.primary{background:linear-gradient(135d
     { const gn = el("div", "gate-nums"); gn.hidden = true; more.appendChild(gn); g._gn = gn; gateNums(g, 0); }
     // what the plans cost, said before the account is made, so nobody signs up to find a price later
     { const gp = el("div", "gate-price"), row = el("div", "gp-row"); gp.appendChild(gT("span", "gp-h", "Ceník", "Pricing"));
-      PLANS.forEach(p => { const c = el("span", "gp-p"), nm = el("b", null, p.name), pr = el("span", null, p.price ? (p.price >= 1000 ? p.price.toLocaleString(LT("cs-CZ", "en-GB")) : p.price) + LT(" Kč měsíčně", " CZK a month") : LT("zdarma napořád", "free forever")); nm.firstChild.__en = p.name; pr.firstChild.__en = pr.textContent; c.appendChild(nm); c.appendChild(pr);
+      PLANS.forEach(p => { const c = el("span", "gp-p"), nm = el("b", null, p.name), pr = el("span", null, p.price ? (p.price >= 1000 ? p.price.toLocaleString(LT("cs-CZ", "en-GB")) : p.price) + LT(" Kč měsíčně", " CZK a month") : LT("zdarma napořád", "free forever")); nm.firstChild.__en = p.name; pr.firstChild.__en = pr.textContent;
+        // the plan the picker recommends, and the one still being prepared, marked right at the name so the tag cannot be read as the next plan's
+        if (p.soon) nm.appendChild(gT("span", "gp-rec gp-soon", "Připravujeme", "Coming soon")); else if (p.best) nm.appendChild(gT("span", "gp-rec", "Doporučujeme", "Recommended"));
+        c.appendChild(nm); c.appendChild(pr);
         // the yearly price and the months it saves, as in the plan picker, so the cheaper way to pay is visible before sign-up
         if (p.price && p.year && p.year < p.price * 12){ const mo = Math.round((p.price * 12 - p.year) / p.price), yr = el("span", "gp-yr", LT("nebo " + p.year.toLocaleString("cs-CZ") + " Kč ročně · ", "or " + p.year.toLocaleString("en-GB") + " CZK a year · ")), em = el("em", null, LT(mo === 1 ? "1 měsíc zdarma" : mo + (mo < 5 ? " měsíce zdarma" : " měsíců zdarma"), mo === 1 ? "1 month free" : mo + " months free")); if (yr.firstChild) yr.firstChild.__en = yr.firstChild.nodeValue; if (em.firstChild) em.firstChild.__en = em.textContent; yr.appendChild(em); yr.dataset.plan = p.id; c.appendChild(yr); }
-        // the plan the picker recommends, marked here too
-        if (p.best) c.appendChild(gT("span", "gp-rec", "Doporučujeme", "Recommended"));
         row.appendChild(c); });
       gp.appendChild(row);
       // what each plan holds, folded under the prices, so the difference is clear before the account is made
