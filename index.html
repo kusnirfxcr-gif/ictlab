@@ -8769,11 +8769,11 @@ label:has(>.dtf-x){align-self:start}
   const postsStore = () => { try { localStorage.setItem(POSTS_KEY, JSON.stringify(posts.slice(0, 200))); } catch(e){} };
   const b64e = s => { const b = new TextEncoder().encode(s); let x = ""; b.forEach(c => { x += String.fromCharCode(c); }); return btoa(x).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); };
   const b64d = s => { const x = atob(s.replace(/-/g, "+").replace(/_/g, "/")), b = new Uint8Array(x.length); for (let i = 0; i < x.length; i++) b[i] = x.charCodeAt(i); return new TextDecoder().decode(b); };
-  let postLink = p => location.origin + location.pathname + "#post=" + b64e(JSON.stringify({a: p.author, t: p.ts, s: p.sym, d: p.dir, u: p.setup, e: p.entry, o: p.stop, x: p.exit, r: p.r, m: p.usd, l: p.levels, b: p.bias, w: p.why, n: p.lesson}));
+  let postLink = p => location.origin + location.pathname + "#post=" + b64e(JSON.stringify({a: p.author, t: p.ts, z: p.tsx || undefined, s: p.sym, d: p.dir, u: p.setup, e: p.entry, o: p.stop, x: p.exit, r: p.r, m: p.usd, l: p.levels, b: p.bias, w: p.why, n: p.lesson}));
   function postFromLink(code){
     const v = JSON.parse(b64d(code)), n = x => (typeof x === "number" && isFinite(x)) ? x : null, s = (x, m) => String(x == null ? "" : x).slice(0, m);
     if (!v || typeof v !== "object" || !isFinite(Number(v.r))) throw new Error("bad");
-    return {id: "s" + Date.now().toString(36), author: s(v.a, 30) || "Bez jména", ts: s(v.t, 30), sym: s(v.s, 12), dir: v.d === "short" ? "short" : "long", setup: s(v.u, 40), entry: n(v.e), stop: n(v.o), exit: n(v.x), r: Number(v.r), usd: n(v.m), levels: s(v.l, 160), bias: s(v.b, 300), why: s(v.w, 600), lesson: s(v.n, 300), saved: 1};
+    return {id: "s" + Date.now().toString(36), author: s(v.a, 30) || "Bez jména", ts: s(v.t, 30), tsx: s(v.z, 30), sym: s(v.s, 12), dir: v.d === "short" ? "short" : "long", setup: s(v.u, 40), entry: n(v.e), stop: n(v.o), exit: n(v.x), r: Number(v.r), usd: n(v.m), levels: s(v.l, 160), bias: s(v.b, 300), why: s(v.w, 600), lesson: s(v.n, 300), saved: 1};
   }
   function postEl(p, opts){
     const c = el("div","card post"), head = el("div","row"), who = el("div","tdh"), r = Number(p.r) || 0, big = el("div","tbig " + (r >= 0 ? "pos" : "neg"), sgn(r) + " R"), mine = !p.saved;
@@ -8782,7 +8782,10 @@ label:has(>.dtf-x){align-self:start}
     nm.appendChild(el("span", null, (p.sym || "") + " · " + (p.dir === "short" ? "Short" : "Long") + (p.setup ? " · " + p.setup : "") + (p.ts && !isNaN(new Date(p.ts)) ? " · " + fmtDateTime(p.ts) : ""))); who.appendChild(nm);
     head.appendChild(who); head.appendChild(el("span","pill " + (p.saved ? "info" : "good"), p.saved ? "Uložený" : "Můj")); c.appendChild(head);
     if (p.usd != null) big.appendChild(el("span", null, usd(p.usd))); c.appendChild(big);
-    if (p.entry != null && p.exit != null){ const fig = tdChart({entry: p.entry, exit: p.exit, stop: p.stop, dir: p.dir}, null); fig.classList.add("post-fig"); const cap = fig.querySelector("figcaption"); if (cap) cap.remove(); c.appendChild(fig); }
+    if (p.entry != null && p.exit != null){ const tt = {entry: p.entry, exit: p.exit, stop: p.stop, dir: p.dir, ts: p.ts, tsx: p.tsx || "", sym: p.sym, r: p.r}, own = (jr.trades || []).find(x => p.tid ? x.id === p.tid : (x.ts === p.ts && Number(x.entry) === Number(p.entry))) || null; if (own){ tt.tp = own.tp; tt.mae = own.mae; tt.mfe = own.mfe; if (!tt.tsx) tt.tsx = own.tsx || ""; }
+      const ch = el("div","td-chart post-ch"), sk = el("div","td-skel"); sk.appendChild(el("i")); sk.appendChild(el("span", null, LT("Načítám graf obchodu…", "Loading the trade chart…"))); ch.appendChild(sk); c.appendChild(ch);
+      (async () => { let px = null; try { px = await Promise.race([cardBars(tt), new Promise(r => setTimeout(() => r(null), 9000))]); } catch(e){} if (!ch.isConnected) return;
+        if (px && px.b && px.b.length){ try { await tdTfChart(tt, px, ch); return; } catch(e){} } clear(ch); const fig = tdRbar(tt); fig.classList.add("post-fig"); const cap = fig.querySelector("figcaption"); if (cap) cap.remove(); ch.appendChild(fig); })(); }
     const lv = el("div","td-lv"), f = x => x == null ? null : fnum(x); [["Vstup", f(p.entry), ""], ["Stop", f(p.stop), "bad"], ["Výstup", f(p.exit), ""]].forEach(x => { if (x[1] == null) return; const d = el("div", x[2] || null); d.appendChild(el("span", null, x[0])); d.appendChild(el("b", null, x[1])); lv.appendChild(d); }); if (lv.children.length) c.appendChild(lv);
     [["Úrovně", p.levels], ["Analýza před obchodem", p.bias], ["Jak jsem obchod vzal", p.why], ["Co si z toho beru", p.lesson]].forEach(x => { if (x[1]){ const b = el("div","box"); b.appendChild(el("b", null, x[0])); b.appendChild(el("span", null, x[1])); c.appendChild(b); } });
     const act = el("div","rp-ctl"), mk = (t, fn, cls) => { const b = el("button", cls || null, t); b.type = "button"; if (fn) b.addEventListener("click", fn); act.appendChild(b); return b; };
@@ -8816,7 +8819,7 @@ label:has(>.dtf-x){align-self:start}
     ev.preventDefault(); const t = jr.trades.find(x => x.id === $("cm-trade").value), name = $("cm-name").value.trim().slice(0, 30);
     if (!t){ $("cm-msg").textContent = "Vyber obchod z deníku."; return; } if (!name){ $("cm-msg").textContent = "Doplň jméno nebo přezdívku."; $("cm-name").focus(); return; }
     const net = tNet(t), pf = profile || {}; pf.name = name; profile = pf; try { localStorage.setItem("knot-profile", JSON.stringify(pf)); } catch(e){}
-    posts.unshift({id: "p" + Date.now().toString(36), author: name, ts: t.ts, sym: t.sym, dir: t.dir, setup: t.setup, entry: t.entry, stop: t.stop, exit: t.exit, r: Number(t.r) || 0, usd: $("cm-usd").checked && net != null ? Math.round(net) : null, levels: t.levels || "",
+    posts.unshift({id: "p" + Date.now().toString(36), author: name, ts: t.ts, tsx: t.tsx || "", tid: t.id, sym: t.sym, dir: t.dir, setup: t.setup, entry: t.entry, stop: t.stop, exit: t.exit, r: Number(t.r) || 0, usd: $("cm-usd").checked && net != null ? Math.round(net) : null, levels: t.levels || "",
       bias: $("cm-bias").value.trim().slice(0, 300), why: ($("cm-why").value.trim() || t.note || "").slice(0, 600), lesson: $("cm-lesson").value.trim().slice(0, 300)});
     postsStore(); ["cm-bias","cm-why","cm-lesson"].forEach(id => { $(id).value = ""; }); $("cm-msg").textContent = ""; cmPick = ""; toast("Příspěvek vytvořen. Pošli ho odkazem."); renderCommunity();
   });
