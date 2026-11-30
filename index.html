@@ -4565,45 +4565,70 @@ label:has(>.dtf-x){align-self:start}
 
 /* trader profile in the community */
 .cmp{padding:0!important;overflow:hidden;position:relative}
-.cmp-bn{position:relative;height:clamp(130px,22vw,190px);border-radius:0!important;padding:0!important;overflow:hidden;isolation:isolate}
+.cmp-bn{position:relative;height:clamp(92px,15vw,124px);background:center/cover no-repeat;border-radius:0!important;padding:0!important;overflow:hidden;isolation:isolate}
 .cmp-bn::before{content:"";position:absolute;inset:0;z-index:-1}
 .cmp-bnf{position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,color-mix(in srgb,var(--surface) 70%,transparent) 85%,var(--surface));pointer-events:none}
-.cmp-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:0 20px;margin-top:-58px;position:relative;z-index:2}
+.cmp-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:0 18px;margin-top:-44px;position:relative;z-index:2}
 .cmp-avw{position:relative;display:flex;flex-direction:column;align-items:center}
 .cmp-avw .av{box-shadow:0 0 0 5px var(--surface),0 18px 40px -18px rgba(0,0,0,.7)}
-.cmp-badge{margin-top:-14px;position:relative;z-index:2;padding:5px 12px;border-radius:9px;font:900 11.5px/1 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);background:var(--surface2);box-shadow:inset 0 0 0 1.5px var(--line),0 8px 20px -10px rgba(0,0,0,.6)}
+.cmp-badge{margin-top:-11px;position:relative;z-index:3;padding:4px 9px;border-radius:7px;font:900 9.5px/1 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);background:var(--surface2);box-shadow:inset 0 0 0 1.5px var(--line),0 8px 20px -10px rgba(0,0,0,.6)}
 .cmp-badge.pb-ultra{color:#141518;background:linear-gradient(135deg,#f6f7f9,#b4b8bf 55%,#e2e4e8);box-shadow:0 8px 22px -10px rgba(220,225,235,.8)}
 .cmp-badge.pb-smart{color:#1a1205;background:linear-gradient(135deg,#f7d774,#e0a43a)}
 .cmp-badge.pb-pro{color:#fff;background:linear-gradient(135deg,#9b6dff,#6d28d9)}
-.cmp-acts{display:flex;gap:8px;padding-bottom:30px}
-.cmp-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;min-height:42px!important;padding:0 18px!important;border-radius:999px!important;font-weight:700;font-size:14px;background:var(--ink)!important;color:var(--bg)!important;border:0!important;text-decoration:none;box-shadow:0 10px 24px -14px rgba(0,0,0,.6)}
-.cmp-btn.ghost{width:42px;padding:0!important;background:var(--surface2)!important;color:var(--ink)!important;box-shadow:inset 0 0 0 1px var(--line)!important}
+.cmp-acts{display:flex;gap:6px;padding-bottom:12px}
+.cmp-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;min-height:36px!important;padding:0 14px!important;font-size:13px!important;border-radius:999px!important;font-weight:700;font-size:14px;background:var(--ink)!important;color:var(--bg)!important;border:0!important;text-decoration:none;box-shadow:0 10px 24px -14px rgba(0,0,0,.6)}
+.cmp-btn.ghost{width:36px;padding:0!important;background:var(--surface2)!important;color:var(--ink)!important;box-shadow:inset 0 0 0 1px var(--line)!important}
 .cmp-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.cmp-id{padding:12px 20px 20px}
+.cmp-id{padding:8px 18px 16px}
 .cmp-nm{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.cmp-name{font-size:clamp(24px,4.6vw,30px);font-weight:800;letter-spacing:-.025em;line-height:1.1}
+.cmp-name{font-size:clamp(19px,3.4vw,23px);font-weight:800;letter-spacing:-.025em;line-height:1.1}
 .cmp-name.pn-ultra{background:linear-gradient(100deg,#9aa0a8 0%,#f4f5f7 30%,#b4b8bf 50%,#ffffff 68%,#9aa0a8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 html[data-tk="l"] .cmp-name.pn-ultra{background:linear-gradient(100deg,#2a2b30,#7b7f87 45%,#1c1d22);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .cmp-name.pn-smart{background:linear-gradient(100deg,#c98a1f,#f2c14e 45%,#e0a43a);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
-.cmp-gem{width:26px;height:26px;display:inline-grid}.cmp-gem svg{width:100%;height:100%}
+.cmp-gem{width:20px;height:20px;display:inline-grid}.cmp-gem svg{width:100%;height:100%}
 .cmp-lv{font:800 11px/1 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.06em;padding:4px 7px;border-radius:7px;border:1px solid var(--line);color:var(--muted)}
-.cmp-sub{margin:6px 0 0;color:var(--muted);font-size:14px}
-.cmp-mk{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.cmp-mc{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px 0 5px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);font-size:13px}
-.cmp-mc .symb{width:24px!important;height:24px!important;border-radius:8px!important;font-size:8.5px!important}
-.cmp-bio{margin:14px 0 0;font-size:15px;line-height:1.55;white-space:pre-line}
+.cmp-sub{margin:3px 0 0;color:var(--muted);font-size:13px}
+.cmp-mk{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cmp-mc{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px 0 3px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);font-size:13px}
+.cmp-mc .symb{width:22px!important;height:22px!important;border-radius:8px!important;font-size:8.5px!important}
+.cmp-bio{margin:10px 0 0;font-size:14px;line-height:1.55;white-space:pre-line}
 .cmp-add{margin-top:12px;background:transparent!important;border:1px dashed var(--line)!important;color:var(--muted)!important;border-radius:12px!important;min-height:40px;box-shadow:none!important;font-weight:600}
-.cmp-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.cmp-ln{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:13px;font-weight:600;transition:border-color .2s,background .2s}
+.cmp-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cmp-ln{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;font-size:12.5px!important;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:13px;font-weight:600;transition:border-color .2s,background .2s}
 .cmp-ln:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
 .cmp-ln svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.cmp-st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.cmp-st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
 .cmp-st div{display:flex;flex-direction:column;gap:2px}
-.cmp-st b{font-size:20px;font-weight:800;letter-spacing:-.02em}
-.cmp-st span{font-size:12.5px;color:var(--muted)}
+.cmp-st b{font-size:16px;font-weight:800;letter-spacing:-.02em}
+.cmp-st span{font-size:11.5px;color:var(--muted)}
 .cmpe .row{display:flex;align-items:center;justify-content:space-between}
 .cmpe-f{margin-top:10px}
-@media (max-width:520px){.cmp-top{padding:0 16px}.cmp-id{padding:10px 16px 18px}.cmp-st b{font-size:17px}.cmp-acts{padding-bottom:26px}}
+@media (max-width:520px){.cmp-top{padding:0 14px;margin-top:-38px}.cmp-id{padding:8px 14px 14px}.cmp-st b{font-size:15px}.cmp-btn:not(.ghost){padding:0 12px!important}}
+
+.cmp-bn.own::before{display:none}
+.cmp-av{position:relative;width:var(--s);height:var(--s)}
+.cmp-av>.av{box-shadow:0 0 0 4px var(--surface),0 14px 30px -14px rgba(0,0,0,.7)}
+.cmp-av.has-deco>.av{box-shadow:0 0 0 3px var(--surface)}
+.cmp-deco{position:absolute;left:50%;top:50%;width:calc(var(--s) * 200 / 120);height:calc(var(--s) * 200 / 120);transform:translate(-50%,-50%);pointer-events:none;z-index:2}
+.cmp-deco svg{width:100%;height:100%;display:block;overflow:visible}
+.cmp-avw{z-index:2}
+.cmpe-bn,.cmpe-fr{display:grid;gap:8px;margin-top:14px}
+.cmpe-k{font-size:13px;color:var(--muted);font-weight:600}
+.cmpe-bnp{position:relative;height:84px;border-radius:14px;background:center/cover no-repeat;overflow:hidden;isolation:isolate;padding:0!important;display:grid;place-items:center;border:1px solid var(--line)}
+.cmpe-bnp::before{content:"";position:absolute;inset:0;z-index:-1}
+.cmpe-bnp span{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.45);color:#fff}
+.cmpe-r{display:flex;gap:8px;flex-wrap:wrap}
+.cmpe-r button{min-height:38px}
+.cmpe-frg{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.cmpe-fb{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px 8px!important;border-radius:14px!important;background:var(--surface2)!important;border:1px solid var(--line)!important;box-shadow:none!important;min-height:0}
+.cmpe-fb.on{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent)!important}
+.cmpe-fb small{font-size:11.5px;color:var(--ink);font-weight:600}
+.cmpe-fa{position:relative;width:40px;height:40px;margin:10px 0 8px}
+.cmpe-fa b{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:linear-gradient(135deg,#a78bfa,#6d28d9);color:#fff;font-weight:800;font-size:16px}
+.cmpe-fa i{position:absolute;left:50%;top:50%;width:67px;height:67px;transform:translate(-50%,-50%)}
+.cmpe-fa i svg{width:100%;height:100%;display:block}
+
+.cmp-avw:has(.has-deco){margin:0 6px 0 22px}
 </style>
 </head>
 <body>
@@ -8928,13 +8953,60 @@ html[data-tk="l"] .cmp-name.pn-ultra{background:linear-gradient(100deg,#2a2b30,#
   let cmF = "all", cmPick = "";
 
   // ---------- trader profile at the top of the community ----------
+  // decorative avatar frames, viewBox 0 0 200 200, the photo is a circle r=60 at the centre
+  function cmpFrame(kind){
+    const C = 100, P = (r, a) => [C + r * Math.cos(a), C + r * Math.sin(a)], f = v => v.toFixed(1);
+    let rnd = 7; const rand = () => { rnd = (rnd * 9301 + 49297) % 233280; return rnd / 233280; };
+    let d = "", body = "";
+    if (kind === "ice"){
+      // crystal shards around the ring, longer at the top and bottom
+      body += '<defs><linearGradient id="fi1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#bfe6ff"/><stop offset="1" stop-color="#5aa9e6"/></linearGradient></defs>';
+      for (let i = 0; i < 26; i++){ const a = i / 26 * Math.PI * 2 + rand() * .12, top = Math.abs(Math.sin(a)), len = 14 + top * 22 + rand() * 12, w = .07 + rand() * .06;
+        const b1 = P(61, a - w), b2 = P(61, a + w), tip = P(61 + len, a + (rand() - .5) * .08), mid = P(61 + len * .55, a + w * 1.6);
+        body += '<path d="M' + f(b1[0]) + " " + f(b1[1]) + "L" + f(tip[0]) + " " + f(tip[1]) + "L" + f(mid[0]) + " " + f(mid[1]) + "L" + f(b2[0]) + " " + f(b2[1]) + 'Z" fill="url(#fi1)" opacity="' + (.7 + rand() * .3).toFixed(2) + '" stroke="#e9f6ff" stroke-width=".6"/>'; }
+      body += '<circle cx="100" cy="100" r="61" fill="none" stroke="#dff2ff" stroke-width="3"/><circle cx="100" cy="100" r="64.5" fill="none" stroke="#7cc4f2" stroke-width="1.2" opacity=".8"/>';
+    }
+    if (kind === "fire"){
+      body += '<defs><linearGradient id="ff1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff3d1f"/><stop offset=".55" stop-color="#ff9a1f"/><stop offset="1" stop-color="#ffe27a"/></linearGradient></defs>';
+      for (let i = 0; i < 18; i++){ const a = i / 18 * Math.PI * 2 + rand() * .1, len = 16 + rand() * 18 + (Math.sin(a) < -.3 ? 10 : 0), w = .16 + rand() * .05;
+        const b1 = P(60, a - w), b2 = P(60, a + w), tip = P(60 + len, a + .18), c1 = P(60 + len * .6, a - w * .3), c2 = P(60 + len * .45, a + w * 1.1);
+        body += '<path d="M' + f(b1[0]) + " " + f(b1[1]) + "Q" + f(c1[0]) + " " + f(c1[1]) + " " + f(tip[0]) + " " + f(tip[1]) + "Q" + f(c2[0]) + " " + f(c2[1]) + " " + f(b2[0]) + " " + f(b2[1]) + 'Z" fill="url(#ff1)" opacity=".92"/>'; }
+      body += '<circle cx="100" cy="100" r="61" fill="none" stroke="#ffb347" stroke-width="3"/>';
+    }
+    if (kind === "laurel"){
+      body += '<defs><linearGradient id="fl1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#f2c14e"/><stop offset="1" stop-color="#b9821c"/></linearGradient></defs>';
+      [-1, 1].forEach(sd => { for (let i = 0; i < 9; i++){ const a = Math.PI / 2 + sd * (0.35 + i * .27), p = P(71, a), rot = (a * 180 / Math.PI) + (sd > 0 ? 50 : -50) + 90;
+        body += '<ellipse cx="' + f(p[0]) + '" cy="' + f(p[1]) + '" rx="5.2" ry="12" transform="rotate(' + f(rot) + " " + f(p[0]) + " " + f(p[1]) + ')" fill="url(#fl1)" stroke="#8a5a0c" stroke-width=".6"/>'; } });
+      body += '<circle cx="100" cy="100" r="61" fill="none" stroke="url(#fl1)" stroke-width="3.2"/><path d="M92 168l8-6 8 6-8 5z" fill="url(#fl1)"/>';
+    }
+    if (kind === "neon"){
+      body += '<defs><filter id="fn1" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.6"/></filter><linearGradient id="fn2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f472b6"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs>';
+      body += '<g filter="url(#fn1)" opacity=".9"><circle cx="100" cy="100" r="66" fill="none" stroke="url(#fn2)" stroke-width="5"/></g><circle cx="100" cy="100" r="66" fill="none" stroke="url(#fn2)" stroke-width="2.4"/><circle cx="100" cy="100" r="74" fill="none" stroke="url(#fn2)" stroke-width="1.4" stroke-dasharray="18 10 4 10" opacity=".85"/>';
+      for (let i = 0; i < 4; i++){ const p = P(74, i * Math.PI / 2 + .4); body += '<circle cx="' + f(p[0]) + '" cy="' + f(p[1]) + '" r="3" fill="#fff"/>'; }
+    }
+    if (kind === "spikes"){
+      body += '<defs><linearGradient id="fs1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6e8ec"/><stop offset=".5" stop-color="#6b6f77"/><stop offset="1" stop-color="#2a2b30"/></linearGradient></defs>';
+      for (let i = 0; i < 16; i++){ const a = i / 16 * Math.PI * 2, b1 = P(62, a - .13), b2 = P(62, a + .13), tip = P(90, a); body += '<path d="M' + f(b1[0]) + " " + f(b1[1]) + "L" + f(tip[0]) + " " + f(tip[1]) + "L" + f(b2[0]) + " " + f(b2[1]) + 'Z" fill="url(#fs1)" stroke="#1b1c20" stroke-width=".8"/>'; }
+      body += '<circle cx="100" cy="100" r="62" fill="none" stroke="url(#fs1)" stroke-width="5"/>';
+    }
+    if (kind === "orbit"){
+      body += '<defs><linearGradient id="fo1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>';
+      body += '<circle cx="100" cy="100" r="62" fill="none" stroke="#e6e8ec" stroke-width="2.5"/><ellipse cx="100" cy="100" rx="88" ry="30" fill="none" stroke="#c4b5fd" stroke-width="1.6" transform="rotate(-24 100 100)" opacity=".9"/><ellipse cx="100" cy="100" rx="84" ry="24" fill="none" stroke="#7dd3fc" stroke-width="1.2" transform="rotate(32 100 100)" opacity=".8"/>';
+      for (let i = 0; i < 14; i++){ const p = P(70 + rand() * 24, rand() * 6.28), r = .8 + rand() * 1.8; body += '<circle cx="' + f(p[0]) + '" cy="' + f(p[1]) + '" r="' + r.toFixed(1) + '" fill="#fff" opacity="' + (.5 + rand() * .5).toFixed(2) + '"/>'; }
+    }
+    return '<svg viewBox="0 0 200 200" aria-hidden="true">' + body + "</svg>";
+  }
+  const CMP_FR = [["none", "Bez ozdoby", "None"], ["ice", "Led", "Ice"], ["fire", "Oheň", "Fire"], ["laurel", "Vavřín", "Laurel"], ["neon", "Neon", "Neon"], ["spikes", "Ostny", "Spikes"], ["orbit", "Orbit", "Orbit"]];
+  function cmpAv(sz){ const pf = profile || {}, w = el("div","cmp-av" + (pf.deco && pf.deco !== "none" ? " has-deco" : "")); w.style.setProperty("--s", sz + "px"); w.appendChild(avEl(sz)); if (pf.deco && pf.deco !== "none"){ const d = el("i","cmp-deco"); d.innerHTML = cmpFrame(pf.deco); w.appendChild(d); } return w; }
+  // a photo of the user's own: cut to 3:1, shrunk and kept as a JPEG data URL
+  function cmpBanner(file){ return new Promise((ok, no) => { const r = new FileReader(); r.onerror = no; r.onload = () => { const im = new Image(); im.onerror = no; im.onload = () => { const W = 1200, H = 400, c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d"), k = Math.max(W / im.width, H / im.height), w = im.width * k, h = im.height * k; g.drawImage(im, (W - w) / 2, (H - h) / 2, w, h); let q = .78, u = c.toDataURL("image/jpeg", q); while (u.length > 180000 && q > .4){ q -= .1; u = c.toDataURL("image/jpeg", q); } ok(u); }; im.src = r.result; }; r.readAsDataURL(file); }); }
   const CMP_LINKS = [["ig", "Instagram", "instagram.com/"], ["yt", "YouTube", "youtube.com/@"], ["dc", "Discord", ""], ["x", "X", "x.com/"], ["tv", "TradingView", "tradingview.com/u/"], ["web", "Web", ""]];
   const CMP_IC = {ig: '<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r=".9"/>', yt: '<rect x="3" y="6" width="18" height="12" rx="4"/><path d="M10.5 9.5l4 2.5-4 2.5z"/>', dc: '<path d="M5 17V8a3 3 0 013-3h8a3 3 0 013 3v6a3 3 0 01-3 3h-6l-4 3z"/>', x: '<path d="M5 5l14 14M19 5L5 19"/>', tv: '<path d="M3 17l5-6 4 4 5-7 4 5"/>', web: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6-2.6 14.4 0 17"/>'};
   const cmpUrl = (k, v) => { v = String(v || "").trim(); if (!v) return ""; if (/^https?:\/\//i.test(v)) return v; const d = CMP_LINKS.find(q => q[0] === k); if (k === "web") return "https://" + v.replace(/^\/+/, ""); if (k === "dc") return /^discord\.(gg|com)\//i.test(v) ? "https://" + v : ""; return d && d[2] ? "https://" + d[2] + v.replace(/^@/, "") : ""; };
   const cmpHandle = () => { const pf = profile || {}; const h = String(pf.handle || nickOf() || (auth && auth.email ? String(auth.email).split("@")[0] : "trader")).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9_.]/g, ""); return h || "trader"; };
   function cmProfile(){ const box = $("cm-prof"); if (!box) return; clear(box); const pf = profile || {}, tr = jSorted(), L = (() => { try { return lvOf(xpCalc().xp); } catch(e){ return null; } })(), plan = (() => { try { return planShown(); } catch(e){ return null; } })();
-    const bn = el("div","cmp-bn" + rwBannerCls()); bn.appendChild(el("i","cmp-bnf")); box.appendChild(bn);
-    const top = el("div","cmp-top"), avw = el("div","cmp-avw"); avw.appendChild(avEl(104));
+    const bn = el("div","cmp-bn" + (pf.bnImg ? " own" : rwBannerCls())); if (pf.bnImg) bn.style.backgroundImage = "url(" + pf.bnImg + ")"; bn.appendChild(el("i","cmp-bnf")); box.appendChild(bn);
+    const top = el("div","cmp-top"), avw = el("div","cmp-avw"); avw.appendChild(cmpAv(innerWidth < 560 ? 72 : 84));
     const bd = pf.badge || "plan", bt = bd === "none" ? "" : bd === "lv" ? (L ? lvTag() : "") : (plan && plan.id !== "beginner" ? plan.name : (L ? lvTag() : ""));
     if (bt){ const b = el("span","cmp-badge" + (bd !== "lv" && plan && plan.id !== "beginner" ? " pb-" + plan.id : ""), bt); avw.appendChild(b); } top.appendChild(avw);
     const acts = el("div","cmp-acts"), ed = el("button","cmp-btn", LT("Upravit profil", "Edit profile")); ed.type = "button"; ed.addEventListener("click", cmpEdit); acts.appendChild(ed);
@@ -8949,7 +9021,7 @@ html[data-tk="l"] .cmp-name.pn-ultra{background:linear-gradient(100deg,#2a2b30,#
     const ln = pf.links || {}, lr = el("div","cmp-links"); CMP_LINKS.forEach(q => { const u = cmpUrl(q[0], ln[q[0]]); if (!u) return; const a = el("a","cmp-ln"); a.href = u; a.target = "_blank"; a.rel = "noopener nofollow"; a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + CMP_IC[q[0]] + "</svg>"; a.appendChild(el("span", null, q[1])); lr.appendChild(a); }); if (lr.children.length) id.appendChild(lr);
     const mine = posts.filter(x => !x.saved), wins = tr.filter(t => (Number(t.r) || 0) > 0).length, tot = tr.reduce((a, t) => a + (Number(t.r) || 0), 0), st = el("div","cmp-st");
     [[String(mine.length), LT("příspěvků", "posts")], [String(tr.length), LT("obchodů", "trades")], [tr.length ? Math.round(wins / tr.length * 100) + " %" : "–", LT("úspěšnost", "win rate")], [(tot > 0 ? "+" : "") + fnum(Math.round(tot * 10) / 10) + " R", LT("celkem", "total")]].forEach(q => { const d = el("div"); d.appendChild(el("b", null, q[0])); d.appendChild(el("span", null, q[1])); st.appendChild(d); }); id.appendChild(st);
-    box.appendChild(id); try { rwFrameEl(bn); } catch(e){} }
+    box.appendChild(id); if (!pf.bnImg) try { rwFrameEl(bn); } catch(e){} }
   function cmpEdit(){ const o = overlay("cmpe"), c = o.card, pf = profile || (profile = {}), ln = Object.assign({}, pf.links || {});
     const hd = el("div","row"), x = el("button","td-x"); x.type = "button"; x.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'; x.setAttribute("aria-label", LT("Zavřít", "Close")); x.addEventListener("click", o.close); hd.appendChild(el("h2", null, LT("Upravit profil", "Edit profile"))); hd.appendChild(x); c.appendChild(hd);
     const f = el("div","fgrid cmpe-f"), field = (lab, inpEl, cls) => { const l = el("label", cls || null, lab); l.appendChild(inpEl); f.appendChild(l); return inpEl; }, mkI = (v, ph, max) => { const i = el("input"); i.value = v || ""; i.placeholder = ph || ""; if (max) i.maxLength = max; return i; };
@@ -8957,9 +9029,17 @@ html[data-tk="l"] .cmp-name.pn-ultra{background:linear-gradient(100deg,#2a2b30,#
     const iBio = el("textarea"); iBio.rows = 3; iBio.maxLength = 160; iBio.value = pf.bio || ""; iBio.placeholder = LT("Co obchoduješ, jak dlouho, co tě baví", "What you trade, how long, what you enjoy"); field(LT("O mně", "About me"), iBio, "wide");
     const sel = el("select"); [["plan", LT("Můj plán", "My plan")], ["lv", LT("Titul z levelu", "Level title")], ["none", LT("Bez odznaku", "No badge")]].forEach(q => { const op = el("option", null, q[1]); op.value = q[0]; if ((pf.badge || "plan") === q[0]) op.selected = true; sel.appendChild(op); }); field(LT("Odznak pod fotkou", "Badge under the photo"), sel);
     const lins = {}; CMP_LINKS.forEach(q => { lins[q[0]] = field(q[1], mkI(ln[q[0]], q[0] === "dc" ? "discord.gg/…" : q[0] === "web" ? "tvuj-web.cz" : LT("uživatelské jméno", "username"), 120)); });
-    c.appendChild(f); c.appendChild(el("p","small muted", LT("Banner, rámeček a profilovou fotku změníš v Nastavení. Odkazy uvidí každý, komu pošleš příspěvek.", "Change the banner, frame and profile photo in Settings. Links are visible to anyone you send a post to.")));
+    let bnNew = pf.bnImg || "", deco = pf.deco || "none";
+    { const w = el("div","cmpe-bn"), pv = el("div","cmpe-bnp"), fi = el("input"), up = el("button", null, LT("Nahrát vlastní banner", "Upload your own banner")), rm = el("button","ghost", LT("Použít banner z odměn", "Use a reward banner")); fi.type = "file"; fi.accept = "image/*"; fi.hidden = true; up.type = "button"; rm.type = "button";
+      const show = () => { pv.style.backgroundImage = bnNew ? "url(" + bnNew + ")" : ""; pv.className = "cmpe-bnp" + (bnNew ? "" : rwBannerCls()); rm.hidden = !bnNew; pv.textContent = ""; if (!bnNew) pv.appendChild(el("span", null, LT("Banner z odměn", "Reward banner"))); };
+      up.addEventListener("click", () => fi.click()); fi.addEventListener("change", async () => { const fl = fi.files && fi.files[0]; if (!fl) return; up.disabled = true; try { bnNew = await cmpBanner(fl); show(); } catch(e){ try { toast(LT("Obrázek se nepodařilo načíst.", "Could not read the image.")); } catch(_){} } up.disabled = false; fi.value = ""; });
+      rm.addEventListener("click", () => { bnNew = ""; show(); }); show(); w.appendChild(el("span","cmpe-k", LT("Banner", "Banner"))); w.appendChild(pv); const r2 = el("div","cmpe-r"); r2.appendChild(up); r2.appendChild(rm); w.appendChild(r2); w.appendChild(fi); c.insertBefore(w, null); }
+    { const w = el("div","cmpe-fr"), g = el("div","cmpe-frg"); w.appendChild(el("span","cmpe-k", LT("Ozdoba kolem fotky", "Photo decoration")));
+      CMP_FR.forEach(q => { const b = el("button","cmpe-fb" + (deco === q[0] ? " on" : "")); b.type = "button"; const a = el("span","cmpe-fa"); a.appendChild(el("b", null, (nickOf() || "T").charAt(0).toUpperCase())); if (q[0] !== "none"){ const d = el("i"); d.innerHTML = cmpFrame(q[0]); a.appendChild(d); } b.appendChild(a); b.appendChild(el("small", null, LT(q[1], q[2])));
+        b.addEventListener("click", () => { deco = q[0]; g.querySelectorAll(".cmpe-fb").forEach(x => x.classList.toggle("on", x === b)); }); g.appendChild(b); }); w.appendChild(g); c.appendChild(w); }
+    c.appendChild(f); c.appendChild(el("p","small muted", LT("Profilovou fotku a banner z odměn změníš v Nastavení. Odkazy uvidí každý, komu pošleš příspěvek.", "Change the profile photo and reward banners in Settings. Links are visible to anyone you send a post to.")));
     const row = el("div","rp-ctl"), sv = el("button","primary", LT("Uložit", "Save")); sv.type = "button"; row.appendChild(sv); c.appendChild(row);
-    sv.addEventListener("click", () => { pf.name = iName.value.trim().slice(0, 30); pf.handle = iH.value.trim().toLowerCase().replace(/^@/, "").replace(/[^a-z0-9_.]/g, "").slice(0, 24); pf.bio = iBio.value.trim().slice(0, 160); pf.badge = sel.value; const nl = {}; CMP_LINKS.forEach(q => { const v = lins[q[0]].value.trim(); if (v) nl[q[0]] = v.slice(0, 120); }); pf.links = nl; if (!pf.since){ const t0 = jSorted()[0]; if (t0) pf.since = t0.ts; }
+    sv.addEventListener("click", () => { pf.name = iName.value.trim().slice(0, 30); pf.handle = iH.value.trim().toLowerCase().replace(/^@/, "").replace(/[^a-z0-9_.]/g, "").slice(0, 24); pf.bio = iBio.value.trim().slice(0, 160); pf.badge = sel.value; pf.deco = deco; if (bnNew) pf.bnImg = bnNew; else delete pf.bnImg; const nl = {}; CMP_LINKS.forEach(q => { const v = lins[q[0]].value.trim(); if (v) nl[q[0]] = v.slice(0, 120); }); pf.links = nl; if (!pf.since){ const t0 = jSorted()[0]; if (t0) pf.since = t0.ts; }
       try { localStorage.setItem("knot-profile", JSON.stringify(profile)); } catch(e){} try { if (typeof syncSoon === "function") syncSoon(); } catch(e){} o.close(); try { renderCommunity(); } catch(e){} try { toast(LT("Profil uložený.", "Profile saved.")); } catch(e){} }); }
   function renderCommunity(){
     try { cmProfile(); } catch(e){ if (window.console) console.error(e); }
@@ -9600,7 +9680,7 @@ html[data-tk="l"] .cmp-name.pn-ultra{background:linear-gradient(100deg,#2a2b30,#
     document.body.appendChild(h); setTimeout(() => h.remove(), 1100); } }
   const CG_SEL = "button,.abtn,.chip,a.go,.tb-acc,.prem-btn,.subnav a,.nav1 a,.bottombar a,.vgrid a,summary";
   // the light lives in a layer above the page, so no container can crop it; it is cut out where the button is, so it only shows around it, as if it came from behind
-  const cgTarget = t => t && t.matches(".lv-av,.lv-lnk,.sr-clr,.tb-pb") ? null : ((t && t.closest(".tb-trade,.logrow")) || t);
+  const cgTarget = t => t && t.matches(".lv-av,.lv-lnk,.sr-clr,.tb-pb,.pf-xp") ? null : ((t && t.closest(".tb-trade,.logrow")) || t);
   const cgKind = t => document.body.classList.contains("sakura") ? (t.matches(".primary,.prem-btn,.tb-trade,.logrow") ? " pink rbw" : " pink") : (t.matches(".primary,.prem-btn,.mo-gold,.tb-trade,.logrow") ? " rbw" : "");
   const cgStar = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5 14.2 9.8 22.5 12l-8.3 2.2L12 22.5l-2.2-8.3L1.5 12l8.3-2.2z"/></svg>';
   let cgTop = null;
