@@ -363,6 +363,11 @@ nav.more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transpa
 .pr-scope{margin-bottom:10px}
 .pr-scope .chip{min-height:36px}
 .pr-scope[hidden]{display:none}
+.pa-prt{display:none;margin:10px 0 0}
+.pa-prt.on{display:block}
+.pa-prt[hidden]{display:none}
+html body #pa-body.zm-full>.pa-prt{display:none!important}
+@media (pointer:coarse){html body #pa-body .pa-prt button{min-height:44px}}
 .pr-score{font-size:12px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 form.inline{display:flex;gap:10px;align-items:stretch}
 form.inline input{flex:1;min-width:0}
@@ -644,7 +649,7 @@ button.sw.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--bg) inset}
 .goal:last-child{border-bottom:0}
 .goal .row>div:first-child{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 200px}
 input.gnum{width:54px;padding:5px 6px;text-align:center}
-#j-unit .chip{min-width:44px}
+#j-unit .chip,#j-cmp-per .chip{min-width:44px}
 #j-tables table,#j-cmp table{font-size:13.5px}
 #j-tables th,#j-cmp th{letter-spacing:.04em;font-size:10.5px;white-space:nowrap}
 #j-tables th,#j-tables td,#j-cmp th,#j-cmp td{padding:7px 6px}
@@ -5790,7 +5795,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
 
     <div class="jtab" data-tab="statistiky" hidden>
       <div class="card"><div class="row"><h2>Přehled</h2><div class="chips" id="j-unit"><button class="chip" type="button" data-u="R">R</button><button class="chip" type="button" data-u="$">$</button></div></div><div class="list" id="j-stats"></div></div>
-      <div class="card"><h2>Tento měsíc proti minulému</h2><div class="list" id="j-cmp"></div></div>
+      <div class="card"><div class="row"><h2 id="j-cmp-h">Tento měsíc proti minulému</h2><div class="chips" id="j-cmp-per"><button class="chip" type="button" data-p="month">Měsíc</button><button class="chip" type="button" data-p="week">Týden</button></div></div><div class="list" id="j-cmp"></div></div>
       <div class="card"><h2>Rozdělení výsledků</h2><div class="list" id="j-hist"></div></div>
       <div class="card"><h2>Rozpady</h2><p class="small muted">Kde se výsledek tvoří a kde se ztrácí. Platí pro obchody vybrané filtrem nahoře. Klepnutím na záhlaví sloupce tabulku seřadíš.</p><div class="list" id="j-tables"></div></div>
       <div class="card"><div class="calbox"></div></div>
@@ -6893,6 +6898,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
     paUI.back.disabled = paStep === 0;
     paNextLabel();
     if (paUI.rem) paUI.rem.classList.toggle("on", last);
+    if (paUI.prt) paUI.prt.classList.toggle("on", last);
   }
   function paNextLabel(){ const t = paTopic(); if (!t || !paUI) return; const last = paStep === t.steps.length - 1, idx = pa.indexOf(t); let lock = false; try { lock = idx < pa.length - 1 && topicLocked(idx + 1); } catch(e){}
     paUI.next.textContent = !last ? "Další" : idx === pa.length - 1 ? "Procvičit na grafu →" : lock ? "Kontrolní otázka ↓" : "Další lekce →"; }
@@ -6989,6 +6995,8 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
     ctl.appendChild(back); ctl.appendChild(dotsBox); ctl.appendChild(next); box.appendChild(ctl);
     let rem = null;
     if (t.remember){ rem = el("div","box pa-rem"); rem.appendChild(el("b", null, "Zapamatuj si")); rem.appendChild(el("span", null, t.remember)); box.appendChild(rem); }
+    // on the last step: practise just this topic's chart tasks, right after reading it
+    const prt = el("p","pa-prt"); prt.hidden = true; box.appendChild(prt);
     // every step of the topic as text in one list, to reread at your own pace; a tap shows that step on the chart
     let allSteps = null;
     if (steps.length > 1){ const en = cfg.lang === "en", tag = x => { if (en && x.firstChild) x.firstChild.__en = x.firstChild.nodeValue; return x; };
@@ -7006,28 +7014,36 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
       if (sx == null) return; const p = ev.changedTouches[0], dx = p.clientX - sx, dy = p.clientY - sy; sx = null;
       if (Math.abs(dx) > 48 && Math.abs(dy) < 40) paGo(dx < 0 ? 1 : -1);
     }, {passive: true});
-    paUI = {svg: svg, step: step, texts: texts, dots: dots, back: back, next: next, rem: rem, all: allSteps};
-    paChips(); paDraw(true);
+    paUI = {svg: svg, step: step, texts: texts, dots: dots, back: back, next: next, rem: rem, all: allSteps, prt: prt};
+    prtPaint(); paChips(); paDraw(true);
     try { if (box.classList.contains("zm-full") && window.__zmFigFix){ window.__zmFigFix(); box.scrollTop = 0; } } catch(e){}
     requestAnimationFrame(() => { box.style.minHeight = ""; });
   }
   let paAllOpen = false;
   // Practice: tap the candle that answers the question
-  let pr = [], prLoaded = false, prOrder = [], prPos = 0, prRight = 0, prPicked = null, prUI = null, prMiss = [], prRev = false, prHints = new Set(), prNoHint = false, prOnly = false;
+  let pr = [], prLoaded = false, prOrder = [], prPos = 0, prRight = 0, prPicked = null, prUI = null, prMiss = [], prRev = false, prHints = new Set(), prNoHint = false, prOnly = false, prTopic = null;
   // only the tasks whose topic belongs to course weeks you have reached (the week you are in counts)
   const prWeekNow = () => { if (!course || !course.weeks) return 0; const f = course.weeks.find(w => w.lessons.some(l => !done[l.id])); return f ? f.n : 99; };
   const prMine = () => { const wn = prWeekNow(); return pr.map((x, i) => i).filter(i => { const tp = pa.find(y => y.id === pr[i].topic); return tp && +tp.week && +tp.week <= wn; }); };
   function prScope(){ if (!prUI || !prUI.scope) return; const box = prUI.scope, mine = prMine(), wn = prWeekNow(); clear(box);
     if (!mine.length || mine.length >= pr.length || wn >= 99){ if (prOnly){ prOnly = false; } box.hidden = true; return; } box.hidden = false;
     [[false, LT("Všechny úlohy (" + pr.length + ")", "All tasks (" + pr.length + ")")], [true, LT("Jen probrané, do " + wn + ". týdne (" + mine.length + ")", "Covered so far, up to week " + wn + " (" + mine.length + ")")]].forEach(o => {
-      const b = el("button","chip", o[1]); b.type = "button"; b.setAttribute("aria-pressed", String(prOnly === o[0]));
-      b.addEventListener("click", () => { if (prOnly === o[0]) return; prOnly = o[0]; prShuffle(); prUI.next.dataset.end = ""; prShow(); }); box.appendChild(b); }); }
+      const b = el("button","chip", o[1]); b.type = "button"; b.setAttribute("aria-pressed", String(!prTopic && prOnly === o[0]));
+      b.addEventListener("click", () => { if (prOnly === o[0] && !prTopic) return; prOnly = o[0]; prShuffle(); prUI.next.dataset.end = ""; prShow(); }); box.appendChild(b); }); }
   // a hint before answering: the picture topic behind the task and its one-line rule
   function prHintSet(on){ if (!prUI || !prUI.hint) return; const t = pr[prOrder[prPos]], tp = t && pa.find(x => x.id === t.topic);
     prUI.hintBtn.hidden = !(t && t.topic) || prNoHint || on || prPicked != null; prUI.hint.classList.toggle("on", !!(on && tp)); clear(prUI.hint); if (!on || !tp) return; prHints.add(prOrder[prPos]);
     prUI.hint.appendChild(el("b", null, LT("Nápověda", "Hint"))); const sp = el("span"); sp.appendChild(el("strong", null, tp.title)); if (tp.remember){ sp.appendChild(document.createTextNode(" · ")); sp.appendChild(el("span", null, tp.remember)); } prUI.hint.appendChild(sp); }
+  // the button under a picture topic: how many chart tasks it has; a tap starts a short round with just those
+  function prtPaint(){ const b = paUI && paUI.prt, t = paTopic(); if (!b) return; clear(b);
+    const n = t && pr.length ? pr.filter(x => x.topic === t.id).length : 0; b.hidden = !n; if (!n) return;
+    const en = cfg.lang === "en", bt = el("button", null, en ? "Practise this topic on a chart (" + n + (n === 1 ? " task)" : " tasks)") : "Procvič toto téma na grafu (" + n + (n === 1 ? " úloha)" : n < 5 ? " úlohy)" : " úloh)"));
+    if (en && bt.firstChild) bt.firstChild.__en = bt.firstChild.nodeValue; bt.type = "button"; bt.addEventListener("click", () => prTopicRun(t.id)); b.appendChild(bt); }
+  function prTopicRun(id){ if (!prUI) return; const ix = pr.map((x, i) => i).filter(i => pr[i].topic === id); if (!ix.length) return;
+    prShuffle(); for (let i = ix.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)), k = ix[i]; ix[i] = ix[j]; ix[j] = k; }
+    prOrder = ix; prTopic = id; prUI.next.dataset.end = ""; prShow(); try { arriveAt($("pr-card")); } catch(e){} }
   function prShuffle(){
-    prOrder = prOnly ? prMine() : []; if (!prOrder.length){ prOnly = false; prOrder = pr.map((x, i) => i); }
+    prTopic = null; prOrder = prOnly ? prMine() : []; if (!prOrder.length){ prOnly = false; prOrder = pr.map((x, i) => i); }
     for (let i = prOrder.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)), t = prOrder[i]; prOrder[i] = prOrder[j]; prOrder[j] = t; }
     prPos = 0; prRight = 0; prMiss = []; prRev = false; prHints = new Set(); prNoHint = false;
   }
@@ -7035,6 +7051,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
     const t = pr[prOrder[prPos]]; prPicked = null;
     prUI.q.textContent = t.q;
     prUI.kick.textContent = "Úloha " + (prPos + 1) + " z " + prOrder.length;
+    { const tp = prTopic && pa.find(x => x.id === prTopic); if (tp){ prUI.kick.textContent = (cfg.lang === "en" ? "Task " + (prPos + 1) + " of " + prOrder.length : "Úloha " + (prPos + 1) + " z " + prOrder.length) + " · " + tp.title; if (cfg.lang === "en" && prUI.kick.firstChild) prUI.kick.firstChild.__en = prUI.kick.firstChild.nodeValue; } }
     prUI.score.textContent = "Správně " + prRight;
     prUI.svg.innerHTML = safeChart({candles: t.candles, n: t.candles.length, lo: t.lo, hi: t.hi, h: t.h || 240, pick: true});
     prUI.fb.classList.remove("on"); prUI.next.style.visibility = "hidden"; prHintSet(false); prScope();
@@ -7059,12 +7076,13 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
   function prNext(){
     if (prPos < prOrder.length - 1){ prPos++; prShow(); return; }
     if (prUI.next.dataset.end === "1"){ prUI.next.dataset.end = ""; prShuffle(); prShow(); return; }
-    const wasRev = prRev, miss = prMiss.slice(), hintN = prHints.size;
+    const wasRev = prRev, miss = prMiss.slice(), hintN = prHints.size, wasTp = prTopic && pa.find(x => x.id === prTopic);
     lp.practice = lp.practice || {best: 0, runs: 0};
-    if (!wasRev && !prOnly){ lp.practice.best = Math.max(lp.practice.best || 0, prRight); lp.practice.runs = (lp.practice.runs || 0) + 1; persistLaura(); }
+    if (!wasRev && !prOnly && !prTopic){ lp.practice.best = Math.max(lp.practice.best || 0, prRight); lp.practice.runs = (lp.practice.runs || 0) + 1; persistLaura(); }
     clear(prUI.fb);
     prUI.fb.appendChild(el("span","pill info","Hotovo"));
     if (wasRev) prUI.fb.appendChild(el("p", null, LT("Opakování chyb: správně " + prRight + " z " + prOrder.length + ".", "Mistakes review: " + prRight + " of " + prOrder.length + " correct.")));
+    else if (prTopic) prUI.fb.appendChild(el("p", null, LT("Téma " + (wasTp ? wasTp.title : "") + ": správně " + prRight + " z " + prOrder.length + ". Do nejlepšího výsledku se počítá jen kolo se všemi úlohami.", "Topic " + (wasTp ? wasTp.title : "") + ": " + prRight + " of " + prOrder.length + " correct. Only a round with all tasks counts towards your best result.")));
     else if (prOnly) prUI.fb.appendChild(el("p", null, LT("Probrané úlohy: správně " + prRight + " z " + prOrder.length + ". Do nejlepšího výsledku se počítá jen kolo se všemi úlohami.", "Covered tasks: " + prRight + " of " + prOrder.length + " correct. Only a round with all tasks counts towards your best result.")));
     else prUI.fb.appendChild(el("p", null, "Správně " + prRight + " z " + pr.length + ". Nejlepší výsledek: " + lp.practice.best + " z " + pr.length + ". Úlohy se příště zamíchají jinak."));
     if (miss.length){
@@ -7076,7 +7094,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
         w.appendChild(ch); prUI.fb.appendChild(w);
       }
       const rb = el("button", null, LT("Zopakovat chybné (" + miss.length + ")", "Retry the mistakes (" + miss.length + ")")); rb.type = "button";
-      rb.addEventListener("click", () => { prOrder = miss; prPos = 0; prRight = 0; prMiss = []; prRev = true; prHints = new Set(); prUI.next.dataset.end = ""; prShow(); try { arriveAt($("pr-card")); } catch(e){} });
+      rb.addEventListener("click", () => { prOrder = miss; prPos = 0; prRight = 0; prMiss = []; prRev = true; prTopic = null; prHints = new Set(); prUI.next.dataset.end = ""; prShow(); try { arriveAt($("pr-card")); } catch(e){} });
       prUI.fb.appendChild(rb);
     }
     if (hintN){
@@ -7113,7 +7131,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
       pr = await r.json(); if (!Array.isArray(pr)) pr = [];
     } catch(e){ pr = []; }
     await fontGate;
-    prLoaded = true; prBuild();
+    prLoaded = true; prBuild(); try { prtPaint(); } catch(e){}
   })();
 
   // Pre-trade checklist, kept in this browser
@@ -8755,6 +8773,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
     if (per === "month") return d.getFullYear() === n.getFullYear() && d.getMonth() === n.getMonth();
     if (per === "prev"){ const p = new Date(n.getFullYear(), n.getMonth() - 1, 1); return d.getFullYear() === p.getFullYear() && d.getMonth() === p.getMonth(); }
     if (per === "year") return d.getFullYear() === n.getFullYear();
+    if (per === "week" || per === "prevweek"){ const ws = new Date(n.getFullYear(), n.getMonth(), n.getDate() - (n.getDay() + 6) % 7), pw = new Date(ws.getFullYear(), ws.getMonth(), ws.getDate() - 7); return per === "week" ? d >= ws : d >= pw && d < ws; }
     return true;
   }
   function jFiltered(noDh, noRb){
@@ -8993,12 +9012,15 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
         if (hEn && hp.firstChild) hp.firstChild.__en = hp.firstChild.nodeValue; box.appendChild(hp); }
     }
     // month against the previous one
-    const cmp = $("j-cmp"), a = jSorted().filter(t => inPeriod(t, "month")), b = jSorted().filter(t => inPeriod(t, "prev")), sa = jStats(a, unit), sb = jStats(b, unit); clear(cmp);
-    if (!a.length && !b.length) cmp.appendChild(el("p","small muted","Porovnání se ukáže, až budou obchody v tomto nebo minulém měsíci."));
-    else { const wrap = el("div","tablebox"), tb = el("table"), hd = el("tr"), bd = el("tbody"); ["", "Tento měsíc", "Minulý měsíc"].forEach(h => hd.appendChild(el("th", null, h))); const th = el("thead"); th.appendChild(hd); tb.appendChild(th);
+    // this month against the previous one, or this week (from Monday) against the previous week
+    const cWk = cfg.cmpPer === "week", cmp = $("j-cmp"), a = jSorted().filter(t => inPeriod(t, cWk ? "week" : "month")), b = jSorted().filter(t => inPeriod(t, cWk ? "prevweek" : "prev")), sa = jStats(a, unit), sb = jStats(b, unit); clear(cmp);
+    $("j-cmp-h").textContent = cWk ? "Tento týden proti minulému" : "Tento měsíc proti minulému"; Array.prototype.forEach.call($("j-cmp-per").children, x => x.setAttribute("aria-pressed", String(x.dataset.p === (cWk ? "week" : "month"))));
+    if (!a.length && !b.length) cmp.appendChild(el("p","small muted", cWk ? "Porovnání se ukáže, až budou obchody v tomto nebo minulém týdnu." : "Porovnání se ukáže, až budou obchody v tomto nebo minulém měsíci."));
+    else { const wrap = el("div","tablebox"), tb = el("table"), hd = el("tr"), bd = el("tbody"); ["", cWk ? "Tento týden" : "Tento měsíc", cWk ? "Minulý týden" : "Minulý měsíc"].forEach(h => hd.appendChild(el("th", null, h))); const th = el("thead"); th.appendChild(hd); tb.appendChild(th);
       [["Výsledek", sa.n ? fmtU(sa.total, unit) : "–", sb.n ? fmtU(sb.total, unit) : "–", sa.total - sb.total], ["Obchodů", sa.n, sb.n, 0], ["Winrate", sa.n ? Math.round(sa.winrate) + " %" : "–", sb.n ? Math.round(sb.winrate) + " %" : "–", sa.winrate - sb.winrate], ["Průměr na obchod", sa.n ? fmtU(sa.avg, unit) : "–", sb.n ? fmtU(sb.avg, unit) : "–", sa.avg - sb.avg], ["Profit factor", sa.pf == null ? "–" : fnum(Math.round(sa.pf * 100) / 100), sb.pf == null ? "–" : fnum(Math.round(sb.pf * 100) / 100), (sa.pf || 0) - (sb.pf || 0)]]
         .forEach(r => { const row = el("tr"), c1 = el("td","num", r[1]); row.appendChild(el("td", null, r[0])); if (a.length && b.length && r[3]) c1.style.color = r[3] > 0 ? "var(--good)" : "var(--bad)"; row.appendChild(c1); row.appendChild(el("td","num", r[2])); bd.appendChild(row); });
-      tb.appendChild(bd); wrap.appendChild(tb); cmp.appendChild(wrap); }
+      tb.appendChild(bd); wrap.appendChild(tb); cmp.appendChild(wrap);
+      if (!cWk && new Date().getDate() <= 7 && b.length){ const cEn = cfg.lang === "en", cDay = new Date().getDate(), cp = el("p","small muted", cEn ? "The month has only just started (day " + cDay + "), so it is compared with a whole previous month. Switch to Week for a fairer comparison of your recent trading." : "Měsíc teprve začal (" + cDay + ". den), takže se porovnává s celým minulým měsícem. Pro férovější srovnání posledních obchodů přepni na Týden."); if (cEn && cp.firstChild) cp.firstChild.__en = cp.firstChild.nodeValue; cmp.appendChild(cp); } }
     const hb = $("j-hist"); clear(hb); const hTr = jf.rb !== "" ? planTrim(jFiltered(false, true)) : tr; if (hTr.length >= 3) hb.appendChild(histFig(hTr)); else hb.appendChild(el("p","small muted","Rozdělení se ukáže od tří obchodů."));
     const tb = $("j-tables"); clear(tb);
     if (tr.length){ const D = DAYS7(), hold = t => { if (!t.tsx) return null; const m = (new Date(t.tsx) - new Date(t.ts)) / 60000; return m < 0 ? null : m < 5 ? "do 5 min" : m < 15 ? "5–15 min" : m < 60 ? "15–60 min" : "přes hodinu"; };
@@ -9022,6 +9044,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
       mc.appendChild(el("p","small muted","Simulace náhodně losuje z tvých dosavadních obchodů. Platí jen tehdy, když budeš obchodovat stejně jako dosud, a není to předpověď.")); }
   }
   Array.prototype.forEach.call($("j-unit").children, b => b.addEventListener("click", () => { cfg.unit = b.dataset.u; cfgStore(); refreshAll(); }));
+  Array.prototype.forEach.call($("j-cmp-per").children, b => b.addEventListener("click", () => { cfg.cmpPer = b.dataset.p; cfgStore(); refreshAll(); }));
 
   // ---------- journal tabs ----------
   let jTab = "dnes"; try { jTab = sessionStorage.getItem("tape-jtab") || "dnes"; } catch(e){}
