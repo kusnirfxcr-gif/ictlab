@@ -144,6 +144,14 @@ details.ans summary{cursor:pointer;color:var(--accent);font-size:14px;font-weigh
 .wsum.quiz li:not(.shown) span{filter:blur(6px);opacity:.6;user-select:none;-webkit-user-select:none}
 .wsum.quiz li:not(.shown):focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}
 @media (prefers-reduced-motion:reduce){.wsum li span{transition:none}}
+.ckq-self{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.ckq-self p{margin:0}
+.ckq-sb{display:flex;gap:8px;flex-wrap:wrap}
+.box .ckq-sb button,.box .ckq-go{font:600 13px/1 var(--body);min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.box .ckq-sb button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.box .ckq-go{margin-top:8px;display:inline-flex;align-items:center}
+@media (pointer:coarse){body .box .ckq-sb button,body .box .ckq-go{min-height:44px}}
+.ckq-out{margin:0;color:var(--ink)}
 
 .strip.four{grid-template-columns:repeat(3,1fr)}
 select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;min-width:0}
@@ -6373,6 +6381,15 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
       if (w.check){
         const q = el("div","box ckq ckq-s"); q.appendChild(el("b", null, "Kontrolní otázka")); q.appendChild(el("span", null, w.check.q));
         const ans = el("details","ans"); ans.appendChild(el("summary", null, "Ukázat odpověď")); ans.appendChild(el("p","small", w.check.a));
+        { const en = cfg.lang === "en", sc = el("div","ckq-self"), sq = el("p","small muted", en ? "Did you know it before you opened the answer?" : "Věděl/a jsi to, než sis odpověď otevřel/a?"), sb = el("div","ckq-sb"), out = el("p","small ckq-out");
+          const yes = el("button", null, en ? "I knew it" : "Věděl/a jsem"), no = el("button", null, en ? "Not yet" : "Ještě ne"); yes.type = no.type = "button"; out.hidden = true;
+          const pick = k => { [yes, no].forEach(b => b.setAttribute("aria-pressed", String(b === k))); clear(out); out.hidden = false;
+            if (k === yes){ out.appendChild(document.createTextNode(en ? "Nice. You are ready for the exam of the week below." : "Výborně. Můžeš na zkoušku týdne níž.")); return; }
+            out.appendChild(document.createTextNode(en ? "No problem. Reread this week's lessons and come back to the question. " : "Nevadí. Projdi si lekce týdne znovu a pak se k otázce vrať. "));
+            const go = el("button","ckq-go", en ? "To the first lesson of the week" : "Na první lekci týdne"); go.type = "button";
+            go.addEventListener("click", () => { const r = body.querySelector(".lesson"); if (r) try { r.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center"}); } catch(e){} }); out.appendChild(go); };
+          yes.addEventListener("click", () => pick(yes)); no.addEventListener("click", () => pick(no)); [yes, no].forEach(b => { b.setAttribute("aria-pressed", "false"); sb.appendChild(b); });
+          sc.appendChild(sq); sc.appendChild(sb); sc.appendChild(out); ans.appendChild(sc); }
         q.appendChild(ans); body.appendChild(q);
       }
       body.appendChild(examBlock(w.n));
@@ -10451,7 +10468,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
     if (ix < 0){ box.appendChild(el("span","kick","Kurz hotový")); box.appendChild(el("h2", null, "Všech " + all.length + " lekcí máš za sebou"));
       box.appendChild(el("p","muted","Teď přijde na řadu závěrečná zkouška níž na stránce. Lekce si můžeš kdykoli projít znovu.")); const b = btn("primary","Projít lekce od začátku"); b.addEventListener("click", () => go(all[0].l.id)); box.appendChild(b); return; }
     const cur = all[ix], w = cur.w, l = cur.l, head = el("div","lk"), dots = el("div","ldots"), steps = el("ol","lsteps"), nav = el("div","lnav"), prev = btn(null,"‹ Předchozí"), next = btn("primary", ix === all.length - 1 ? "Rozumím, dokončit kurz" : "Rozumím, další lekce ›");
-    head.appendChild(el("span","kick","Lekce " + (ix + 1) + " z " + all.length + " · " + w.n + ". týden")); w.lessons.forEach(x => dots.appendChild(el("i", x.id === l.id ? "c" : done[x.id] ? "d" : null))); dots.setAttribute("aria-label","Lekce " + (cur.i + 1) + " ze " + w.lessons.length + " v tomto týdnu"); head.appendChild(dots); box.appendChild(head);
+    head.appendChild(el("span","kick", cfg.lang === "en" ? "Lesson " + (ix + 1) + " of " + all.length + " · Week " + w.n : "Lekce " + (ix + 1) + " z " + all.length + " · " + w.n + ". týden")); w.lessons.forEach(x => dots.appendChild(el("i", x.id === l.id ? "c" : done[x.id] ? "d" : null))); dots.setAttribute("aria-label","Lekce " + (cur.i + 1) + " ze " + w.lessons.length + " v tomto týdnu"); head.appendChild(dots); box.appendChild(head);
     box.appendChild(el("h2", null, l.title)); if (cur.i === 0) box.appendChild(el("p","small muted","Téma týdne: " + w.title + ". " + w.goal));
     lnSplit(l.text).forEach(s => steps.appendChild(el("li", null, s))); box.appendChild(steps);
     const fg = LFIG[l.id]; if (fg && FIGS[fg[0]] && FIGS[fg[0]][fg[1]]) try { box.appendChild(figEl(FIGS[fg[0]][fg[1]][0](), FIGS[fg[0]][fg[1]][1])); } catch(e){}
@@ -10472,7 +10489,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
         try { open.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center"}); } catch(e){} return; } }
       lnDir = 1; lnBurst(next); done[l.id] = true; persist(); const nx = all[ix + 1]; lnCur = nx ? nx.l.id : null; if (nx) openWeek = nx.w.n; renderCourse(); try { box.scrollIntoView({behavior: "smooth", block: "start"}); } catch(e){} if (!nx || nx.w !== w) weekParty(w); else palSay(palPick("next"), "yay"); });
     nav.appendChild(prev); nav.appendChild(next); box.appendChild(nav);
-    const allw = el("button","ck-del","Zobrazit celý " + w.n + ". týden s úkolem a zkouškou"); allw.type = "button"; allw.addEventListener("click", () => { openWeek = w.n; renderCourse(); const r = courseRefs[w.n]; if (r) try { r.d.scrollIntoView({behavior: "smooth", block: "start"}); } catch(e){} }); box.appendChild(allw);
+    const allw = el("button","ck-del", cfg.lang === "en" ? "Show all of week " + w.n + " with the task and exam" : "Zobrazit celý " + w.n + ". týden s úkolem a zkouškou"); allw.type = "button"; allw.addEventListener("click", () => { openWeek = w.n; renderCourse(); const r = courseRefs[w.n]; if (r) try { r.d.scrollIntoView({behavior: "smooth", block: "start"}); } catch(e){} }); box.appendChild(allw);
   }
   const _renderCourseLn = renderCourse; renderCourse = function(){ _renderCourseLn(); renderNow(); };
   const _refreshAll10 = refreshAll; refreshAll = function(){ _refreshAll10(); try { if (course && glossary.length !== lnGl) renderNow(); } catch(e){ if (window.console) console.error(e); } };
@@ -11166,7 +11183,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
       const gl = el("div","gl"); items.forEach(x => { const b = el("button","gi" + (x.ok ? " done" : "")), ck = el("span","ck"), tx = el("div"); b.type = "button"; ck.innerHTML = CK; tx.appendChild(el("b", null, x.t)); tx.appendChild(el("span", null, x.s)); b.appendChild(ck); b.appendChild(tx); b.appendChild(el("em", null, x.v)); b.addEventListener("click", x.go); gl.appendChild(b); }); c.appendChild(gl);
       if (got === 3){ c.appendChild(el("div","gwin","Dnešek je splněný. Zítra další malý krok.")); if (!first && !lp.day.won){ lp.day.won = 1; store(); try { confetti(c, 30); } catch(e){} try { palSay("Dnešní úkol je hotový!", "yay"); } catch(e){} } else if (!lp.day.won){ lp.day.won = 1; store(); } }
       const wk = el("div","gwk"), mon = new Date(); mon.setDate(mon.getDate() - ((mon.getDay() + 6) % 7)); DAYS7().forEach((n, ix) => { const d = new Date(mon); d.setDate(mon.getDate() + ix); const kk = dayKey(d), i2 = el("i", (lp.goal[kk] ? "on" : act[kk] ? "act" : "") + (kk === k ? " td" : "") + (ix > 4 ? " we" : ""), n); i2.title = lp.goal[kk] ? "Úkol splněný" : act[kk] ? "Učení proběhlo" : "Zatím nic"; wk.appendChild(i2); }); c.appendChild(wk);
-      c.appendChild(el("span","small muted","Série " + si.n + (si.n === 1 ? " den" : si.n >= 2 && si.n <= 4 ? " dny" : " dní") + ". Víkendy sérii nepřeruší a jeden všední den v týdnu se odpouští. Rezerva na tento týden je " + (si.spare ? "volná." : "už využitá.")));
+      c.appendChild(el("span","small muted", cfg.lang === "en" ? "Streak " + si.n + (si.n === 1 ? " day" : " days") + ". Weekends don't break the streak and one weekday a week is forgiven. This week's spare day is " + (si.spare ? "free." : "already used.") : "Série " + si.n + (si.n === 1 ? " den" : si.n >= 2 && si.n <= 4 ? " dny" : " dní") + ". Víkendy sérii nepřeruší a jeden všední den v týdnu se odpouští. Rezerva na tento týden je " + (si.spare ? "volná." : "už využitá.")));
     }
     const _rcGoal = renderCourse; renderCourse = function(){ const r = _rcGoal.apply(this, arguments); try { goalRender(); } catch(e){} return r; };
     const _refGoal = refreshAll; refreshAll = function(){ const r = _refGoal.apply(this, arguments); try { goalRender(); } catch(e){} return r; };
