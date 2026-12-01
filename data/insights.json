@@ -1,5 +1,18 @@
 [
   {
+    "id": "20261201-01",
+    "ts": "2026-12-01T05:58:00Z",
+    "date": "2026-12-01",
+    "bot": "skaut",
+    "concept": "cas",
+    "title": "Zeussy: prodejní model krok za krokem od vyšších rámců po 1 minutu",
+    "source": "Zeussy, video Aligning Time & Price | Market Maker Sell Model Breakdown, strojové shrnutí na videohighlight.com",
+    "url": "https://videohighlight.com/v/RhfTAgx8EQc",
+    "simple": "V rozboru prodejního modelu (MMSM) na NQ Zeussy nejdřív na vyšších rámcích určí, kam cena míří, tady k likviditě pod low. Teprve pak hledá setup na 5 minutách a vstup zpřesní na 1 minutě. Prudký pohyb po zprávách v 8:30 bere jako manipulaci a od otevření v 9:30 čeká distribuci, takže cena by se nad 9:30 open už neměla vrátit. Vstupuje až po odmítnutí z bloku na 1 minutě a potvrzení hledá v tom, že ES už úroveň udělal a NQ ne.",
+    "takeaway": "Pořadí je napřed příběh, pak čas, pak vstup: bez směru z vyšších rámců se pattern na 1 minutě nehledá. Shrnutí je strojové a stop ani pravidla pro premium a discount v něm nejsou, takže ber jen postup, ne čísla.",
+    "effect": "Model beze změny. Potvrzuje, že otevření v 9:30 a SMT mezi NQ a ES patří do kontroly před vstupem, jak už s nimi model počítá."
+  },
+  {
     "id": "20261130-01",
     "ts": "2026-11-30T05:58:00Z",
     "date": "2026-11-30",
