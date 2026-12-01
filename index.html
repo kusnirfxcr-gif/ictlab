@@ -134,6 +134,16 @@ details.ans summary{cursor:pointer;color:var(--accent);font-size:14px;font-weigh
 .wsum li::marker{color:var(--muted)}
 .wsum li i{display:block;font-style:normal;font-size:12.5px;color:var(--muted)}
 .wsum li span{display:block}
+.wsum-h{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}
+.box .wsum-t{font:600 12.5px/1 var(--body);min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.box .wsum-t[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+@media (pointer:coarse){body .box .wsum-t{min-height:44px}}
+.wsum-n{margin:4px 0 0}
+.wsum li span{transition:filter .25s ease,opacity .25s ease}
+.wsum.quiz li:not(.shown){cursor:pointer}
+.wsum.quiz li:not(.shown) span{filter:blur(6px);opacity:.6;user-select:none;-webkit-user-select:none}
+.wsum.quiz li:not(.shown):focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){.wsum li span{transition:none}}
 
 .strip.four{grid-template-columns:repeat(3,1fr)}
 select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;min-width:0}
@@ -6306,8 +6316,17 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
         lb.appendChild(el("b", null, l.title)); lb.appendChild(el("span", null, l.text));
         row.appendChild(cb); row.appendChild(lb); body.appendChild(row);
       });
-      { const ks = w.lessons.filter(l => l.key); if (ks.length){ const en = cfg.lang === "en", sum = el("div","box wsum"), ol = el("ol"); sum.appendChild(el("b", null, en ? "Week in " + ks.length + " sentences" : "Týden v " + ks.length + " větách"));
-        ks.forEach(l => { const li = el("li"); li.appendChild(el("i", null, l.title)); li.appendChild(el("span", null, l.key)); ol.appendChild(li); }); sum.appendChild(ol); body.appendChild(sum); } }
+      { const ks = w.lessons.filter(l => l.key); if (ks.length){ const en = cfg.lang === "en", sum = el("div","box wsum"), ol = el("ol"); const sh = el("div","wsum-h"), tq = el("button","wsum-t", en ? "Test yourself" : "Vyzkoušej se"), hint = el("p","wsum-n small muted"); tq.type = "button"; tq.setAttribute("aria-pressed", "false"); hint.hidden = true;
+        const H0 = en ? "Recall each sentence from its title first, then tap to check." : "Nejdřív si každou větu vybav podle nadpisu, pak ji klepnutím zkontroluj.";
+        sh.appendChild(el("b", null, en ? "Week in " + ks.length + " sentences" : "Týden v " + ks.length + " větách")); sh.appendChild(tq); sum.appendChild(sh); sum.appendChild(hint);
+        const lock = (li, on) => { const sp = li.querySelector("span"); if (on){ li.tabIndex = 0; li.setAttribute("role", "button"); sp.setAttribute("aria-hidden", "true"); } else { li.removeAttribute("tabindex"); li.removeAttribute("role"); sp.removeAttribute("aria-hidden"); } };
+        ks.forEach(l => { const li = el("li"); li.appendChild(el("i", null, l.title)); li.appendChild(el("span", null, l.key));
+          const show = () => { if (!sum.classList.contains("quiz") || li.classList.contains("shown")) return; li.classList.add("shown"); lock(li, false);
+            if (!ol.querySelector("li:not(.shown)")) hint.textContent = en ? "All checked. Whatever you did not recall, reread in the lessons above." : "Hotovo. Co ti nešlo, si přečti znovu v lekcích výš."; };
+          li.addEventListener("click", show); li.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); show(); } }); ol.appendChild(li); });
+        tq.addEventListener("click", () => { const on = !sum.classList.contains("quiz"); sum.classList.toggle("quiz", on); tq.setAttribute("aria-pressed", String(on)); tq.textContent = on ? (en ? "Show all" : "Ukázat vše") : (en ? "Test yourself" : "Vyzkoušej se");
+          hint.hidden = !on; hint.textContent = H0; ol.querySelectorAll("li").forEach(li => { li.classList.remove("shown"); lock(li, on); }); });
+        sum.appendChild(ol); body.appendChild(sum); } }
       const task = el("div","box"); task.appendChild(el("b", null, "Úkol týdne")); task.appendChild(el("span", null, w.task)); body.appendChild(task);
       if (w.check){
         const q = el("div","box ckq ckq-s"); q.appendChild(el("b", null, "Kontrolní otázka")); q.appendChild(el("span", null, w.check.q));
