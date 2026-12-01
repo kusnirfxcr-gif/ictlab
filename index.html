@@ -5547,6 +5547,17 @@ html:not([data-t]) body:not(.sakura) .lg-quick,html:not([data-t]) body:not(.saku
 .cmpe>.cmpe-pane{flex:none}
 .cmpe-save{margin-top:auto!important;position:sticky;bottom:-1px;z-index:5;display:grid!important;grid-template-columns:auto 1fr;gap:8px;margin-left:-4px;margin-right:-4px;padding:12px 4px 4px;background:var(--surface);box-shadow:0 -14px 18px -6px var(--surface),0 40px 0 var(--surface)}
 .cmpe-save button{min-height:46px}
+
+/* chart zoom control: true circles, no inherited glow, one calm pill */
+.zm-ctl{gap:2px!important;padding:3px!important}
+.zm-ctl.inbar{background:color-mix(in srgb,var(--surface2) 80%,transparent)!important;border:1px solid var(--line)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+body .zm-ctl button{flex:none;width:30px!important;height:30px!important;min-height:0!important;min-width:0!important;aspect-ratio:1;padding:0!important;border:0!important;border-radius:50%!important;background:transparent!important;box-shadow:none!important;outline:0;-webkit-tap-highlight-color:transparent;transition:background-color .15s,transform .12s,color .15s!important;animation:none!important}
+body .zm-ctl button::before,body .zm-ctl button::after{display:none!important}
+body .zm-ctl button:hover{background:color-mix(in srgb,var(--ink,#fff) 9%,transparent)!important}
+body .zm-ctl button:active{transform:scale(.9);background:color-mix(in srgb,var(--ink,#fff) 14%,transparent)!important}
+body .zm-ctl button:focus-visible{box-shadow:0 0 0 2px var(--accent)!important}
+body .zm-ctl button svg{width:14px;height:14px}
+@media (hover:none){body .zm-ctl button{width:34px!important;height:34px!important}body .zm-ctl button:hover{background:transparent!important}body .zm-ctl button:active{background:color-mix(in srgb,var(--ink,#fff) 14%,transparent)!important}}
 </style>
 </head>
 <body>
