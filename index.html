@@ -651,6 +651,7 @@ button.sw.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--bg) inset}
 .goal .row>div:first-child{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 200px}
 input.gnum{width:54px;padding:5px 6px;text-align:center}
 #j-unit .chip,#j-cmp-per .chip{min-width:44px}
+#j-wi .chip{min-height:36px;text-align:left}
 #j-cmp .cmp-ar{font-style:normal;font-size:.7em;margin-left:5px;vertical-align:1px}
 #j-tables table,#j-cmp table{font-size:13.5px}
 #j-tables th,#j-cmp th{letter-spacing:.04em;font-size:10.5px;white-space:nowrap}
@@ -6126,6 +6127,7 @@ html body .tb-up.t-ultra:not(:hover) .ho{animation:none!important;--px:68%}
       <div class="card"><div class="row"><h2>Přehled</h2><div class="chips" id="j-unit"><button class="chip" type="button" data-u="R">R</button><button class="chip" type="button" data-u="$">$</button></div></div><div class="list" id="j-stats"></div></div>
       <div class="card"><div class="row"><h2 id="j-cmp-h">Tento měsíc proti minulému</h2><div class="chips" id="j-cmp-per"><button class="chip" type="button" data-p="month">Měsíc</button><button class="chip" type="button" data-p="week">Týden</button></div></div><div class="list" id="j-cmp"></div></div>
       <div class="card"><h2>Rozdělení výsledků</h2><div class="list" id="j-hist"></div></div>
+      <div class="card" id="j-wi-card" hidden><h2 id="j-wi-h">Co kdyby</h2><div class="list" id="j-wi"></div></div>
       <div class="card"><h2>Rozpady</h2><p class="small muted">Kde se výsledek tvoří a kde se ztrácí. Platí pro obchody vybrané filtrem nahoře. Klepnutím na záhlaví sloupce tabulku seřadíš.</p><div class="list" id="j-tables"></div></div>
       <div class="card"><div class="calbox"></div></div>
       <div class="card"><h2>Týdenní souhrn</h2><div class="list" id="wk"></div></div>
@@ -9250,6 +9252,43 @@ html body .tb-up.t-ultra:not(:hover) .ho{animation:none!important;--px:68%}
       const m = (Number(p.hour) % 24) * 60 + Number(p.minute); if (!isFinite(m)) return null; return m >= 420 && m < 960 ? CYCN[Math.floor((m - 420) / 90)] : m >= 150 && m < 420 ? "Londýn" : (m >= 1080 || m < 150) ? "Asie" : "Mimo cykly"; } catch(e){ return null; }
   }
   const symsOf = tr => Object.keys(tr.reduce((o, t) => { o[t.sym || ""] = 1; return o; }, {})).length;
+  // what if: the selected trades recalculated in R without mistakes, revenge trades, losses beyond the stop, trades over the daily limit or the weakest setup
+  let wiOn = {};
+  function renderWhatIf(tr){
+    const box = $("j-wi"), card = $("j-wi-card"); if (!box || !card) return; clear(box);
+    const en = cfg.lang === "en", L = (c, e) => en ? e : c, tx = v => { const n = document.createTextNode(v); n.__en = v; return n; }, P = (cls, v) => { const x = el("p", cls); x.appendChild(tx(v)); return x; };
+    const hd = $("j-wi-h"); if (hd){ clear(hd); hd.appendChild(tx(L("Co kdyby", "What if"))); }
+    const R = t => Number(t.r) || 0, rank = new Map(), per = {}; tr.forEach(t => { const k = tDay(t); per[k] = (per[k] || 0) + 1; rank.set(t, per[k]); });
+    const lim = parseInt((jr.limits || {}).n, 10) > 0 ? parseInt(jr.limits.n, 10) : 2, gs = {}; tr.forEach(t => { const k = t.setup || "Jiný"; (gs[k] = gs[k] || []).push(t); });
+    const wk = Object.keys(gs).filter(k => gs[k].length >= 5 && gs[k].reduce((a, t) => a + R(t), 0) < 0).sort((a, b) => gs[a].reduce((x, t) => x + R(t), 0) - gs[b].reduce((x, t) => x + R(t), 0))[0];
+    const sName = k => { try { return (en && EN && EN[k]) || k; } catch(e){ return k; } };
+    const opts = [
+      {id: "tag", n: tr.filter(t => t.tags && t.tags.length).length, lab: L("Bez obchodů s chybou", "Without trades with a mistake")},
+      {id: "rev", n: tr.filter(t => t.rev).length, lab: L("Bez revenge obchodů", "Without revenge trades")},
+      {id: "cap", n: tr.filter(t => R(t) < -1).length, lab: L("Ztráty nejvýš −1 R", "Losses capped at −1 R")},
+      {id: "lim", n: tr.filter(t => rank.get(t) > lim).length, lab: L("Jen " + (lim === 1 ? "první obchod" : "první " + lim + (lim < 5 ? " obchody" : " obchodů")) + " dne", "Only the first " + (lim === 1 ? "trade" : lim + " trades") + " of the day")},
+      {id: "set", n: wk ? gs[wk].length : 0, lab: L("Bez setupu ", "Without the setup ") + (wk ? sName(wk) : "")}].filter(o => o.n > 0);
+    card.hidden = tr.length < 10 || !opts.length; if (card.hidden) return;
+    Object.keys(wiOn).forEach(k => { if (!opts.some(o => o.id === k)) delete wiOn[k]; });
+    box.appendChild(P("small muted", L("Přepočítá vybrané obchody v R, jako by se zapnuté věci nestaly. Ukáže, kolik tě stojí chyby a návyky. Je to pohled zpět na tvá data, ne odhad budoucích výsledků.", "Recalculates the selected trades in R as if the switched-on things had not happened. It shows what mistakes and habits cost you. It looks back at your own data and is not a forecast of future results.")));
+    const ch = el("div","chips"); ch.setAttribute("role", "group"); ch.setAttribute("aria-label", L("Co z výsledku odebrat", "What to take out of the result"));
+    opts.forEach(o => { const b = el("button","chip"); b.type = "button"; b.setAttribute("aria-pressed", String(!!wiOn[o.id])); b.appendChild(tx(o.lab + " (" + o.n + ")")); b.addEventListener("click", () => { if (wiOn[o.id]) delete wiOn[o.id]; else wiOn[o.id] = 1; renderWhatIf(tr); const nb = $("j-wi").querySelectorAll(".chip")[opts.indexOf(o)]; if (nb) nb.focus(); }); ch.appendChild(b); });
+    box.appendChild(ch);
+    let alt = tr.filter(t => !(wiOn.tag && t.tags && t.tags.length) && !(wiOn.rev && t.rev) && !(wiOn.lim && rank.get(t) > lim) && !(wiOn.set && (t.setup || "Jiný") === wk));
+    if (wiOn.cap) alt = alt.map(t => R(t) < -1 ? Object.assign({}, t, {r: -1}) : t);
+    const sa = jStats(tr, "R"), sb = jStats(alt, "R"), any = Object.keys(wiOn).length > 0, pct = v => Math.round(v) + (en ? "%" : " %"), dd = v => fnum(Math.round(v * 10) / 10) + " R", pf = v => v == null ? "–" : fnum(Math.round(v * 100) / 100);
+    if (!any){ box.appendChild(P("small muted", L("Zapni nahoře, co chceš z výsledku odebrat.", "Switch on above what you want to take out of the result."))); return; }
+    const wrap = el("div","tablebox"), tb = el("table"), th = el("thead"), hr = el("tr"), bd = el("tbody");
+    ["", L("Skutečnost", "Actual"), L("Co kdyby", "What if")].forEach(h => { const c = el("th"); c.appendChild(tx(h)); hr.appendChild(c); }); th.appendChild(hr); tb.appendChild(th);
+    [[L("Výsledek", "Result"), fmtU(sa.total, "R"), sb.n ? fmtU(sb.total, "R") : "–", sb.total - sa.total], [L("Obchodů", "Trades"), String(sa.n), String(sb.n), 0], [L("Winrate", "Win rate"), pct(sa.winrate), sb.n ? pct(sb.winrate) : "–", sb.winrate - sa.winrate],
+     [L("Průměr na obchod", "Average per trade"), fmtU(sa.avg, "R"), sb.n ? fmtU(sb.avg, "R") : "–", sb.avg - sa.avg], ["Profit factor", pf(sa.pf), sb.n ? pf(sb.pf) : "–", (sb.pf || 0) - (sa.pf || 0)], [L("Max. drawdown", "Max. drawdown"), dd(sa.dd), sb.n ? dd(sb.dd) : "–", sa.dd - sb.dd]]
+      .forEach(r => { const row = el("tr"), c0 = el("td"), c1 = el("td","num"), c2 = el("td","num"); c0.appendChild(tx(r[0])); c1.appendChild(tx(r[1])); c2.appendChild(tx(r[2])); if (sb.n && Math.abs(r[3]) > 1e-9) c2.style.color = r[3] > 0 ? "var(--good)" : "var(--bad)"; row.appendChild(c0); row.appendChild(c1); row.appendChild(c2); bd.appendChild(row); });
+    tb.appendChild(bd); wrap.appendChild(tb); box.appendChild(wrap);
+    const df = sb.total - sa.total, dS = fmtU(Math.abs(df), "R").replace(/^[+−-]/, "");
+    box.appendChild(P("small muted", Math.abs(df) < .005 ? L("Výsledek by vyšel stejně.", "The result would come out the same.")
+      : df > 0 ? L("Bez toho by byl výsledek o " + dS + " lepší. Tolik tě to v tomto výběru stálo.", "Without it the result would be " + dS + " better. That is what it cost you in this selection.")
+      : L("Bez toho by byl výsledek o " + dS + " horší, tyhle obchody ti v součtu vydělaly. Chyba je ale porušení postupu, i když obchod vyšel.", "Without it the result would be " + dS + " worse, these trades made money overall. A mistake still breaks your process even when the trade works out.")));
+  }
   function renderStats(){
     const unit = cfg.unit === "$" ? "$" : "R", tr = planTrim(jFiltered()), st = jStats(tr, unit), box = $("j-stats"); clear(box);
     Array.prototype.forEach.call($("j-unit").children, b => b.setAttribute("aria-pressed", String(b.dataset.u === unit)));
@@ -9380,6 +9419,7 @@ html body .tb-up.t-ultra:not(:hover) .ho{animation:none!important;--px:68%}
       tb.appendChild(bd); wrap.appendChild(tb); cmp.appendChild(wrap);
       if (!cWk && new Date().getDate() <= 7 && b.length){ const cEn = cfg.lang === "en", cDay = new Date().getDate(), cp = el("p","small muted", cEn ? "The month has only just started (day " + cDay + "), so it is compared with a whole previous month. Switch to Week for a fairer comparison of your recent trading." : "Měsíc teprve začal (" + cDay + ". den), takže se porovnává s celým minulým měsícem. Pro férovější srovnání posledních obchodů přepni na Týden."); if (cEn && cp.firstChild) cp.firstChild.__en = cp.firstChild.nodeValue; cmp.appendChild(cp); } }
     const hb = $("j-hist"); clear(hb); const hTr = jf.rb !== "" ? planTrim(jFiltered(false, true)) : tr; if (hTr.length >= 3) hb.appendChild(histFig(hTr)); else hb.appendChild(el("p","small muted","Rozdělení se ukáže od tří obchodů."));
+    try { renderWhatIf(tr); } catch(e){ if (window.console) console.error(e); }
     const tb = $("j-tables"); clear(tb);
     if (tr.length){ const D = DAYS7(), hold = t => { if (!t.tsx) return null; const m = (new Date(t.tsx) - new Date(t.ts)) / 60000; return m < 0 ? null : m < 5 ? "do 5 min" : m < 15 ? "5–15 min" : m < 60 ? "15–60 min" : "přes hodinu"; };
       const bias = t => { const p = jr.plans[tDay(t)]; if (!p || !p.bias || p.bias === "none") return "Bez plánu"; return (p.bias === "long") === (t.dir !== "short") ? "Ve směru plánu" : "Proti plánu"; };
