@@ -1138,7 +1138,8 @@ body.sakura.modal .sk-pal,body.sakura.copen .sk-pal{display:none}
 .bdgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 6px}
 .bdg{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;text-align:center}
 .bdg svg{width:100%;max-width:58px;height:auto;overflow:visible}
-.bdg span{font-size:10.5px;line-height:1.2;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bdg span{font-size:10.5px;line-height:1.2;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:100%;overflow-wrap:anywhere;hyphens:auto}
+@media (max-width:560px){.bdgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 8px}.bdg span{font-size:11px}}
 .bdg .bdp path{fill:none;stroke:var(--line);stroke-width:1.2;stroke-dasharray:2.5 2.5}
 .bdg .bdc{fill:var(--surface2);stroke:var(--line);stroke-width:1.2}
 .bdg .bdt{font-size:9.5px;font-weight:800;fill:var(--muted);font-family:var(--body)}
