@@ -2212,7 +2212,8 @@ html[data-t="bubblegum"] body:not(.sakura) .orb::after,body.sakura.bubble .orb::
 .lk-o b{font-size:15px}.lk-o span{font-size:12.5px;color:#8d5f88;line-height:1.35}
 .lk-o[aria-pressed="true"]{border-color:#e2459a;box-shadow:0 0 0 3px rgba(226,69,154,.18)}
 
-.tk.has-ch{flex-wrap:wrap;row-gap:10px}
+.tk.has-ch{flex-wrap:wrap;row-gap:10px}.tk.has-ch>.tk-l{flex:1 1 0}.tk.has-ch .tk-t{flex:1 1 auto}
+@media(max-width:700px){.tk.has-ch .tk-m{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 .tk-flag{width:34px;height:34px;flex:none;border-radius:50%;box-shadow:0 2px 8px -2px rgba(0,0,0,.35)}
 /* journal tickets */
 .list:has(>.tk-j){gap:8px}
@@ -11707,7 +11708,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
     out.appendChild(head);
     const v = tvVerdict(s), vb = el("div","tv-verdict" + (v[0] ? " " + v[0] : "")); vb.appendChild(el("b", null, v[1])); vb.appendChild(el("span","small", v[2]));
     if (s.be != null) vb.appendChild(el("span","small", "Úspěšnost " + Math.round(s.win) + " %, na nulu je při téhle velikosti výher a ztrát potřeba " + Math.round(s.be) + " %. " + (s.win > s.be ? "Rozdíl " + Math.round(s.win - s.be) + " bodů je tvůj náskok." : "Strategie je pod hranicí nuly.")));
-    if (s.fees > 0 && s.gross > 0 && s.sum < 0) vb.appendChild(el("span","small", "Před poplatky byla strategie v plusu (" + usd(s.gross) + "), poplatky $" + Math.round(s.fees).toLocaleString("cs-CZ") + " ji stáhly do mínusu."));
+    if (s.fees > 0 && s.gross > 0 && s.sum < 0) vb.appendChild(el("span","small", cfg.lang === "en" ? "Before fees the strategy was in profit (" + usd(s.gross) + "); fees of $" + Math.round(s.fees).toLocaleString(NLOC()) + " pulled it into a loss." : "Před poplatky byla strategie v plusu (" + usd(s.gross) + "), poplatky $" + Math.round(s.fees).toLocaleString(NLOC()) + " ji stáhly do mínusu."));
     else if (s.fees > 0 && s.gross > 0) vb.appendChild(el("span","small", "Poplatky sebraly " + Math.round(100 * s.fees / s.gross) + " % zisku před poplatky."));
     out.appendChild(vb);
     const g = el("div","tiles");
@@ -12022,7 +12023,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
     return out; }
   function trEn(str, card){ const r = trEn0(str, card); return EN && typeof r === "string" && r.indexOf("%") > 0 ? r.replace(/(\d)[\u00a0\u202f ]%/g, "$1%") : r; }
   function trEn0(str, card){
-    if (!EN || !str) return str; const raw = String(str), t = raw.trim(); if (!t || !/[A-Za-zÁ-ž]/.test(t)) return card ? raw.replace(/(\d),(\d)/g, "$1.$2").replace(/(\d)[   ](\d{3})\b/g, "$1,$2") : raw;
+    if (!EN || !str) return str; const raw = String(str), t = raw.trim(); if (!t || !/[A-Za-zÁ-ž]/.test(t)) return card ? raw.replace(/(\d),(\d)/g, "$1.$2").replace(/(\d)[\u00a0\u202f ](\d{3})\b/g, "$1,$2") : raw;
     const mk = (card ? "1" : "0") + t; if (enMemo.has(mk)){ const r = enMemo.get(mk); return r === t ? raw : raw.replace(t, () => r); }
     let out = EN[t]; if (out == null && card && EN_D2[t]) out = EN_D2[t];
     if (out == null){ const lw = enLow[t.toLowerCase()]; if (lw != null) out = t === t.toUpperCase() ? lw.toUpperCase() : lw; }
@@ -12030,7 +12031,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
       if (EN_CZ.test(out) && t.length > 12){ const p0 = rules(enPieces(out)); if (!EN_CZ.test(p0)) out = p0; }
       if (out === t) out = rules(out);
       if (EN_CZ.test(out)){ let p = enPieces(out); if (EN_CZ.test(p)){ for (let i = 0; i < EN_RULES2.length; i++) p = p.replace(EN_RULES2[i][0], EN_RULES2[i][1]); if (EN_CZ.test(p)) p = enPieces(p); } if (!EN_CZ.test(p)) out = p.replace(/ {2,}/g, " "); }
-      if (card) out = out.replace(/(\d),(\d)/g, "$1.$2").replace(/(\d)[   ](\d{3})\b/g, "$1,$2"); }
+      if (card) out = out.replace(/(\d),(\d)/g, "$1.$2").replace(/(\d)[\u00a0\u202f ](\d{3})\b/g, "$1,$2"); }
     if (enMemo.size > 6000) enMemo.clear(); enMemo.set(mk, out);
     return out === t ? raw : raw.replace(t, () => out);
   }
@@ -12214,7 +12215,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
     const status = async () => { real = await cardBars(t); paintChips();
       if (real){ note.textContent = "Graf je ze skutečných cen" + (real.src === "replay" ? " z knihovny v Přehrávání trhu" : " z nahraného souboru") + (real.off ? ", posunutých o " + fm2(real.off) + " b. na tvoji cenu vstupu (data jsou z jiného zdroje než tvůj broker)" : "") + ". Ukládá se k obchodu, takže ho uvidíš i na mobilu."; up.textContent = "Nahrát jiná data"; }
       else note.textContent = t.entry == null || t.exit == null ? "Pro skutečný graf doplň k obchodu vstup a výstup." : "Pro skutečný graf nahraj ceny toho dne: v TradingView na grafu 1m nebo 5m dej Export chart data, nebo CSV z Dukascopy. Soubor zůstane jen v tomhle zařízení, k obchodu se uloží jen výřez kolem něj."; };
-    const fm2 = v => (v > 0 ? "+" : "") + v.toLocaleString("cs-CZ", {maximumFractionDigits: 2});
+    const fm2 = v => (v > 0 ? "+" : "") + v.toLocaleString(NLOC(), {maximumFractionDigits: 2});
     up.addEventListener("click", () => fin.click());
     fin.addEventListener("change", ev => { const f = ev.target.files[0]; ev.target.value = ""; if (!f) return; note.textContent = "Čtu soubor…"; const rd = new FileReader();
       rd.onload = async () => { try { const p = pxParse(String(rd.result)); if (!p.n){ note.textContent = "V souboru jsem nenašel ceny. Čekám sloupce čas, open, high, low, close."; return; }
