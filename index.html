@@ -651,6 +651,11 @@ input.gnum{width:54px;padding:5px 6px;text-align:center}
 #j-tables .dh-go:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
 #j-tables .dh-go:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 #j-tables .dh-go.on{box-shadow:inset 0 0 0 2px var(--accent)}
+#j-hist .rb-hit{fill:transparent}
+#j-hist .rb-go{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+#j-hist .rb-go:hover .rb-hit{fill:rgba(255,255,255,.05)}
+#j-hist .rb-go:focus-visible .rb-hit{stroke:var(--accent);stroke-width:2}
+#j-hist .rb-go.on .rb-hit{fill:rgba(255,255,255,.06);stroke:var(--accent);stroke-width:1.5}
 #j-tables table.dh-t td.dh-c{padding:7px 3px}
 #j-tables tr.gt-few td{opacity:.5}
 #j-tables .gt-fn{margin:6px 0 0}
@@ -8427,7 +8432,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
   }
 
   // ---------- filters and lists ----------
-  const jf = {per: "all", sym: "", setup: "", dir: "", res: "", tag: "", q: "", dh: ""};
+  const jf = {per: "all", sym: "", setup: "", dir: "", res: "", tag: "", q: "", dh: "", rb: ""};
   const PERIODS = [["all","Celé období"],["today","Dnes"],["7","Posledních 7 dní"],["30","Posledních 30 dní"],["month","Tento měsíc"],["prev","Minulý měsíc"],["year","Letos"]];
   function inPeriod(t, per){
     const d = new Date(t.ts), n = new Date();
@@ -8438,13 +8443,13 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
     if (per === "year") return d.getFullYear() === n.getFullYear();
     return true;
   }
-  function jFiltered(noDh){
+  function jFiltered(noDh, noRb){
     const q = jf.q.trim().toLowerCase(), R = t => Number(t.r) || 0, dhA = !noDh && jf.dh ? jf.dh.split("|") : null, dhOk = t => { const x = dhOf(t, dhA[2] === "1"); return !!x && x[0] === Number(dhA[0]) && x[1] === Number(dhA[1]); };
-    return jSorted().filter(t => inPeriod(t, jf.per) && (!dhA || dhOk(t)) && (!jf.sym || (t.sym || "") === jf.sym) && (!jf.setup || (t.setup || "Jiný") === jf.setup) && (!jf.dir || (t.dir === "short" ? "short" : "long") === jf.dir)
+    return jSorted().filter(t => inPeriod(t, jf.per) && (!dhA || dhOk(t)) && (noRb || jf.rb === "" || String(rbOf(t)) === jf.rb) && (!jf.sym || (t.sym || "") === jf.sym) && (!jf.setup || (t.setup || "Jiný") === jf.setup) && (!jf.dir || (t.dir === "short" ? "short" : "long") === jf.dir)
       && (!jf.res || (jf.res === "win" ? R(t) > 0 : R(t) < 0)) && (!jf.tag || (t.tags || []).indexOf(jf.tag) >= 0)
       && (!q || [t.sym, t.setup, t.note, t.levels, (t.tags || []).join(" "), fmtDateTime(t.ts)].some(v => String(v || "").toLowerCase().indexOf(q) >= 0)));
   }
-  const jfActive = () => jf.per !== "all" || jf.sym || jf.setup || jf.dir || jf.res || jf.tag || jf.q.trim() || jf.dh;
+  const jfActive = () => jf.per !== "all" || jf.sym || jf.setup || jf.dir || jf.res || jf.tag || jf.q.trim() || jf.dh || jf.rb;
   function tradeRow(t){
     const r = Number(t.r) || 0, b = el("button","trow " + (t.missed ? "miss" : r >= 0 ? "w" : "l")), a = el("div","tinfo"), c = el("div","tres"), net = tNet(t), n = shotKeys(t).length;
     b.type = "button"; a.appendChild(el("b", null, (t.sym || "") + " · " + (t.dir === "short" ? "Short" : "Long") + (t.missed ? " · zmeškaný" : "")));
@@ -8467,7 +8472,8 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
       s.addEventListener("change", () => { jf[f[0]] = s.value; listMax = 40; refreshAll(); }); box.appendChild(s); });
     const q = inp("search", jf.q, "Hledat v obchodech"); q.setAttribute("aria-label","Hledat v obchodech"); q.addEventListener("input", () => { jf.q = q.value; listMax = 40; renderTradeList(); renderStats(); }); box.appendChild(q);
     if (jf.dh){ const d = el("button","chip on dh-f", dhLabel() + " ×"); d.type = "button"; d.title = cfg.lang === "en" ? "Remove the day and hour filter" : "Zrušit filtr dne a hodiny"; d.setAttribute("aria-label", d.title + ": " + dhLabel()); d.addEventListener("click", () => { jf.dh = ""; listMax = 40; refreshAll(); }); box.appendChild(d); }
-    if (jfActive()){ const b = el("button","ck-del","Zrušit filtry"); b.type = "button"; b.addEventListener("click", () => { jf.per = "all"; jf.sym = jf.setup = jf.dir = jf.res = jf.tag = jf.q = jf.dh = ""; refreshAll(); }); box.appendChild(b); }
+    if (jf.rb !== ""){ const d = el("button","chip on dh-f", rbLabel() + " ×"); d.type = "button"; d.title = cfg.lang === "en" ? "Remove the result filter" : "Zrušit filtr výsledku"; d.setAttribute("aria-label", d.title + ": " + rbLabel()); d.addEventListener("click", () => { jf.rb = ""; listMax = 40; refreshAll(); }); box.appendChild(d); }
+    if (jfActive()){ const b = el("button","ck-del","Zrušit filtry"); b.type = "button"; b.addEventListener("click", () => { jf.per = "all"; jf.sym = jf.setup = jf.dir = jf.res = jf.tag = jf.q = jf.dh = jf.rb = ""; refreshAll(); }); box.appendChild(b); }
   }
   let listMax = 40;
   function renderTradeList(){
@@ -8507,15 +8513,27 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
   $("p-skip").addEventListener("change", () => { planToday().skip = $("p-skip").value.trim().slice(0, 200); touchDay(); jStore(); });
 
   // ---------- statistics ----------
+  // R buckets of the results chart; a tap on a bar shows those trades in the list (jf.rb holds the bucket index)
+  const RB_EDGES = [-Infinity, -1.5, -0.75, -0.1, 0.1, 0.75, 1.5, 2.5, Infinity];
+  function rbOf(t){ const r = Number(t.r) || 0; for (let i = 0; i < RB_EDGES.length - 1; i++) if (r > RB_EDGES[i] && r <= RB_EDGES[i + 1]) return i; return -1; }
+  const rbNames = () => cfg.lang === "en" ? ["≤ −1.5", "−1", "−0.5", "0", "+0.5", "+1", "+2", "≥ +2.5"] : ["≤ −1,5", "−1", "−0,5", "0", "+0,5", "+1", "+2", "≥ +2,5"];
+  const rbLabel = () => { const i = Number(jf.rb); return jf.rb === "" || !(i >= 0) ? "" : rbNames()[i] + " R"; };
   function histFig(tr){
-    const edges = [-Infinity, -1.5, -0.75, -0.1, 0.1, 0.75, 1.5, 2.5, Infinity], names = ["≤ −1,5", "−1", "−0,5", "0", "+0,5", "+1", "+2", "≥ +2,5"], cnt = names.map(() => 0);
-    tr.forEach(t => { const r = Number(t.r) || 0; for (let i = 0; i < names.length; i++) if (r > edges[i] && r <= edges[i + 1]){ cnt[i]++; break; } });
+    const en = cfg.lang === "en", names = rbNames(), cnt = names.map(() => 0);
+    tr.forEach(t => { const i = rbOf(t); if (i >= 0) cnt[i]++; });
     const H = 150, mx = Math.max.apply(null, cnt) || 1, bw = (FW - 20) / names.length; let s = "";
-    cnt.forEach((c, i) => { const h = c / mx * (H - 52), x = 10 + i * bw, col = i < 3 ? "bad" : i === 3 ? "muted" : "good";
+    cnt.forEach((c, i) => { const h = c / mx * (H - 52), x = 10 + i * bw, col = i < 3 ? "bad" : i === 3 ? "muted" : "good", on = jf.rb === String(i);
+      const lb = names[i] + " R: " + (en ? c + (c === 1 ? " trade" : " trades") : pl(c, "obchod", "obchody", "obchodů")) + " (" + Math.round(100 * c / (tr.length || 1)) + (en ? "%)" : " %)") + (c ? (en ? ". Show these trades" : ". Ukázat tyto obchody") : "");
+      s += '<g' + (c ? ' class="rb-go' + (on ? " on" : "") + '" data-rb="' + i + '" tabindex="0" role="button" aria-label="' + esc(lb) + '"' : "") + '><title>' + esc(lb) + '</title>';
+      s += '<rect x="' + (x + 1).toFixed(1) + '" y="4" width="' + (bw - 2).toFixed(1) + '" height="' + (H - 6) + '" rx="6" class="rb-hit"/>';
       s += '<rect x="' + (x + 4).toFixed(1) + '" y="' + (H - 28 - h).toFixed(1) + '" width="' + (bw - 8).toFixed(1) + '" height="' + Math.max(1, h).toFixed(1) + '" rx="4" class="f-' + col + '" opacity=".85"/>';
       s += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - 34 - h).toFixed(1) + '" text-anchor="middle" class="brv f-' + col + '">' + c + '</text>';
-      s += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle" class="brv f-muted" style="font-size:10px;font-weight:500">' + names[i] + '</text>'; });
-    return figEl(svgWrap(H, s), "Kolik obchodů skončilo kde, v násobcích rizika.");
+      s += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle" class="brv f-muted" style="font-size:10px;font-weight:500">' + names[i] + '</text></g>'; });
+    const fg = figEl(svgWrap(H, s).replace(' role="img"', ' role="group" aria-label="' + (en ? "Distribution of results in R" : "Rozdělení výsledků v R") + '"'), en ? "How many trades ended where, in multiples of risk. Tap a bar to see those trades." : "Kolik obchodů skončilo kde, v násobcích rizika. Klepnutím na sloupec uvidíš ty obchody.");
+    const cp = fg.querySelector("figcaption"); if (en && cp && cp.firstChild) cp.firstChild.__en = cp.firstChild.nodeValue;
+    const pick = g => { jf.rb = g.getAttribute("data-rb"); listMax = 40; setJTab("obchody"); };
+    fg.querySelectorAll(".rb-go").forEach(g => { g.addEventListener("click", () => pick(g)); g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); pick(g); } }); });
+    return fg;
   }
   let mcCache = null;
   function monteCarlo(rs){
@@ -8652,7 +8670,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
       [["Výsledek", sa.n ? fmtU(sa.total, unit) : "–", sb.n ? fmtU(sb.total, unit) : "–", sa.total - sb.total], ["Obchodů", sa.n, sb.n, 0], ["Winrate", sa.n ? Math.round(sa.winrate) + " %" : "–", sb.n ? Math.round(sb.winrate) + " %" : "–", sa.winrate - sb.winrate], ["Průměr na obchod", sa.n ? fmtU(sa.avg, unit) : "–", sb.n ? fmtU(sb.avg, unit) : "–", sa.avg - sb.avg], ["Profit factor", sa.pf == null ? "–" : fnum(Math.round(sa.pf * 100) / 100), sb.pf == null ? "–" : fnum(Math.round(sb.pf * 100) / 100), (sa.pf || 0) - (sb.pf || 0)]]
         .forEach(r => { const row = el("tr"), c1 = el("td","num", r[1]); row.appendChild(el("td", null, r[0])); if (a.length && b.length && r[3]) c1.style.color = r[3] > 0 ? "var(--good)" : "var(--bad)"; row.appendChild(c1); row.appendChild(el("td","num", r[2])); bd.appendChild(row); });
       tb.appendChild(bd); wrap.appendChild(tb); cmp.appendChild(wrap); }
-    const hb = $("j-hist"); clear(hb); if (tr.length >= 3) hb.appendChild(histFig(tr)); else hb.appendChild(el("p","small muted","Rozdělení se ukáže od tří obchodů."));
+    const hb = $("j-hist"); clear(hb); const hTr = jf.rb !== "" ? planTrim(jFiltered(false, true)) : tr; if (hTr.length >= 3) hb.appendChild(histFig(hTr)); else hb.appendChild(el("p","small muted","Rozdělení se ukáže od tří obchodů."));
     const tb = $("j-tables"); clear(tb);
     if (tr.length){ const D = DAYS7(), hold = t => { if (!t.tsx) return null; const m = (new Date(t.tsx) - new Date(t.ts)) / 60000; return m < 0 ? null : m < 5 ? "do 5 min" : m < 15 ? "5–15 min" : m < 60 ? "15–60 min" : "přes hodinu"; };
       const bias = t => { const p = jr.plans[tDay(t)]; if (!p || !p.bias || p.bias === "none") return "Bez plánu"; return (p.bias === "long") === (t.dir !== "short") ? "Ve směru plánu" : "Proti plánu"; };
