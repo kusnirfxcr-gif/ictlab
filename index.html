@@ -363,6 +363,11 @@ nav.more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transpa
 .pr-scope{margin-bottom:10px}
 .pr-scope .chip{min-height:36px}
 .pr-scope[hidden]{display:none}
+.pa-prt{display:none;margin:10px 0 0}
+.pa-prt.on{display:block}
+.pa-prt[hidden]{display:none}
+html body #pa-body.zm-full>.pa-prt{display:none!important}
+@media (pointer:coarse){html body #pa-body .pa-prt button{min-height:44px}}
 .pr-score{font-size:12px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 form.inline{display:flex;gap:10px;align-items:stretch}
 form.inline input{flex:1;min-width:0}
@@ -6722,6 +6727,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
     paUI.back.disabled = paStep === 0;
     paNextLabel();
     if (paUI.rem) paUI.rem.classList.toggle("on", last);
+    if (paUI.prt) paUI.prt.classList.toggle("on", last);
   }
   function paNextLabel(){ const t = paTopic(); if (!t || !paUI) return; const last = paStep === t.steps.length - 1, idx = pa.indexOf(t); let lock = false; try { lock = idx < pa.length - 1 && topicLocked(idx + 1); } catch(e){}
     paUI.next.textContent = !last ? "Další" : idx === pa.length - 1 ? "Procvičit na grafu →" : lock ? "Kontrolní otázka ↓" : "Další lekce →"; }
@@ -6818,6 +6824,8 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
     ctl.appendChild(back); ctl.appendChild(dotsBox); ctl.appendChild(next); box.appendChild(ctl);
     let rem = null;
     if (t.remember){ rem = el("div","box pa-rem"); rem.appendChild(el("b", null, "Zapamatuj si")); rem.appendChild(el("span", null, t.remember)); box.appendChild(rem); }
+    // on the last step: practise just this topic's chart tasks, right after reading it
+    const prt = el("p","pa-prt"); prt.hidden = true; box.appendChild(prt);
     // every step of the topic as text in one list, to reread at your own pace; a tap shows that step on the chart
     let allSteps = null;
     if (steps.length > 1){ const en = cfg.lang === "en", tag = x => { if (en && x.firstChild) x.firstChild.__en = x.firstChild.nodeValue; return x; };
@@ -6835,28 +6843,36 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
       if (sx == null) return; const p = ev.changedTouches[0], dx = p.clientX - sx, dy = p.clientY - sy; sx = null;
       if (Math.abs(dx) > 48 && Math.abs(dy) < 40) paGo(dx < 0 ? 1 : -1);
     }, {passive: true});
-    paUI = {svg: svg, step: step, texts: texts, dots: dots, back: back, next: next, rem: rem, all: allSteps};
-    paChips(); paDraw(true);
+    paUI = {svg: svg, step: step, texts: texts, dots: dots, back: back, next: next, rem: rem, all: allSteps, prt: prt};
+    prtPaint(); paChips(); paDraw(true);
     try { if (box.classList.contains("zm-full") && window.__zmFigFix){ window.__zmFigFix(); box.scrollTop = 0; } } catch(e){}
     requestAnimationFrame(() => { box.style.minHeight = ""; });
   }
   let paAllOpen = false;
   // Practice: tap the candle that answers the question
-  let pr = [], prLoaded = false, prOrder = [], prPos = 0, prRight = 0, prPicked = null, prUI = null, prMiss = [], prRev = false, prHints = new Set(), prNoHint = false, prOnly = false;
+  let pr = [], prLoaded = false, prOrder = [], prPos = 0, prRight = 0, prPicked = null, prUI = null, prMiss = [], prRev = false, prHints = new Set(), prNoHint = false, prOnly = false, prTopic = null;
   // only the tasks whose topic belongs to course weeks you have reached (the week you are in counts)
   const prWeekNow = () => { if (!course || !course.weeks) return 0; const f = course.weeks.find(w => w.lessons.some(l => !done[l.id])); return f ? f.n : 99; };
   const prMine = () => { const wn = prWeekNow(); return pr.map((x, i) => i).filter(i => { const tp = pa.find(y => y.id === pr[i].topic); return tp && +tp.week && +tp.week <= wn; }); };
   function prScope(){ if (!prUI || !prUI.scope) return; const box = prUI.scope, mine = prMine(), wn = prWeekNow(); clear(box);
     if (!mine.length || mine.length >= pr.length || wn >= 99){ if (prOnly){ prOnly = false; } box.hidden = true; return; } box.hidden = false;
     [[false, LT("Všechny úlohy (" + pr.length + ")", "All tasks (" + pr.length + ")")], [true, LT("Jen probrané, do " + wn + ". týdne (" + mine.length + ")", "Covered so far, up to week " + wn + " (" + mine.length + ")")]].forEach(o => {
-      const b = el("button","chip", o[1]); b.type = "button"; b.setAttribute("aria-pressed", String(prOnly === o[0]));
-      b.addEventListener("click", () => { if (prOnly === o[0]) return; prOnly = o[0]; prShuffle(); prUI.next.dataset.end = ""; prShow(); }); box.appendChild(b); }); }
+      const b = el("button","chip", o[1]); b.type = "button"; b.setAttribute("aria-pressed", String(!prTopic && prOnly === o[0]));
+      b.addEventListener("click", () => { if (prOnly === o[0] && !prTopic) return; prOnly = o[0]; prShuffle(); prUI.next.dataset.end = ""; prShow(); }); box.appendChild(b); }); }
   // a hint before answering: the picture topic behind the task and its one-line rule
   function prHintSet(on){ if (!prUI || !prUI.hint) return; const t = pr[prOrder[prPos]], tp = t && pa.find(x => x.id === t.topic);
     prUI.hintBtn.hidden = !(t && t.topic) || prNoHint || on || prPicked != null; prUI.hint.classList.toggle("on", !!(on && tp)); clear(prUI.hint); if (!on || !tp) return; prHints.add(prOrder[prPos]);
     prUI.hint.appendChild(el("b", null, LT("Nápověda", "Hint"))); const sp = el("span"); sp.appendChild(el("strong", null, tp.title)); if (tp.remember){ sp.appendChild(document.createTextNode(" · ")); sp.appendChild(el("span", null, tp.remember)); } prUI.hint.appendChild(sp); }
+  // the button under a picture topic: how many chart tasks it has; a tap starts a short round with just those
+  function prtPaint(){ const b = paUI && paUI.prt, t = paTopic(); if (!b) return; clear(b);
+    const n = t && pr.length ? pr.filter(x => x.topic === t.id).length : 0; b.hidden = !n; if (!n) return;
+    const en = cfg.lang === "en", bt = el("button", null, en ? "Practise this topic on a chart (" + n + (n === 1 ? " task)" : " tasks)") : "Procvič toto téma na grafu (" + n + (n === 1 ? " úloha)" : n < 5 ? " úlohy)" : " úloh)"));
+    if (en && bt.firstChild) bt.firstChild.__en = bt.firstChild.nodeValue; bt.type = "button"; bt.addEventListener("click", () => prTopicRun(t.id)); b.appendChild(bt); }
+  function prTopicRun(id){ if (!prUI) return; const ix = pr.map((x, i) => i).filter(i => pr[i].topic === id); if (!ix.length) return;
+    prShuffle(); for (let i = ix.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)), k = ix[i]; ix[i] = ix[j]; ix[j] = k; }
+    prOrder = ix; prTopic = id; prUI.next.dataset.end = ""; prShow(); try { arriveAt($("pr-card")); } catch(e){} }
   function prShuffle(){
-    prOrder = prOnly ? prMine() : []; if (!prOrder.length){ prOnly = false; prOrder = pr.map((x, i) => i); }
+    prTopic = null; prOrder = prOnly ? prMine() : []; if (!prOrder.length){ prOnly = false; prOrder = pr.map((x, i) => i); }
     for (let i = prOrder.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)), t = prOrder[i]; prOrder[i] = prOrder[j]; prOrder[j] = t; }
     prPos = 0; prRight = 0; prMiss = []; prRev = false; prHints = new Set(); prNoHint = false;
   }
@@ -6864,6 +6880,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
     const t = pr[prOrder[prPos]]; prPicked = null;
     prUI.q.textContent = t.q;
     prUI.kick.textContent = "Úloha " + (prPos + 1) + " z " + prOrder.length;
+    { const tp = prTopic && pa.find(x => x.id === prTopic); if (tp){ prUI.kick.textContent = (cfg.lang === "en" ? "Task " + (prPos + 1) + " of " + prOrder.length : "Úloha " + (prPos + 1) + " z " + prOrder.length) + " · " + tp.title; if (cfg.lang === "en" && prUI.kick.firstChild) prUI.kick.firstChild.__en = prUI.kick.firstChild.nodeValue; } }
     prUI.score.textContent = "Správně " + prRight;
     prUI.svg.innerHTML = safeChart({candles: t.candles, n: t.candles.length, lo: t.lo, hi: t.hi, h: t.h || 240, pick: true});
     prUI.fb.classList.remove("on"); prUI.next.style.visibility = "hidden"; prHintSet(false); prScope();
@@ -6888,12 +6905,13 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
   function prNext(){
     if (prPos < prOrder.length - 1){ prPos++; prShow(); return; }
     if (prUI.next.dataset.end === "1"){ prUI.next.dataset.end = ""; prShuffle(); prShow(); return; }
-    const wasRev = prRev, miss = prMiss.slice(), hintN = prHints.size;
+    const wasRev = prRev, miss = prMiss.slice(), hintN = prHints.size, wasTp = prTopic && pa.find(x => x.id === prTopic);
     lp.practice = lp.practice || {best: 0, runs: 0};
-    if (!wasRev && !prOnly){ lp.practice.best = Math.max(lp.practice.best || 0, prRight); lp.practice.runs = (lp.practice.runs || 0) + 1; persistLaura(); }
+    if (!wasRev && !prOnly && !prTopic){ lp.practice.best = Math.max(lp.practice.best || 0, prRight); lp.practice.runs = (lp.practice.runs || 0) + 1; persistLaura(); }
     clear(prUI.fb);
     prUI.fb.appendChild(el("span","pill info","Hotovo"));
     if (wasRev) prUI.fb.appendChild(el("p", null, LT("Opakování chyb: správně " + prRight + " z " + prOrder.length + ".", "Mistakes review: " + prRight + " of " + prOrder.length + " correct.")));
+    else if (prTopic) prUI.fb.appendChild(el("p", null, LT("Téma " + (wasTp ? wasTp.title : "") + ": správně " + prRight + " z " + prOrder.length + ". Do nejlepšího výsledku se počítá jen kolo se všemi úlohami.", "Topic " + (wasTp ? wasTp.title : "") + ": " + prRight + " of " + prOrder.length + " correct. Only a round with all tasks counts towards your best result.")));
     else if (prOnly) prUI.fb.appendChild(el("p", null, LT("Probrané úlohy: správně " + prRight + " z " + prOrder.length + ". Do nejlepšího výsledku se počítá jen kolo se všemi úlohami.", "Covered tasks: " + prRight + " of " + prOrder.length + " correct. Only a round with all tasks counts towards your best result.")));
     else prUI.fb.appendChild(el("p", null, "Správně " + prRight + " z " + pr.length + ". Nejlepší výsledek: " + lp.practice.best + " z " + pr.length + ". Úlohy se příště zamíchají jinak."));
     if (miss.length){
@@ -6905,7 +6923,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
         w.appendChild(ch); prUI.fb.appendChild(w);
       }
       const rb = el("button", null, LT("Zopakovat chybné (" + miss.length + ")", "Retry the mistakes (" + miss.length + ")")); rb.type = "button";
-      rb.addEventListener("click", () => { prOrder = miss; prPos = 0; prRight = 0; prMiss = []; prRev = true; prHints = new Set(); prUI.next.dataset.end = ""; prShow(); try { arriveAt($("pr-card")); } catch(e){} });
+      rb.addEventListener("click", () => { prOrder = miss; prPos = 0; prRight = 0; prMiss = []; prRev = true; prTopic = null; prHints = new Set(); prUI.next.dataset.end = ""; prShow(); try { arriveAt($("pr-card")); } catch(e){} });
       prUI.fb.appendChild(rb);
     }
     if (hintN){
@@ -6942,7 +6960,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
       pr = await r.json(); if (!Array.isArray(pr)) pr = [];
     } catch(e){ pr = []; }
     await fontGate;
-    prLoaded = true; prBuild();
+    prLoaded = true; prBuild(); try { prtPaint(); } catch(e){}
   })();
 
   // Pre-trade checklist, kept in this browser
