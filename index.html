@@ -3438,6 +3438,24 @@ html body .wel-fq p{margin:0;padding:0 18px 16px;font:400 14.5px/1.6 Inter;color
 @media (min-width:700px){html body .wel-plg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:1100px){html body .wel-plg{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){html body .wel-fq summary::after{transition:none}}
+html body .wel-cmp{margin-top:22px;border:1px solid var(--wel);border-radius:18px;background:rgba(255,255,255,.025)}
+html body .wel-cmp summary{display:flex;align-items:center;gap:12px;min-height:56px;padding:14px 18px;list-style:none;cursor:pointer;font:600 15.5px/1.35 Inter;letter-spacing:-.01em;color:#f4f4f6}
+html body .wel-cmp summary::-webkit-details-marker{display:none}
+html body .wel-cmp summary::after{content:"+";margin-left:auto;flex:none;font:500 22px/1 Inter;color:var(--wem);transition:transform .2s}
+html body .wel-cmp[open] summary::after{transform:rotate(45deg)}
+html body .wel-cmpw{overflow-x:auto;margin:0 8px;padding:0 0 10px;-webkit-overflow-scrolling:touch}
+html body .wel-cmp table{width:100%;min-width:560px;border-collapse:collapse;font:400 13px/1.4 Inter;color:#c9c9d1}
+html body .wel-cmp th,html body .wel-cmp td{padding:11px 10px;text-transform:none;letter-spacing:normal;border-top:1px solid var(--wel);text-align:center;vertical-align:middle}
+html body .wel-cmp thead th{border-top:0;font:650 13.5px/1.25 Inter;color:#f4f4f6}
+html body .wel-cmp thead th.best{color:#c4b5fd}
+html body .wel-cmp thead small{display:block;margin-top:3px;font:500 11px/1.2 Inter;color:var(--wem)}
+html body .wel-cmp tbody th{text-align:left;font:500 13px/1.4 Inter;color:#e4e4e8;width:30%}
+@media (max-width:699px){html body .wel-cmp table{min-width:520px;font-size:12.5px}html body .wel-cmp tbody th{width:auto;min-width:118px;max-width:130px;font-size:12.5px}html body .wel-cmp th,html body .wel-cmp td{padding:10px 7px}}
+html body .wel-cmp tbody th,html body .wel-cmp thead th:first-child{position:sticky;left:0;z-index:1;background:#0c0c0f}
+html body .wel-cmp td.y svg{width:16px;height:16px;fill:none;stroke:var(--weg);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+html body .wel-cmp td.n i{font-style:normal;color:#55555e}
+html body .wel-cmp .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){html body .wel-cmp summary::after{transition:none}}
 .gate-buy{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:11px 12px 11px 14px;border-radius:14px;border:1px solid rgba(167,139,250,.5);background:rgba(167,139,250,.1);font-size:.86rem;line-height:1.4;color:var(--ink)}
 .gate-buy[hidden]{display:none}
 .gate-buy span{flex:1;min-width:0}
@@ -13282,7 +13300,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
       + '</div></div></section>'
       + welPlansHtml(T, esc, arrow)
       + '<section class="wel-end"><i aria-hidden="true"></i><div class="ww"><h2 class="rv ws">' + esc(T.e1) + "<br>" + esc(T.e2) + '</h2><p class="wel-p rv">' + esc(T.ep) + '</p><div class="wel-cta rv"><button type="button" class="wel-b pri" data-a="up">' + esc(T.go) + arrow + '</button></div></div></section>'
-      + '<footer class="wel-ft"><div class="ww"><b>Tape</b> ' + esc(T.ft) + '<div class="wel-lk"><a href="#plany" data-a="plans">' + esc(T.plans) + '</a>' + T.lk.map(l => '<a href="#" data-legal="' + l[1] + '">' + esc(l[0]) + '</a>').join("") + '</div></div></footer>';
+      + '<footer class="wel-ft"><div class="ww"><b>Tape</b> ' + esc(T.ft) + '<div class="wel-lk"><a href="#plany" data-a="plans">' + esc(T.plans) + '</a>' + T.lk.map(l => '<a href="#" data-legal="' + l[1] + '">' + esc(l[0]) + '</a>').join("") + '<a class="wel-ct" hidden>' + esc(en ? "Contact" : "Kontakt") + '</a></div></div></footer>';
     // headings: every word blurs in on its own, one after another
     w.querySelectorAll(".ws").forEach(h => { let k = 0; const walk = n => { [...n.childNodes].forEach(c => { if (c.nodeType === 3 && c.textContent.trim()){ const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (!t.trim()){ f.appendChild(document.createTextNode(t)); return; } const sp = document.createElement("span"); sp.className = "w"; sp.style.transitionDelay = Math.min(k++ * 80, 1000) + "ms"; sp.textContent = t; f.appendChild(sp); }); c.replaceWith(f); } else if (c.nodeType === 1 && !c.classList.contains("sf") && c.tagName !== "BR") walk(c); }); }; walk(h); });
     return w;
@@ -13347,12 +13365,35 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
       return '<div class="wel-pc rv' + (p.best ? " best" : "") + (p.soon ? " soon" : "") + '"><div class="t"><h3>' + nm + "</h3>" + bd + '</div><p class="tg">' + tg + '</p><div class="pr">' + pr + "</div><ul>" + items + "</ul>" + (p.note ? '<p class="nt">' + esc(p.note[en ? 1 : 0]) + "</p>" : "") + btn + "</div>"; }).join("");
     return '<section class="wel-sec wel-pls" data-k="plans"><div class="ww"><p class="wel-k rv">' + esc(T.k5) + '</p><h2 class="rv ws">' + esc(T.h5a) + '<span class="m">' + esc(T.h5b) + '</span></h2><p class="wel-p rv">' + esc(T.p5) + "</p>"
       + '<div class="wel-per rv" role="group" aria-label="' + esc(T.k5) + '"><button type="button" data-per="m" aria-pressed="true">' + esc(T.pm) + '</button><button type="button" data-per="y" aria-pressed="false">' + esc(T.py) + "<em>" + esc(T.pyx) + "</em></button></div>"
-      + '<div class="wel-plg">' + cards + '</div><p class="wel-pn rv"></p></div></section>'
+      + '<div class="wel-plg">' + cards + '</div><p class="wel-pn rv"></p>' + welCmpHtml(en, esc, ck) + '</div></section>'
       + '<section class="wel-sec"><div class="ww"><p class="wel-k rv">' + esc(T.k6) + '</p><h2 class="rv ws">' + esc(T.h6) + '</h2><div class="wel-fq rv">'
       + T.fq.map(q => "<details><summary>" + esc(q[0]) + "</summary><p>" + esc(q[1]) + "</p></details>").join("") + "</div></div></section>"; }
+  // the plans side by side, feature by feature, folded under the cards so the difference is clear at a glance
+  function welCmpHtml(en, esc, ck){
+    const Y = 1, N = 0, rows = [
+      [["Kurz", "Course"], [["První 4 týdny", "First 4 weeks"], ["Celý", "Whole"], ["Celý", "Whole"], ["Celý", "Whole"]]],
+      [["Obrázková témata", "Picture topics"], [["Prvních 6", "First 6"], ["Všechna", "All"], ["Všechna", "All"], ["Všechna", "All"]]],
+      [["Studium ICT s Modelem 2022", "ICT Study with Model 2022"], [N, Y, Y, Y]],
+      [["Čtení grafu každý den", "Daily chart read"], [Y, Y, Y, Y]],
+      [["Deník bez limitu obchodů", "Journal with no trade limit"], [Y, Y, Y, Y]],
+      [["Statistiky", "Statistics"], [["30 dní", "30 days"], ["Celá historie", "Whole history"], ["Celá historie", "Whole history"], ["Celá historie", "Whole history"]]],
+      [["Import z Tradovate", "Tradovate import"], [N, Y, Y, Y]],
+      [["Zrcadlo chyb", "Mirror of mistakes"], [N, Y, Y, Y]],
+      [["Replay", "Replay"], [["Cvičná data", "Practice data"], ["Vlastní data a zkouška", "Own data and exam"], ["Vlastní data a zkouška", "Own data and exam"], ["Vlastní data a zkouška", "Own data and exam"]]],
+      [["Premium: pokročilé rozbory a modely", "Premium: advanced breakdowns and models"], [N, N, Y, Y]],
+      [["AI kouč nad deníkem (s vlastním klíčem)", "AI coach over your journal (own key)"], [N, N, Y, Y]],
+      [["Novinky jako první", "New features first"], [N, N, Y, Y]],
+      [["Hlídač setupu v TradingView", "Setup watcher in TradingView"], [N, N, N, Y]],
+      [["Cíl a stop spočítané z tvých čísel", "Target and stop from your numbers"], [N, N, N, Y]]];
+    const L = (cz, e) => esc(en ? e : cz), cell = v => v === Y ? '<td class="y"><span class="sr">' + L("Ano", "Yes") + "</span>" + ck + "</td>" : v === N ? '<td class="n"><span class="sr">' + L("Ne", "No") + '</span><i aria-hidden="true">–</i></td>' : "<td>" + L(v[0], v[1]) + "</td>";
+    const head = PLANS.map(p => '<th scope="col"' + (p.best ? ' class="best"' : "") + ">" + esc(p.name) + (p.soon ? "<small>" + L("Připravujeme", "Coming soon") + "</small>" : "") + "</th>").join("");
+    return '<details class="wel-cmp rv"><summary>' + L("Porovnat plány", "Compare plans") + '</summary><div class="wel-cmpw" tabindex="0" role="region" aria-label="' + L("Porovnání plánů", "Plan comparison") + '"><table><thead><tr><th scope="col"><span class="sr">' + L("Funkce", "Feature") + "</span></th>" + head + "</tr></thead><tbody>"
+      + rows.map(r => '<tr><th scope="row">' + L(r[0][0], r[0][1]) + "</th>" + r[1].map(cell).join("") + "</tr>").join("") + "</tbody></table></div></details>"; }
   function welPer(w, yr){ w._yr = yr; w.querySelectorAll("[data-per]").forEach(b => b.setAttribute("aria-pressed", String((b.dataset.per === "y") === yr))); w.querySelectorAll(".wel-pc [data-m]").forEach(n => { n.textContent = yr ? n.dataset.y : n.dataset.m; }); welPlanPaint(w); }
   // button labels follow the selling switch: Buy when the payment link exists, otherwise Choose (or I'm interested for a plan still being prepared)
   function welPlanPaint(w){ w = w || welEl; if (!w) return; const T = WEL_TX[cfg.lang === "en" ? "en" : "cs"], st = siteNow(), pay = (st && st.pay) || {}, ok = v => /^https:\/\//.test(v || ""), on = !!planLock;
+    // a way to reach a person, shown once the operator e-mail is filled in data/site.json ("op": {"email"})
+    try { const ct = w.querySelector(".wel-ct"), em = st && st.op && st.op.email; if (ct){ const good = typeof em === "string" && /^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(em); ct.hidden = !good; if (good) ct.href = "mailto:" + em; } } catch(e){}
     w.querySelectorAll('.wel-pc [data-a="buy"]').forEach(b => { const p = planOf(b.dataset.plan), lb = b.querySelector(".lb"); if (!p || !lb) return; const link = on && (ok(pay[p.id + (w._yr ? "_year" : "")]) || ok(pay[p.id]));
       lb.textContent = p.soon && !link ? T.wantB : (link ? T.buyB : T.pickB) + " " + p.name; });
     const n = w.querySelector(".wel-pn"); if (n) n.textContent = on && PLANS.some(p => ok(pay[p.id])) ? T.pnOn : T.pnOff; }
