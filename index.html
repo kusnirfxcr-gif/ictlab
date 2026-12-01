@@ -14282,7 +14282,21 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
   // glossary: other terms named inside a definition open their meaning in place, so related ideas are one tap apart
   function glLinkGl(){ try { const box = $("g-list"); if (!box || !glossary.length) return;
       box.querySelectorAll(":scope > div[data-g]").forEach(d => { const dd = d.querySelector("dd"); if (!dd || dd.__gl) return; const u = {}; u[d.dataset.g] = 1; glLink([dd], u); }); } catch(e){ if (window.console) console.error(e); } }
-  { const _rgGl = renderGlossary; renderGlossary = function(){ _rgGl(); glLinkGl(); }; try { $("g-q").addEventListener("input", glLinkGl); } catch(e){} }
+  // glossary: one tap puts a term into today's flashcards (a new term, or one that is not due yet)
+  function glCardBtns(){ try { const box = $("g-list"); if (!box || !glossary.length) return; const en = cfg.lang === "en", cs = lp.cards || {}, now = Date.now();
+      box.querySelectorAll(":scope > div[data-g]").forEach(d => { if (d.querySelector(".gl-fc")) return; const id = d.dataset.g, c = cs[id], b = el("button","ck-del gl-fc"); b.type = "button";
+        const keep = () => { if (en && b.firstChild) b.firstChild.__en = b.firstChild.nodeValue; };
+        if (c && !(c.due > now)){ b.textContent = en ? "In today's flashcards" : "V dnešních kartičkách"; b.disabled = true; keep(); d.appendChild(b); return; }
+        b.textContent = c ? (en ? "Review today in flashcards" : "Zopakovat dnes v kartičkách") : (en ? "Add to flashcards" : "Přidat do kartiček"); keep();
+        b.title = en ? "The term comes back in today's flashcards" : "Pojem se ti vrátí v dnešních kartičkách";
+        b.addEventListener("click", () => { lp.cards = lp.cards || {}; const o = lp.cards[id] || {}; lp.cards[id] = {box: 0, due: Date.now(), fails: o.fails || 0};
+          try { touchDay(); persistLaura(); } catch(e){ if (window.console) console.error(e); }
+          b.textContent = en ? "Added, comes back in today's flashcards" : "Přidáno, vrátí se v dnešních kartičkách"; keep(); b.disabled = true; }); d.appendChild(b); }); } catch(e){ if (window.console) console.error(e); } }
+  { const _rgGl = renderGlossary; renderGlossary = function(){ _rgGl(); glLinkGl(); glCardBtns(); }; try { $("g-q").addEventListener("input", () => { glLinkGl(); glCardBtns(); }); } catch(e){} }
+  // course lessons: glossary terms in the steps and the takeaway open their meaning in place, each term once per lesson
+  { const _rnGl = renderNow; renderNow = function(){ _rnGl(); try { const box = $("c-now"); if (!box || !glossary.length || box.querySelector(".pl-veil, .plan-veil")) return; const ns = [];
+      box.querySelectorAll("ol.lsteps > li, .lkey > span").forEach(n => { const t = n.firstChild; if (!t || t.nodeType !== 3 || t.nextSibling) return;
+        if (n.tagName === "LI"){ const w = el("span", "lst-t"); n.insertBefore(w, t); w.appendChild(t); ns.push(w); } else ns.push(n); }); if (ns.length) glLink(ns, {}); } catch(e){ if (window.console) console.error(e); } }; }
   { const _raGl = refreshAll; refreshAll = function(){ _raGl(); try { if (glossary.length && glIdxN !== glossary.length && $("pa-body") && !$("pa-body").querySelector(".glt")){ $("pa-body").querySelectorAll(".pa-t, p.muted, .pa-rem > span").forEach(n => { n.__gl = 0; }); glLinkPa(); } } catch(e){} }; }
   { const _rl = renderLesson; renderLesson = function(){ _rl(); try { const l = lessons.find(x => x.id === curLesson); if (l && +l.week > FREE_WEEKS && !planHas("pro")){ const box = $("l-body"); clear(box); box.appendChild(planVeilEl("pro", "Tahle lekce navazuje na " + l.week + ". týden kurzu. Lekce k týdnům 5 až 12 jsou v plánu Pro.", "This lesson builds on week " + l.week + " of the course. Lessons for weeks 5 to 12 are in the Pro plan.")); } } catch(e){} }; }
   // daily lessons: the glossary terms the lesson works with, as chips under the date that open their meaning in place
