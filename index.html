@@ -856,6 +856,31 @@ ol.lsteps li::before{content:counter(ls);display:grid;place-items:center;width:2
 .ln-say.on{border-color:var(--accent);color:var(--accent)}
 .ln-say-n{margin:-6px 0 0}
 @media (pointer:coarse){.ln-say{min-height:42px}}
+.ln-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ln-time{font-size:12.5px;color:var(--muted)}
+.lgl .ln-fc{align-self:flex-start;margin-top:4px;min-height:36px;padding:6px 13px;border-radius:999px;font-size:13px;font-weight:600}
+.lnote{display:flex;flex-direction:column;gap:6px}
+.lnote p{margin:0}
+.lnote textarea{min-height:76px;resize:vertical;line-height:1.45}
+.ln-keys{margin:-4px 0 0;text-align:center;font-size:12px}
+#c-notes .nb-add{display:flex;gap:8px;align-items:stretch}
+#c-notes .nb-add textarea{flex:1;min-width:0;resize:vertical;line-height:1.45}
+#c-notes .nb-add button{flex:none;padding:0 16px}
+@media (max-width:520px){#c-notes .nb-add{flex-direction:column}#c-notes .nb-add textarea{min-height:96px}#c-notes .nb-add button{min-height:44px}}
+.nb-list{display:flex;flex-direction:column;gap:8px}
+.nb-item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:11px;align-items:start;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface2)}
+.nb-ck{width:30px;height:30px;padding:0;border-radius:50%;display:grid;place-items:center;color:transparent}
+.nb-ck svg{width:16px;height:16px}
+.nb-ck:hover{color:var(--muted)}
+.nb-ck[aria-pressed="true"]{background:rgba(61,220,151,.18);border-color:var(--good);color:var(--good)}
+.nb-item.done .nb-t{text-decoration:line-through;color:var(--muted)}
+.nb-t{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14.5px;line-height:1.45}
+.nb-d{margin-top:3px;font-size:11.5px;color:var(--muted)}
+.nb-x{width:30px;height:30px;padding:0;border-radius:50%;font-size:18px;line-height:1;color:var(--muted)}
+.nb-h{margin-top:6px}
+.nb-ln{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border:1px solid var(--line);border-radius:14px}
+.nb-ln .nb-go{align-self:flex-start;min-height:0;padding:0;border:0;background:none;color:var(--accent);font-weight:700;font-size:13.5px;text-align:left}
+@media (pointer:coarse){.lgl .ln-fc{min-height:42px}.nb-ck,.nb-x{width:40px;height:40px}.nb-ln .nb-go{padding:6px 0;margin:-6px 0}}
 .lnav{display:flex;justify-content:space-between;gap:10px}
 .lnav .primary{flex:1;max-width:340px;margin-left:auto;padding:13px 16px;font-size:15.5px}
 .sk-burst{position:fixed;z-index:70;pointer-events:none}
@@ -10552,6 +10577,63 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
         sayB = b; sayIdle(); b.addEventListener("click", () => { if (b.classList.contains("on")) sayStop(); else sayGo(box, b, note); }); h.insertAdjacentElement("afterend", b); b.insertAdjacentElement("afterend", note); };
       window.addEventListener("hashchange", sayStop); window.addEventListener("pagehide", sayStop);
       if (course) renderNow(); } }
+  // lesson card extras: reading time, the lesson's terms on flashcards, answering with keys, and the learner's own notebook (a note per lesson and a list of things to work on)
+  { const T = (cz, en) => cfg.lang === "en" ? en : cz, now = $("c-now"), nb = el("div","card"); nb.id = "c-notes"; if (now) now.insertAdjacentElement("afterend", nb);
+    const lnAll = () => { const a = []; if (course) course.weeks.forEach(w => w.lessons.forEach((l, i) => a.push({w: w, l: l, i: i}))); return a; };
+    const lnNow = () => { const a = lnAll(); let ix = a.findIndex(x => x.l.id === lnCur); if (ix < 0) ix = a.findIndex(x => !done[x.l.id]); return ix < 0 ? null : Object.assign({ix: ix}, a[ix]); };
+    const lnNotes = () => (lp.lnotes = lp.lnotes && typeof lp.lnotes === "object" && !Array.isArray(lp.lnotes) ? lp.lnotes : {});
+    const myNotes = () => (lp.mynotes = Array.isArray(lp.mynotes) ? lp.mynotes : []);
+    const calm = () => { try { return document.body.classList.contains("fx-off") || matchMedia("(prefers-reduced-motion: reduce)").matches; } catch(e){ return false; } };
+    let nbT = 0; const nbSave = soon => { clearTimeout(nbT); if (soon) persistLaura(); else nbT = setTimeout(persistLaura, 800); };
+    const words = l => [l.title, l.text, l.key, l.q && l.q.q, l.q && (l.q.o || []).join(" "), l.tf && l.tf.s].filter(Boolean).join(" ").split(/\s+/).filter(Boolean).length;
+    const lnOpen = id => { lnCur = id; renderNow(); const b = $("c-now"); if (b) try { b.scrollIntoView({behavior: calm() ? "auto" : "smooth", block: "start"}); } catch(e){} };
+    const dShort = ts => { try { return new Date(ts).toLocaleDateString(cfg.lang === "en" ? "en-GB" : "cs-CZ", {day: "numeric", month: "numeric", year: "numeric"}); } catch(e){ return ""; } };
+    function nbRender(){
+      if (!nb.isConnected) return; clear(nb); const mine = myNotes(), ln = lnNotes(), all = lnAll(), tn = lp.notes && typeof lp.notes === "object" ? lp.notes : {};
+      const lnList = all.map((x, i) => Object.assign({n: i + 1}, x)).filter(x => ln[x.l.id]), tpList = (Array.isArray(pa) ? pa : []).filter(t => t && tn[t.id]);
+      const open = mine.filter(m => !m.done).length, hd = el("div","row"); hd.appendChild(el("h2", null, T("Moje poznámky", "My notes")));
+      hd.appendChild(el("span","small muted", mine.length || lnList.length || tpList.length ? T("Na čem pracuju: " + open + " · Hotovo: " + (mine.length - open), "Working on: " + open + " · Done: " + (mine.length - open)) : "")); nb.appendChild(hd);
+      nb.appendChild(el("p","small muted", T("Tvůj sešit na zlepšování. Zapiš si, na čem chceš zapracovat, a odškrtni to, až to zvládneš. Níž jsou i poznámky, které sis psal k lekcím a tématům. Ukládá se v tomto prohlížeči a je i v záloze dat.", "Your notebook for getting better. Write down what you want to work on and tick it off once you have it. Below are also the notes you wrote to lessons and topics. Saved in this browser and included in the data backup.")));
+      const f = el("form","nb-add"), ta = el("textarea"), add = el("button","primary", T("Přidat", "Add")); ta.rows = 2; ta.maxLength = 400; ta.id = "nb-new"; ta.setAttribute("aria-label", T("Na čem chci zapracovat", "What I want to work on")); ta.placeholder = T("Na čem chci zapracovat, např. dočíst lekce o likviditě nebo psát si důvod každého obchodu", "What I want to work on, e.g. finish the liquidity lessons or write down the reason for every trade"); add.type = "submit";
+      ta.addEventListener("keydown", ev => { if (ev.key === "Enter" && !ev.shiftKey){ ev.preventDefault(); f.requestSubmit ? f.requestSubmit() : add.click(); } });
+      f.addEventListener("submit", ev => { ev.preventDefault(); const t = ta.value.trim().slice(0, 400); if (!t) { ta.focus(); return; } mine.unshift({id: "n" + Date.now().toString(36), t: t, at: Date.now(), done: false}); nbSave(true); nbRender(); try { $("nb-new").focus(); } catch(e){} });
+      f.appendChild(ta); f.appendChild(add); nb.appendChild(f);
+      if (mine.length){ const list = el("div","nb-list"); mine.slice().sort((a, b) => (a.done ? 1 : 0) - (b.done ? 1 : 0)).forEach(m => { const r = el("div","nb-item" + (m.done ? " done" : "")), ck = el("button","nb-ck"), body = el("div"), x = el("button","nb-x");
+          ck.type = "button"; ck.setAttribute("aria-pressed", String(!!m.done)); ck.setAttribute("aria-label", m.done ? T("Vrátit mezi rozpracované", "Mark as not done") : T("Označit jako zvládnuté", "Mark as done")); ck.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+          ck.addEventListener("click", () => { m.done = !m.done; m.doneAt = m.done ? Date.now() : undefined; nbSave(true); nbRender(); });
+          body.appendChild(el("div","nb-t", m.t)); body.appendChild(el("div","nb-d", (m.done && m.doneAt ? T("Zvládnuto ", "Done ") + dShort(m.doneAt) : T("Zapsáno ", "Added ") + dShort(m.at))));
+          x.type = "button"; x.textContent = "×"; x.setAttribute("aria-label", T("Smazat poznámku", "Delete note"));
+          x.addEventListener("click", () => { const i = mine.indexOf(m); if (i < 0) return; mine.splice(i, 1); nbSave(true); nbRender(); toast(T("Poznámka smazána.", "Note deleted."), [T("Vrátit", "Undo"), () => { myNotes().splice(Math.min(i, myNotes().length), 0, m); nbSave(true); nbRender(); }]); });
+          r.appendChild(ck); r.appendChild(body); r.appendChild(x); list.appendChild(r); }); nb.appendChild(list); }
+      if (lnList.length){ nb.appendChild(el("b","lgh nb-h", T("K lekcím kurzu", "On course lessons"))); lnList.forEach(x => { const r = el("div","nb-ln"), go = el("button","nb-go", T("Lekce ", "Lesson ") + x.n + " · " + x.l.title); go.type = "button"; go.addEventListener("click", () => lnOpen(x.l.id)); r.appendChild(go); r.appendChild(el("div","nb-t", ln[x.l.id])); nb.appendChild(r); }); }
+      if (tpList.length){ nb.appendChild(el("b","lgh nb-h", T("K obrázkovým tématům", "On picture topics"))); tpList.forEach(t => { const r = el("div","nb-ln"), go = el("button","nb-go", t.title || t.id); go.type = "button"; go.addEventListener("click", () => { try { openTopic(t.id); } catch(e){} }); r.appendChild(go); r.appendChild(el("div","nb-t", tn[t.id])); nb.appendChild(r); }); }
+    }
+    const _renderNowX = renderNow; renderNow = function(){ _renderNowX(); try { nbRender(); } catch(e){ if (window.console) console.error(e); }
+      const box = $("c-now"), h = box && box.querySelector("h2"), cur = lnNow(); if (!h || !cur || !box.querySelector("ol.lsteps")) return; const l = cur.l;
+      const row = el("div","ln-tools"), say = box.querySelector(".ln-say"), m = Math.max(1, Math.round(words(l) / 120)); if (say){ say.insertAdjacentElement("beforebegin", row); row.appendChild(say); } else h.insertAdjacentElement("afterend", row);
+      row.appendChild(el("span","ln-time", T("≈ " + m + " min čtení", "≈ " + m + " min read")));
+      const gl = box.querySelector(".lgl"); let terms = []; try { terms = lnTerms(cur.w, l); } catch(e){}
+      if (gl && terms.length){ const fb = el("button","ln-fc", T("Procvičit slovíčka na kartičkách", "Practise these terms on flashcards")); fb.type = "button";
+        fb.addEventListener("click", () => { fcQueue = shuffled(terms); fcIdx = 0; fcOpen = false; fcMiss = []; fcNote = ""; location.hash = "#laura"; setTimeout(() => { try { renderFc(); arriveAt($("fc-card")); } catch(e){ if (window.console) console.error(e); } }, 90); }); gl.appendChild(fb); }
+      const nav = box.querySelector(".lnav"), w = el("div","lnote"), ta = el("textarea"), id = l.id; w.appendChild(el("b","lgh", T("Moje poznámka", "My note")));
+      w.appendChild(el("p","small muted", T("Vysvětli lekci vlastními slovy nebo si zapiš, co ti zatím není jasné. Když to dokážeš napsat sám, opravdu to umíš.", "Explain the lesson in your own words or write down what is not clear yet. If you can write it yourself, you really know it.")));
+      ta.rows = 3; ta.maxLength = 800; ta.value = lnNotes()[id] || ""; ta.setAttribute("aria-label", T("Moje poznámka k lekci", "My note on the lesson")); ta.placeholder = T("Vlastními slovy…", "In my own words…");
+      const put = () => { const v = ta.value.trim().slice(0, 800), n = lnNotes(); if (v) n[id] = v; else delete n[id]; };
+      ta.addEventListener("input", () => { put(); nbSave(false); clearTimeout(ta._r); ta._r = setTimeout(() => { try { nbRender(); } catch(e){} }, 800); }); ta.addEventListener("change", () => { put(); nbSave(true); nbRender(); });
+      w.appendChild(ta); if (nav) nav.insertAdjacentElement("beforebegin", w); else box.appendChild(w);
+      let fine = false; try { fine = matchMedia("(hover:hover) and (pointer:fine)").matches; } catch(e){}
+      if (fine && nav) nav.insertAdjacentElement("afterend", el("p","small muted ln-keys", T("Klávesy: A, B, C odpoví na otázku · P pravda, L lež · šipky mezi lekcemi", "Keys: A, B, C answer the question · T true, F false · arrows between lessons"))); };
+    document.addEventListener("keydown", ev => {
+      const v = $("v-room"); if (!v || !v.classList.contains("on") || ev.ctrlKey || ev.metaKey || ev.altKey || ev.repeat || document.querySelector(".ob") || document.body.classList.contains("modal")) return;
+      const tg = ev.target, tn = tg && tg.tagName; if (tn === "INPUT" || tn === "TEXTAREA" || tn === "SELECT" || (tg && tg.isContentEditable)) return;
+      const box = $("c-now"); if (!box || !box.querySelector(".lnav")) return; const k = String(ev.key || ""), lk = k.toLowerCase(), en = cfg.lang === "en";
+      const pick = b => { if (b && !b.disabled){ ev.preventDefault(); b.click(); try { b.closest(".lchk").scrollIntoView({behavior: calm() ? "auto" : "smooth", block: "nearest"}); } catch(e){} } };
+      if (k === "ArrowRight" || k === "ArrowLeft"){ const b = box.querySelector(k === "ArrowRight" ? ".lnav .primary" : ".lnav button:first-child"); if (b && !b.disabled){ ev.preventDefault(); b.click(); } return; }
+      const i = "abc".indexOf(lk); if (k.length === 1 && i >= 0){ const q = box.querySelector(".lchk .lrow.l3"); if (q) pick(q.querySelectorAll("button")[i]); return; }
+      const t = en ? (lk === "t" ? 0 : lk === "f" ? 1 : -1) : (lk === "p" ? 0 : lk === "l" ? 1 : -1); if (k.length === 1 && t >= 0){ const r = box.querySelector(".lchk .lrow:not(.l3)"); if (r) pick(r.querySelectorAll("button")[t]); }
+    });
+    window.addEventListener("hashchange", () => { if (location.hash === "#room") try { nbRender(); } catch(e){} });
+    if (course) renderNow(); else try { nbRender(); } catch(e){} }
   // numbers on the home page count up when they change, the streak pill flares when it grows
   { const cache = {}, RX = cfg.lang === "en" ? /^([+−-]?)(\d+(?:\.\d+)?)(\D*)$/ : /^([+−-]?)(\d+(?:,\d+)?)(\D*)$/, val = m => parseFloat(m[2].replace(",", ".")) * (m[1] === "−" || m[1] === "-" ? -1 : 1); let streakN = null;
     const count = (node, key) => { const txt = node.textContent.trim(), m = RX.exec(txt), prev = cache[key]; cache[key] = txt; if (!m || prev === txt) return; const pm = prev ? RX.exec(prev) : null, to = val(m), from = pm ? val(pm) : 0, dec = (m[2].split(/[,.]/)[1] || "").length, dsep = m[2].indexOf(".") >= 0 ? "." : ","; if (from === to) return;
