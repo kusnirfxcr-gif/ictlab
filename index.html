@@ -9210,8 +9210,8 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
     const hm = m => { m = ((m % 1440) + 1440) % 1440; return String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); }, dur = m => m >= 60 ? Math.floor(m / 60) + " h " + (m % 60) + " min" : m + " min";
     let line = "Čas New Yorku se nepodařilo zjistit", sub = "";
     if (ny){ const closed = ny.dow === 6 || (ny.dow === 5 && ny.mins >= 1020) || (ny.dow === 0 && ny.mins < 1080), cur = SESS.find(s => sessIn(s, ny.mins));
-      if (closed){ line = "Trh je zavřený"; sub = "Futures otevírají v neděli v 18:00 newyorského času, to je " + hm(1080 + off) + " našeho."; }
-      else if (cur){ line = sesName(cur[0]); sub = "Končí v " + hm(cur[2] + off) + ", za " + dur(((cur[2] - ny.mins) % 1440 + 1440) % 1440) + "."; }
+      if (closed){ line = "Trh je zavřený"; sub = cfg.lang === "en" ? "Futures open on Sunday at 18:00 New York time, which is " + hm(1080 + off) + " your time." : "Futures otevírají v neděli v 18:00 newyorského času, to je " + hm(1080 + off) + " našeho."; }
+      else if (cur){ line = sesName(cur[0]); sub = (cfg.lang === "en" ? "Ends at " : "Končí v ") + hm(cur[2] + off) + (cfg.lang === "en" ? ", in " : ", za ") + dur(((cur[2] - ny.mins) % 1440 + 1440) % 1440) + "."; }
       else { const nx = SESS.map(s => [s, ((s[1] - ny.mins) % 1440 + 1440) % 1440]).sort((a, b) => a[1] - b[1])[0]; line = cfg.lang === "en" ? "Between sessions" : "Mezi seancemi"; sub = cfg.lang === "en" ? "Next is " + sesName(nx[0][0]) + " at " + hm(nx[0][1] + off) + ", in " + dur(nx[1]) + "." : "Další je " + nx[0][0] + " v " + hm(nx[0][1] + off) + ", za " + dur(nx[1]) + "."; } }
     const ev = soonEvent();
     boxes.forEach(box => { clear(box); const h = el("div","row"), bar = el("div","clkbar"), lg = el("div","clklg"), now = el("u");
@@ -10517,7 +10517,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
     // the effect waits one frame: if this click opened a window, it is skipped, so nothing flashes over the window as it opens
     requestAnimationFrame(() => { if (!wasModal && document.body.classList.contains("modal")) return; if (!t.isConnected || !t.getBoundingClientRect().width) return;
     if (!t.matches(".orb")){ if (cgCur === hst && cgCurG && cgCurG.isConnected){ cgCurG.classList.remove("hit"); void cgCurG.offsetWidth; cgCurG.classList.add("hit"); }
-      else { const g = cgSpawn(hst, " cg-glow hit" + (touch ? " tch" : "")); setTimeout(() => g.remove(), touch ? 950 : 620); } }
+      else if (hst){ const g = cgSpawn(hst, " cg-glow hit" + (touch ? " tch" : "")); setTimeout(() => g.remove(), touch ? 950 : 620); } }
     try { t.animate([{transform: "scale(1)"}, {transform: "scale(.955)", offset: .3}, {transform: "scale(1.02)", offset: .65}, {transform: "scale(1)"}], {duration: 380, easing: "cubic-bezier(.3,.7,.3,1)"}); } catch(e){}
     try { t.animate([{boxShadow: "0 0 0 0 rgba(" + c1 + ",0)"}, {boxShadow: "0 0 12px 1px rgba(" + c1 + ",.4)", offset: .35}, {boxShadow: "0 0 0 0 rgba(" + c1 + ",0)"}], {duration: 520, easing: "cubic-bezier(.3,.1,.2,1)"}); } catch(e){}
     if (pink){ const x = ev.clientX || r.left + r.width / 2, y = ev.clientY || r.top + r.height / 2; cgHearts(x, y);
