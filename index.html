@@ -4485,6 +4485,8 @@ html body .pf-xp .lv-emb{flex:none;--sz:22px!important}html body .rw-mini .pf-xp
 /* glossary terms inside picture topics: tap a term to see what it means */
 .glt{display:inline;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;letter-spacing:inherit;text-align:inherit;cursor:help;text-decoration:underline dotted;text-decoration-color:color-mix(in srgb,var(--accent) 75%,transparent);text-decoration-thickness:1.5px;text-underline-offset:3px;border-radius:3px;-webkit-tap-highlight-color:transparent}
 .glt:hover,.glt[aria-expanded="true"]{color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+/* a term link inside running text keeps the line's size: the app-wide button height and font do not apply to it */
+html body .glt:not(.l-tc){min-height:0;height:auto;font-size:inherit;font-weight:inherit;line-height:inherit;vertical-align:baseline}
 .glpop{position:fixed;z-index:300;width:min(340px,calc(100vw - 24px));box-sizing:border-box;padding:14px 16px 12px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);box-shadow:0 14px 40px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:8px;font-size:14.5px;line-height:1.5;animation:glpopIn .16s ease both}
 @keyframes glpopIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 .glpop .glp-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding-right:30px}
@@ -7291,7 +7293,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
     if (!rows.length && gCat === "weak" && !q && glossary.length){ const en = glEn(), t = el("p","small muted", en ? "Nothing here yet. Terms you mark as not known yet in the flashcards show up here until you know them." : "Zatím nic. Pojmy, které v kartičkách označíš jako Ještě neumím, se tu ukážou, dokud je neumíš."); if (en && t.firstChild) t.firstChild.__en = t.firstChild.nodeValue; box.appendChild(t); return; }
     if (!rows.length){ box.appendChild(el("p","small muted", glossary.length ? "Žádný pojem neodpovídá hledání." : "Slovníček je zatím prázdný. Pojmy přibývají s lekcemi.")); return; }
     rows.forEach(g => {
-      const d = el("div"), dt = el("dt", null, g.term || g.id);
+      const d = el("div"), dt = el("dt", null, g.term || g.id); d.dataset.g = g.id;
       if (g.en && g.en !== g.term) dt.appendChild(el("span", null, g.en));
       d.appendChild(dt); d.appendChild(el("dd", null, g.def || "")); const tp = topicFor(g); if (tp){ const tb = el("button","ck-del","V obrázcích: " + tp.title); tb.type = "button"; tb.addEventListener("click", () => openTopic(tp.id)); d.appendChild(tb); } glLesson(g, d); box.appendChild(d);
     });
@@ -14269,6 +14271,10 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
       if (ex) ex.querySelectorAll(":scope > ul.stl > li").forEach(n => ns.push(n)); const used = {}; [body, ex].forEach(c => c && c.querySelectorAll(".glt").forEach(b => { used[b.dataset.g] = 1; })); glLink(ns, used); } catch(e){ if (window.console) console.error(e); } }
   { const _pbGl = paBuild; paBuild = function(){ glClose(false); _pbGl(); glLinkPa(); }; }
   { const _peGl = renderPaExtra; renderPaExtra = function(){ _peGl(); glLinkPa(); }; }
+  // glossary: other terms named inside a definition open their meaning in place, so related ideas are one tap apart
+  function glLinkGl(){ try { const box = $("g-list"); if (!box || !glossary.length) return;
+      box.querySelectorAll(":scope > div[data-g]").forEach(d => { const dd = d.querySelector("dd"); if (!dd || dd.__gl) return; const u = {}; u[d.dataset.g] = 1; glLink([dd], u); }); } catch(e){ if (window.console) console.error(e); } }
+  { const _rgGl = renderGlossary; renderGlossary = function(){ _rgGl(); glLinkGl(); }; try { $("g-q").addEventListener("input", glLinkGl); } catch(e){} }
   { const _raGl = refreshAll; refreshAll = function(){ _raGl(); try { if (glossary.length && glIdxN !== glossary.length && $("pa-body") && !$("pa-body").querySelector(".glt")){ $("pa-body").querySelectorAll(".pa-t, p.muted, .pa-rem > span").forEach(n => { n.__gl = 0; }); glLinkPa(); } } catch(e){} }; }
   { const _rl = renderLesson; renderLesson = function(){ _rl(); try { const l = lessons.find(x => x.id === curLesson); if (l && +l.week > FREE_WEEKS && !planHas("pro")){ const box = $("l-body"); clear(box); box.appendChild(planVeilEl("pro", "Tahle lekce navazuje na " + l.week + ". týden kurzu. Lekce k týdnům 5 až 12 jsou v plánu Pro.", "This lesson builds on week " + l.week + " of the course. Lessons for weeks 5 to 12 are in the Pro plan.")); } } catch(e){} }; }
   // daily lessons: the glossary terms the lesson works with, as chips under the date that open their meaning in place
