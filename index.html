@@ -456,6 +456,7 @@ body[data-view="prehled"] .rail{display:flex}
 .tagx{color:var(--amber)}
 .item.bad::before{background:var(--bad)} .item.c-good::before{background:var(--good)} .item.c-bad::before{background:var(--bad)} .item.c-warn::before{background:var(--amber)}
 .fc-keys{display:none;margin:8px 0 0;text-align:center}
+.pt-prog{margin:-4px 0 -8px}.l-time{white-space:nowrap}
 .fc-revrow{display:flex;justify-content:center;margin-top:10px}.fc-revrow .chip{min-height:36px}.fterm.fc-q{opacity:.45}@media (hover:hover) and (pointer:fine){.fc-keys{display:block}}
 .fcard.flip{cursor:pointer;-webkit-tap-highlight-color:transparent}.fcard.flip:focus-visible{outline:2px solid var(--accent,#8b5cf6);outline-offset:2px}
 .fcard{border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#15151a,#0e0e12);padding:26px 18px;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;animation:rise .35s ease both}
@@ -6480,6 +6481,8 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
     const meta = el("div","meta");
     meta.appendChild(el("span", null, fmtDate(l.date || l.ts)));
     if (l.week){ const en = cfg.lang === "en", sp = el("span", null, en ? "Builds on week " + l.week + " of the course" : "Navazuje na " + l.week + ". týden kurzu"); if (en && sp.firstChild) sp.firstChild.__en = sp.firstChild.nodeValue; meta.appendChild(sp); }
+    { const en = cfg.lang === "en", wd = (Array.isArray(l.body) ? l.body : [l.body]).concat([l.example, l.remember]).filter(Boolean).join(" ").split(/\s+/).filter(Boolean).length, mn = Math.max(1, Math.round(wd / 180)) + (quizOf(l).length ? 1 : 0);   // about 180 words a minute, a minute more for the quiz
+      if (wd){ const sp = el("span","l-time", en ? "≈ " + mn + " min read" : "≈ " + mn + " min čtení"); if (en && sp.firstChild) sp.firstChild.__en = sp.firstChild.nodeValue; sp.title = en ? "Estimated time including the check questions" : "Odhad času včetně kontrolních otázek"; meta.appendChild(sp); } }
     box.appendChild(meta);
     (Array.isArray(l.body) ? l.body : [l.body]).filter(Boolean).forEach((p, i) => box.appendChild(el("p", i ? "l-p" : "l-p l-lead", p)));
     if (l.example){ const ex = el("div","box"); ex.appendChild(el("b", null, "Příklad")); ex.appendChild(el("span", null, l.example)); box.appendChild(ex); }
@@ -6702,7 +6705,8 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
       chips.addEventListener("click", ev => { const b = ev.target.closest(".chip"); if (b && chips.classList.contains("open") && !b.classList.contains("lock")){ chips.classList.remove("open"); nav.classList.remove("open"); setTimeout(paNavPaint, 0); } });
       nav.appendChild(pv); nav.appendChild(mid); nav.appendChild(nx); nav.appendChild(all);
       const rs = el("button","pt-restart"); rs.type = "button"; rs.addEventListener("click", () => { const b = chips.children[0]; if (b) b.click(); chips.classList.remove("open"); nav.classList.remove("open"); paNavPaint(); try { $("pa-card").scrollIntoView({block: "start", behavior: "smooth"}); } catch(e){} });
-      chips.parentNode.insertBefore(rs, chips.nextSibling); nav._rs = rs; }
+      chips.parentNode.insertBefore(rs, chips.nextSibling); nav._rs = rs;
+      const pr = el("div","small muted pt-prog"); pr.setAttribute("aria-live", "polite"); chips.parentNode.insertBefore(pr, chips); nav._pr = pr; }
     const i = Math.max(0, pa.findIndex(t => t.id === paCur)), t = pa[i], open = chips.classList.contains("open");
     const [pv, mid, nx, all] = nav.children; pv.disabled = i <= 0; nx.disabled = i >= pa.length - 1;
     pv.setAttribute("aria-label", LT("Předchozí téma", "Previous topic")); nx.setAttribute("aria-label", LT("Další téma", "Next topic"));
@@ -6710,6 +6714,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
     mid.setAttribute("aria-expanded", String(open));
     all.textContent = open ? LT("Skrýt témata", "Hide topics") : LT("Všechna témata", "All topics"); if (all.firstChild) all.firstChild.__en = all.textContent;
     all.setAttribute("aria-expanded", String(open));
+    { const ns = pa.filter(x => (lp.seen || {})[x.id]).length; nav._pr.hidden = !open; nav._pr.textContent = LT("Prošlá témata: " + ns + " z " + pa.length, "Topics done: " + ns + " of " + pa.length); if (nav._pr.firstChild) nav._pr.firstChild.__en = nav._pr.textContent; }
     nav._rs.hidden = !open; nav._rs.textContent = LT("Projít znovu od 1. tématu", "Start again from topic 1"); if (nav._rs.firstChild) nav._rs.firstChild.__en = nav._rs.textContent;
   }
   function paBuild(){
@@ -6917,6 +6922,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
 
   const G_CATS = [["all","Vše"],["zaklady","Základy"],["struktura","Struktura"],["likvidita","Likvidita"],["mezery","Mezery"],["bloky","Bloky a zóny"],["cas","Čas"],["modely","Modely"],["praxe","Riziko a praxe"]];
   let gCat = "all";
+  const glEn = () => { try { return cfg.lang === "en"; } catch(e){ return false; } };   // the glossary first draws before the settings exist
   function renderGlossary(){
     const box = $("g-list"), cats = $("g-cats");
     box.style.minHeight = box.offsetHeight + "px"; requestAnimationFrame(() => { box.style.minHeight = ""; });
@@ -6926,11 +6932,17 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
       b.addEventListener("click", () => { gCat = c[0]; renderGlossary(); });
       cats.appendChild(b);
     });
+    // terms the flashcards still mark as not known (in review, below the "I know it" box)
+    const cs = lp.cards || {}, weakIds = Object.keys(cs).filter(k => cs[k] && cs[k].box < 3);
+    { let wb = cats.querySelector('[data-c="weak"]'); if (!wb){ wb = el("button","chip gl-weak"); wb.type = "button"; wb.dataset.c = "weak"; wb.addEventListener("click", () => { gCat = "weak"; renderGlossary(); }); if (cats.children[0]) cats.insertBefore(wb, cats.children[1] || null); else cats.appendChild(wb); }
+      const en = glEn(); wb.textContent = (en ? "Not known yet" : "Ještě neumím") + (weakIds.length ? " (" + weakIds.length + ")" : ""); if (en && wb.firstChild) wb.firstChild.__en = wb.firstChild.nodeValue;
+      wb.title = en ? "Terms you marked as not known yet in the flashcards" : "Pojmy, které v kartičkách ještě neumíš"; }
     Array.prototype.forEach.call(cats.children, b => b.setAttribute("aria-pressed", String(b.dataset.c === gCat)));
     const q = $("g-q").value.trim().toLowerCase();
-    const rows = glossary.filter(g => (q || gCat === "all" || g.cat === gCat) && (!q || [g.term, g.en, g.def].some(v => String(v || "").toLowerCase().includes(q))))
+    const rows = glossary.filter(g => (q || gCat === "all" || g.cat === gCat || (gCat === "weak" && cs[g.id] && cs[g.id].box < 3)) && (!q || [g.term, g.en, g.def].some(v => String(v || "").toLowerCase().includes(q))))
       .sort((a,b) => String(a.term || "").localeCompare(String(b.term || ""), "cs"));
-    $("g-count").textContent = glossary.length ? (q ? rows.length + " nalezeno ve všech " + glossary.length + " pojmech" : rows.length + " pojmů") : "";
+    $("g-count").textContent = glossary.length ? (q ? (glEn() ? rows.length + " found in all " + glossary.length + " terms" : rows.length + " nalezeno ve všech " + glossary.length + " pojmech") : (glEn() ? rows.length + (rows.length === 1 ? " term" : " terms") : rows.length + (rows.length === 1 ? " pojem" : rows.length >= 2 && rows.length <= 4 ? " pojmy" : " pojmů"))) : "";
+    if (!rows.length && gCat === "weak" && !q && glossary.length){ const en = glEn(), t = el("p","small muted", en ? "Nothing here yet. Terms you mark as not known yet in the flashcards show up here until you know them." : "Zatím nic. Pojmy, které v kartičkách označíš jako Ještě neumím, se tu ukážou, dokud je neumíš."); if (en && t.firstChild) t.firstChild.__en = t.firstChild.nodeValue; box.appendChild(t); return; }
     if (!rows.length){ box.appendChild(el("p","small muted", glossary.length ? "Žádný pojem neodpovídá hledání." : "Slovníček je zatím prázdný. Pojmy přibývají s lekcemi.")); return; }
     rows.forEach(g => {
       const d = el("div"), dt = el("dt", null, g.term || g.id);
