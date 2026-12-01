@@ -5559,6 +5559,18 @@ body .zm-ctl button:active{transform:scale(.9);background:color-mix(in srgb,var(
 body .zm-ctl button:focus-visible{box-shadow:0 0 0 2px var(--accent)!important}
 body .zm-ctl button svg{width:14px;height:14px}
 @media (hover:none){body .zm-ctl button{width:34px!important;height:34px!important}body .zm-ctl button:hover{background:transparent!important}body .zm-ctl button:active{background:color-mix(in srgb,var(--ink,#fff) 14%,transparent)!important}}
+
+/* performance: animated frames stay still unless they are the big one on screen (the animation shorthand used to override the pause) */
+.fx3 fx-l{animation-play-state:paused!important}
+:is(.cmp-av,.lv-av,.rw-hero,.wel-avx,.soc-pav,.cmpe-fa,.cmpe-fb:hover,.cmpe-fb.on,.rw-wra,.fx-host:hover,.fx-host.play,.pf-fxb.play,.pf-fxb:hover) .fx3 fx-l{animation-play-state:running!important}
+.tb-acc .fx3 fx-l,.soc-post .fx3 fx-l,.soc-conv .fx3 fx-l,.soc-nb .fx3 fx-l,.soc-cp .fx3 fx-l{animation-play-state:paused!important}
+.soc-post .soc-avb:hover .fx3 fx-l{animation-play-state:running!important}
+/* loading shimmer moves with transform (no repaint every frame) */
+.td-skel i{inset:0 auto 0 -100%!important;width:300%!important;background:linear-gradient(100deg,transparent 40%,color-mix(in srgb,var(--ink) 6%,transparent) 50%,transparent 60%)!important;animation:tdSk2 1.3s linear infinite!important;will-change:transform}
+@keyframes tdSk2{to{transform:translateX(33.333%)}}
+/* the Ultra button and the watcher hero shine stay still instead of repainting 60 times a second */
+html body .tb-up.t-ultra:not(:hover) .ho{animation:none!important;--px:68%}
+.hl-ul .hl-holo{animation:none!important;--ux:62%}
 </style>
 </head>
 <body>
