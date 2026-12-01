@@ -9075,13 +9075,14 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
   function renderCalc(){
     const a = num($("calc-acct").value), p = num($("calc-pct").value), s = num($("calc-stop").value), out = $("calc-out"); clear(out);
     if (!(a > 0) || !(p > 0) || !(s > 0)){ out.appendChild(el("p","small muted","Vyplň velikost účtu, riziko v procentech a stop v bodech.")); return; }
-    const risk = a * p / 100, wrap = el("div","tablebox"), tb = el("table"), th = el("thead"), hr = el("tr"), bd = el("tbody"), money = v => "$" + (Math.round(v * 100) / 100).toLocaleString("cs-CZ");
+    const en = cfg.lang === "en", risk = a * p / 100, wrap = el("div","tablebox"), tb = el("table"), th = el("thead"), hr = el("tr"), bd = el("tbody"), money = v => "$" + (Math.round(v * 100) / 100).toLocaleString(en ? "en-US" : "cs-CZ");
     ["Trh", "Kontraktů", "Skutečné riziko", "Podíl účtu"].forEach(h => hr.appendChild(el("th", null, h))); th.appendChild(hr); tb.appendChild(th);
     Object.keys(PV).forEach(k => { const per = s * PV[k], n = Math.floor(risk / per), r = el("tr"); r.appendChild(el("td", null, k));
-      r.appendChild(el("td","num", n ? String(n) : "nejde")); r.appendChild(el("td","num", n ? money(n * per) : "1 kontrakt je " + money(per))); r.appendChild(el("td","num", n ? fnum(Math.round(n * per / a * 10000) / 100) + " %" : "–")); bd.appendChild(r); });
+      r.appendChild(el("td","num", n ? String(n) : (en ? "not possible" : "nejde"))); r.appendChild(el("td","num", n ? money(n * per) : (en ? "1 contract is " : "1 kontrakt je ") + money(per))); r.appendChild(el("td","num", n ? fnum(Math.round(n * per / a * 10000) / 100) + " %" : "–")); bd.appendChild(r); });
     tb.appendChild(bd); wrap.appendChild(tb); out.appendChild(wrap);
-    out.appendChild(el("p","small muted", "Riziko na obchod je " + money(risk) + ". Počet kontraktů se zaokrouhluje dolů. Poplatky a skluz v tom nejsou."));
+    out.appendChild(el("p","small muted", en ? "Risk per trade is " + money(risk) + ". The number of contracts is rounded down. Fees and slippage are not included." : "Riziko na obchod je " + money(risk) + ". Počet kontraktů se zaokrouhluje dolů. Poplatky a skluz v tom nejsou."));
   }
+  if (cfg.lang === "en") $("calc-pct").placeholder = "0.5";
   ["calc-acct","calc-pct","calc-stop"].forEach(id => { const k = id.slice(5); if (cfg.calc[k] != null) $(id).value = cfg.calc[k]; $(id).addEventListener("input", () => { cfg.calc[k] = $(id).value; cfgStore(); renderCalc(); }); });
 
   // ---------- backup, restore, wipe ----------
