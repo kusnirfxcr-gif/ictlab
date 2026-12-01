@@ -421,6 +421,7 @@ body[data-view="prehled"] .rail{display:flex}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .tile{border:1px solid var(--line);border-radius:16px;background:var(--surface2);padding:12px 14px;display:flex;flex-direction:column;gap:4px;min-width:0}
 .tile span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+@media (max-width:480px){.tile span{font-size:10px;letter-spacing:.05em}}
 .tile b{font-size:21px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .pos{color:var(--good)} .neg{color:var(--bad)}
 .jr{font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -7147,6 +7148,23 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
     const cp = fg.querySelector("figcaption"); if (en && cp && cp.firstChild) cp.firstChild.__en = cp.firstChild.nodeValue;
     return fg;
   }
+  // rolling average per trade over the last 20 trades: is the edge growing or fading
+  function rollFig(tr, unit){
+    const vals = unit === "$" ? tr.map(tNet).filter(v => v != null) : tr.map(t => Number(t.r) || 0), W = 20;
+    if (vals.length < 30) return null;
+    const pts = []; let sm = 0; vals.forEach((v, i) => { sm += v; if (i >= W) sm -= vals[i - W]; if (i >= W - 1) pts.push(sm / W); });
+    const en = cfg.lang === "en", last = pts[pts.length - 1], c = last >= 0 ? "good" : "bad", lbl = fmtU(Math.round(last * 100) / 100, unit), H = 120, x0 = 10, x1 = FW - Math.max(unit === "$" ? 62 : 44, Math.ceil(lbl.length * 7.2) + 12);
+    let lo = Math.min.apply(null, pts.concat([0])), hi = Math.max.apply(null, pts.concat([0])); if (hi === lo) hi = lo + 1;
+    const X = i => x0 + i / (pts.length - 1) * (x1 - x0), Y = v => 12 + (hi - v) / (hi - lo) * (H - 28);
+    const d = pts.map((v, i) => (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1)).join(" ");
+    let s = '<line x1="' + x0 + '" y1="' + Y(0).toFixed(1) + '" x2="' + x1 + '" y2="' + Y(0).toFixed(1) + '" class="gl"/>';
+    s += '<g class="mk aw" style="--d:150"><path d="' + d + '" pathLength="1" class="ar eq s-' + c + '"/></g>';
+    s += '<circle cx="' + X(pts.length - 1).toFixed(1) + '" cy="' + Y(last).toFixed(1) + '" r="3.5" class="f-' + c + '"/>';
+    s += '<text x="' + (x1 + 8) + '" y="' + (Y(last) + 4).toFixed(1) + '" class="brv f-' + c + '">' + esc(lbl) + '</text>';
+    const fg = figEl(svgWrap(H, s), en ? "Rolling average per trade over the last " + W + " trades. Above zero the recent trades were profitable on average; a line falling towards zero shows the edge fading." : "Klouzavý průměr na obchod za posledních " + W + " obchodů. Nad nulou byly poslední obchody v průměru ziskové, čára klesající k nule ukazuje, že výhoda slábne.");
+    const cp = fg.querySelector("figcaption"); if (en && cp && cp.firstChild) cp.firstChild.__en = cp.firstChild.nodeValue;
+    return fg;
+  }
   function tile(label, value, cls){ const d = el("div","tile"); d.appendChild(el("span", null, label)); d.appendChild(el("b", cls || null, value)); return d; }
   var gtSort = {};
   function groupTable(title, tr, keyFn, order, unit){
@@ -8657,11 +8675,17 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
           if (xEn && fp.firstChild) fp.firstChild.__en = fp.firstChild.nodeValue; box.appendChild(fp); } }
       const ebx = edgeBox(tr.map(t => Number(t.r) || 0), "obchodu"); if (ebx) box.appendChild(ebx);
       if (unit === "$" && st.n < tr.length) box.appendChild(el("p","small muted", pl(tr.length - st.n, "obchod nemá", "obchody nemají", "obchodů nemá") + " částku v dolarech a v tomto pohledu chybí."));
-      const eq = equityFig(tr, unit); if (eq) box.appendChild(eq); const ddf = ddFig(tr, unit); if (ddf) box.appendChild(ddf); const dbf = dayBarsFig(tr, unit); if (dbf) box.appendChild(dbf);
+      const eq = equityFig(tr, unit); if (eq) box.appendChild(eq); const ddf = ddFig(tr, unit); if (ddf) box.appendChild(ddf); const rlf = rollFig(tr, unit); if (rlf) box.appendChild(rlf); const dbf = dayBarsFig(tr, unit); if (dbf) box.appendChild(dbf);
       const mm = tr.filter(t => t.mfe != null && t.entry != null && t.stop != null && t.entry !== t.stop);
       if (mm.length >= 5){ const rk = t => Math.abs(t.entry - t.stop), mfe = mm.reduce((s, t) => s + t.mfe / rk(t), 0) / mm.length, got = mm.reduce((s, t) => s + (Number(t.r) || 0), 0) / mm.length, ma = mm.filter(t => t.mae != null), g2 = el("div","tiles");
         g2.appendChild(tile("Průměrné MFE", n2(mfe) + " R")); g2.appendChild(tile("Z toho získáno", sgn(got) + " R")); if (ma.length) g2.appendChild(tile("Průměrné MAE", n2(ma.reduce((s, t) => s + t.mae / rk(t), 0) / ma.length) + " R"));
         box.appendChild(g2); box.appendChild(el("p","small muted","MFE je největší pohyb ve tvůj prospěch. Velký rozdíl mezi MFE a získaným výsledkem znamená, že cíle nebo řízení obchodu nechávají zisk na stole.")); }
+      // how deep the winning trades went against you before they paid (MAE in R)
+      { const wM = tr.filter(t => t.mae != null && t.entry != null && t.stop != null && t.entry !== t.stop && (Number(t.r) || 0) > 0).map(t => Math.abs(Number(t.mae)) / Math.abs(t.entry - t.stop)).filter(v => isFinite(v)).sort((a, b) => a - b);
+        if (wM.length >= 5){ const mAv = wM.reduce((a, b) => a + b, 0) / wM.length, m90 = wM[Math.min(wM.length - 1, Math.ceil(.9 * wM.length) - 1)], g11 = el("div","tiles");
+          g11.appendChild(xT(xEn ? "Winners' MAE, average" : "MAE ziskových, průměr", n2(mAv) + " R")); g11.appendChild(xT(xEn ? "Winners' MAE, 90%" : "MAE ziskových, 90 %", n2(m90) + " R"));
+          box.appendChild(g11); const mp = el("p","small muted", xEn ? "Winning trades went against you by " + n2(mAv) + " R on average before they paid, and 9 out of 10 went no deeper than " + n2(m90) + " R. It shows how much room your winners usually need." : "Ziskové obchody šly proti tobě v průměru o " + n2(mAv) + " R, než vyšly, a 9 z 10 nešlo hlouběji než " + n2(m90) + " R. Ukazuje to, kolik místa tvoje ziskové obchody obvykle potřebují.");
+          if (xEn && mp.firstChild) mp.firstChild.__en = mp.firstChild.nodeValue; box.appendChild(mp); } }
       const hEn = cfg.lang === "en", hMin = t => { if (!t.tsx) return null; const m = (new Date(t.tsx) - new Date(t.ts)) / 60000; return isFinite(m) && m >= 0 ? m : null; }, hVal = t => unit === "$" ? tNet(t) : Number(t.r) || 0;
       const hMed = a => { a = a.slice().sort((x, y) => x - y); const k = a.length >> 1; return a.length % 2 ? a[k] : (a[k - 1] + a[k]) / 2; }, hFmt = m => m < 1 ? (hEn ? "under 1 min" : "pod 1 min") : m < 60 ? Math.round(m) + " min" : Math.floor(m / 60) + " h " + String(Math.round(m % 60)).padStart(2, "0") + " min";
       const hW = tr.filter(t => hMin(t) != null && hVal(t) > 0).map(hMin), hL = tr.filter(t => hMin(t) != null && hVal(t) != null && hVal(t) < 0).map(hMin);
