@@ -11865,7 +11865,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
     c.appendChild(g);
     const ul = el("ul","stl");
     if (w.ks.length){ ul.appendChild(el("li", null, "Nejlépe: " + w.ks[0][0] + " (" + sgn(Math.round(w.ks[0][1] * 100) / 100) + " R, " + w.ks[0][2] + "×).")); if (w.ks.length > 1){ const z = w.ks[w.ks.length - 1]; ul.appendChild(el("li", null, (z[1] < 0 ? "Nejhůř: " : "Nejslabší: ") + z[0] + " (" + sgn(Math.round(z[1] * 100) / 100) + " R, " + z[2] + "×).")); } }
-    if (w.tg.length) ul.appendChild(el("li", null, "Chyby: " + w.tg.slice(0, 3).map(t => t + " " + w.tags[t] + "×").join(", ") + "."));
+    if (w.tg.length) ul.appendChild(el("li", null, (cfg.lang === "en" ? "Mistakes: " : "Chyby: ") + w.tg.slice(0, 3).map(t => t + " " + w.tags[t] + "×").join(", ") + "."));
     if (ul.children.length) c.appendChild(ul);
     const tk = el("div","tv-verdict good"); tk.appendChild(el("b", null, "Úkol na tento týden")); tk.appendChild(el("span","small", w.task)); c.appendChild(tk);
     if (onHide){ const h = el("button", null, "Skrýt do příštího týdne"); h.type = "button"; h.addEventListener("click", onHide); c.appendChild(h); }
