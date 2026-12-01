@@ -5184,7 +5184,7 @@ html[data-tk="l"] .soc-n.pn-founder{background:linear-gradient(100deg,#0369a1,#7
 .nav1 a[data-v="komunita"]{position:relative}
 .nav1 a[data-v="komunita"][data-n]:not([data-n=""])::after{content:attr(data-n);position:absolute;top:2px;right:2px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--accent);color:var(--bg);font:700 10px/16px Inter,sans-serif;text-align:center}
 /* edit profile fits on phones */
-.cmpe{max-width:min(620px,100%);overflow-x:hidden}
+.cmpe{max-width:min(620px,100%);overflow-x:clip}
 .cmpe .fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
 .cmpe .fgrid>*{min-width:0}.cmpe input,.cmpe select,.cmpe textarea{min-width:0;width:100%;max-width:100%}
 .cmpe-frg{grid-template-columns:repeat(4,minmax(0,1fr))!important}
@@ -5534,6 +5534,19 @@ html:not([data-t]) body:not(.sakura) .lg-quick,html:not([data-t]) body:not(.saku
 .pf-fxa .av b{font-size:16px}
 .pf-fxb .fx3 fx-l{animation-play-state:paused}
 .pf-fxb.play .fx3 fx-l,.pf-fxb:hover .fx3 fx-l{animation-play-state:running}
+
+/* profile editor: tabs in the sticky header, save bar pinned to the bottom */
+.cmpe-h{flex-wrap:wrap;row-gap:12px}
+.cmpe-tabs{flex-basis:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:14px;background:var(--surface2);border:1px solid var(--line)}
+.cmpe-tabs button{min-height:36px!important;padding:6px 8px!important;border:0!important;border-radius:10px!important;background:transparent!important;box-shadow:none!important;color:var(--muted);font-size:13.5px;font-weight:700}
+.cmpe-tabs button.on{background:var(--surface)!important;color:var(--ink);box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 4px 14px -6px rgba(0,0,0,.6)!important}
+.cmpe-pane{display:grid;gap:18px;padding-top:6px}
+.cmpe-pane[hidden]{display:none}
+.cmpe-pane>.fgrid{margin:0}
+.cmpe{min-height:min(84dvh,760px);display:flex!important;flex-direction:column;gap:14px}
+.cmpe>.cmpe-pane{flex:none}
+.cmpe-save{margin-top:auto!important;position:sticky;bottom:-1px;z-index:5;display:grid!important;grid-template-columns:auto 1fr;gap:8px;margin-left:-4px;margin-right:-4px;padding:12px 4px 4px;background:var(--surface);box-shadow:0 -14px 18px -6px var(--surface),0 40px 0 var(--surface)}
+.cmpe-save button{min-height:46px}
 </style>
 </head>
 <body>
@@ -10283,7 +10296,7 @@ html:not([data-t]) body:not(.sakura) .lg-quick,html:not([data-t]) body:not(.saku
     const iName = field(LT("Jméno", "Name"), mkI(pf.name, LT("Jak ti mají říkat", "What people call you"), 30)), iH = field(LT("Uživatelské jméno", "Username"), mkI(pf.handle || cmpHandle(), "trader", 24));
     const iBio = el("textarea"); iBio.rows = 3; iBio.maxLength = 160; iBio.value = pf.bio || ""; iBio.placeholder = LT("Co obchoduješ, jak dlouho, co tě baví", "What you trade, how long, what you enjoy"); field(LT("O mně", "About me"), iBio, "wide");
     const sel = el("select"); [["plan", LT("Můj plán", "My plan")], ["lv", LT("Titul z levelu", "Level title")], ["none", LT("Bez odznaku", "No badge")]].forEach(q => { const op = el("option", null, q[1]); op.value = q[0]; if ((pf.badge || "plan") === q[0]) op.selected = true; sel.appendChild(op); }); field(LT("Odznak pod fotkou", "Badge under the photo"), sel);
-    const lins = {}; CMP_LINKS.forEach(q => { lins[q[0]] = field(q[1], mkI(ln[q[0]], q[0] === "dc" ? "discord.gg/…" : q[0] === "web" ? "tvuj-web.cz" : LT("uživatelské jméno", "username"), 120)); });
+    const f2 = el("div","fgrid cmpe-f"), lins = {}; CMP_LINKS.forEach(q => { lins[q[0]] = field(q[1], mkI(ln[q[0]], q[0] === "dc" ? "discord.gg/…" : q[0] === "web" ? "tvuj-web.cz" : LT("uživatelské jméno", "username"), 120)); });
     const FDR = isFdr(); if (!FDR && auth){ SOC.fdrP = null; fdrCheck().then(ok => { if (ok && c.isConnected){ o.close(); setTimeout(cmpEdit, 220); } }); } let bnNew = pf.bnImg || "", bnFx = FDR ? pf.bnFx || "" : "", deco = pf.deco === "wraith" && !FDR ? "none" : pf.deco || "none", cardFx = FDR ? pf.cardFx || "" : ""; const paints = [];
     if (FDR) { const w = el("div","cmpe-set fx-host"), av = el("span","cmpe-fa"), tx = el("div"), go = el("button","primary", LT("Použít celou sadu", "Use the whole set")); go.type = "button"; av.appendChild(el("b", null, (nickOf() || "T").charAt(0).toUpperCase())); { const d = el("i"); d.innerHTML = WR.frame(); av.appendChild(d); }
       tx.appendChild(el("b", null, LT("Sada Přízrak", "Wraith set"))); tx.appendChild(el("span", null, LT("Černobílý rámeček z bledých úponů, banner se zatměním a okraj celého profilu.", "A black and white frame of pale tendrils, an eclipse banner and an edge around the whole profile."))); w.appendChild(av); w.appendChild(tx); w.appendChild(go);
@@ -10298,8 +10311,17 @@ html:not([data-t]) body:not(.sakura) .lg-quick,html:not([data-t]) body:not(.saku
     if (FDR) { const w = el("div","cmpe-fr"), g = el("div","cmpe-frg"); w.appendChild(el("span","cmpe-k", LT("Okraj profilu", "Profile edge")));
       [["", LT("Bez okraje", "No edge")], ["wraith", LT("Přízrak", "Wraith")]].forEach(q => { const b = el("button","cmpe-fb"); b.type = "button"; b.dataset.k = q[0]; const pvw = el("span","cmpe-cfp"); if (q[0]) pvw.appendChild(cmpCardFr()); b.appendChild(pvw); b.appendChild(el("small", null, q[1])); b.addEventListener("click", () => { cardFx = q[0]; paint(); }); g.appendChild(b); });
       const paint = () => g.querySelectorAll(".cmpe-fb").forEach(x => x.classList.toggle("on", x.dataset.k === cardFx)); paint(); paints.push(paint); w.appendChild(g); c.appendChild(w); }
-    c.appendChild(f); c.appendChild(el("p","small muted", LT("Profilovou fotku a banner z odměn změníš v Nastavení. Odkazy uvidí každý, komu pošleš příspěvek.", "Change the profile photo and reward banners in Settings. Links are visible to anyone you send a post to.")));
-    const row = el("div","rp-ctl"), sv = el("button","primary", LT("Uložit", "Save")); sv.type = "button"; row.appendChild(sv); c.appendChild(row);
+    // three short tabs instead of one long page; the save bar stays at the bottom of the screen
+    Object.values(lins).forEach(i => f2.appendChild(i.parentNode));
+    const look = [...c.children].filter(n => n !== hd), tabs = el("div","cmpe-tabs"), panes = {};
+    const T = [["me", LT("O mně", "About me")], ["look", LT("Vzhled", "Look")], ["links", LT("Odkazy", "Links")]];
+    panes.me = el("div","cmpe-pane"); panes.me.appendChild(f);
+    panes.look = el("div","cmpe-pane"); look.forEach(n => panes.look.appendChild(n)); panes.look.appendChild(el("p","small muted", LT("Profilovou fotku změníš klepnutím na ni v profilu.", "Change the profile photo by tapping it in your profile.")));
+    panes.links = el("div","cmpe-pane"); panes.links.appendChild(f2); panes.links.appendChild(el("p","small muted", LT("Odkazy uvidí každý, kdo otevře tvůj profil.", "Anyone who opens your profile can see the links.")));
+    tabs.setAttribute("role","tablist"); const show = k => { cmpEdit.tab = k; T.forEach(t => { panes[t[0]].hidden = t[0] !== k; }); tabs.querySelectorAll("button").forEach(b => { const on = b.dataset.k === k; b.classList.toggle("on", on); b.setAttribute("aria-selected", String(on)); }); try { c.scrollTop = 0; c.parentNode.scrollTop = 0; } catch(e){} };
+    T.forEach(t => { const b = el("button", null, t[1]); b.type = "button"; b.dataset.k = t[0]; b.setAttribute("role","tab"); b.addEventListener("click", () => show(t[0])); tabs.appendChild(b); }); hd.appendChild(tabs);
+    T.forEach(t => c.appendChild(panes[t[0]])); show(cmpEdit.tab || "look");
+    const row = el("div","rp-ctl cmpe-save"), sv = el("button","primary", LT("Uložit", "Save")), cn = el("button","ghost", LT("Zrušit", "Cancel")); sv.type = cn.type = "button"; cn.addEventListener("click", o.close); row.appendChild(cn); row.appendChild(sv); c.appendChild(row);
     sv.addEventListener("click", () => { pf.name = iName.value.trim().slice(0, 30); pf.handle = iH.value.trim().toLowerCase().replace(/^@/, "").replace(/[^a-z0-9_.]/g, "").slice(0, 24); pf.bio = iBio.value.trim().slice(0, 160); pf.badge = sel.value; if (FDR || pf.deco !== "wraith" || deco !== "none") pf.deco = deco; if (bnNew) pf.bnImg = bnNew; else delete pf.bnImg; if (FDR){ if (bnFx) pf.bnFx = bnFx; else delete pf.bnFx; if (cardFx) pf.cardFx = cardFx; else delete pf.cardFx; } const nl = {}; CMP_LINKS.forEach(q => { const v = lins[q[0]].value.trim(); if (v) nl[q[0]] = v.slice(0, 120); }); pf.links = nl; if (!pf.since){ const t0 = jSorted()[0]; if (t0) pf.since = t0.ts; }
       try { localStorage.setItem("knot-profile", JSON.stringify(profile)); } catch(e){} try { if (typeof syncSoon === "function") syncSoon(); } catch(e){} o.close(); try { renderCommunity(); } catch(e){} try { socSyncMe(true).catch(() => {}); } catch(e){} try { toast(LT("Profil uložený.", "Profile saved.")); } catch(e){} }); }
   // ---------- shared community: profiles, follows, posts, likes, replies, messages (Supabase) ----------
