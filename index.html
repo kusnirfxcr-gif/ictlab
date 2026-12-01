@@ -649,7 +649,7 @@ button.sw.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--bg) inset}
 .goal:last-child{border-bottom:0}
 .goal .row>div:first-child{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 200px}
 input.gnum{width:54px;padding:5px 6px;text-align:center}
-#j-unit .chip{min-width:44px}
+#j-unit .chip,#j-cmp-per .chip{min-width:44px}
 #j-tables table,#j-cmp table{font-size:13.5px}
 #j-tables th,#j-cmp th{letter-spacing:.04em;font-size:10.5px;white-space:nowrap}
 #j-tables th,#j-tables td,#j-cmp th,#j-cmp td{padding:7px 6px}
@@ -5624,7 +5624,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
 
     <div class="jtab" data-tab="statistiky" hidden>
       <div class="card"><div class="row"><h2>Přehled</h2><div class="chips" id="j-unit"><button class="chip" type="button" data-u="R">R</button><button class="chip" type="button" data-u="$">$</button></div></div><div class="list" id="j-stats"></div></div>
-      <div class="card"><h2>Tento měsíc proti minulému</h2><div class="list" id="j-cmp"></div></div>
+      <div class="card"><div class="row"><h2 id="j-cmp-h">Tento měsíc proti minulému</h2><div class="chips" id="j-cmp-per"><button class="chip" type="button" data-p="month">Měsíc</button><button class="chip" type="button" data-p="week">Týden</button></div></div><div class="list" id="j-cmp"></div></div>
       <div class="card"><h2>Rozdělení výsledků</h2><div class="list" id="j-hist"></div></div>
       <div class="card"><h2>Rozpady</h2><p class="small muted">Kde se výsledek tvoří a kde se ztrácí. Platí pro obchody vybrané filtrem nahoře. Klepnutím na záhlaví sloupce tabulku seřadíš.</p><div class="list" id="j-tables"></div></div>
       <div class="card"><div class="calbox"></div></div>
@@ -8602,6 +8602,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
     if (per === "month") return d.getFullYear() === n.getFullYear() && d.getMonth() === n.getMonth();
     if (per === "prev"){ const p = new Date(n.getFullYear(), n.getMonth() - 1, 1); return d.getFullYear() === p.getFullYear() && d.getMonth() === p.getMonth(); }
     if (per === "year") return d.getFullYear() === n.getFullYear();
+    if (per === "week" || per === "prevweek"){ const ws = new Date(n.getFullYear(), n.getMonth(), n.getDate() - (n.getDay() + 6) % 7), pw = new Date(ws.getFullYear(), ws.getMonth(), ws.getDate() - 7); return per === "week" ? d >= ws : d >= pw && d < ws; }
     return true;
   }
   function jFiltered(noDh, noRb){
@@ -8840,12 +8841,15 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
         if (hEn && hp.firstChild) hp.firstChild.__en = hp.firstChild.nodeValue; box.appendChild(hp); }
     }
     // month against the previous one
-    const cmp = $("j-cmp"), a = jSorted().filter(t => inPeriod(t, "month")), b = jSorted().filter(t => inPeriod(t, "prev")), sa = jStats(a, unit), sb = jStats(b, unit); clear(cmp);
-    if (!a.length && !b.length) cmp.appendChild(el("p","small muted","Porovnání se ukáže, až budou obchody v tomto nebo minulém měsíci."));
-    else { const wrap = el("div","tablebox"), tb = el("table"), hd = el("tr"), bd = el("tbody"); ["", "Tento měsíc", "Minulý měsíc"].forEach(h => hd.appendChild(el("th", null, h))); const th = el("thead"); th.appendChild(hd); tb.appendChild(th);
+    // this month against the previous one, or this week (from Monday) against the previous week
+    const cWk = cfg.cmpPer === "week", cmp = $("j-cmp"), a = jSorted().filter(t => inPeriod(t, cWk ? "week" : "month")), b = jSorted().filter(t => inPeriod(t, cWk ? "prevweek" : "prev")), sa = jStats(a, unit), sb = jStats(b, unit); clear(cmp);
+    $("j-cmp-h").textContent = cWk ? "Tento týden proti minulému" : "Tento měsíc proti minulému"; Array.prototype.forEach.call($("j-cmp-per").children, x => x.setAttribute("aria-pressed", String(x.dataset.p === (cWk ? "week" : "month"))));
+    if (!a.length && !b.length) cmp.appendChild(el("p","small muted", cWk ? "Porovnání se ukáže, až budou obchody v tomto nebo minulém týdnu." : "Porovnání se ukáže, až budou obchody v tomto nebo minulém měsíci."));
+    else { const wrap = el("div","tablebox"), tb = el("table"), hd = el("tr"), bd = el("tbody"); ["", cWk ? "Tento týden" : "Tento měsíc", cWk ? "Minulý týden" : "Minulý měsíc"].forEach(h => hd.appendChild(el("th", null, h))); const th = el("thead"); th.appendChild(hd); tb.appendChild(th);
       [["Výsledek", sa.n ? fmtU(sa.total, unit) : "–", sb.n ? fmtU(sb.total, unit) : "–", sa.total - sb.total], ["Obchodů", sa.n, sb.n, 0], ["Winrate", sa.n ? Math.round(sa.winrate) + " %" : "–", sb.n ? Math.round(sb.winrate) + " %" : "–", sa.winrate - sb.winrate], ["Průměr na obchod", sa.n ? fmtU(sa.avg, unit) : "–", sb.n ? fmtU(sb.avg, unit) : "–", sa.avg - sb.avg], ["Profit factor", sa.pf == null ? "–" : fnum(Math.round(sa.pf * 100) / 100), sb.pf == null ? "–" : fnum(Math.round(sb.pf * 100) / 100), (sa.pf || 0) - (sb.pf || 0)]]
         .forEach(r => { const row = el("tr"), c1 = el("td","num", r[1]); row.appendChild(el("td", null, r[0])); if (a.length && b.length && r[3]) c1.style.color = r[3] > 0 ? "var(--good)" : "var(--bad)"; row.appendChild(c1); row.appendChild(el("td","num", r[2])); bd.appendChild(row); });
-      tb.appendChild(bd); wrap.appendChild(tb); cmp.appendChild(wrap); }
+      tb.appendChild(bd); wrap.appendChild(tb); cmp.appendChild(wrap);
+      if (!cWk && new Date().getDate() <= 7 && b.length){ const cEn = cfg.lang === "en", cDay = new Date().getDate(), cp = el("p","small muted", cEn ? "The month has only just started (day " + cDay + "), so it is compared with a whole previous month. Switch to Week for a fairer comparison of your recent trading." : "Měsíc teprve začal (" + cDay + ". den), takže se porovnává s celým minulým měsícem. Pro férovější srovnání posledních obchodů přepni na Týden."); if (cEn && cp.firstChild) cp.firstChild.__en = cp.firstChild.nodeValue; cmp.appendChild(cp); } }
     const hb = $("j-hist"); clear(hb); const hTr = jf.rb !== "" ? planTrim(jFiltered(false, true)) : tr; if (hTr.length >= 3) hb.appendChild(histFig(hTr)); else hb.appendChild(el("p","small muted","Rozdělení se ukáže od tří obchodů."));
     const tb = $("j-tables"); clear(tb);
     if (tr.length){ const D = DAYS7(), hold = t => { if (!t.tsx) return null; const m = (new Date(t.tsx) - new Date(t.ts)) / 60000; return m < 0 ? null : m < 5 ? "do 5 min" : m < 15 ? "5–15 min" : m < 60 ? "15–60 min" : "přes hodinu"; };
@@ -8869,6 +8873,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
       mc.appendChild(el("p","small muted","Simulace náhodně losuje z tvých dosavadních obchodů. Platí jen tehdy, když budeš obchodovat stejně jako dosud, a není to předpověď.")); }
   }
   Array.prototype.forEach.call($("j-unit").children, b => b.addEventListener("click", () => { cfg.unit = b.dataset.u; cfgStore(); refreshAll(); }));
+  Array.prototype.forEach.call($("j-cmp-per").children, b => b.addEventListener("click", () => { cfg.cmpPer = b.dataset.p; cfgStore(); refreshAll(); }));
 
   // ---------- journal tabs ----------
   let jTab = "dnes"; try { jTab = sessionStorage.getItem("tape-jtab") || "dnes"; } catch(e){}
