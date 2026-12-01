@@ -831,6 +831,11 @@ ol.lsteps li::before{content:counter(ls);display:grid;place-items:center;width:2
 .ltf p{margin:0;min-height:2.9em}
 .ltf.lnudge{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent);animation:lnudge .9s ease-out 1}
 @keyframes lnudge{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 55%,transparent)}100%{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}}
+.ln-say{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:6px 13px 6px 10px;border-radius:999px;font-size:13px;font-weight:600;color:var(--muted)}
+.ln-say svg{width:17px;height:17px;flex:none}
+.ln-say.on{border-color:var(--accent);color:var(--accent)}
+.ln-say-n{margin:-6px 0 0}
+@media (pointer:coarse){.ln-say{min-height:42px}}
 .lnav{display:flex;justify-content:space-between;gap:10px}
 .lnav .primary{flex:1;max-width:340px;margin-left:auto;padding:13px 16px;font-size:15.5px}
 .sk-burst{position:fixed;z-index:70;pointer-events:none}
@@ -10429,6 +10434,28 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
     box.addEventListener("touchstart", ev => { const t = ev.changedTouches[0]; sx = t.clientX; sy = t.clientY; st = Date.now(); }, {passive: true});
     box.addEventListener("touchend", ev => { const t = ev.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy; if (Date.now() - st > 700 || Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 2.2) return; const b = box.querySelector(dx < 0 ? ".lnav .primary" : ".lnav button:first-child"); if (b && !b.disabled) b.click(); }, {passive: true});
     if (course) renderNow(); }
+  // lesson card: "Read aloud" uses the browser's own voice in the app language, so a lesson can be listened to on the go; without a matching voice it says so instead
+  { const SS = window.speechSynthesis;
+    if (SS && window.SpeechSynthesisUtterance){
+      const T = (cz, en) => cfg.lang === "en" ? en : cz, lgOf = v => String(v && v.lang || "").toLowerCase().replace("_", "-");
+      const voice = () => { const lg = cfg.lang === "en" ? "en" : "cs", vs = SS.getVoices() || [], m = vs.filter(v => lgOf(v).split("-")[0] === lg); return m.find(v => v.localService) || m[0] || null; };
+      let sayB = null, sayRun = 0;
+      const sayIdle = () => { if (!sayB) return; sayB.classList.remove("on"); sayB.setAttribute("aria-pressed", "false"); sayB.lastChild.textContent = T("Přečíst nahlas", "Read aloud"); };
+      const sayStop = () => { sayRun++; try { if (SS.speaking || SS.pending) SS.cancel(); } catch(e){} sayIdle(); };
+      const sayParts = box => { const out = [], h = box.querySelector("h2"), k = box.querySelector(".lkey span"); if (h) out.push(h.textContent); box.querySelectorAll("ol.lsteps li").forEach(li => out.push(li.textContent)); if (k) out.push(T("Zapamatuj si: ", "Remember: ") + k.textContent); return out.map(t => String(t).trim()).filter(Boolean); };
+      const sayGo = async (box, b, note) => { const run = ++sayRun; let v = voice();
+        if (!v && !(SS.getVoices() || []).length) await new Promise(res => { const t = setTimeout(res, 1500); SS.addEventListener("voiceschanged", () => { clearTimeout(t); res(); }, {once: true}); });
+        if (run !== sayRun || !b.isConnected) return; v = voice();
+        if (!v){ note.hidden = false; note.textContent = T("Tenhle prohlížeč nemá český hlas pro čtení nahlas. Zkus jiný prohlížeč nebo telefon.", "This browser has no English voice for reading aloud. Try another browser or your phone."); b.disabled = true; return; }
+        const parts = sayParts(box); if (!parts.length) return;
+        try { SS.cancel(); } catch(e){}
+        b.classList.add("on"); b.setAttribute("aria-pressed", "true"); b.lastChild.textContent = T("Zastavit čtení", "Stop reading");
+        parts.forEach((t, i) => { const u = new SpeechSynthesisUtterance(t); u.voice = v; u.lang = v.lang; u.rate = 0.95; if (i === parts.length - 1) u.onend = () => { if (run === sayRun) sayIdle(); }; u.onerror = () => { if (run === sayRun) sayIdle(); }; SS.speak(u); }); };
+      const _renderNowSay = renderNow; renderNow = function(){ sayStop(); _renderNowSay(); const box = $("c-now"), h = box && box.querySelector("h2"); if (!h || !box.querySelector("ol.lsteps")) return;
+        const b = el("button","ln-say"), note = el("p","small muted ln-say-n"); b.type = "button"; b.setAttribute("aria-pressed", "false"); b.insertAdjacentHTML("afterbegin", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'); b.appendChild(el("span")); note.hidden = true;
+        sayB = b; sayIdle(); b.addEventListener("click", () => { if (b.classList.contains("on")) sayStop(); else sayGo(box, b, note); }); h.insertAdjacentElement("afterend", b); b.insertAdjacentElement("afterend", note); };
+      window.addEventListener("hashchange", sayStop); window.addEventListener("pagehide", sayStop);
+      if (course) renderNow(); } }
   // numbers on the home page count up when they change, the streak pill flares when it grows
   { const cache = {}, RX = cfg.lang === "en" ? /^([+−-]?)(\d+(?:\.\d+)?)(\D*)$/ : /^([+−-]?)(\d+(?:,\d+)?)(\D*)$/, val = m => parseFloat(m[2].replace(",", ".")) * (m[1] === "−" || m[1] === "-" ? -1 : 1); let streakN = null;
     const count = (node, key) => { const txt = node.textContent.trim(), m = RX.exec(txt), prev = cache[key]; cache[key] = txt; if (!m || prev === txt) return; const pm = prev ? RX.exec(prev) : null, to = val(m), from = pm ? val(pm) : 0, dec = (m[2].split(/[,.]/)[1] || "").length, dsep = m[2].indexOf(".") >= 0 ? "." : ","; if (from === to) return;
