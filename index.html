@@ -740,6 +740,8 @@ kbd{font-family:var(--mono);font-size:12.5px;padding:2px 7px;border-radius:6px;b
   .bottombar a[aria-current="page"]{color:var(--ink)}
   .bottombar a[aria-current="page"] svg{filter:drop-shadow(0 0 6px rgba(255,255,255,.6))}
   .app{padding-bottom:110px}
+  /* room under the last card for the floating coach button, so it never covers the last button or the footer links */
+  body:not([data-view="kouc"]) .app{padding-bottom:calc(208px + env(safe-area-inset-bottom))}
   .fab{display:grid;place-items:center;position:fixed;right:16px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:21;width:54px;height:54px;padding:0;border-radius:50%;background:var(--ink);color:var(--bg);border:0;font-size:30px;font-weight:500;line-height:1;box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 24px rgba(255,255,255,.25)}
   body[data-mode="student"] .fab,body[data-view="uvod"] .fab,body.modal .fab,body.modal .bottombar{display:none}
   .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
