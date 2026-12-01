@@ -559,7 +559,7 @@
     "area": "produkt",
     "value": 3,
     "effort": 1,
-    "status": "new",
+    "status": "done",
     "what": "Aplikace na vlastní adrese místo github.io.",
     "why": "Adresa github.io u placeného produktu nepůsobí důvěryhodně."
   },

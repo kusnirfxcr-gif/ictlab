@@ -642,6 +642,8 @@ input.gnum{width:54px;padding:5px 6px;text-align:center}
 #j-tables td.num,#j-cmp td.num{font-size:13px}
 @media (max-width:520px){#j-tables th,#j-cmp th{white-space:normal;letter-spacing:.02em}#j-tables th,#j-tables td,#j-cmp th,#j-cmp td{padding:7px 4px}}
 #j-tables td:first-child{overflow-wrap:anywhere}
+#calc-out th{letter-spacing:.04em;font-size:10.5px}
+@media (max-width:520px){#calc-out th{white-space:normal;letter-spacing:.02em}#calc-out th,#calc-out td{padding:7px 4px}#calc-out td.num{font-size:13px;white-space:normal}}
 #j-tables .dh-box{display:flex;flex-direction:column;gap:6px}
 #j-tables table.dh-t td.dh-c{text-align:center;line-height:1.15;border-radius:6px;padding:5px 3px}
 #j-tables table.dh-t th.num{text-align:center}
@@ -9177,6 +9179,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
     Object.keys(PV).forEach(k => { const per = s * PV[k], n = Math.floor(risk / per), r = el("tr"); r.appendChild(el("td", null, k));
       r.appendChild(el("td","num", n ? String(n) : (en ? "not possible" : "nejde"))); r.appendChild(el("td","num", n ? money(n * per) : (en ? "1 contract is " : "1 kontrakt je ") + money(per))); r.appendChild(el("td","num", n ? fnum(Math.round(n * per / a * 10000) / 100) + " %" : "–")); bd.appendChild(r); });
     tb.appendChild(bd); wrap.appendChild(tb); out.appendChild(wrap);
+    out.appendChild(el("p","small muted", (en ? "With this risk, 1 contract fits a stop of at most: " : "Na 1 kontrakt se při tomto riziku vejde stop nejvýš: ") + Object.keys(PV).map(k => k + "\u00a0" + fnum(Math.floor(risk / PV[k] * 100) / 100) + (en ? "\u00a0pt" : "\u00a0b.")).join(" · ")));
     out.appendChild(el("p","small muted", en ? "Risk per trade is " + money(risk) + ". The number of contracts is rounded down. Fees and slippage are not included." : "Riziko na obchod je " + money(risk) + ". Počet kontraktů se zaokrouhluje dolů. Poplatky a skluz v tom nejsou."));
   }
   if (cfg.lang === "en") $("calc-pct").placeholder = "0.5";
