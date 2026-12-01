@@ -7278,6 +7278,24 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
     return groupTable(LT("Měsíc", "Month"), tr, t => { const k = mk(t); return k ? nm[k] : null; }, keys.map(k => nm[k]), unit);
   }
 
+  // mistakes by month: share of trades tagged with a mistake and what they cost, so you can see whether a mistake is fading
+  function mistakeMonthTable(tr, unit){
+    const mk = t => { const d = new Date(t.ts); return isNaN(d) ? null : d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0"); }, v = t => unit === "$" ? tNet(t) : Number(t.r) || 0, by = {};
+    tr.forEach(t => { const k = mk(t), x = v(t); if (!k || x == null) return; const o = by[k] = by[k] || {n: 0, m: 0, s: 0}; o.n++; if (t.tags && t.tags.length){ o.m++; o.s += x; } });
+    const keys = Object.keys(by).sort().reverse(); if (keys.length < 2 || !keys.some(k => by[k].m)) return null;
+    const en = cfg.lang === "en", pc = o => Math.round(100 * o.m / o.n) + (en ? "%" : " %"), wrap = el("div","tablebox"), tb = el("table"), th = el("thead"), hr = el("tr"), bd = el("tbody");
+    [LT("Chyby po měsících", "Mistakes by month"), LT("Obchodů", "Trades"), LT("S chybou", "With a mistake"), LT("Výsledek s chybou", "Result with a mistake")].forEach((h, i) => { const c = el("th", i ? "num" : null, h); if (en && c.firstChild) c.firstChild.__en = c.firstChild.nodeValue; hr.appendChild(c); }); th.appendChild(hr); tb.appendChild(th);
+    keys.forEach(k => { const o = by[k], r = el("tr"), nm = new Date(Number(k.slice(0, 4)), Number(k.slice(5)) - 1, 1).toLocaleDateString(LOCD, {month: "long", year: "numeric"}), c = el("td","num", o.m ? fmtU(o.s, unit) : "–");
+      if (o.m) c.style.color = o.s >= 0 ? "var(--good)" : "var(--bad)"; [el("td", null, nm.charAt(0).toUpperCase() + nm.slice(1)), el("td","num", String(o.n)), el("td","num", o.m + " (" + pc(o) + ")"), c].forEach(x => { if (en && x.firstChild) x.firstChild.__en = x.firstChild.nodeValue; r.appendChild(x); }); bd.appendChild(r); });
+    tb.appendChild(bd); wrap.appendChild(tb);
+    const a = by[keys[0]], b = by[keys[1]], sa = 100 * a.m / a.n, sb = 100 * b.m / b.n;
+    const note = el("p","small muted", a.n < 5 ? LT("Podíl obchodů s chybou a jejich výsledek po měsících. V posledním měsíci je zatím málo obchodů na porovnání.", "The share of trades with a mistake and their result by month. The latest month has too few trades to compare yet.")
+      : sa < sb - 5 ? LT("Podíl obchodů s chybou klesl z " + pc(b) + " na " + pc(a) + ". Chyby ubývají.", "The share of trades with a mistake fell from " + pc(b) + " to " + pc(a) + ". Mistakes are fading.")
+      : sa > sb + 5 ? LT("Podíl obchodů s chybou stoupl z " + pc(b) + " na " + pc(a) + ". Podívej se v rozpadu Chyba, která se vrací.", "The share of trades with a mistake rose from " + pc(b) + " to " + pc(a) + ". Check the Mistake breakdown to see which one is coming back.")
+      : LT("Podíl obchodů s chybou je proti minulému měsíci podobný (" + pc(b) + " a " + pc(a) + ").", "The share of trades with a mistake is about the same as last month (" + pc(b) + " and " + pc(a) + ")."));
+    if (en && note.firstChild) note.firstChild.__en = note.firstChild.nodeValue; wrap.appendChild(note); return wrap;
+  }
+
   // trade number within the day: does the result fade after the first trades?
   function rankTable(tr, unit){
     const rk = new Map(), cnt = {}; jSorted().forEach(t => { const d = tDay(t); cnt[d] = (cnt[d] || 0) + 1; rk.set(t, cnt[d]); });
@@ -7739,6 +7757,8 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
       const rows = el("div"); railRow(rows, "Nejlepší setup", ks[0] + " (" + sgn(by[ks[0]]) + " R)");
       if (ks.length > 1) railRow(rows, "Nejslabší setup", ks[ks.length - 1] + " (" + sgn(by[ks[ks.length - 1]]) + " R)");
       railRow(rows, "Nejčastější chyba", tk.length ? tk[0] + " (" + tags[tk[0]] + "×)" : "žádná zapsaná");
+      { const wM = tr.filter(t => t.tags && t.tags.length); if (wM.length){ const wS = wM.reduce((x, t) => x + (Number(t.r) || 0), 0), wEn = cfg.lang === "en", r = el("div","rrow"), l = el("span", null, wEn ? "Trades with a mistake" : "Obchody s chybou"), v = el("b", wS < 0 ? "neg" : wS > 0 ? "pos" : null, (wEn ? wM.length + (wM.length === 1 ? " trade" : " trades") : pl(wM.length, "obchod", "obchody", "obchodů")) + " · " + sgn(wS).replace(/^-/, "−") + " R");
+        [l, v].forEach(x => { if (wEn && x.firstChild) x.firstChild.__en = x.firstChild.nodeValue; r.appendChild(x); }); rows.appendChild(r); } }
       if (withCk.length) railRow(rows, "Seznam splněn", full + " z " + withCk.length + " obchodů");
       box.appendChild(rows);
     }
@@ -8704,6 +8724,14 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
           box.appendChild(g11); const mp = el("p","small muted", mS < 0 ? (xEn ? "Trades you marked with a mistake cost " + fmtU(mS, unit).replace(/^−/, "") + " together. " + (mW ? "The costliest was “" + mName(mK) + "” (" + mW.n + "×, " + fmtU(mW.s, unit) + "). " : "") + (mC.length ? "The clean trades alone ended at " + fmtU(mR, unit) + "." : "") : "Obchody, které sis označil chybou, stály dohromady " + fmtU(mS, unit).replace(/^−/, "") + ". " + (mW ? "Nejdražší byla chyba „" + mName(mK) + "“ (" + mW.n + "×, " + fmtU(mW.s, unit) + "). " : "") + (mC.length ? "Samotné čisté obchody skončily na " + fmtU(mR, unit) + "." : ""))
             : (xEn ? "Trades marked with a mistake ended " + fmtU(mS, unit) + " together. A mistake breaks your process even when the trade works out, so keep tracking them." : "Obchody označené chybou skončily dohromady " + fmtU(mS, unit) + ". Chyba je porušení postupu, i když obchod vyšel, proto je dál sleduj."));
           if (xEn && mp.firstChild) mp.firstChild.__en = mp.firstChild.nodeValue; box.appendChild(mp); } }
+      // revenge trades: entries after a loss marked as revenge against clean entries after a loss
+      { const vV = t => unit === "$" ? tNet(t) : Number(t.r) || 0, vA = tr.filter(t => t.rev != null && vV(t) != null), vY = vA.filter(t => t.rev), vN = vA.filter(t => !t.rev), vSum = a => a.reduce((x, t) => x + vV(t), 0);
+        if (vA.length >= 3 && vY.length){ const vS = vSum(vY), vC = vSum(vN), g12 = el("div","tiles"), vAy = vS / vY.length, vAn = vN.length ? vC / vN.length : null;
+          g12.appendChild(xT(xEn ? "Revenge trades" : "Revenge obchody", vY.length + (xEn ? " of " : " z ") + vA.length + " (" + Math.round(100 * vY.length / vA.length) + (xEn ? "%)" : " %)"), "neg"));
+          g12.appendChild(xT(xEn ? "Result of revenge trades" : "Výsledek revenge obchodů", fmtU(vS, unit), vS >= 0 ? "pos" : "neg"));
+          g12.appendChild(xT(xEn ? "Average: clean / revenge" : "Průměr: čistý vstup / revenge", (vAn == null ? "–" : fmtU(vAn, unit)) + " / " + fmtU(vAy, unit)));
+          box.appendChild(g12); const vp = el("p","small muted", (xEn ? "Entries after a loss of the day: " + vY.length + " you marked as revenge, " + vN.length + " as a clean entry." : "Vstupy po ztrátě dne: " + vY.length + " sis označil jako revenge, " + vN.length + " jako čistý vstup.") + (vS < 0 ? (xEn ? " Revenge trades cost " + fmtU(vS, unit).replace(/^−/, "") + " together. A break after a loss or a daily loss limit helps keep the next entry from being a reaction to the loss." : " Revenge obchody stály dohromady " + fmtU(vS, unit).replace(/^−/, "") + ". Pauza po ztrátě nebo denní limit ztráty pomáhá, aby další vstup nebyl reakcí na ztrátu.") : (xEn ? " Revenge trades ended " + fmtU(vS, unit) + " together. Even when they work out, they are entries outside your plan." : " Revenge obchody skončily dohromady " + fmtU(vS, unit) + ". I když vyjdou, jsou to vstupy mimo plán.")));
+          if (xEn && vp.firstChild) vp.firstChild.__en = vp.firstChild.nodeValue; box.appendChild(vp); } }
       // fees: total paid, result before fees and how much of the gross profit they took
       { const fT = tr.filter(t => tNet(t) != null), fF = fT.reduce((a, t) => a + (Number(t.fee) || 0), 0), fN = fT.reduce((a, t) => a + tNet(t), 0), fG = fN + fF;
         if (fF > 0 && fT.length){ const g8 = el("div","tiles"), fPc = fG > 0 ? Math.round(100 * fF / fG) : null;
@@ -8747,7 +8775,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
       [groupTable("Setup", tr, t => t.setup || "Jiný", null, unit), symsOf(tr) > 1 ? groupTable("Trh", tr, t => t.sym || "–", null, unit) : null, monthTable(tr, unit), groupTable("Den", tr, t => D[(new Date(t.ts).getDay() + 6) % 7], D, unit),
        groupTable("Hodina", tr, t => { const h = new Date(t.ts).getHours(); return isNaN(h) ? null : String(h).padStart(2, "0") + ":00"; }, Array.from({length: 24}, (x, i) => String(i).padStart(2, "0") + ":00"), unit), dayHourTable(jf.dh ? planTrim(jFiltered(true)) : tr, unit), rankTable(tr, unit), cntTable(tr, unit), prevTable(tr, unit), gapTable(tr, unit), prevDayTable(tr, unit), tgtTable(tr, unit), stopTable(tr, unit), qtyTable(tr, unit),
        premOn() ? groupTable("Cyklus (New York)", tr, tradeCycle, CYCN.concat(["Londýn", "Asie", "Mimo cykly"]), unit) : null, groupTable("Směr", tr, t => t.dir === "short" ? "Short" : "Long", null, unit), groupTable("Plán dne", tr, bias, ["Ve směru plánu","Proti plánu","Bez plánu"], unit),
-       groupTable("Seznam", tr, t => t.ck ? (t.ck.k === t.ck.n ? "Splněný" : "Nesplněný") : null, null, unit), groupTable("Chyba", tr, t => (t.tags && t.tags.length) ? t.tags : null, null, unit),
+       groupTable("Seznam", tr, t => t.ck ? (t.ck.k === t.ck.n ? "Splněný" : "Nesplněný") : null, null, unit), groupTable("Chyba", tr, t => (t.tags && t.tags.length) ? t.tags : null, null, unit), mistakeMonthTable(tr, unit),
        groupTable("Před vstupem", tr, t => t.emo || null, EMO, unit), groupTable("Hodnocení", tr, t => t.grade ? gradeName(t.grade) : null, GRADES.map(x => x[1]), unit),
        groupTable("Seance", tr, sessOfTrade, TF_SESS, unit), groupTable("Plán obchodu", tr, t => t.plan ? (t.plan === "yes" ? "Dodržen" : "Nedodržen") : null, ["Dodržen","Nedodržen"], unit),
        groupTable("Draw on liquidity", tr, t => (t.dol && t.dol.length) ? t.dol : null, null, unit), groupTable("Confluence", tr, t => (t.conf && t.conf.length) ? t.conf : null, null, unit),
