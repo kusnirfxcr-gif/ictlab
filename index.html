@@ -5571,6 +5571,19 @@ body .zm-ctl button svg{width:14px;height:14px}
 /* the Ultra button and the watcher hero shine stay still instead of repainting 60 times a second */
 html body .tb-up.t-ultra:not(:hover) .ho{animation:none!important;--px:68%}
 .hl-ul .hl-holo{animation:none!important;--ux:62%}
+
+.pf-fxw{position:relative}
+.pf-fxs{user-select:none;-webkit-user-select:none;cursor:grab}
+.pf-fxs.drag{cursor:grabbing;scroll-snap-type:none}
+.pf-fxs.drag .pf-fxb{pointer-events:none}
+.pf-fxs.at-end{-webkit-mask-image:none;mask-image:none}
+.pf-fxs:not(.at-start):not(.at-end){-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.pf-fxs.at-end:not(.at-start){-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px);mask-image:linear-gradient(90deg,transparent,#000 28px)}
+.pf-fxar{position:absolute;top:50%;z-index:3;width:34px!important;height:34px!important;min-height:0!important;padding:0!important;border-radius:50%!important;display:grid!important;place-items:center;transform:translateY(-60%);background:var(--surface)!important;border:1px solid var(--line)!important;box-shadow:0 6px 18px -6px rgba(0,0,0,.45)!important;color:var(--ink)}
+.pf-fxar.l{left:-6px}.pf-fxar.r{right:-6px}
+.pf-fxar svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pf-fxar[hidden]{display:none!important}
+@media (hover:none){.pf-fxar{display:none!important}.pf-fxs{cursor:auto}}
 </style>
 </head>
 <body>
@@ -13417,6 +13430,16 @@ html body .tb-up.t-ultra:not(:hover) .ho{animation:none!important;--px:68%}
         if (q[0] !== "none"){ const d = el("i","cmp-deco"); d.setAttribute("aria-hidden","true"); d.innerHTML = cmpFrame(q[0]); w.appendChild(d); } b.appendChild(w); b.appendChild(el("small", null, LT(q[1], q[2])));
         b.addEventListener("click", () => { if (!profile) profile = {sym: "NQ", syms: ["NQ"], goal: 10, level: "start"}; if (cur() === q[0]) return; profile.deco = q[0]; profSave(); try { socSyncMe(); } catch(e){} paintFx(); drawAv(); again(); try { fxPlay(hd, 2600); } catch(e){} });
         strip.appendChild(b); }); paintFx();
+      // desktop: arrows, mouse wheel and drag move the row (touch scrolls natively)
+      { const wrap = el("div","pf-fxw"), arrow = (d) => { const b = el("button","pf-fxar " + (d < 0 ? "l" : "r")); b.type = "button"; b.setAttribute("aria-label", d < 0 ? LT("Předchozí rámečky", "Previous frames") : LT("Další rámečky", "More frames")); b.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="' + (d < 0 ? "M10 3.5 5.5 8 10 12.5" : "M6 3.5 10.5 8 6 12.5") + '"/></svg>'; b.addEventListener("click", () => strip.scrollBy({left: d * strip.clientWidth * .8, behavior: "smooth"})); return b; };
+        const al = arrow(-1), ar = arrow(1), edge = () => { const m = strip.scrollWidth - strip.clientWidth; al.hidden = strip.scrollLeft < 12; ar.hidden = strip.scrollLeft > m - 12; strip.classList.toggle("at-end", strip.scrollLeft > m - 12); strip.classList.toggle("at-start", strip.scrollLeft < 12); };
+        row.replaceChild(wrap, strip); wrap.appendChild(strip); wrap.appendChild(al); wrap.appendChild(ar);
+        strip.addEventListener("scroll", edge, {passive: true}); setTimeout(edge, 60); try { new ResizeObserver(edge).observe(strip); } catch(e){}
+        strip.addEventListener("wheel", ev => { if (Math.abs(ev.deltaY) > Math.abs(ev.deltaX) && strip.scrollWidth > strip.clientWidth){ const m = strip.scrollWidth - strip.clientWidth; if ((ev.deltaY > 0 && strip.scrollLeft < m - 1) || (ev.deltaY < 0 && strip.scrollLeft > 1)){ ev.preventDefault(); strip.scrollLeft += ev.deltaY; } } }, {passive: false});
+        let dx = null, sl = 0, moved = false; strip.addEventListener("pointerdown", ev => { if (ev.pointerType !== "mouse" || ev.button) return; dx = ev.clientX; sl = strip.scrollLeft; moved = false; });
+        strip.addEventListener("pointermove", ev => { if (dx == null) return; const d = ev.clientX - dx; if (Math.abs(d) > 4 && !moved){ moved = true; strip.classList.add("drag"); try { strip.setPointerCapture(ev.pointerId); } catch(e){} } if (moved) strip.scrollLeft = sl - d; });
+        const up = () => { if (dx == null) return; dx = null; setTimeout(() => strip.classList.remove("drag"), 0); }; strip.addEventListener("pointerup", up); strip.addEventListener("pointercancel", up); strip.addEventListener("lostpointercapture", up); if (0) strip.addEventListener("x", () => { if (dx == null) return; dx = null; setTimeout(() => strip.classList.remove("drag"), 0); });
+        strip.addEventListener("click", ev => { if (moved){ ev.stopPropagation(); ev.preventDefault(); moved = false; } }, true); }
       box.appendChild(row); box.appendChild(lk); } catch(e){ if (window.console) console.error(e); }
     // level: one tap opens the whole level path
     const lvb = el("button","pf-lv"), lm = el("div","pf-lvm"), lk = el("div","pf-lvk"); lvb.type = "button"; lvb.setAttribute("aria-label", LT("Levely a odměny", "Levels and rewards")); lvb.appendChild(lvEmb(L.n, 46));
