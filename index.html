@@ -1304,6 +1304,7 @@ body.sakura #lr .lr-go{color:#a12c78}
 .drov .drbar{display:flex;gap:4px} .drov .drbar i{flex:1;height:5px;border-radius:3px;background:var(--line)} .drov .drbar i.ok{background:var(--good)} .drov .drbar i.no{background:var(--bad)} .drov .drbar i.cur{background:var(--accent)}
 .drov .drfb{min-height:44px;margin:0;font-size:14px;line-height:1.45}
 .drov .drctl{display:flex;gap:8px;align-items:center} .drov .drctl .primary{flex:1}
+.drov .dr-kinds{margin:0;line-height:1.5}
 .drov .drctl .arr{width:46px;padding:10px 0;font-size:18px}
 .drov .dropts{display:flex;flex-direction:column;gap:8px}
 .drov .dropts button{text-align:left;padding:12px 14px;line-height:1.35;font-weight:600}
@@ -11684,9 +11685,9 @@ body .zm-ctl button svg{width:14px;height:14px}
         const again = el("button", null, LT("Další kolo", "Another round")); again.type = "button"; again.addEventListener("click", () => { o.close(); openTopicReview(); }); o.card.appendChild(again); };
       if (!picks.length){ clear(o.card); o.card.appendChild(head()); o.card.appendChild(el("p","muted", LT("Nejdřív projdi aspoň jedno obrázkové téma v Učení.", "First go through at least one picture topic in Learning."))); return; }
       view(); }
-    function openDrill(chal){ chal = chal === true; const o = overlay("drov"), ROUNDS = 8; let mode = "all", i = 0, res = [], run = 0, r = null, sel = null, shown = false, t0 = 0;
+    function openDrill(chal){ chal = chal === true; const o = overlay("drov"), ROUNDS = 8; let mode = "all", i = 0, res = [], kinds = [], run = 0, r = null, sel = null, shown = false, t0 = 0;
       const head = () => { const h = el("div","row"), x = el("button","ck-del","Zavřít"); x.type = "button"; x.addEventListener("click", () => { drSeed = null; o.close(); }); h.appendChild(el("span","kick", chal ? "Výzva dne" : "Poznej to na grafu")); h.appendChild(x); return h; };
-      const start = () => { i = 0; res = []; t0 = Date.now(); if (chal) drSeed = chalSeed("tape-chal-" + chalKey()); next(); };
+      const start = () => { i = 0; res = []; kinds = []; t0 = Date.now(); if (chal) drSeed = chalSeed("tape-chal-" + chalKey()); next(); };
       const next = () => { const ks = mode === "all" ? ["swing","fvg","disp","sweep","bos"] : [mode]; r = drMake(ks[Math.floor(rnd() * ks.length)]) || drMake("swing"); sel = null; shown = false; view(); };
       const introChal = () => { clear(o.card); o.card.appendChild(head()); const cs = chalStats();
         o.card.appendChild(el("p","drq", cs.today ? "Dnešní výzva: " + cs.today.ok + " z " + ROUNDS : "Osm grafů, stejných pro všechny"));
@@ -11703,6 +11704,11 @@ body .zm-ctl button svg{width:14px;height:14px}
           const sh = el("button", null, "Zkopírovat výsledek"); sh.type = "button"; sh.addEventListener("click", () => { const txt = "Tape · výzva dne " + chalKey() + ": " + lp.chal[k].ok + "/" + ROUNDS + " " + res.map(x => x ? "🟩" : "🟥").join(""); try { navigator.clipboard.writeText(txt).then(() => toast("Zkopírováno. Vlož to do Komunity nebo pošli.")); } catch(e){ toast(txt); } });
           o.card.appendChild(sh); try { if (good === ROUNDS) confetti(o.card, 26); } catch(e){} trainRender(); return; }
         o.card.appendChild(el("p","big", good + " z " + ROUNDS)); o.card.appendChild(el("p","muted", good === ROUNDS ? "Bez chyby. Zkus těžší výběr nebo si dej další kolo." : good >= 5 ? "Dobrá práce. Chyby si prohlédni u vysvětlení a dej další kolo." : "Oko se teprve učí. Vrať se k lekci o tomhle pojmu a zkus to znovu."));
+        if (mode === "all" && kinds.length){ const en = cfg.lang === "en", nm = k => en && k === "swing" ? "Swings" : (KINDS.find(x => x[0] === k) || [k, k])[1], tl = {};   // this round by concept, so the weakest one can be drilled on its own
+          kinds.forEach((k, j) => { const t = tl[k] || (tl[k] = {n: 0, ok: 0}); t.n++; if (res[j]) t.ok++; });
+          const ks = KINDS.map(x => x[0]).filter(k => tl[k]), bd = el("p","small muted dr-kinds", (en ? "By concept: " : "Podle pojmů: ") + ks.map(k => nm(k) + " " + tl[k].ok + "/" + tl[k].n).join(" · ")); if (en && bd.firstChild) bd.firstChild.__en = bd.firstChild.nodeValue; o.card.appendChild(bd);
+          const wk = ks.filter(k => tl[k].ok < tl[k].n).sort((a, b) => tl[a].ok / tl[a].n - tl[b].ok / tl[b].n || tl[b].n - tl[a].n)[0];
+          if (wk){ const wb = el("button","dr-weak", (en ? "Practise only " : "Procvičit jen ") + nm(wk)); wb.type = "button"; if (en && wb.firstChild) wb.firstChild.__en = wb.firstChild.nodeValue; wb.addEventListener("click", () => { mode = wk; start(); }); o.card.appendChild(wb); } }
         const row = el("div","drctl"), again = el("button","primary","Další kolo"), ch = el("button", null, "Změnit výběr"); again.type = ch.type = "button"; again.addEventListener("click", start); ch.addEventListener("click", intro); row.appendChild(ch); row.appendChild(again); o.card.appendChild(row); try { if (good === ROUNDS) confetti(o.card, 26); } catch(e){} };
       const view = () => { clear(o.card); o.card.appendChild(head()); const bar = el("div","drbar"); for (let k = 0; k < ROUNDS; k++) bar.appendChild(el("i", k < res.length ? (res[k] ? "ok" : "no") : k === i ? "cur" : null)); o.card.appendChild(bar);
         o.card.appendChild(el("p","drq", r.q[0])); const svg = document.createElementNS("http://www.w3.org/2000/svg","svg"); svg.setAttribute("viewBox","0 0 340 190"); svg.setAttribute("class","drc"); svg.setAttribute("role","img"); svg.setAttribute("aria-label","Cvičný svíčkový graf"); o.card.appendChild(svg);
@@ -11710,7 +11716,7 @@ body .zm-ctl button svg{width:14px;height:14px}
         const paint = () => { drDraw(svg, r, sel, shown); okb.disabled = !shown && sel == null; };
         svg.addEventListener("click", ev => { if (shown) return; const b = svg.getBoundingClientRect(), x = (ev.clientX - b.left) / b.width * 340; sel = Math.max(0, Math.min(N - 1, Math.floor((x - 12) / ((340 - 24) / N)))); fb.textContent = "Vybraná svíčka " + (sel + 1) + ". z " + N + ". Potvrď, nebo ji šipkami posuň."; paint(); });
         L.addEventListener("click", () => { if (shown) return; sel = Math.max(0, (sel == null ? Math.floor(N / 2) : sel) - 1); paint(); }); R.addEventListener("click", () => { if (shown) return; sel = Math.min(N - 1, (sel == null ? Math.floor(N / 2) : sel) + 1); paint(); });
-        okb.addEventListener("click", () => { if (shown){ i++; if (i >= ROUNDS) finish(); else next(); return; } if (sel == null) return; const ok = !!r.ans[sel]; shown = true; res.push(ok); run = ok ? run + 1 : 0; const d = lp.drill; d.n++; if (ok) d.ok++; if (run > d.best) d.best = run; keep();
+        okb.addEventListener("click", () => { if (shown){ i++; if (i >= ROUNDS) finish(); else next(); return; } if (sel == null) return; const ok = !!r.ans[sel]; shown = true; res.push(ok); kinds.push(r.kind); run = ok ? run + 1 : 0; const d = lp.drill; d.n++; if (ok) d.ok++; if (run > d.best) d.best = run; keep();
           fb.className = "drfb small " + (ok ? "pos" : "neg"); fb.textContent = (ok ? "Správně. " : "Vedle, správná svíčka je označená zeleně. ") + r.q[1]; okb.textContent = i === ROUNDS - 1 ? "Výsledek" : "Další graf"; L.hidden = R.hidden = true; paint(); try { if (ok) confetti(okb, 10); } catch(e){} });
         ctl.appendChild(L); ctl.appendChild(R); ctl.appendChild(okb); o.card.appendChild(fb); o.card.appendChild(ctl); paint(); };
       intro(); }
