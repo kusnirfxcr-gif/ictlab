@@ -75,10 +75,18 @@ const SB_URL = "https://eqzcsmqfykihipzppdih.supabase.co", SB_KEY = "sb_publisha
 const KEY_RE = /^[a-f0-9]{32}$/, HOOK_PLANS = { ultra: 1 };
 
 export class HookRoom extends DurableObject {
-  async open(uid) { await this.ctx.storage.put("uid", String(uid)); return true; }
+  async open(uid) { await this.ctx.storage.put("uid", String(uid)); const early = (await this.ctx.storage.get("early")) || [];
+    if (early.length) { let list = (await this.ctx.storage.get("ev")) || [], n = (await this.ctx.storage.get("n")) || 0; early.forEach(e => { n++; list.push({ id: n, ts: e.ts, d: e.d }); }); await this.ctx.storage.put({ ev: list.slice(-40), n }); await this.ctx.storage.delete("early"); }
+    return true; }
+  // last time TradingView reached this room (also counts posts that arrived before the room was opened)
+  async seen() { return (await this.ctx.storage.get("hit")) || 0; }
+  // per-account index: one key for the whole account, whichever device opens first; a key that TradingView actually uses wins
+  async claim(k, kHit, curHit) { const cur = await this.ctx.storage.get("k");
+    if (!cur || (k !== cur && kHit > curHit)) { await this.ctx.storage.put("k", k); return k; } return cur; }
+  async cur() { return (await this.ctx.storage.get("k")) || ""; }
   async push(d) {
-    const uid = await this.ctx.storage.get("uid"); if (!uid) return "closed";
-    const now = Date.now(); let list = (await this.ctx.storage.get("ev")) || [], n = (await this.ctx.storage.get("n")) || 0;
+    const now = Date.now(); await this.ctx.storage.put("hit", now);
+    const uid = await this.ctx.storage.get("uid"); if (!uid) { await this.ctx.storage.put("early", [...((await this.ctx.storage.get("early")) || []), { ts: now, d }].slice(-10)); return "closed"; } let list = (await this.ctx.storage.get("ev")) || [], n = (await this.ctx.storage.get("n")) || 0;
     if (list.filter(e => now - e.ts < 60000).length >= 30) return "busy";   // a runaway alert cannot flood the room
     n++; list.push({ id: n, ts: now, d }); if (list.length > 40) list = list.slice(-40);
     await this.ctx.storage.put({ ev: list, n }); return "ok";
@@ -106,8 +114,12 @@ async function hookOpen(request, env) {
   if (!uid && row) uid = row.user_id;
   if (!uid) return hjson({ error: "sign in", a: ust, r: ar.status }, 401);
   if (!row || !HOOK_PLANS[row.plan] || (row.valid_until && Date.parse(row.valid_until) < Date.now())) return hjson({ error: "plan" }, 403);
-  await env.HOOK.get(env.HOOK.idFromName(k)).open(uid);
-  return hjson({ ok: true }, 200);
+  const idx = env.HOOK.get(env.HOOK.idFromName("u:" + uid)), cur = await idx.cur();
+  let use = k;
+  if (cur && cur !== k) { const [a, b] = await Promise.all([env.HOOK.get(env.HOOK.idFromName(k)).seen(), env.HOOK.get(env.HOOK.idFromName(cur)).seen()]); use = await idx.claim(k, a, b); }
+  else if (!cur) use = await idx.claim(k, 0, 0);
+  await env.HOOK.get(env.HOOK.idFromName(use)).open(uid);
+  return hjson({ ok: true, k: use }, 200);
 }
 async function hookPost(request, env, url) {
   const k = url.searchParams.get("k") || ""; if (!KEY_RE.test(k)) return hjson({ error: "bad key" }, 400);

@@ -5518,6 +5518,22 @@ html:not([data-t]) body:not(.sakura) .hl-mdir button.on{border-color:var(--accen
 html:not([data-t]) body:not(.sakura){--accent:#c3b5ff;--accent-soft:rgba(195,181,255,.14);--th-glow:#8b6cf6;--th-glow2:#ff7ac8;--th-pri:linear-gradient(125deg,#ff7ac8 0%,#a855f7 45%,#38bdf8 100%);--th-priink:#fff}
 html:not([data-t]) body:not(.sakura) .lg-quick,html:not([data-t]) body:not(.sakura) .logrow .lg-quick,html:not([data-t]) body:not(.sakura) .tb-trade #tb-quick,html:not([data-t]) body:not(.sakura) #tb-quick{background:linear-gradient(125deg,#ff7ac8 0%,#a855f7 45%,#38bdf8 100%);color:#fff}
 /* noc-f:end */
+
+/* profile sheet: animated photo frames picked in place */
+.pf-look.pf-fx{display:block;margin:14px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.pf-fxh{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--muted)}
+.pf-fxh .pf-fxmore{margin-left:auto}
+.pf-fxs{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;margin:10px -4px 0;padding:4px 4px 6px;scrollbar-width:none}
+.pf-fxs::-webkit-scrollbar{display:none}
+.pf-fxs{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);padding-right:24px}
+.pf-fxb{flex:0 0 76px;scroll-snap-align:start;display:flex!important;flex-direction:column;align-items:center;gap:2px;width:76px!important;min-height:0!important;padding:14px 0 8px!important;border-radius:16px!important;background:var(--surface2)!important;border:1px solid var(--line)!important;box-shadow:none!important;overflow:visible;transition:border-color .2s,transform .2s}
+.pf-fxb:active{transform:scale(.96)}
+.pf-fxb.on{border-color:var(--accent)!important;box-shadow:0 0 0 1.5px var(--accent) inset!important}
+.pf-fxb small{margin-top:12px;font-size:11px;font-weight:600;color:var(--ink);white-space:nowrap}
+.pf-fxa{margin:2px 0}
+.pf-fxa .av b{font-size:16px}
+.pf-fxb .fx3 fx-l{animation-play-state:paused}
+.pf-fxb.play .fx3 fx-l,.pf-fxb:hover .fx3 fx-l{animation-play-state:running}
 </style>
 </head>
 <body>
@@ -13337,10 +13353,20 @@ html:not([data-t]) body:not(.sakura) .lg-quick,html:not([data-t]) body:not(.saku
     const top = el("div","pf-nm"); top.appendChild(nmEl); top.appendChild(el("span","lv-tag", lvTag())); tx.appendChild(top); tx.appendChild(el("span","small muted", auth.email || "")); hd.appendChild(avb); hd.appendChild(tx); box.appendChild(hd); rwFrameEl(hd); try { wrDress(hd); fxPlay(hd, 6000); } catch(e){}
     try { hd.appendChild(rwStrip(r.xp, L)); } catch(e){ if (window.console) console.error(e); }
     try { const pk = pathOf(), pr2 = el("div","pf-path"), pl = el("span", null, LT("Cesta", "Path")), pn = el("span","pth-chip"), pb = el("button","pth-ch", LT("Změnit", "Change")); pn.appendChild(pathIc(pk)); pn.appendChild(el("b", null, pathLabel(pk))); pb.type = "button"; pb.addEventListener("click", pathPick); pr2.appendChild(pl); pr2.appendChild(pn); pr2.appendChild(pb); box.appendChild(pr2); box.appendChild(mcBadgeRow()); } catch(e){ if (window.console) console.error(e); }
-    try { const row = el("div","pf-look"), eb = el("button"), lk = el("div","pf-lookbox"); eb.type = "button"; eb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/></svg>'; { const sp = el("span", null, LT("Banner a rámeček", "Banner and frame")); if (sp.firstChild) sp.firstChild.__en = sp.textContent; eb.appendChild(sp); } lk.hidden = !rwLookOpen; eb.setAttribute("aria-expanded", String(rwLookOpen));
+    try { const row = el("div","pf-look pf-fx"), eb = el("button","pf-fxmore"), lk = el("div","pf-lookbox"); eb.type = "button"; eb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/></svg>'; { const sp = el("span", null, LT("Banner a další", "Banner and more")); if (sp.firstChild) sp.firstChild.__en = sp.textContent; eb.appendChild(sp); } lk.hidden = !rwLookOpen; eb.setAttribute("aria-expanded", String(rwLookOpen));
       eb.addEventListener("click", () => { rwLookOpen = !rwLookOpen; lk.hidden = !rwLookOpen; eb.setAttribute("aria-expanded", String(rwLookOpen)); });
       const sec2 = (t, sub) => { const w = el("div"); w.style.display = "contents"; lk.appendChild(el("h3", null, t)); if (sub) lk.appendChild(el("p","small muted", sub)); lk.appendChild(w); return w; };
-      rwSections(sec2, L, r.m, again, drawAv, hd); row.appendChild(eb); box.appendChild(row); box.appendChild(lk); } catch(e){ if (window.console) console.error(e); }
+      rwSections(sec2, L, r.m, again, drawAv, hd);
+      // the animated photo frames, picked right here: one tap applies and saves
+      const fh = el("div","pf-fxh"), strip = el("div","pf-fxs"), FDR = isFdr(); fh.appendChild(el("span", null, LT("Rámeček kolem fotky", "Photo frame"))); fh.appendChild(eb); row.appendChild(fh); row.appendChild(strip);
+      const cur = () => { const k = (profile && profile.deco) || "none"; return CMP_OLD[k] || k; };
+      const paintFx = () => strip.querySelectorAll(".pf-fxb").forEach(x => { const on = x.dataset.k === cur(); x.classList.toggle("on", on); x.classList.toggle("play", on); x.setAttribute("aria-pressed", String(on)); });
+      CMP_FR.filter(q => FDR || q[0] !== "wraith").forEach(q => { const b = el("button","pf-fxb fx-host"); b.type = "button"; b.dataset.k = q[0];
+        const w = el("span","avx pf-fxa"), a = el("span","av"); a.style.setProperty("--sz", "40px"); if (profile && profile.avatar && !profile.avk){ const i = el("img"); i.src = profile.avatar; i.alt = ""; i.loading = "lazy"; a.appendChild(i); } else a.appendChild(el("b", null, (nickOf() || "T").charAt(0).toUpperCase())); w.appendChild(a);
+        if (q[0] !== "none"){ const d = el("i","cmp-deco"); d.setAttribute("aria-hidden","true"); d.innerHTML = cmpFrame(q[0]); w.appendChild(d); } b.appendChild(w); b.appendChild(el("small", null, LT(q[1], q[2])));
+        b.addEventListener("click", () => { if (!profile) profile = {sym: "NQ", syms: ["NQ"], goal: 10, level: "start"}; if (cur() === q[0]) return; profile.deco = q[0]; profSave(); try { socSyncMe(); } catch(e){} paintFx(); drawAv(); again(); try { fxPlay(hd, 2600); } catch(e){} });
+        strip.appendChild(b); }); paintFx();
+      box.appendChild(row); box.appendChild(lk); } catch(e){ if (window.console) console.error(e); }
     // level: one tap opens the whole level path
     const lvb = el("button","pf-lv"), lm = el("div","pf-lvm"), lk = el("div","pf-lvk"); lvb.type = "button"; lvb.setAttribute("aria-label", LT("Levely a odměny", "Levels and rewards")); lvb.appendChild(lvEmb(L.n, 46));
     lk.appendChild(el("b", null, L.name)); lk.appendChild(el("span", null, "Level " + L.n + " · " + lvNum(r.xp) + " XP")); lm.appendChild(lk); lm.appendChild(lvBar(L)); lm.appendChild(el("span","small muted", lvNextLine(L))); lvb.appendChild(lm);
@@ -14731,7 +14757,7 @@ html:not([data-t]) body:not(.sakura) .lg-quick,html:not([data-t]) body:not(.saku
     const hlKey = () => { if (!/^[a-f0-9]{32}$/.test(hl.k || "")){ const a = new Uint8Array(16); crypto.getRandomValues(a); hl.k = [...a].map(x => x.toString(16).padStart(2, "0")).join(""); hlSave(); } return hl.k; };
     const hlUrl = () => location.origin + "/api/hook?k=" + hlKey(), hlNum = v => v == null || !isFinite(v) ? "–" : Number(v).toLocaleString(LT("cs-CZ", "en-GB"), {maximumFractionDigits: 2});
     const HL_WARN = () => LT("Není to investiční doporučení ani signál. Hlídač jen kontroluje pravidla, která sis nastavil sám. Obchodování futures je rizikové a můžeš přijít o peníze.", "This is not investment advice or a signal. The watcher only checks the rules you set yourself. Trading futures is risky and you can lose money.");
-    let hlCode = "", hlErr = "", hlLog = [], hlTimer = 0, hlBusy = false, hlOpened = false, hlFirst = true, hlMore = false;
+    let hlOpenAt = 0, hlCode = "", hlErr = "", hlLog = [], hlTimer = 0, hlBusy = false, hlOpened = false, hlFirst = true, hlMore = false;
     // every message TradingView sent stays on this device (last 20), so a setup that came while Tape was closed can still be taken
     const HLG = "tape-hlidac-log", hlgLoad = () => { try { const v = JSON.parse(localStorage.getItem(HLG) || "null"); return v && v.k === hl.k && Array.isArray(v.ev) ? v.ev : []; } catch(e){ return []; } };
     const hlgAdd = ev => { if (!ev || !ev.length) return; const cur = hlgLoad(), ids = new Set(cur.map(e => e.id + ":" + e.ts)); ev.forEach(e => { if (e && e.id && !ids.has(e.id + ":" + e.ts)) cur.push({id: e.id, ts: e.ts, d: e.d || {}}); }); cur.sort((a, b) => a.ts - b.ts); try { localStorage.setItem(HLG, JSON.stringify({k: hl.k, ev: cur.slice(-20)})); } catch(e){} };
@@ -14739,7 +14765,9 @@ html:not([data-t]) body:not(.sakura) .lg-quick,html:not([data-t]) body:not(.saku
       const r = await fetch("/api/hook/open", {method: "POST", headers: {"Authorization": "Bearer " + t, "Content-Type": "application/json"}, body: JSON.stringify({k: hlKey()})});
       if (r.status === 401 && !again){ try { auth.exp = 0; } catch(e){} return hlOpen(true); }   // a stale token: refresh it once and try again
       if (r.status === 401){ let j = {}; try { j = await r.clone().json(); } catch(e){} hlCode = " (" + (j.a || 0) + "/" + (j.r || 0) + ")"; } else hlCode = "";
-      if (r.ok){ hlOpened = true; hlErr = ""; return true; } hlErr = r.status === 403 ? LT("Hlídač je jen v plánu Ultra.", "The watcher is in the Ultra plan only.") : r.status === 401 ? LT("Hlídač tě nepoznal. Odhlas se a znovu přihlas.", "The watcher did not recognise you. Sign out and in again.") + hlCode : LT("Server Hlídače teď neodpovídá.", "The watcher server is not responding right now."); return false; }
+      if (r.ok){ hlOpened = true; hlErr = ""; hlOpenAt = Date.now(); let j = {}; try { j = await r.json(); } catch(e){}
+        if (j.k && /^[a-f0-9]{32}$/.test(j.k) && j.k !== hl.k){ hl.k = j.k; hl.last = 0; hl.run = null; hlFirst = true; hlSave(); setTimeout(hlRender, 0); }   // the server keeps one key per account, so every device reads the same room
+        return true; } hlErr = r.status === 403 ? LT("Hlídač je jen v plánu Ultra.", "The watcher is in the Ultra plan only.") : r.status === 401 ? LT("Hlídač tě nepoznal. Odhlas se a znovu přihlas.", "The watcher did not recognise you. Sign out and in again.") + hlCode : LT("Server Hlídače teď neodpovídá.", "The watcher server is not responding right now."); return false; }
     function hlApply(e){ const d = e.d || {}, st = String(d.s || "");
       if (st === "tap") hl.run = {stage: 1, dir: d.dir === "short" ? "short" : "long", lvl: String(d.lvl || "").slice(0, 24), px: Number(d.px), sym: String(d.sym || "").slice(0, 16), ts: e.ts, demo: !!d.demo};
       else if (st === "cisd"){ const b = hl.run && hl.run.stage === 1 ? hl.run : {dir: d.dir === "short" ? "short" : "long", lvl: String(d.lvl || "").slice(0, 24), sym: String(d.sym || "").slice(0, 16), demo: !!d.demo};
@@ -14751,7 +14779,8 @@ html:not([data-t]) body:not(.sakura) .lg-quick,html:not([data-t]) body:not(.saku
       try { if (hl.snd !== false){ const C = window.AudioContext || window.webkitAudioContext, c = new C(), o = c.createOscillator(), g = c.createGain(); o.frequency.value = 880; g.gain.value = .05; o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + .18); setTimeout(() => c.close(), 400); } } catch(e){}
       try { if (window.Notification && Notification.permission === "granted" && document.hidden && navigator.serviceWorker) navigator.serviceWorker.ready.then(reg => reg.showNotification(LT("Tape Hlídač", "Tape Watcher"), {body: txt + " " + LT("Není investiční doporučení. Hrozí ztráta peněz.", "Not investment advice. You can lose money."), tag: "tape-hlidac", icon: "icon-192.png"})).catch(() => {}); } catch(e){} }
     async function hlPoll(){ if (hlBusy || !hl.on || !hl.ok || !hlOk() || document.hidden) return; hlBusy = true;
-      try { if (!hlOpened && !(await hlOpen())){ hlBusy = false; hlRender(); return; }
+      try { if (hlOpened && Date.now() - hlOpenAt > 600000) hlOpened = false;   // re-check the account key every 10 minutes
+        if (!hlOpened && !(await hlOpen())){ hlBusy = false; hlRender(); return; }
         let r = await fetch("/api/hook/events?k=" + hlKey() + "&after=" + (hlFirst ? 0 : hl.last || 0), {cache: "no-store"});
         if (r.status === 404){ hlOpened = false; if (await hlOpen()) r = await fetch("/api/hook/events?k=" + hlKey() + "&after=0", {cache: "no-store"}); }
         if (r.ok){ const j = await r.json(); try { hlgAdd(j.ev || []); } catch(e){} const ev = (j.ev || []).filter(e => e.id > (hl.last || 0)); hlErr = ""; if (hlFirst && !ev.length) hlRender();
