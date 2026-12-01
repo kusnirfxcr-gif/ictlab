@@ -3934,6 +3934,10 @@ a.brand:hover .cd{height:.8em;margin-top:.04em;transform:rotate(-6deg) scale(1.0
 .acc-pwh.ok{color:var(--good)}
 .acc-pwh.ok svg{opacity:1}
 @media (prefers-reduced-motion:reduce){.acc-pwh,.acc-pwh svg{transition:none}}
+.acc-emh{align-self:flex-start;margin:-2px 0 2px;padding:6px 0;min-height:32px;border:0;background:none;color:var(--muted);font:inherit;font-size:.8rem;font-weight:600;text-align:left;cursor:pointer}
+.acc-emh[hidden]{display:none}
+.acc-emh b{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.acc-emh:hover b,.acc-emh:focus-visible b{color:var(--accent)}
 .pw-wrap{position:relative;display:block;width:100%}.pw-wrap>input{width:100%;padding-right:50px}
 .pw-wrap>.pw-eye,.gate-slot form .pw-wrap>.pw-eye{position:absolute;top:0;bottom:0;right:3px;margin:auto 0!important;transform:none!important;width:44px;height:44px;min-height:0;min-width:0;padding:0;display:grid;place-items:center;border:0;border-radius:10px;background:none;box-shadow:none;color:var(--muted);cursor:pointer}
 .pw-eye svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -10538,6 +10542,12 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
       const f = el("form","tform"), e = inp("email", "", "E-mail"), p = inp("password", "", "Heslo"), b = el("button","primary", accMode === "up" ? "Založit účet" : accMode === "reset" ? "Poslat odkaz" : "Přihlásit se"), links = el("div","rp-ctl");
       e.autocomplete = "email"; e.required = true; e.setAttribute("aria-label","E-mail"); try { e.value = localStorage.getItem("tape-last-email") || ""; } catch(err){} p.autocomplete = accMode === "up" ? "new-password" : "current-password"; p.setAttribute("aria-label","Heslo"); b.type = "submit"; f.noValidate = true;
       f.appendChild(e); if (accMode !== "reset") f.appendChild(pwEye(p));
+      // a new account or a reset link: a typo in a common mail domain (gmial.com, seznam.com) would send the e-mail nowhere, so offer the likely fix
+      if (accMode !== "in"){ const hb = el("button","acc-emh"), en = cfg.lang === "en"; hb.type = "button"; hb.hidden = true; hb.setAttribute("aria-live","polite");
+        const chk = () => { const v = e.value.trim(), fx = emailFix(v); hb.hidden = !fx; hb.textContent = ""; if (!fx) return; hb.dataset.v = fx;
+          const t1 = document.createTextNode(en ? "Did you mean " : "Myslíš "), b1 = el("b", null, fx), t2 = document.createTextNode("?"); t1.__en = t1.nodeValue; if (b1.firstChild) b1.firstChild.__en = fx; t2.__en = "?"; hb.appendChild(t1); hb.appendChild(b1); hb.appendChild(t2); };
+        hb.addEventListener("click", () => { if (!hb.dataset.v) return; e.value = hb.dataset.v; hb.hidden = true; try { e.focus(); } catch(err){} });
+        e.addEventListener("blur", chk); e.addEventListener("input", () => { if (!hb.hidden) chk(); }); f.insertBefore(hb, e.nextSibling); if (e.value) chk(); }
       // a new account: say the password rule before the first try, and tick it once it is met
       if (accMode === "up"){ const ph = el("span","acc-pwh"); ph.id = "acc-pwh"; ph.setAttribute("aria-live","polite"); ph.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7.5"/></svg>'; ph.appendChild(el("span", null, "Aspoň 8 znaků")); p.setAttribute("aria-describedby","acc-pwh"); const pc = () => ph.classList.toggle("ok", p.value.length >= 8); p.addEventListener("input", pc); pc(); f.appendChild(ph); }
       f.appendChild(b); f.addEventListener("submit", ev => ev.preventDefault());
@@ -10562,6 +10572,15 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
     try { accBox.appendChild(themeRow()); accBox.appendChild(langRow()); } catch(e){}
     try { renderAccLink(); } catch(e){}
   }
+  // the likely intended address when the domain is one typo away from a common mail provider; "" when it looks fine
+  function emailFix(v){ const m = /^([^\s@]+)@([^\s@]+)$/.exec(v || ""); if (!m) return ""; const d = m[2].toLowerCase().replace(/\.+$/, "");
+    const K = ["gmail.com", "seznam.cz", "email.cz", "centrum.cz", "post.cz", "volny.cz", "atlas.cz", "tiscali.cz", "outlook.com", "hotmail.com", "icloud.com", "yahoo.com", "live.com", "protonmail.com", "proton.me"];
+    const M = {"gmail.cz": "gmail.com", "gmail.co": "gmail.com", "gmail.con": "gmail.com", "gmail.cmo": "gmail.com", "gmail.om": "gmail.com", "googlemail.cz": "googlemail.com", "seznam.com": "seznam.cz", "seznam.cy": "seznam.cz", "seznam.c": "seznam.cz", "sezam.cz": "seznam.cz", "seznma.cz": "seznam.cz", "email.com.cz": "email.cz", "centrum.com": "centrum.cz", "icloud.cz": "icloud.com", "outlook.cz": "outlook.com", "hotmail.cz": "hotmail.com", "yahoo.cz": "yahoo.com"};
+    if (K.indexOf(d) >= 0) return ""; let to = M[d] || "";
+    // one letter wrong, missing, extra or two swapped, only for longer domains so short real ones are left alone
+    if (!to && d.length >= 8){ const dist = (a, b) => { if (Math.abs(a.length - b.length) > 1) return 2; const r = []; for (let i = 0; i <= a.length; i++){ r[i] = [i]; for (let j = 1; j <= b.length; j++) r[i][j] = i ? Math.min(r[i - 1][j] + 1, r[i][j - 1] + 1, r[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1), i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1] ? r[i - 2][j - 2] + 1 : 9) : j; } return r[a.length][b.length]; };
+      const hit = K.filter(k => dist(d, k) === 1); if (hit.length === 1) to = hit[0]; }
+    return to ? m[1] + "@" + to : ""; }
   function renderAccLink(){ const c = $("d-cta"); if (!c) return; let a = $("d-acc"); if (!a){ a = el("a","small muted"); a.id = "d-acc"; a.href = "#nastaveni"; c.parentNode.insertBefore(a, c.nextSibling); } a.textContent = auth ? "Přihlášen: " + (auth.email || "účet") : "Přihlásit se nebo založit účet"; }
   const _renderSettingsAcc = renderSettings;
   renderSettings = function(){ _renderSettingsAcc(); const box = $("set"); if (box.firstChild !== accBox && !(accBox.parentNode && (accBox.parentNode.id === "accpop" || accBox.parentNode.classList.contains("gate-slot")))) box.insertBefore(accBox, box.firstChild); };
