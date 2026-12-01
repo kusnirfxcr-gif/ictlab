@@ -6586,7 +6586,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
       d.addEventListener("toggle", () => { if (d.open) openConcept = k; else if (openConcept === k) openConcept = null; });
       const sm = el("summary");
       sm.appendChild(el("h3", null, conceptTitle(k) + (c.en ? " (" + c.en + ")" : "")));
-      sm.appendChild(el("span","cnt", list.length + (list.length === 1 ? " poznatek" : (list.length >= 2 && list.length <= 4 ? " poznatky" : " poznatků"))));
+      if (list.length) sm.appendChild(el("span","cnt", list.length + (list.length === 1 ? " poznatek" : (list.length >= 2 && list.length <= 4 ? " poznatky" : " poznatků"))));
       d.appendChild(sm);
       const body = el("div","weekbody");
       const fg = conceptFig(k, true); if (fg) body.appendChild(fg);
@@ -11846,7 +11846,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
   function weekReport(back){
     const a = weekStart(back), b = new Date(a); b.setDate(b.getDate() + 7), inW = t => { const x = new Date(t.ts); return x >= a && x < b; };
     const tr = jSorted().filter(t => !t.missed && inW(t)), st = jStats(tr), days = []; for (let i = 0; i < 7; i++){ const d = new Date(a); d.setDate(d.getDate() + i); days.push(dayKey(d)); }
-    const actD = days.filter(k => act[k]).length, minW = Math.round(days.reduce((s2, k) => s2 + (mins[k] || 0), 0) / 60), ch = days.map(k => (lp.chal || {})[k]).filter(Boolean);
+    const trD = {}; tr.forEach(t => { trD[tDay(t)] = 1; }); const actD = days.filter(k => act[k] || trD[k]).length, minW = Math.round(days.reduce((s2, k) => s2 + (mins[k] || 0), 0) / 60), ch = days.map(k => (lp.chal || {})[k]).filter(Boolean);
     const by = {}; tr.forEach(t => { const k = t.setup || "Jiný"; (by[k] = by[k] || []).push(Number(t.r) || 0); });
     const ks = Object.keys(by).map(k => [k, by[k].reduce((x, y) => x + y, 0), by[k].length]).sort((x, y) => y[1] - x[1]);
     const tags = {}; tr.forEach(t => (t.tags || []).forEach(x => { tags[x] = (tags[x] || 0) + 1; })); const tg = Object.keys(tags).sort((x, y) => tags[y] - tags[x]);
@@ -11869,7 +11869,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
     row.appendChild(el("h2", null, "Zpráva od kouče")); row.appendChild(el("span","small muted", d1 + " – " + e.toLocaleDateString(LOCD, {day: "numeric", month: "numeric"}))); c.appendChild(row);
     const n = nickOf(); { const tx = cfg.lang === "en" ? (n ? n + ", here" : "Here") + " is your last week." : (n ? n + ", tady" : "Tady") + " je tvůj minulý týden.", pe = el("p", null, tx); if (pe.firstChild) pe.firstChild.__en = tx; c.appendChild(pe); }
     const g = el("div","tiles");
-    g.appendChild(tile("Obchody", w.tr.length ? sgn(Math.round(w.st.total * 100) / 100) + " R" : "žádné", w.tr.length ? (w.st.total >= 0 ? "pos" : "neg") : null));
+    g.appendChild(tile("Výsledek", w.tr.length ? sgn(Math.round(w.st.total * 100) / 100) + " R" : (cfg.lang === "en" ? "no trades" : "žádné obchody"), w.tr.length ? (w.st.total >= 0 ? "pos" : "neg") : null));
     if (w.tr.length) g.appendChild(tile("Úspěšnost", Math.round(w.st.winrate) + " % z " + w.tr.length));
     g.appendChild(tile("Dny v Tape", w.actD + " ze 7")); g.appendChild(tile("Učení", w.minW + " min"));
     if (w.ch.length) g.appendChild(tile("Výzvy dne", w.ch.length + "× · ø " + fnum(Math.round(w.ch.reduce((x, y) => x + y.ok, 0) / w.ch.length * 10) / 10) + "/8"));
