@@ -3598,6 +3598,177 @@ html body .wel.wl2 .wel-ins p{font-size:13px!important;line-height:1.45!importan
 html body .wel.wl2 .wel-rc p{font-size:13px!important}
 html body .wel.wl2 .wel-fine{font-size:11.5px!important}
 html body .wel.wl2 .wel-k{font-size:12px!important}
+/* ---------- welcome page, 2026-12: the app window with a live sweep and hands-on feature demos ---------- */
+html body .wel.wl2 .wel-hero{isolation:isolate}
+html body .wel.wl2 .wel-hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.55;background:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/64px 64px,linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px) 0 0/64px 64px;-webkit-mask:radial-gradient(ellipse 70% 60% at 72% 32%,#000 10%,transparent 70%);mask:radial-gradient(ellipse 70% 60% at 72% 32%,#000 10%,transparent 70%)}
+html body .wel.wl2 .wel-hero::after{content:"";position:absolute;z-index:0;width:720px;height:720px;right:-160px;top:-180px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(167,139,250,.22),rgba(96,165,250,.08) 40%,transparent 68%)}
+html body .wel.wl2 .wd-live{display:none;align-items:center;gap:8px;height:36px;padding:0 12px;margin-right:4px;border-radius:999px;border:1px solid var(--wel);font:500 12.5px/1 Inter;color:#c9c9d1;white-space:nowrap}
+html body .wel.wl2 .wd-live i{width:7px;height:7px;border-radius:50%;background:#5f5f69}
+html body .wel.wl2 .wd-live.open i{background:var(--weg);animation:wdPing 2.2s infinite}
+@keyframes wdPing{0%{box-shadow:0 0 0 0 rgba(61,220,151,.5)}70%,100%{box-shadow:0 0 0 6px rgba(61,220,151,0)}}
+@media (min-width:1100px){html body .wel.wl2 .wd-live{display:inline-flex}}
+/* app window */
+html body .wel.wl2 .wd-stage{position:relative;margin-top:44px;perspective:1400px}
+html body .wel.wl2 .wd-app{position:relative;border-radius:18px;background:linear-gradient(180deg,#141419,#0e0e12);border:1px solid var(--wel);box-shadow:0 0 0 1px rgba(0,0,0,.5),0 40px 80px -30px rgba(0,0,0,.9),0 30px 120px -40px rgba(167,139,250,.35);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+html body .wel.wl2 .wd-app::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(140deg,rgba(255,255,255,.22),rgba(255,255,255,.02) 35%,rgba(167,139,250,.35));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+html body .wel.wl2 .wd-top{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--wel)}
+html body .wel.wl2 .wd-tabs{display:flex;gap:2px;padding:3px;border-radius:10px;background:rgba(255,255,255,.04)}
+html body .wel.wl2 .wd-tabs span{padding:5px 11px;border-radius:7px;font:600 12.5px/1 Inter;color:#8d8d98}
+html body .wel.wl2 .wd-tabs span.on{color:#f4f4f6;background:rgba(255,255,255,.08)}
+html body .wel.wl2 .wd-sym{margin-left:auto;display:flex;align-items:center;gap:8px;font:600 12.5px/1 Inter;color:#c9c9d1;white-space:nowrap}
+html body .wel.wl2 .wd-sym em{font-style:normal;font-weight:500;color:#8d8d98}
+html body .wel.wl2 .wd-px{min-width:76px;padding:5px 8px;border-radius:6px;background:rgba(255,255,255,.05);font:600 13px/1 Inter;font-variant-numeric:tabular-nums;text-align:right;transition:color .25s,background .25s}
+html body .wel.wl2 .wd-px.up{color:var(--weg);background:rgba(61,220,151,.1)}html body .wel.wl2 .wd-px.dn{color:var(--web);background:rgba(255,107,107,.1)}
+html body .wel.wl2 .wd-body{padding:6px 8px 4px}
+html body .wel.wl2 .wd-chart{display:block;width:100%;height:auto;cursor:crosshair;-webkit-user-select:none;user-select:none;touch-action:pan-y;outline-offset:2px}
+html body .wel.wl2 .wd-chart text,html body .wel.wl2 .wd-csvg text,html body .wel.wl2 .wd-tf text{font-family:Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+html body .wel.wl2 .wd-cd{transform-box:fill-box;transform-origin:center bottom;transition:opacity .2s}
+html body .wel.wl2 .wd-cd.new{animation:wdGrow .3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes wdGrow{from{opacity:0;transform:scaleY(.3)}}
+html body .wel.wl2 .wd-stop{transform-box:fill-box;transform-origin:center;transition:transform .4s cubic-bezier(.3,1.6,.5,1),opacity .4s}
+html body .wel.wl2 .wd-stop.gone{transform:scale(0);opacity:0}
+html body .wel.wl2 .wd-stop.pop{animation:wdPop .45s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i) * 40ms)}
+@keyframes wdPop{from{transform:scale(0)}}
+html body .wel.wl2 .wd-ann{opacity:0;transition:opacity .5s}html body .wel.wl2 .wd-ann.on{opacity:1}
+html body .wel.wl2 .wd-gx{transform-box:fill-box;transform-origin:left center;transform:scaleX(0);transition:transform .8s cubic-bezier(.6,0,.2,1)}
+html body .wel.wl2 .wd-ann.on .wd-gx{transform:scaleX(1)}
+html body .wel.wl2 .wd-x{pointer-events:none;opacity:0;transition:opacity .15s}html body .wel.wl2 .wd-x.on{opacity:1}
+html body .wel.wl2 .wd-foot{display:flex;align-items:center;gap:12px;padding:10px 14px 12px;border-top:1px solid var(--wel)}
+html body .wel.wl2 button.wd-ib{flex:none;display:grid;place-items:center;width:32px!important;height:32px!important;min-height:0!important;padding:0!important;border-radius:50%!important;border:1px solid rgba(255,255,255,.14)!important;background:rgba(255,255,255,.04)!important;color:#f4f4f6!important;box-shadow:none!important;cursor:pointer;transition:background .2s,transform .2s}
+html body .wel.wl2 button.wd-ib:hover{background:rgba(255,255,255,.1)!important}html body .wel.wl2 button.wd-ib:active{transform:scale(.92)}
+html body .wel.wl2 .wd-ib svg{width:13px;height:13px;fill:currentColor}
+html body .wel.wl2 .wd-cap{flex:1;min-height:2.7em;display:flex;align-items:center;font:400 13px/1.4 Inter;color:#c9c9d1}
+html body .wel.wl2 .wd-prog{flex:0 0 110px;height:3px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}
+html body .wel.wl2 .wd-prog i{display:block;width:0;height:100%;background:linear-gradient(90deg,#60a5fa,#a78bfa);transition:width .2s linear}
+html body .wel.wl2 .wd-toast{display:none;margin:0 12px 12px;padding:14px;border-radius:14px;background:rgba(27,27,33,.94);border:1px solid rgba(255,255,255,.14);box-shadow:0 24px 50px -18px rgba(0,0,0,.9)}
+html body .wel.wl2 .wd-toast.on{display:block;animation:wdUp .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes wdUp{from{opacity:0;transform:translateY(12px) scale(.97)}}
+html body .wel.wl2 .wd-toast .t1{display:flex;align-items:center;gap:8px;font:600 13px/1.2 Inter}
+html body .wel.wl2 .wd-toast .ok{display:grid;place-items:center;flex:none;width:20px;height:20px;border-radius:50%;background:rgba(61,220,151,.14)}
+html body .wel.wl2 .wd-toast .ok svg{width:11px;height:11px;fill:none;stroke:var(--weg);stroke-width:3}
+html body .wel.wl2 .wd-toast .t2{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px}
+html body .wel.wl2 .wd-toast .r{font:700 26px/1 Inter;letter-spacing:-.03em;color:var(--weg);font-variant-numeric:tabular-nums}
+html body .wel.wl2 .wd-toast .m{font:400 12px/1.35 Inter;color:#8d8d98;text-align:right}
+html body .wel.wl2 .wd-toast .m i{font-style:normal}
+html body .wel.wl2 .wd-toast .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+html body .wel.wl2 .wd-toast .tags span{padding:5px 7px;border-radius:6px;background:rgba(255,255,255,.06);font:600 11px/1 Inter;color:#c9c9d1}
+html body .wel.wl2 .wd-toast .tags span.a{background:rgba(167,139,250,.16);color:#c4b5fd}
+@media (min-width:960px){
+  html body .wel.wl2 .wel-hero .ww{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)!important;gap:52px!important}
+  html body .wel.wl2 .wel-hero h1{font-size:clamp(48px,6.2vw,88px)!important}
+  html body .wel.wl2 .wd-stage{margin-top:0}
+  html body .wel.wl2 .wd-toast{display:block;position:absolute;right:-14px;bottom:-56px;width:250px;margin:0;opacity:0;transform:translateY(14px) scale(.97);transition:opacity .45s,transform .55s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+  html body .wel.wl2 .wd-toast.on{opacity:1;transform:none;animation:none}
+  html body .wel.wl2 .wd-app.done .wd-foot{padding-right:262px}html body .wel.wl2 .wd-app.done .wd-prog{display:none}
+}
+@media (max-width:699px){html body .wel.wl2 .wd-chart text{font-size:17px}html body .wel.wl2 .wd-sym em{display:none}html body .wel.wl2 .wd-prog{display:none}}
+/* bento of demos */
+html body .wel.wl2 .wd-bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:38px}
+html body .wel.wl2 .wd-card{position:relative;grid-column:span 6;padding:24px;border-radius:22px;border:1px solid var(--wel);background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));overflow:hidden;isolation:isolate}
+html body .wel.wl2 .wd-card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(167,139,250,.7),transparent 60%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+html body .wel.wl2 .wd-card::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(167,139,250,.07),transparent 60%)}
+@media (hover:hover){html body .wel.wl2 .wd-card:hover::before,html body .wel.wl2 .wd-card:hover::after{opacity:1}}
+@media (min-width:960px){html body .wel.wl2 .wd-card.c4{grid-column:span 4}html body .wel.wl2 .wd-card.c2{grid-column:span 2}html body .wel.wl2 .wd-card.c3{grid-column:span 3}}
+html body .wel.wl2 .wd-card h3{margin:0}
+html body .wel.wl2 .wd-card .cp{margin:8px 0 0;max-width:34em;font:400 14.5px/1.5 Inter;color:var(--wem)}
+html body .wel.wl2 .wd-seg{display:inline-flex;padding:3px;border-radius:999px;border:1px solid var(--wel);background:rgba(255,255,255,.03)}
+html body .wel.wl2 .wd-seg button{height:26px!important;min-height:0!important;padding:0 11px!important;border:0!important;border-radius:999px!important;background:transparent!important;color:#8d8d98!important;font:650 12px/26px Inter!important;box-shadow:none!important;cursor:pointer;transition:background .2s,color .2s}
+html body .wel.wl2 .wd-seg button[aria-pressed="true"]{background:#f4f4f6!important;color:#0a0a0d!important}
+html body .wel.wl2 .wd-calc{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:center;margin-top:20px}
+@media (min-width:700px){html body .wel.wl2 .wd-calc{grid-template-columns:minmax(0,1fr) 190px}}
+html body .wel.wl2 .wd-csvg{display:block;width:100%;height:auto;touch-action:none;-webkit-user-select:none;user-select:none}
+html body .wel.wl2 .wd-h{cursor:ns-resize;outline:none}
+html body .wel.wl2 .wd-h .kn{transition:r .15s}
+html body .wel.wl2 .wd-h:hover .kn,html body .wel.wl2 .wd-h.drag .kn,html body .wel.wl2 .wd-h:focus-visible .kn{r:8}
+html body .wel.wl2 .wd-h:focus-visible .kn{stroke-width:3}
+html body .wel.wl2 .wd-ro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+@media (min-width:700px){html body .wel.wl2 .wd-ro{grid-template-columns:1fr}}
+html body .wel.wl2 .wd-ro div{font:400 12.5px/1.3 Inter;color:var(--wem)}
+html body .wel.wl2 .wd-ro strong{display:block;margin-top:3px;font:700 26px/1 Inter;letter-spacing:-.035em;color:#f4f4f6;font-variant-numeric:tabular-nums}
+html body .wel.wl2 .wd-ro .rr strong{background:linear-gradient(90deg,#93c5fd,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media (min-width:700px){html body .wel.wl2 .wd-ro .rr strong{font-size:38px}}
+html body .wel.wl2 .wd-note{display:flex;gap:10px;align-items:flex-start;min-height:62px;margin:14px 0 0;padding:11px 13px;border-radius:12px;border:1px solid var(--wel);background:rgba(255,255,255,.035);font:400 13.5px/1.45 Inter;color:#c9c9d1;transition:border-color .3s,background .3s}
+html body .wel.wl2 .wd-note i{flex:none;width:8px;height:8px;margin-top:6px;border-radius:50%;background:var(--weg);transition:background .3s}
+html body .wel.wl2 .wd-note.warn{border-color:rgba(255,107,107,.3);background:rgba(255,107,107,.06)}html body .wel.wl2 .wd-note.warn i{background:var(--web)}
+html body .wel.wl2 .wd-note.meh{border-color:rgba(242,181,96,.3);background:rgba(242,181,96,.06)}html body .wel.wl2 .wd-note.meh i{background:#f2b560}
+html body .wel.wl2 .wd-weeks{display:grid;gap:2px;margin:18px 0 0;padding:0;list-style:none}
+html body .wel.wl2 .wd-weeks li{display:grid;grid-template-columns:66px 1fr;gap:10px;align-items:center;padding:7px 8px;border-radius:9px;font:400 13px/1.3 Inter;color:var(--wem);outline-offset:-2px;transition:background .2s,color .2s}
+html body .wel.wl2 .wd-weeks li:hover,html body .wel.wl2 .wd-weeks li:focus{background:rgba(255,255,255,.04);color:#f4f4f6}
+html body .wel.wl2 .wd-weeks .free{color:var(--weg);font-weight:600}
+html body .wel.wl2 .wd-weeks .wb{position:relative;height:5px;border-radius:5px;background:rgba(255,255,255,.07);overflow:hidden}
+html body .wel.wl2 .wd-weeks .wb i{position:absolute;inset:0;border-radius:5px;background:linear-gradient(90deg,#a78bfa,#60a5fa);transform-origin:left;transform:scaleX(0);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+html body .wel.wl2 .wd-weeks.on .wb i{transform:scaleX(var(--p))}
+html body .wel.wl2 .wd-weeks .nm{display:none;grid-column:2;margin-top:-2px;font-size:12.5px;color:#c9c9d1}
+html body .wel.wl2 .wd-weeks li:hover .nm,html body .wel.wl2 .wd-weeks li:focus .nm{display:block}
+html body .wel.wl2 .wd-tfrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:18px}
+html body .wel.wl2 .wd-tfinfo{font:400 12.5px/1.35 Inter;color:var(--wem)}
+html body .wel.wl2 .wd-tfinfo b{font-weight:600;color:#c9c9d1}
+html body .wel.wl2 .wd-tf{display:block;width:100%;height:auto;margin-top:8px}
+html body .wel.wl2 .wd-mir{margin-top:20px}
+html body .wel.wl2 .wd-mr{display:grid;grid-template-columns:1fr 64px;gap:12px;align-items:center;margin-top:12px}
+html body .wel.wl2 .wd-mr:first-child{margin-top:0}
+html body .wel.wl2 .wd-mr .t{font:400 13px/1.3 Inter;color:#c9c9d1}
+html body .wel.wl2 .wd-mr.top .t{font-weight:600;color:#f4f4f6}
+html body .wel.wl2 .wd-mr .t span{margin-left:8px;font:700 11px/1 Inter;color:var(--web)}
+html body .wel.wl2 .wd-mr .tr{height:6px;margin-top:6px;border-radius:6px;background:rgba(255,255,255,.06);overflow:hidden}
+html body .wel.wl2 .wd-mr .tr i{display:block;height:100%;border-radius:6px;transform-origin:left;transform:scaleX(0);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+html body .wel.wl2 .wd-mir.on .wd-mr .tr i{transform:scaleX(1)}
+html body .wel.wl2 .wd-mr .tr i.n{background:var(--web)}html body .wel.wl2 .wd-mr .tr i.p{background:var(--weg)}
+html body .wel.wl2 .wd-mr b{font:650 15px/1 Inter;text-align:right;font-variant-numeric:tabular-nums}
+html body .wel.wl2 .wd-mr b.n{color:var(--web)}html body .wel.wl2 .wd-mr b.p{color:var(--weg)}
+html body .wel.wl2 .wd-mir .mn{margin:14px 0 0;font:400 12px/1.4 Inter;color:#5f5f69}
+html body .wel.wl2 .wd-bsc{margin-top:14px;padding-top:30px;overflow-x:auto;scrollbar-width:none}
+html body .wel.wl2 .wd-bsc::-webkit-scrollbar{display:none}
+html body .wel.wl2 .wd-bw{position:relative;min-width:720px}
+@media (min-width:960px){html body .wel.wl2 .wd-bw{min-width:0}}
+html body .wel.wl2 .wd-band{display:flex;height:58px;border-radius:12px;overflow:hidden;border:1px solid var(--wel);background:rgba(255,255,255,.02)}
+html body .wel.wl2 .wd-sg{display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0;padding:0 12px;border-right:1px solid var(--wel)}
+html body .wel.wl2 .wd-sg:last-child{border-right:0}
+html body .wel.wl2 .wd-sg b{overflow:hidden;font:600 13px/1 Inter;white-space:nowrap;text-overflow:ellipsis}
+html body .wel.wl2 .wd-sg span{font:400 11.5px/1 Inter;color:var(--wem);white-space:nowrap;font-variant-numeric:tabular-nums}
+html body .wel.wl2 .wd-sg.nar span{visibility:hidden}
+html body .wel.wl2 .wd-sg.kz{background:linear-gradient(180deg,rgba(61,220,151,.12),rgba(61,220,151,.04))}html body .wel.wl2 .wd-sg.kz b{color:var(--weg)}
+html body .wel.wl2 .wd-sg.ln{background:linear-gradient(180deg,rgba(96,165,250,.1),rgba(96,165,250,.03))}
+html body .wel.wl2 .wd-now{position:absolute;top:-30px;bottom:-6px;width:0;pointer-events:none;transition:left 1s}
+html body .wel.wl2 .wd-now::before{content:"";position:absolute;top:24px;bottom:0;left:-1px;width:2px;border-radius:2px;background:#f4f4f6;box-shadow:0 0 12px rgba(255,255,255,.6)}
+html body .wel.wl2 .wd-now span{position:absolute;top:0;left:50%;transform:translateX(-50%);padding:4px 7px;border-radius:6px;background:#f4f4f6;color:#0a0a0d;font:700 11.5px/1 Inter;white-space:nowrap;font-variant-numeric:tabular-nums}
+html body .wel.wl2 .wd-day3{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:18px}
+@media (min-width:700px){html body .wel.wl2 .wd-day3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+html body .wel.wl2 .wd-day3>div{padding:16px;border-radius:14px;border:1px solid var(--wel);background:rgba(255,255,255,.02)}
+html body .wel.wl2 .wd-day3 em{font:600 12.5px/1 Inter;font-style:normal;color:var(--wea)}
+html body .wel.wl2 .wd-day3 h4{margin:8px 0 0;font:650 16px/1.25 Inter;letter-spacing:-.015em;color:#f4f4f6}
+html body .wel.wl2 .wd-day3 p{margin:6px 0 0;font:400 13.5px/1.45 Inter;color:var(--wem)}
+/* import */
+html body .wel.wl2 .wd-imp{border-radius:18px;border:1px solid var(--wel);background:rgba(20,20,26,.7);box-shadow:0 30px 70px -40px rgba(124,58,237,.8);overflow:hidden}
+html body .wel.wl2 .wd-imph{display:flex;align-items:center;gap:12px;padding:16px;border-bottom:1px solid var(--wel)}
+html body .wel.wl2 .wd-imph .lg2{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#22222a,#0e0e12);border:1px solid var(--wel)}
+html body .wel.wl2 .wd-imph .lg2 img{display:block;width:24px!important;height:24px!important;border-radius:6px}
+html body .wel.wl2 .wd-imph b{display:block;font:650 15px/1.2 Inter}
+html body .wel.wl2 .wd-imph small{display:flex;align-items:center;gap:6px;margin-top:3px;font:400 12.5px/1.3 Inter;color:var(--wem)}
+html body .wel.wl2 .wd-imph small i{width:6px;height:6px;border-radius:50%;background:var(--weg)}
+html body .wel.wl2 .wd-imph .icnt{margin-left:auto;font:600 12.5px/1 Inter;color:#c9c9d1;white-space:nowrap;font-variant-numeric:tabular-nums}
+html body .wel.wl2 .wd-rows{margin:0;padding:6px;list-style:none}
+html body .wel.wl2 .wd-rows li{display:grid;grid-template-columns:52px 1fr auto auto;gap:12px;align-items:center;padding:10px;border-radius:10px;font:400 13px/1.3 Inter;color:#c9c9d1;opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s cubic-bezier(.2,.8,.2,1),background .2s}
+html body .wel.wl2 .wd-rows.on li{opacity:1;transform:none;transition-delay:calc(var(--i) * 130ms)}
+html body .wel.wl2 .wd-rows .dir{padding:5px 0;border-radius:6px;text-align:center;font:700 11px/1 Inter}
+html body .wel.wl2 .wd-rows .dir.s{background:rgba(255,107,107,.12);color:var(--web)}html body .wel.wl2 .wd-rows .dir.l{background:rgba(61,220,151,.12);color:var(--weg)}
+html body .wel.wl2 .wd-rows .tm{font-size:12px;color:var(--wem);font-variant-numeric:tabular-nums}
+html body .wel.wl2 .wd-rows .rs{min-width:56px;text-align:right;font-weight:650;font-variant-numeric:tabular-nums}
+html body .wel.wl2 .wd-rows .rs.p{color:var(--weg)}html body .wel.wl2 .wd-rows .rs.n{color:var(--web)}
+@media (max-width:480px){html body .wel.wl2 .wd-rows li{grid-template-columns:46px 1fr auto}html body .wel.wl2 .wd-rows .tm{display:none}}
+/* first users, instead of empty review placeholders */
+html body .wel.wl2 .wd-early{display:grid;grid-template-columns:minmax(0,1fr);gap:30px;align-items:center;padding:28px 24px;border-radius:24px;border:1px solid var(--wel);background:radial-gradient(600px 300px at 100% 0%,rgba(167,139,250,.14),transparent 70%),rgba(20,20,26,.6)}
+@media (min-width:960px){html body .wel.wl2 .wd-early{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;padding:40px}}
+html body .wel.wl2 .wd-early h2{margin-top:10px;font-size:clamp(28px,3.6vw,42px)!important}
+html body .wel.wl2 .wd-early ol{display:grid;gap:14px;margin:0;padding:0;list-style:none;counter-reset:wd}
+html body .wel.wl2 .wd-early li{counter-increment:wd;display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;font:400 14.5px/1.45 Inter;color:#c9c9d1}
+html body .wel.wl2 .wd-early li::before{content:counter(wd);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.14);font:650 12.5px/1 Inter;color:#f4f4f6}
+html body .wel.wl2 .wd-early li b{display:block;font-weight:600;color:#f4f4f6}
+/* the recommended plan: a light that runs around its edge */
+@property --wda{syntax:"<angle>";inherits:false;initial-value:0deg}
+html body .wel.wl2 .wel-pc.best::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;background:conic-gradient(from var(--wda),rgba(167,139,250,.95),rgba(96,165,250,.6),rgba(167,139,250,.1),rgba(167,139,250,.95));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:wdSpin 6s linear infinite}
+@keyframes wdSpin{to{--wda:360deg}}
+@media (prefers-reduced-motion:reduce){html body .wel.wl2 .wd-app,html body .wel.wl2 .wd-cd,html body .wel.wl2 .wd-stop,html body .wel.wl2 .wd-ann,html body .wel.wl2 .wd-gx,html body .wel.wl2 .wd-rows li,html body .wel.wl2 .wd-weeks .wb i,html body .wel.wl2 .wd-mr .tr i{transition:none!important;animation:none!important}html body .wel.wl2 .wel-pc.best::after,html body .wel.wl2 .wd-live.open i{animation:none}}
 html body .wel.wl2 .wel-sub{font-size:clamp(19px,4.4vw,28px)!important;line-height:1.25!important;letter-spacing:-.03em!important}
 html body .wel.wl2 .wel-ins h4{font-size:16.5px}
 .gate,.plans{position:fixed;inset:0;z-index:200;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--bg);color:var(--ink);animation:gateIn .45s ease both}
@@ -13280,6 +13451,239 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
       e1: "The market was", e2: "never your opponent.", ep: "Your plan was. Or not having one.",
       ft: "is an educational tool, not investment advice or a signal service. Trading futures is risky, you can lose more than you put in, and no model guarantees profit. The numbers on the cards above are examples, not results of real users.",
       lk: [["Risks", "rizika"], ["Terms", "podminky"], ["Privacy", "gdpr"]], lang: "Language"}};
+  // ---------- welcome page demos: the app window with a live sweep, the journal calculator, the course, the day in sessions ----------
+  const WEL_D = {cs: {
+      live: ["běží, ještě", "Víkend, futures stojí", "Trh je mezi seancemi"], sess: ["Asie", "Londýn", "NY ráno", "Oběd", "NY odpoledne", "Mimo seanci"],
+      tabs: ["Graf", "Deník", "Kurz"], sym: "5 min, ukázka", play: "Přehrát ukázku znovu", chartD: "Ukázka: cena vyjede nad dvě stejná maxima, sebere tam stop-lossy, otočí se, zlomí strukturu, nechá po sobě fair value gap a dojde k minimu předchozího dne.",
+      steps: {0: "Sleduj, kde leží stopky.", 10: "Dvě stejná maxima. Nad nimi leží stop-lossy. Možná i tvoje.", 16: "Sweep. Cena vyjela nahoru jen pro ty stopky.", 19: "Zlom struktury dolů. Kdo dal stop nad maximum, už není ve hře.", 20: "Po prudkém pohybu zbyla mezera, fair value gap.", 22: "Návrat do mezery. Vstup, stop nad ní, cíl u minima předchozího dne.", 30: "Cíl. +2,1 R pro toho, kdo počkal. Nebyl likviditou."},
+      stops: "Stopky. Možná i tvoje.", pdl: "Minimum předchozího dne", stop: "Stop", entry: "Vstup", target: "Cíl", exit: "Výstup",
+      toast: ["Zapsáno do deníku", "Short NQ", "vstup"], tags: ["A setup", "Sweep", "FVG", "Podle plánu"],
+      calcP: "Zapíšeš obchod za pár vteřin. Tape spočítá R i dolary a řekne ti, jestli dává smysl. Zkus to: chyť stop nebo cíl a táhni.", calcA: "Kalkulačka rizika. Stop a cíl posuneš šipkami nahoru a dolů.",
+      risk: "Riziko", gain: "Možný zisk", ratio: "Poměr", contract: "Kontrakt",
+      notes: ["Stop je moc blízko. Cena ho sebrala dřív, než došla do cíle. Teď jsi likvidita ty.", "Cíl je za minimem předchozího dne a cena k němu nedošla. Obchod by skončil bez výsledku.", "Vyjde to, ale odměna je za tohle riziko malá. Ztráta by tě stála skoro tolik, co zisk přinese.", "Stop nad mezerou, cíl na likviditě pod minimem. Tohle by Tape zapsal jako A setup."],
+      wk: "Týden", free: "zdarma", tf: ["Vidíš přesně, kdy cena sáhla do mezery.", "Celý obchod od vstupu po cíl.", "Z výšky je vidět, proč cena šla k minimu."], tfA: "Timeframe",
+      mirH: "Tvůj nejdražší zvyk", mirP: "Deník projde tvoje obchody a najde, co tě stojí nejvíc. Bez tabulek a počítání.", mir: ["Obchody mimo plán dne", "Vstup před potvrzením", "Posunutý stop", "Podle plánu"], mirTop: "nejdražší", mirN: "Ukázka, ne skutečná data.",
+      dayH: "Den obchodníka ve tvém čase", dayP: "Seance na amerických indexech přepočtené na tvůj čas. Zelená je ranní New York, kdy se děje nejvíc. Bílá čára je teď.", now: "Teď",
+      day: [["Před seancí", "Plán dne", "Bias, levely a kdy končíš. Tape ti ho připomene, až budeš chtít jít proti němu."], ["Během seance", "Zápis obchodu", "Vstup, stop, cíl a pocit. Pár vteřin, zbytek spočítá Tape."], ["Po zavření trhu", "Kurz a replay", "Lekce, kartičky a přehrání dne svíčku po svíčce. Bez rizika."]],
+      loaded: "Načteno", of: "z", wks: ["Trh, svíčka a čas", "Struktura trhu I: swingy a trend", "Struktura trhu II: zlom a změna směru", "Likvidita", "Displacement a fair value gap", "Order blocky, premium a discount", "Čas", "Denní bias", "Model krok za krokem", "Řízení rizika", "Backtest a deník", "Demo účet a vlastní plán"],
+      eK: "Recenze", eH: "Tape je nový. Recenze sem dáváme jen skutečné.", eP: "Vyzkoušej ho zdarma a pak nám napiš, co ti pomohlo a co ne. Klidně i kritiku. První recenze tady můžou být tvoje.", eB: "Vyzkoušet zdarma",
+      eS: [["Založ si účet", "E-mailem nebo přes Google, bez karty."], ["Zapiš první týden obchodů", "Nebo projdi první lekce kurzu."], ["Napiš nám", "Co funguje, co chybí a co tě štve."]]},
+    en: {
+      live: ["is open,", "Weekend, futures are closed", "Between sessions"], sess: ["Asia", "London", "NY AM", "Lunch", "NY PM", "Off hours"],
+      tabs: ["Chart", "Journal", "Course"], sym: "5 min, example", play: "Replay the example", chartD: "Example: price runs above two equal highs, takes the stop-losses there, turns, breaks structure, leaves a fair value gap and reaches the previous day's low.",
+      steps: {0: "Watch where the stops sit.", 10: "Two equal highs. Stop-losses sit above them. Maybe yours.", 16: "Sweep. Price went up only for those stops.", 19: "Structure breaks down. Anyone with a stop above the high is out.", 20: "The sharp move left a gap, a fair value gap.", 22: "Back into the gap. Entry, stop above it, target at the previous day's low.", 30: "Target. +2.1 R for whoever waited. They weren't the liquidity."},
+      stops: "Stops. Maybe yours.", pdl: "Previous day low", stop: "Stop", entry: "Entry", target: "Target", exit: "Exit",
+      toast: ["Logged in the journal", "Short NQ", "entry"], tags: ["A setup", "Sweep", "FVG", "By the plan"],
+      calcP: "Log a trade in seconds. Tape works out R and dollars and tells you whether it makes sense. Try it: grab the stop or the target and drag.", calcA: "Risk calculator. Move the stop and the target with the up and down arrows.",
+      risk: "Risk", gain: "Potential gain", ratio: "Ratio", contract: "Contract",
+      notes: ["The stop is too close. Price took it before reaching the target. Now you are the liquidity.", "The target is past the previous day's low and price never got there. The trade would end with nothing.", "It works, but the reward is small for this risk. A loss would cost almost as much as the win brings.", "Stop above the gap, target at the liquidity under the low. Tape would log this as an A setup."],
+      wk: "Week", free: "free", tf: ["You see exactly when price tapped the gap.", "The whole trade from entry to target.", "From higher up you see why price went for the low."], tfA: "Timeframe",
+      mirH: "Your costliest habit", mirP: "The journal goes through your trades and finds what costs you most. No spreadsheets, no maths.", mir: ["Trades outside the daily plan", "Entry before confirmation", "Moved stop", "By the plan"], mirTop: "costliest", mirN: "An example, not real data.",
+      dayH: "A trader's day in your time", dayP: "US index sessions in your local time. Green is the New York morning, when most happens. The white line is now.", now: "Now",
+      day: [["Before the session", "Daily plan", "Bias, levels and when you stop. Tape reminds you when you want to go against it."], ["During the session", "Logging a trade", "Entry, stop, target and how you felt. A few seconds, Tape works out the rest."], ["After the close", "Course and replay", "Lessons, flashcards and the day replayed candle by candle. No risk."]],
+      loaded: "Loaded", of: "of", wks: ["Market, candle and time", "Market structure I: swings and trend", "Market structure II: break and change of direction", "Liquidity", "Displacement and fair value gap", "Order blocks, premium and discount", "Time", "Daily bias", "The model step by step", "Risk management", "Backtest and journal", "Demo account and your own plan"],
+      eK: "Reviews", eH: "Tape is new. We only show real reviews.", eP: "Try it for free, then tell us what helped and what didn't. Criticism welcome. The first reviews here could be yours.", eB: "Try it free",
+      eS: [["Create your account", "With e-mail or Google, no card."], ["Log your first week of trades", "Or go through the first course lessons."], ["Write to us", "What works, what's missing and what annoys you."]]}};
+  const WD_C = [[21402,21406,21399,21404],[21404,21411,21402,21409],[21409,21413,21405,21407],[21407,21416,21406,21414],[21414,21419.5,21410,21412],
+    [21412,21414,21404,21405],[21405,21407,21399,21401],[21401,21403,21397.5,21402],[21402,21412,21401,21410],[21410,21419.25,21408,21413],
+    [21413,21415,21406,21408],[21408,21412,21405,21411],[21411,21417,21409,21416],[21416,21424,21415,21422],[21422,21429,21420,21426],
+    [21426,21433,21423,21424],[21424,21426,21414,21415],[21415,21417,21401,21403],[21403,21404,21388,21390],[21390,21394,21384,21393],
+    [21393,21399,21390,21397],[21397,21403,21395,21400],[21400,21402,21393,21395],[21395,21396,21386,21388],[21388,21390,21380,21382],
+    [21382,21386,21378,21384],[21384,21385,21372,21374],[21374,21378,21369,21376],[21376,21377,21365,21367],[21367,21370,21361,21368],
+    [21368,21374,21366,21372],[21372,21375,21368,21370]];
+  const WD_ENTRY = 21400, WD_STOP = 21418, WD_TARGET = 21362;
+  // New York session times (minutes after midnight in New York), shown in the visitor's own time
+  const WD_SESS = [[1080, 150, ""], [150, 420, "ln"], [420, 720, "kz"], [720, 780, ""], [780, 960, ""], [960, 1080, ""]];
+  const wdNy = d => { const p = new Intl.DateTimeFormat("en-US", {timeZone: "America/New_York", hour: "numeric", minute: "numeric", hourCycle: "h23"}).formatToParts(d); return +p.find(x => x.type === "hour").value * 60 + +p.find(x => x.type === "minute").value; };
+  const wdOff = () => { const d = new Date(); return ((((d.getHours() * 60 + d.getMinutes()) - wdNy(d)) % 1440) + 1440) % 1440; };
+  const wdHm = m => { m = ((Math.round(m) % 1440) + 1440) % 1440; return String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); };
+  const wdArrow = '<b aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b>';
+  const wdTick = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>';
+  function welAppHtml(D, esc){
+    return '<div class="wd-stage rv"><div class="wd-app"><div class="wd-top"><div class="wd-tabs" aria-hidden="true">' + D.tabs.map((t, i) => '<span' + (i ? "" : ' class="on"') + ">" + esc(t) + "</span>").join("") + "</div>"
+      + '<div class="wd-sym">NQ <em>' + esc(D.sym) + '</em><span class="wd-px">21 402,00</span></div></div>'
+      + '<div class="wd-body"><svg class="wd-chart" viewBox="0 0 640 380" role="img" tabindex="0" aria-label="' + esc(D.chartD) + '"></svg></div>'
+      + '<div class="wd-foot"><button type="button" class="wd-ib" aria-label="' + esc(D.play) + '"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg></button><span class="wd-cap" aria-live="polite"></span><span class="wd-prog" aria-hidden="true"><i></i></span></div>'
+      + '<div class="wd-toast" aria-hidden="true"><div class="t1"><span class="ok">' + wdTick + "</span>" + esc(D.toast[0]) + '</div><div class="t2"><span class="r"></span><span class="m">' + esc(D.toast[1]) + "<br>" + esc(D.toast[2]) + ' <i class="e"></i></span></div><div class="tags">' + D.tags.map((t, i) => '<span' + (i ? "" : ' class="a"') + ">" + esc(t) + "</span>").join("") + "</div></div>"
+      + "</div></div>"; }
+  function welBentoHtml(T, D, esc, wkNames){
+    const show = [0, 1, 2, 3, 4, 8, 11], prog = [1, 1, 1, .62, .2, 0, 0, 0, 0, 0, 0, 0];
+    return '<div class="wd-bento">'
+      + '<article class="wd-card c4 rv"><h3>' + esc(T.t[0][0]) + '</h3><p class="cp">' + esc(D.calcP) + '</p><div class="wd-calc"><svg class="wd-csvg" viewBox="0 0 520 250" aria-label="' + esc(D.calcA) + '"></svg><div>'
+      + '<div class="wd-seg" role="group" aria-label="' + esc(D.contract) + '"><button type="button" aria-pressed="true" data-u="2">MNQ</button><button type="button" aria-pressed="false" data-u="20">NQ</button></div>'
+      + '<div class="wd-ro"><div>' + esc(D.risk) + '<strong data-r="risk">–</strong></div><div>' + esc(D.gain) + '<strong data-r="gain">–</strong></div><div class="rr">' + esc(D.ratio) + '<strong data-r="r">–</strong></div></div></div></div>'
+      + '<p class="wd-note" aria-live="polite"><i></i><span></span></p></article>'
+      + '<article class="wd-card c2 rv"><h3>' + esc(T.t[2][0]) + '</h3><p class="cp">' + esc(T.t[2][1]) + '</p><ul class="wd-weeks">'
+      + show.map(i => '<li tabindex="0"><span' + (i < 4 ? ' class="free"' : "") + ">" + esc(D.wk) + " " + (i + 1) + '</span><span class="wb"><i style="--p:' + prog[i] + '"></i></span><span class="nm">' + esc((wkNames[i] || "") + (i < 4 ? ", " + D.free : "")) + "</span></li>").join("") + "</ul></article>"
+      + '<article class="wd-card c3 rv"><h3>' + esc(T.t[1][0]) + '</h3><p class="cp">' + esc(T.t[1][1]) + '</p><div class="wd-tfrow"><div class="wd-seg" role="group" aria-label="' + esc(D.tfA) + '">'
+      + [1, 5, 15].map(t => '<button type="button" aria-pressed="' + (t === 5) + '" data-tf="' + t + '">' + t + "m</button>").join("") + '</div><span class="wd-tfinfo"></span></div><svg class="wd-tf" viewBox="0 0 460 180" aria-hidden="true"></svg></article>'
+      + '<article class="wd-card c3 rv"><h3>' + esc(D.mirH) + '</h3><p class="cp">' + esc(D.mirP) + '</p><div class="wd-mir"></div></article>'
+      + '<article class="wd-card c6 rv"><h3>' + esc(D.dayH) + '</h3><p class="cp">' + esc(D.dayP) + '</p><div class="wd-bsc"><div class="wd-bw"><div class="wd-band"></div><div class="wd-now"><span></span></div></div></div>'
+      + '<div class="wd-day3">' + D.day.map(x => "<div><em>" + esc(x[0]) + "</em><h4>" + esc(x[1]) + "</h4><p>" + esc(x[2]) + "</p></div>").join("") + "</div></article></div>"; }
+  function welImportHtml(T, D, esc){
+    return '<div class="rv"><div class="wd-imp"><div class="wd-imph"><span class="lg2" aria-hidden="true"><img src="tradovate.png" alt="" width="24" height="24" decoding="async"></span><div><b>Tradovate</b><small><i aria-hidden="true"></i>' + esc(T.sync) + '</small></div><span class="icnt">0 ' + esc(D.of) + ' 5</span></div><ul class="wd-rows"></ul></div>'
+      + '<div class="wel-soon"><span>' + esc(T.soon) + "</span></div></div>"; }
+  function welEarlyHtml(D, esc){
+    return '<section class="wel-sec"><div class="ww"><div class="wd-early rv"><div><p class="wel-k">' + esc(D.eK) + "</p><h2>" + esc(D.eH) + '</h2><p class="wel-p">' + esc(D.eP) + '</p><div class="wel-cta"><button type="button" class="wel-b pri" data-a="up">' + esc(D.eB) + wdArrow + "</button></div></div>"
+      + "<ol>" + D.eS.map(s => "<li><span><b>" + esc(s[0]) + "</b>" + esc(s[1]) + "</span></li>").join("") + "</ol></div></div></section>"; }
+  // everything that moves on the welcome page; returns a function that stops it all when the page closes
+  function welDemo(w, rm){
+    const en = cfg.lang === "en", D = WEL_D[en ? "en" : "cs"], loc = en ? "en-US" : "cs-CZ", NS = "http://www.w3.org/2000/svg", q = s => w.querySelector(s), qa = s => [...w.querySelectorAll(s)];
+    const E = (tag, a, p, txt) => { const n = document.createElementNS(NS, tag); for (const k in a) n.setAttribute(k, a[k]); if (txt != null) n.textContent = txt; if (p) p.appendChild(n); return n; };
+    const fmt = (v, d = 0) => v.toLocaleString(loc, {minimumFractionDigits: d, maximumFractionDigits: d}).replace(/\s/g, " ");
+    const GR = "#3ddc97", RD = "#ff6b6b", VI = "#a78bfa", INK = "#f4f4f6", MUT = "#8d8d98", LN = "rgba(255,255,255,.07)", C = WD_C;
+    const timers = [], ios = []; let tmr = 0;
+    const seen = (n, f, th) => { if (!n) return; const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)){ io.disconnect(); f(); } }, {root: w, threshold: th || .3}); io.observe(n); ios.push(io); };
+    // live session in the nav and the day band
+    const live = q(".wd-live"), band = q(".wd-band"), now = q(".wd-now"), off = wdOff();
+    if (band) WD_SESS.forEach((s, i) => { const len = ((s[1] - s[0]) % 1440 + 1440) % 1440, d = document.createElement("div"); d.className = "wd-sg " + s[2] + (len < 120 ? " nar" : "");
+      d.style.flex = len; d.innerHTML = "<b></b><span></span>"; d.firstChild.textContent = D.sess[i]; d.lastChild.textContent = wdHm(s[0] + off) + "–" + wdHm(s[1] + off); band.appendChild(d); });
+    const liveTick = () => { const d = new Date(), m = wdNy(d), wd = new Intl.DateTimeFormat("en-US", {timeZone: "America/New_York", weekday: "short"}).format(d);
+      const wkd = wd === "Sat" || (wd === "Sun" && m < 1080) || (wd === "Fri" && m >= 1020), si = WD_SESS.findIndex(s => s[0] < s[1] ? m >= s[0] && m < s[1] : m >= s[0] || m < s[1]), s = WD_SESS[si], open = !wkd && si !== 5, left = ((s[1] - m) % 1440 + 1440) % 1440;
+      if (live){ live.classList.toggle("open", open); live.lastChild.textContent = wkd ? D.live[1] : open ? D.sess[si] + " " + D.live[0] + " " + (left >= 60 ? Math.floor(left / 60) + " h " : "") + (left % 60) + " min" : D.live[2]; }
+      if (now){ now.style.left = (((((m - 1080) % 1440) + 1440) % 1440) / 14.4).toFixed(2) + "%"; now.firstChild.textContent = D.now + " " + wdHm(m + wdOff()); } };
+    liveTick(); timers.push(setInterval(liveTick, 30000));
+    requestAnimationFrame(() => { const sc = q(".wd-bsc"); if (sc && now && sc.scrollWidth > sc.clientWidth) sc.scrollLeft = now.offsetLeft - sc.clientWidth / 2; });
+
+    // the hero chart
+    const svg = q(".wd-chart"), CH = {w: 640, h: 380, l: 12, r: 64, t: 30, b: 30, lo: 21354, hi: 21440}, st = (CH.w - CH.l - CH.r) / C.length, cw = st * .58;
+    const cx = i => CH.l + (i + .5) * st, cy = p => CH.t + (CH.hi - p) / (CH.hi - CH.lo) * (CH.h - CH.t - CH.b), G = {};
+    const STEPS = D.steps;
+    if (svg){
+      const gr = E("g", {}, svg);
+      for (let p = 21360; p <= 21440; p += 20){ E("line", {x1: CH.l, x2: CH.w - CH.r + 4, y1: cy(p), y2: cy(p), stroke: LN}, gr); E("text", {x: CH.w - CH.r + 10, y: cy(p) + 4, "font-size": 11, fill: MUT}, gr, fmt(p)); }
+      for (let i = 0; i < C.length; i += 6) E("text", {x: cx(i), y: CH.h - 9, "font-size": 11, fill: MUT, "text-anchor": "middle"}, gr, wdHm(545 + i * 5 + off));
+      const pdl = E("g", {}, svg); E("line", {x1: CH.l, x2: CH.w - CH.r, y1: cy(WD_TARGET), y2: cy(WD_TARGET), stroke: GR, "stroke-opacity": .55, "stroke-dasharray": "4 4"}, pdl);
+      E("text", {x: CH.l + 2, y: cy(WD_TARGET) + 15, "font-size": 11.5, fill: GR, "font-weight": 600}, pdl, D.pdl);
+      G.fvg = E("g", {class: "wd-ann"}, svg);
+      E("rect", {class: "wd-gx", x: cx(17) - cw / 2, y: cy(21401), width: cx(31) - cx(17) + cw, height: cy(21394) - cy(21401), fill: VI, "fill-opacity": .16, stroke: VI, "stroke-opacity": .5, rx: 2}, G.fvg);
+      E("text", {x: cx(31) + cw / 2 - 6, y: cy(21397.5) + 4, "font-size": 11.5, "font-weight": 700, fill: VI, "text-anchor": "end"}, G.fvg, "FVG");
+      G.pos = E("g", {class: "wd-ann"}, svg); const x0 = cx(21) - cw / 2, pw = cx(31) - cx(21) + cw, xr = cx(31) + cw / 2 - 6;
+      E("rect", {x: x0, y: cy(WD_STOP), width: pw, height: cy(WD_ENTRY) - cy(WD_STOP), fill: RD, "fill-opacity": .1}, G.pos);
+      E("rect", {x: x0, y: cy(WD_ENTRY), width: pw, height: cy(WD_TARGET) - cy(WD_ENTRY), fill: GR, "fill-opacity": .08}, G.pos);
+      E("line", {x1: x0, x2: x0 + pw, y1: cy(WD_ENTRY), y2: cy(WD_ENTRY), stroke: INK, "stroke-opacity": .7}, G.pos);
+      E("text", {x: xr, y: cy(WD_STOP) + 15, "font-size": 11, "font-weight": 650, fill: RD, "text-anchor": "end"}, G.pos, D.stop + " " + fmt(WD_STOP));
+      E("text", {x: xr, y: cy(21401) - 6, "font-size": 11, "font-weight": 650, fill: INK, "text-anchor": "end"}, G.pos, D.entry + " " + fmt(WD_ENTRY));
+      E("text", {x: xr, y: cy(WD_TARGET) - 7, "font-size": 11, "font-weight": 650, fill: GR, "text-anchor": "end"}, G.pos, D.target + " " + fmt(WD_TARGET));
+      const cg = E("g", {}, svg);
+      G.cs = C.map((k, i) => { const [o, h, l, c] = k, col = c >= o ? GR : RD, g = E("g", {class: "wd-cd", style: "opacity:0"}, cg);
+        E("line", {x1: cx(i), x2: cx(i), y1: cy(h), y2: cy(l), stroke: col, "stroke-width": 1.3}, g);
+        E("rect", {x: cx(i) - cw / 2, y: cy(Math.max(o, c)), width: cw, height: Math.max(1.5, Math.abs(cy(o) - cy(c))), fill: col, rx: 1.5}, g); return g; });
+      G.eqh = E("g", {class: "wd-ann"}, svg);
+      E("line", {x1: cx(4), x2: cx(15), y1: cy(21419.5), y2: cy(21419.5), stroke: INK, "stroke-opacity": .55, "stroke-dasharray": "1.5 4", "stroke-linecap": "round"}, G.eqh);
+      E("text", {x: cx(0) - 4, y: cy(21434), "font-size": 11.5, "font-weight": 650, fill: VI}, G.eqh, D.stops);
+      G.stops = [[5.2, 21422.5], [6.5, 21424], [7.8, 21422.8], [9.1, 21425.3], [10.4, 21423], [11.7, 21425.6], [6, 21427.5], [8.6, 21428.3], [11, 21428]].map(([x, p], i) => {
+        const d = E("circle", {class: "wd-stop", cx: cx(0) + (x - .5) * st, cy: cy(p), r: 3.6, fill: VI, style: "--i:" + i}, G.eqh); d.dataset.p = p; return d; });
+      G.sw = E("g", {class: "wd-ann"}, svg); E("text", {x: cx(15), y: cy(21433) - 10, "font-size": 11.5, "font-weight": 700, fill: RD, "text-anchor": "middle"}, G.sw, "Sweep");
+      G.mss = E("g", {class: "wd-ann"}, svg); E("line", {x1: cx(7), x2: cx(18), y1: cy(21397.5), y2: cy(21397.5), stroke: INK, "stroke-opacity": .7, "stroke-dasharray": "5 4"}, G.mss);
+      E("text", {x: (cx(7) + cx(14)) / 2, y: cy(21397.5) + 16, "font-size": 11.5, "font-weight": 700, fill: INK, "text-anchor": "middle"}, G.mss, "MSS");
+      G.x = E("g", {class: "wd-x"}, svg); G.xv = E("line", {y1: CH.t - 10, y2: CH.h - CH.b, stroke: "rgba(255,255,255,.35)", "stroke-dasharray": "3 3"}, G.x);
+      G.xh = E("line", {x1: CH.l, x2: CH.w - CH.r, stroke: "rgba(255,255,255,.35)", "stroke-dasharray": "3 3"}, G.x);
+      G.xr = E("rect", {x: CH.w - CH.r + 3, width: CH.r - 5, height: 20, rx: 4, fill: INK}, G.x); G.xt = E("text", {x: CH.w - CH.r + 8, "font-size": 11, "font-weight": 700, fill: "#0a0a0d"}, G.x);
+      q(".wd-toast .r").textContent = "+" + fmt(2.1, 1) + " R"; q(".wd-toast .e").textContent = fmt(WD_ENTRY);
+      const app = q(".wd-app"), px = q(".wd-px"), cap = q(".wd-cap"), pg = q(".wd-prog i"), toast = q(".wd-toast"); let last = 21402;
+      const set = (n, anim) => {
+        G.cs.forEach((g, i) => { g.style.opacity = i < n ? 1 : 0; g.classList.toggle("new", !!anim && i === n - 1); });
+        const hi = n ? Math.max(...C.slice(0, n).map(k => k[1])) : 0; G.eqh.classList.toggle("on", n >= 10);
+        G.stops.forEach(d => { d.classList.toggle("gone", n >= 10 && +d.dataset.p <= hi); d.classList.toggle("pop", !!anim && n === 10); });
+        G.sw.classList.toggle("on", n >= 16); G.mss.classList.toggle("on", n >= 19); G.fvg.classList.toggle("on", n >= 20); G.pos.classList.toggle("on", n >= 22);
+        toast.classList.toggle("on", n >= 30); app.classList.toggle("done", n >= 30);
+        const ks = Object.keys(STEPS).map(Number).filter(k => k <= n); cap.textContent = STEPS[ks[ks.length - 1]]; pg.style.width = (n / C.length * 100).toFixed(1) + "%";
+        const p = n ? C[n - 1][3] : 21402; px.textContent = fmt(p, 2); px.classList.toggle("up", p > last); px.classList.toggle("dn", p < last); last = p; };
+      const play = () => { clearTimeout(tmr); if (rm){ set(C.length); return; } let n = 0; set(0);
+        const tick = () => { if (!w.isConnected) return; n++; set(n, true); if (n < C.length) tmr = setTimeout(tick, n === 10 ? 1800 : STEPS[n] ? 1150 : 125); }; tmr = setTimeout(tick, 500); };
+      set(0); seen(svg, play, .4);
+      q(".wd-ib").addEventListener("click", play);
+      svg.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter"){ e.preventDefault(); play(); } });
+      const pt = svg.createSVGPoint();
+      svg.addEventListener("pointermove", e => { pt.x = e.clientX; pt.y = e.clientY; const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+        if (p.x < CH.l || p.x > CH.w - CH.r || p.y < CH.t || p.y > CH.h - CH.b){ G.x.classList.remove("on"); return; }
+        const i = Math.max(0, Math.min(C.length - 1, Math.round((p.x - CH.l) / st - .5))), pr = CH.hi - (p.y - CH.t) / (CH.h - CH.t - CH.b) * (CH.hi - CH.lo);
+        G.x.classList.add("on"); G.xv.setAttribute("x1", cx(i)); G.xv.setAttribute("x2", cx(i)); G.xh.setAttribute("y1", p.y); G.xh.setAttribute("y2", p.y);
+        G.xr.setAttribute("y", p.y - 10); G.xt.setAttribute("y", p.y + 4); G.xt.textContent = fmt(Math.round(pr * 4) / 4, 2); });
+      svg.addEventListener("pointerleave", () => G.x.classList.remove("on"));
+      // the window leans a little toward the cursor
+      const stg = q(".wd-stage");
+      if (!rm && matchMedia("(hover: hover)").matches){ stg.addEventListener("pointermove", e => { const r = stg.getBoundingClientRect(); app.style.setProperty("--ry", (((e.clientX - r.left) / r.width - .5) * 5).toFixed(2) + "deg"); app.style.setProperty("--rx", ((.5 - (e.clientY - r.top) / r.height) * 4).toFixed(2) + "deg"); });
+        stg.addEventListener("pointerleave", () => { app.style.setProperty("--ry", "0deg"); app.style.setProperty("--rx", "0deg"); }); }
+    }
+
+    // the journal calculator: drag the stop or the target
+    const cs = q(".wd-csvg");
+    if (cs){
+      const RC = {w: 520, h: 250, l: 6, r: 96, t: 12, b: 12, lo: 21352, hi: 21444}, ry = p => RC.t + (RC.hi - p) / (RC.hi - RC.lo) * (RC.h - RC.t - RC.b), rp = y => RC.hi - (y - RC.t) / (RC.h - RC.t - RC.b) * (RC.hi - RC.lo);
+      const calc = {stop: WD_STOP, target: WD_TARGET, mult: 2}, n = 16, sub = C.slice(14, 30), s2 = (RC.w - RC.l - RC.r) / n, x = i => RC.l + (i + .5) * s2, ww = s2 * .55, x0 = x(7) - ww;
+      const risk = E("rect", {x: x0, width: RC.w - RC.r - x0, fill: RD, "fill-opacity": .12}, cs), gain = E("rect", {x: x0, width: RC.w - RC.r - x0, fill: GR, "fill-opacity": .09}, cs);
+      sub.forEach((k, i) => { const [o, h, l, c] = k, col = c >= o ? GR : RD, op = i > 7 ? .3 : 1;
+        E("line", {x1: x(i), x2: x(i), y1: ry(h), y2: ry(l), stroke: col, "stroke-width": 1.3, opacity: op}, cs);
+        E("rect", {x: x(i) - ww / 2, y: ry(Math.max(o, c)), width: ww, height: Math.max(1.5, Math.abs(ry(o) - ry(c))), fill: col, rx: 1.5, opacity: op}, cs); });
+      const mk = (col, label, key) => { const g = E("g", key ? {class: "wd-h", tabindex: 0, role: "slider", "aria-label": label} : {}, cs);
+        return {g, label, ln: E("line", {x1: x0, x2: RC.w - RC.r, stroke: col, "stroke-width": key ? 1.6 : 1, "stroke-dasharray": key ? "" : "4 3"}, g),
+          hit: key ? E("rect", {x: x0, width: RC.w - RC.r - x0 + 16, height: 26, fill: "transparent"}, g) : null,
+          kn: key ? E("circle", {class: "kn", cx: RC.w - RC.r, r: 6, fill: "#0e0e12", stroke: col, "stroke-width": 2}, g) : null,
+          t: E("text", {x: RC.w - RC.r + 12, "font-size": 12, "font-weight": 650, fill: col}, g)}; };
+      const Le = mk(INK, D.entry), Ls = mk(RD, D.stop, "stop"), Lt = mk(GR, D.target, "target"), note = q(".wd-note");
+      const draw = () => { const f = v => fmt(v, v % 1 ? 2 : 0), place = (L, p) => { const y = ry(p); L.ln.setAttribute("y1", y); L.ln.setAttribute("y2", y); if (L.hit){ L.hit.setAttribute("y", y - 13); L.kn.setAttribute("cy", y); L.g.setAttribute("aria-valuenow", p); L.g.setAttribute("aria-valuetext", L.label + " " + f(p)); } L.t.setAttribute("y", y + 4); L.t.textContent = L.label + " " + f(p); };
+        place(Le, WD_ENTRY); place(Ls, calc.stop); place(Lt, calc.target);
+        risk.setAttribute("y", ry(calc.stop)); risk.setAttribute("height", ry(WD_ENTRY) - ry(calc.stop)); gain.setAttribute("y", ry(WD_ENTRY)); gain.setAttribute("height", ry(calc.target) - ry(WD_ENTRY));
+        const rk = calc.stop - WD_ENTRY, gn = WD_ENTRY - calc.target, r = gn / rk;
+        const usd = v => en ? "$" + fmt(v) : fmt(v) + " $"; q('[data-r="risk"]').textContent = usd(rk * calc.mult); q('[data-r="gain"]').textContent = usd(gn * calc.mult); q('[data-r="r"]').textContent = fmt(r, 1) + " R";
+        const hs = Math.max(...C.slice(21).map(k => k[1])) >= calc.stop, ht = Math.min(...C.slice(21).map(k => k[2])) <= calc.target, k = hs ? 0 : !ht ? 1 : r < 1.5 ? 2 : 3;
+        note.className = "wd-note " + ["warn", "meh", "meh", ""][k]; note.lastChild.textContent = D.notes[k]; };
+      const setC = (key, p) => { p = Math.round(p * 4) / 4; calc[key] = key === "stop" ? Math.min(RC.hi - 1, Math.max(WD_ENTRY + 2, p)) : Math.max(RC.lo + 1, Math.min(WD_ENTRY - 2, p)); draw(); };
+      [["stop", Ls], ["target", Lt]].forEach(([key, L]) => { const pt = cs.createSVGPoint(); let drag = false;
+        L.g.addEventListener("pointerdown", e => { drag = true; L.g.classList.add("drag"); try { L.g.setPointerCapture(e.pointerId); } catch(er){} e.preventDefault(); });
+        L.g.addEventListener("pointermove", e => { if (!drag) return; pt.x = e.clientX; pt.y = e.clientY; setC(key, rp(pt.matrixTransform(cs.getScreenCTM().inverse()).y)); });
+        L.g.addEventListener("pointerup", () => { drag = false; L.g.classList.remove("drag"); });
+        L.g.addEventListener("keydown", e => { const d = {ArrowUp: 1, ArrowDown: -1, PageUp: 5, PageDown: -5}[e.key]; if (d){ e.preventDefault(); setC(key, calc[key] + d); } }); });
+      qa(".wd-calc .wd-seg button").forEach(b => b.addEventListener("click", () => { qa(".wd-calc .wd-seg button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); calc.mult = +b.dataset.u; draw(); }));
+      draw();
+    }
+
+    // the same trade on 1m, 5m and 15m
+    const tf = q(".wd-tf");
+    if (tf){
+      let sd = 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647, m1 = [];
+      C.forEach(([o, h, l, c]) => { const ord = c >= o ? [o, l, (l + h) / 2, h, c] : [o, h, (l + h) / 2, l, c];
+        for (let k = 0; k < 5; k++){ const a = ord[k], b = ord[Math.min(4, k + 1)]; m1.push([a, Math.min(h, Math.max(a, b) + rnd() * 1.2), Math.max(l, Math.min(a, b) - rnd() * 1.2), b]); } });
+      const agg = (arr, n) => { const o = []; for (let i = 0; i < arr.length; i += n){ const g = arr.slice(i, i + n); o.push([g[0][0], Math.max(...g.map(k => k[1])), Math.min(...g.map(k => k[2])), g[g.length - 1][3]]); } return o; };
+      const TF = {1: {d: m1.slice(80, 160), e: 25, x: 70, i: 0}, 5: {d: C.slice(12, 32), e: 9, x: 17, i: 1}, 15: {d: agg(C, 3), e: 7, x: 9, i: 2}};
+      const drawTF = t => { const T2 = TF[t], d = T2.d, W = 460, H = 180, pad = 8, lo = 21356, hi = 21438, s3 = (W - pad * 2 - 40) / d.length, w3 = Math.max(1.5, s3 * .6), xe = Math.min(T2.x, d.length - 1);
+        const x = i => pad + (i + .5) * s3, y = p => 10 + (hi - p) / (hi - lo) * (H - 20); tf.textContent = "";
+        E("rect", {x: x(T2.e) - w3 / 2, y: y(WD_STOP), width: x(xe) - x(T2.e) + w3, height: y(WD_ENTRY) - y(WD_STOP), fill: RD, "fill-opacity": .1}, tf);
+        E("rect", {x: x(T2.e) - w3 / 2, y: y(WD_ENTRY), width: x(xe) - x(T2.e) + w3, height: y(WD_TARGET) - y(WD_ENTRY), fill: GR, "fill-opacity": .08}, tf);
+        const g = E("g", {}, tf);
+        d.forEach(([o, h, l, c], i) => { const col = c >= o ? GR : RD; E("line", {x1: x(i), x2: x(i), y1: y(h), y2: y(l), stroke: col, "stroke-width": 1.1}, g); E("rect", {x: x(i) - w3 / 2, y: y(Math.max(o, c)), width: w3, height: Math.max(1, Math.abs(y(o) - y(c))), fill: col, rx: 1}, g); });
+        const mark = (i, p, col, t3, up) => { E("circle", {cx: x(i), cy: y(p), r: 4.5, fill: "#0e0e12", stroke: col, "stroke-width": 2}, tf); E("text", {x: x(i), y: y(p) + (up ? -10 : 18), "font-size": 11, "font-weight": 650, fill: col, "text-anchor": "middle"}, tf, t3); };
+        mark(T2.e, WD_ENTRY, INK, D.entry, true); mark(xe, WD_TARGET + .5, GR, D.exit, false);
+        [[WD_STOP, D.stop, RD], [WD_TARGET, D.target, GR]].forEach(([p, t3, c]) => E("text", {x: W - pad, y: y(p) + 4, "font-size": 11, "font-weight": 650, fill: c, "text-anchor": "end"}, tf, t3));
+        const inf = q(".wd-tfinfo"); inf.textContent = ""; const b = document.createElement("b"); b.textContent = t + "m "; inf.appendChild(b); inf.appendChild(document.createTextNode(D.tf[T2.i]));
+        if (!rm && g.animate) g.animate([{opacity: 0}, {opacity: 1}], {duration: 300}); };
+      drawTF(5); qa(".wd-tfrow button").forEach(b => b.addEventListener("click", () => { qa(".wd-tfrow button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); drawTF(+b.dataset.tf); }));
+    }
+
+    // mirror of mistakes (an example)
+    const mir = q(".wd-mir");
+    if (mir){ [-6.8, -3.1, -2.4, 9.6].forEach((v, i) => { const r = document.createElement("div"); r.className = "wd-mr" + (i ? "" : " top");
+        r.innerHTML = '<div><div class="t"></div><div class="tr"><i></i></div></div><b></b>'; r.querySelector(".t").textContent = D.mir[i];
+        if (!i){ const s = document.createElement("span"); s.textContent = D.mirTop; r.querySelector(".t").appendChild(s); }
+        const bar = r.querySelector(".tr i"); bar.style.width = (Math.abs(v) / 9.6 * 100).toFixed(0) + "%"; bar.style.transitionDelay = i * 120 + "ms"; bar.className = v < 0 ? "n" : "p";
+        const b = r.querySelector("b"); b.textContent = (v > 0 ? "+" : "−") + fmt(Math.abs(v), 1) + " R"; b.className = v < 0 ? "n" : "p"; mir.appendChild(r); });
+      const nt = document.createElement("p"); nt.className = "mn"; nt.textContent = D.mirN; mir.appendChild(nt); seen(mir, () => mir.classList.add("on")); }
+    seen(q(".wd-weeks"), () => q(".wd-weeks").classList.add("on"));
+
+    // import rows fill in one by one
+    const rows = q(".wd-rows"), icnt = q(".wd-imph .icnt");
+    if (rows){ [["s", "NQ", 942, 2.1], ["l", "MNQ", 958, -1], ["s", "NQ", 980, 1.4], ["l", "ES", 1007, .8], ["s", "MNQ", 1025, -.5]].forEach((r, i) => {
+        const li = document.createElement("li"); li.style.setProperty("--i", i);
+        li.innerHTML = '<span class="dir ' + r[0] + '">' + (r[0] === "s" ? "SHORT" : "LONG") + "</span><span></span><span class='tm'></span><span class='rs " + (r[3] > 0 ? "p" : "n") + "'></span>";
+        li.children[1].textContent = r[1] + " " + (r[0] === "s" ? "short" : "long"); li.children[2].textContent = wdHm(r[2] - 360 + off); li.children[3].textContent = (r[3] > 0 ? "+" : "−") + fmt(Math.abs(r[3]), 1) + " R"; rows.appendChild(li); });
+      seen(rows, () => { rows.classList.add("on"); let k = 0; const iv = setInterval(() => { k++; icnt.textContent = k + " " + D.of + " 5"; if (k >= 5){ clearInterval(iv); icnt.textContent = D.loaded + " 5"; } }, rm ? 1 : 130); timers.push(iv); }); }
+
+    // light that follows the cursor around each card
+    qa(".wd-card").forEach(c => c.addEventListener("pointermove", e => { const r = c.getBoundingClientRect(); c.style.setProperty("--mx", (e.clientX - r.left) + "px"); c.style.setProperty("--my", (e.clientY - r.top) + "px"); }));
+    return () => { clearTimeout(tmr); timers.forEach(t => clearInterval(t)); ios.forEach(io => io.disconnect()); };
+  }
   let welEl = null, welRaf = 0;
   const welOff = () => { try { return GATE_OFF || !!localStorage.getItem("tape-had-acct") || sessionStorage.getItem("tape-wel") === "done" || /[?&]nowel\b/.test(location.search); } catch(e){ return false; } };
   function welBuild(){
@@ -13287,13 +13691,15 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
     const arrow = '<b aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b>';
     const sel = (w, tag, cls) => '<span class="wel-sel' + (cls ? " " + cls : "") + '"><span class="sf" aria-hidden="true"><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i>' + (tag ? '<span class="st">' + esc(tag) + "</span>" : "") + "</span><span>" + esc(w) + "</span></span>";
     let nPa = 22, nGl = 164, nWk = 12; try { if (pa && pa.length) nPa = pa.length; if (glossary && glossary.length) nGl = glossary.length; if (course && course.weeks) nWk = course.weeks.length; } catch(e){}
+    const D = WEL_D[en ? "en" : "cs"];
     const w = el("div", "wel wl2"); w.setAttribute("role", "dialog"); w.setAttribute("aria-modal", "true"); w.setAttribute("aria-label", "Tape"); w.lang = en ? "en" : "cs";
     w.innerHTML =
       '<header class="wel-nav"><a class="wel-br" href="#" data-a="top" aria-label="Tape"><i aria-hidden="true"></i>tape</a>'
       + '<a class="wel-nl" href="#" data-a="how">' + esc(T.how) + '</a><a class="wel-nl" href="#plany" data-a="plans">' + esc(T.plans) + '</a>'
+      + '<span class="wd-live" role="status"><i aria-hidden="true"></i><span></span></span>'
       + '<div class="wel-lg" role="group" aria-label="' + esc(T.lang) + '"><button type="button" data-l="cs" lang="cs" aria-pressed="' + !en + '">CZ</button><button type="button" data-l="en" lang="en" aria-pressed="' + en + '">EN</button></div>'
       + '<button type="button" class="wel-b" data-a="in">' + esc(T.login) + '</button><button type="button" class="wel-b pri" data-a="up">' + esc(T.start) + '</button></header>'
-      + '<section class="wel-hero"><canvas class="wel-rib" aria-hidden="true"></canvas><div class="ww"><div>'
+      + '<section class="wel-hero"><div class="ww"><div>'
       + '<span class="wel-eb rv"><i aria-hidden="true"></i>' + esc(T.eb) + '</span>'
       + '<h1 class="rv ws">' + sel(T.h1a, T.tag) + " " + esc(T.h1b) + '<span class="wel-sub">' + esc(T.sub) + '</span></h1>'
       + '<p class="wel-lead rv"><u>' + esc(T.lead1) + '</u>' + esc(T.lead2) + '</p>'
@@ -13304,24 +13710,13 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
       + '<a class="wel-pl rv" href="#plany" data-a="plans">' + esc(T.pl2) + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>'
       + '<div class="wel-facts rv">' + [nWk, nPa, nGl].map((n, i) => '<div><b data-n="' + n + '">' + n + '</b><span>' + esc(T.f[i][0]) + '</span></div>').join("") + '</div>'
       + '<p class="wel-fine rv">' + esc(T.fine) + '</p></div>'
-      + '<div class="wel-stack rv" aria-hidden="true">'
-      + '<div class="wel-ins a wel-fl"><div class="r"><h4>' + esc(T.c1[0]) + '</h4><span class="wel-tagx">' + esc(T.demo) + '</span></div><p>' + esc(T.c1[1]) + '</p><div class="r"><span class="wel-ch">A+</span><span class="wel-ch g">' + esc(T.r1) + '</span></div></div>'
-      + '<div class="wel-ins c"><span class="wel-ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><h4 style="font-size:14px">' + esc(T.c3[0]) + '</h4><p style="margin:3px 0 0;font-size:12px">' + esc(T.c3[1]) + '</p></div></div>'
-      + '<div class="wel-ins b wel-fl"><div class="r"><h4>' + esc(T.c2[0]) + '</h4><span class="wel-tagx">' + esc(T.demo) + '</span></div><p>' + esc(T.c2[1]) + '</p><div class="r"><span class="wel-ch r">' + esc(T.r2) + '</span><span class="wel-ic"><svg viewBox="0 0 24 24"><path d="M4 19V10M10 19V5M16 19v-6M21 19H3"/></svg></span><span class="wel-ic"><svg viewBox="0 0 24 24"><path d="M4 8h16v11H4zM9 8V5h6v3"/></svg></span><span class="wel-ic"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c4 3 8 3 12 0v-5"/></svg></span></div></div>'
-      + '</div></div></section>'
-      + '<section class="wel-sec" data-k="how"><div class="ww"><p class="wel-k rv">' + esc(T.k1) + '</p><h2 class="rv ws">' + esc(T.h2a) + '<span class="m">' + esc(T.h2b) + '</span></h2><div class="wel-grid">'
-      + '<div class="wel-tile rv"><h3>' + esc(T.t[0][0]) + '</h3><p>' + esc(T.t[0][1]) + '</p><div class="v wel-bars" aria-hidden="true">' + [40, 62, 0, 78, 55, 0, 92].map((h, i) => '<i' + (h ? "" : ' class="n"') + ' style="--h:' + (h || [30, 22][i % 2]) + '%"></i>').join("") + '</div></div>'
-      + '<div class="wel-tile rv"><h3>' + esc(T.t[1][0]) + '</h3><p>' + esc(T.t[1][1]) + '</p><div class="v" aria-hidden="true"><svg class="wel-cdl" viewBox="0 0 260 84"><rect x="94" y="16" width="104" height="30" rx="2" fill="rgba(61,220,151,.13)"/><path d="M94 46h104" stroke="#3ddc97" stroke-width="1.5" stroke-dasharray="4 4"/><g fill="#ededf0" stroke="#ededf0" stroke-width="1.5"><path d="M14 34v24M44 26v30M134 34v20M164 22v26M224 14v24"/><rect x="10" y="38" width="8" height="14" rx="1"/><rect x="40" y="30" width="8" height="18" rx="1"/><rect x="130" y="38" width="8" height="10" rx="1"/><rect x="160" y="26" width="8" height="16" rx="1"/><rect x="220" y="18" width="8" height="12" rx="1"/></g><g fill="#4a4a52" stroke="#4a4a52" stroke-width="1.5"><path d="M74 40v30M104 44v30M194 32v28"/><rect x="70" y="44" width="8" height="16" rx="1"/><rect x="100" y="48" width="8" height="18" rx="1"/><rect x="190" y="36" width="8" height="16" rx="1"/></g><circle cx="98" cy="46" r="4" fill="#f4f4f6"/><circle cx="194" cy="20" r="4" fill="#3ddc97"/></svg></div></div>'
-      + '<div class="wel-tile rv"><h3>' + esc(T.t[2][0]) + '</h3><p>' + esc(T.t[2][1]) + '</p><div class="v wel-pg" aria-hidden="true">' + [[1, 1], [5, .64], [12, .12]].map(x => '<div>' + esc(T.wk) + " " + x[0] + '<b style="--w:' + x[1] + '"></b></div>').join("") + '</div></div>'
-      + '</div></div></section>'
+      + welAppHtml(D, esc) + '</div></section>'
+      + '<section class="wel-sec" data-k="how"><div class="ww"><p class="wel-k rv">' + esc(T.k1) + '</p><h2 class="rv ws">' + esc(T.h2a) + '<span class="m">' + esc(T.h2b) + '</span></h2>' + welBentoHtml(T, D, esc, D.wks) + '</div></section>'
       + '<section class="wel-sec"><div class="ww wel-conn"><div><p class="wel-k rv">' + esc(T.k2) + '</p><h2 class="rv ws">' + esc(T.h3a) + '<span class="m">' + esc(T.h3b) + '</span></h2><p class="wel-p rv">' + esc(T.p3) + '</p></div>'
-      + '<div class="rv"><div class="wel-sync"><span class="lg" aria-hidden="true"><img src="tradovate.png" alt="" width="34" height="34" decoding="async"></span><div><b>Tradovate</b><span><i aria-hidden="true"></i>' + esc(T.sync) + '</span></div></div><div class="wel-soon"><span>' + esc(T.soon) + '</span></div></div></div></section>'
+      + welImportHtml(T, D, esc) + '</div></section>'
       + '<section class="wel-sec wel-man"><div class="ww"><h2 class="rv ws">' + esc(T.m1) + " " + sel(T.m2, "", "b") + '</h2>'
       + T.mp.map(x => '<p class="wel-p rv">' + esc(x[0]) + (x[1] ? "<span>" + esc(x[1]) + "</span>" : "") + esc(x[2]) + '</p>').join("") + '</div></section>'
-      + '<section class="wel-sec"><div class="ww"><p class="wel-k rv">' + esc(T.k4) + '</p><h2 class="rv ws">' + esc(T.h4a) + '<span class="m">' + esc(T.h4b) + '</span></h2><p class="wel-p rv">' + esc(T.p4) + '</p><div class="wel-rv">'
-      + [0, 1].map(k => '<div class="wel-rc rv" aria-hidden="true"><div class="who"><span class="av"></span><div style="flex:1;display:grid;gap:6px"><span class="ln" style="width:58%"></span><span class="ln" style="width:36%"></span></div></div><span class="ln"></span><span class="ln"' + (k ? ' style="width:62%"' : "") + '></span>' + (k ? "" : '<span class="ln" style="width:62%"></span>') + '<p>' + esc(T.slot) + '</p></div>').join("")
-      + '<div class="wel-rc cta rv"><b>' + esc(T.rq) + '</b><p>' + esc(T.rp) + '</p><button type="button" class="wel-b pri" data-a="up">' + esc(T.rb) + arrow + '</button></div>'
-      + '</div></div></section>'
+      + welEarlyHtml(D, esc)
       + welPlansHtml(T, esc, arrow)
       + '<section class="wel-end"><i aria-hidden="true"></i><div class="ww"><h2 class="rv ws">' + esc(T.e1) + "<br>" + esc(T.e2) + '</h2><p class="wel-p rv">' + esc(T.ep) + '</p><div class="wel-cta rv"><button type="button" class="wel-b pri" data-a="up">' + esc(T.go) + arrow + '</button></div></div></section>'
       + '<footer class="wel-ft"><div class="ww"><b>Tape</b> ' + esc(T.ft) + '<div class="wel-lk"><a href="#plany" data-a="plans">' + esc(T.plans) + '</a>' + T.lk.map(l => '<a href="#" data-legal="' + l[1] + '">' + esc(l[0]) + '</a>').join("") + '<a class="wel-ct" hidden>' + esc(en ? "Contact" : "Kontakt") + '</a></div></div></footer>';
@@ -13357,6 +13752,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
       // a plan picked on the welcome page: remembered, then the sign-up opens with it, and payment follows the moment the account exists
       else if (k === "buy"){ planIntentSet(a.dataset.plan, !!w._yr); go("up"); try { gateBuyPaint(); } catch(e){} } });
     welPlanPaint(w);
+    try { w._wd = welDemo(w, rm); } catch(e){ if (window.console) console.error(e); }
     // the nav gets a hairline once the page moves; the mountains drift a little slower than the page
     const end = w.querySelector(".wel-end>i"); let st = 0;
     // the big mountain photo loads only when the page nears the end; until then a 2 kB preview keeps the first load light
@@ -13438,7 +13834,7 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
     setTimeout(() => { try { document.querySelectorAll(".plans").forEach(n => n.remove()); } catch(e){}
       if (link) planPay(p, link); else toast(LT("Díky. Až půjde plán " + p.name + " koupit, ozveme se ti e-mailem.", "Thanks. We will e-mail you when the " + p.name + " plan can be bought.")); }, 500); }
   function planPay(p, url){ payConsent(p, () => { planSet(p.id); try { sessionStorage.setItem("tape-pay", p.id); } catch(e){} window.open(payUrl(url), "_blank", "noopener"); toast(site && site.auto ? LT("Platba se otevřela v novém okně. Po zaplacení se plán zapne sám během pár vteřin.", "The payment opened in a new window. Once paid, the plan switches on by itself within seconds.") : LT("Platba se otevřela v novém okně. Přístup zapínáme po připsání platby, zpravidla do 24 hodin.", "The payment opened in a new window. We switch access on once the payment arrives, usually within 24 hours.")); }); }
-  function welClose(){ const w = welEl; if (!w) return; try { if (!(history.state && history.state.wel === "gate")) history.pushState({wel: "gate"}, "", location.href); } catch(e){} welEl = null; cancelAnimationFrame(welRaf); if (w._esc) document.removeEventListener("keydown", w._esc); if (w._ro) w._ro.disconnect();
+  function welClose(){ const w = welEl; if (!w) return; try { if (!(history.state && history.state.wel === "gate")) history.pushState({wel: "gate"}, "", location.href); } catch(e){} welEl = null; cancelAnimationFrame(welRaf); if (w._wd) try { w._wd(); } catch(e){} if (w._esc) document.removeEventListener("keydown", w._esc); if (w._ro) w._ro.disconnect();
     try { sessionStorage.setItem("tape-wel", "done"); } catch(e){} document.body.classList.remove("wel-on"); w.classList.add("out"); setTimeout(() => w.remove(), 420);
     setTimeout(() => { const f = gateEl && gateEl._slot && gateEl._slot.querySelector('input[type="email"]'); if (f && matchMedia("(min-width:861px)").matches) try { f.focus({preventScroll: true}); } catch(e){} }, 440); }
   // a dark ribbon of fine lines behind the hero, drawn on a canvas; it pauses when the hero is out of sight or the tab is hidden

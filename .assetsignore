@@ -6,3 +6,6 @@ node_modules
 .wrangler
 supabase
 worker.js
+.agents
+.claude
+skills-lock.json
