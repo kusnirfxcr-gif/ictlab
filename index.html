@@ -7777,6 +7777,11 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
         box.appendChild(el("p","small muted", LT("Nové pojmy přicházejí v pořadí kurzu, od prvního týdne. Pojmy k opakování mají přednost.", "New terms come in course order, starting with week one. Terms due for review come first."))); }
       fcNote = "";
       box.appendChild(el("p", null, fcQueue.length ? "Tahle sada je hotová." : (due ? "K opakování je připraveno " + due + " pojmů." : "Dnes není co opakovat. Pojmy se vrátí, až na ně přijde čas.")));
+      { const cs = lp.cards || {}, now = Date.now(), d0 = new Date(); d0.setHours(24, 0, 0, 0); const t1 = d0.getTime(), t2 = t1 + 864e5, wk = now + 7 * 864e5, up = Object.keys(cs).map(k => Number(cs[k] && cs[k].due) || 0).filter(t => t > now);   // review outlook: when the terms in review come back
+        if (up.length){ const td = up.filter(t => t < t1).length, tm = up.filter(t => t >= t1 && t < t2).length, w7 = up.filter(t => t < wk).length, nx = Math.min.apply(null, up), en = cfg.lang === "en";
+          const ps = [td ? (en ? "later today " + td : "ještě dnes " + td) : "", en ? "tomorrow " + tm : "zítra " + tm, en ? "within 7 days " + w7 : "během 7 dní " + w7].filter(Boolean);
+          const o = el("p","small fc-out", (en ? "Review outlook: " : "Výhled opakování: ") + ps.join(" · ") + (w7 ? "" : (en ? ". Next one on " : ". Další až ") + new Date(nx).toLocaleDateString(en ? "en-GB" : "cs-CZ", {day: "numeric", month: "numeric"}) + "."));
+          if (en && o.firstChild) o.firstChild.__en = o.firstChild.nodeValue; o.title = en ? "Terms you know come back on their own, so the review stays short" : "Pojmy, které umíš, se vracejí samy, aby opakování zůstalo krátké"; box.appendChild(o); } }
       if (fcQueue.length && fcMiss.length) box.appendChild(el("p","small", LT("Ještě neumíš: ", "Not yet known: ") + fcMiss.map(x => x.term || x.id).join(", ") + "."));
       if (due || fcMiss.length){ const r = el("div","pa-ctl");
         if (fcQueue.length && fcMiss.length){ const rb = el("button", due ? null : "primary", LT("Zopakovat neznámé hned (" + fcMiss.length + ")", "Review unknown now (" + fcMiss.length + ")")); rb.type = "button"; rb.addEventListener("click", fcRetry); r.appendChild(rb); } else r.appendChild(el("span"));
