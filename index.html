@@ -3770,6 +3770,87 @@ html body .wel.wl2 .wd-early ol{display:grid;gap:14px;margin:0;padding:0;list-st
 html body .wel.wl2 .wd-early li{counter-increment:wd;display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;font:400 14.5px/1.45 Inter;color:#c9c9d1}
 html body .wel.wl2 .wd-early li::before{content:counter(wd);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.14);font:650 12.5px/1 Inter;color:#f4f4f6}
 html body .wel.wl2 .wd-early li b{display:block;font-weight:600;color:#f4f4f6}
+/* the app window's tabs and its journal and course panes */
+html body .wel.wl2 .wd-tabs{position:relative}
+html body .wel.wl2 .wd-tabs span{display:none}
+html body .wel.wl2 .wd-tabs .wd-tpill{display:block;position:absolute;top:3px;left:3px;height:calc(100% - 6px);width:0;border-radius:7px;background:rgba(255,255,255,.1);transition:transform .35s cubic-bezier(.2,.8,.2,1),width .35s cubic-bezier(.2,.8,.2,1)}
+html body .wel.wl2 .wd-tabs button{position:relative;z-index:1;height:auto!important;min-height:0!important;padding:5px 11px!important;border:0!important;border-radius:7px!important;background:transparent!important;box-shadow:none!important;color:#8d8d98!important;font:600 12.5px/1 Inter!important;cursor:pointer;transition:color .2s}
+html body .wel.wl2 .wd-tabs button:hover{color:#c9c9d1!important}
+html body .wel.wl2 .wd-tabs button[aria-selected="true"]{color:#f4f4f6!important}
+html body .wel.wl2 .wd-sym>span{display:none;align-items:center;gap:8px}
+html body .wel.wl2 .wd-app[data-tab="c"] .wd-sc,html body .wel.wl2 .wd-app[data-tab="j"] .wd-sj,html body .wel.wl2 .wd-app[data-tab="k"] .wd-sk{display:inline-flex}
+html body .wel.wl2 .wd-sj,html body .wel.wl2 .wd-sk{font-weight:500;color:#8d8d98}
+html body .wel.wl2 .wd-panes{display:grid}
+html body .wel.wl2 .wd-pane{grid-area:1/1;min-width:0;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+html body .wel.wl2 .wd-pane.on{opacity:1;visibility:visible;transition:opacity .3s}
+html body .wel.wl2 .wd-app:not([data-tab="c"]) .wd-toast{display:none!important}
+html body .wel.wl2 .wd-jr,html body .wel.wl2 .wd-co{padding:14px 16px 16px;display:flex;flex-direction:column;gap:12px}
+html body .wel.wl2 .wd-js{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+html body .wel.wl2 .wd-js>div{padding:10px 11px;border-radius:11px;border:1px solid var(--wel);background:rgba(255,255,255,.025)}
+html body .wel.wl2 .wd-js span{display:block;font:400 11.5px/1.2 Inter;color:#8d8d98;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .wel.wl2 .wd-js b{display:block;margin-top:5px;font:700 19px/1 Inter;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:#f4f4f6}
+html body .wel.wl2 .wd-js b.p{color:var(--weg)}
+html body .wel.wl2 .wd-jc{display:block;width:100%;height:78px}
+html body .wel.wl2 .wd-jl{stroke-dasharray:1;stroke-dashoffset:0}
+html body .wel.wl2 .wd-jr.wdgo .wd-jl{animation:wdDraw 1.1s cubic-bezier(.6,0,.2,1) both}
+@keyframes wdDraw{from{stroke-dashoffset:1}}
+html body .wel.wl2 .wd-jr.wdgo .wd-jd{animation:wdFade .4s .9s both}
+@keyframes wdFade{from{opacity:0}}
+html body .wel.wl2 .wd-jt{display:grid;gap:2px;margin:0;padding:0;list-style:none}
+html body .wel.wl2 .wd-jt li{display:grid;grid-template-columns:50px 1fr auto auto 58px;gap:10px;align-items:center;padding:7px 8px;border-radius:9px;font:400 12.5px/1.2 Inter;color:#c9c9d1}
+html body .wel.wl2 .wd-jt li:hover{background:rgba(255,255,255,.035)}
+html body .wel.wl2 .wd-jr.wdgo .wd-jt li{animation:wdUp .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * 70ms + .15s)}
+html body .wel.wl2 .wd-jt .dir{padding:4px 0;border-radius:6px;text-align:center;font:700 10.5px/1 Inter}
+html body .wel.wl2 .wd-jt .dir.s{background:rgba(255,107,107,.12);color:var(--web)}html body .wel.wl2 .wd-jt .dir.l{background:rgba(61,220,151,.12);color:var(--weg)}
+html body .wel.wl2 .wd-jt .tg{padding:4px 7px;border-radius:6px;background:rgba(167,139,250,.14);color:#c4b5fd;font:600 11px/1 Inter;white-space:nowrap}
+html body .wel.wl2 .wd-jt .tg.off{background:rgba(242,181,96,.12);color:#f2b560}
+html body .wel.wl2 .wd-jt .tm{font-size:11.5px;color:#8d8d98;font-variant-numeric:tabular-nums}
+html body .wel.wl2 .wd-jt .rs{text-align:right;font-weight:650;font-variant-numeric:tabular-nums}
+html body .wel.wl2 .wd-jt .rs.p{color:var(--weg)}html body .wel.wl2 .wd-jt .rs.n{color:var(--web)}
+html body .wel.wl2 .wd-jh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 13px;border-radius:12px;border:1px solid rgba(255,107,107,.28);background:rgba(255,107,107,.06)}
+html body .wel.wl2 .wd-jh span{display:block;font:400 11.5px/1.2 Inter;color:#8d8d98}
+html body .wel.wl2 .wd-jh b{display:block;margin-top:3px;font:600 13.5px/1.25 Inter;color:#f4f4f6}
+html body .wel.wl2 .wd-jh strong{font:700 20px/1 Inter;letter-spacing:-.03em;color:var(--web);font-variant-numeric:tabular-nums;white-space:nowrap}
+html body .wel.wl2 .wd-ch{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+html body .wel.wl2 .wd-ch span{display:block;font:600 12px/1 Inter;color:var(--wea)}
+html body .wel.wl2 .wd-ch b{display:block;margin-top:6px;font:700 22px/1.1 Inter;letter-spacing:-.03em;color:#f4f4f6}
+html body .wel.wl2 .wd-ch em{font:600 12px/1 Inter;font-style:normal;color:#8d8d98;white-space:nowrap}
+html body .wel.wl2 .wd-cb{height:6px;border-radius:6px;background:rgba(255,255,255,.07);overflow:hidden}
+html body .wel.wl2 .wd-cb i{display:block;width:62%;height:100%;border-radius:6px;background:linear-gradient(90deg,#a78bfa,#60a5fa);transform-origin:left}
+html body .wel.wl2 .wd-co.wdgo .wd-cb i{animation:wdBar 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes wdBar{from{transform:scaleX(0)}}
+html body .wel.wl2 .wd-cl{display:grid;gap:2px;margin:0;padding:0;list-style:none}
+html body .wel.wl2 .wd-cl li{display:flex;align-items:center;gap:10px;padding:6px 4px;font:400 13px/1.3 Inter;color:#8d8d98}
+html body .wel.wl2 .wd-co.wdgo .wd-cl li{animation:wdUp .4s cubic-bezier(.2,.8,.2,1) both}
+html body .wel.wl2 .wd-co.wdgo .wd-cl li:nth-child(2){animation-delay:.06s}html body .wel.wl2 .wd-co.wdgo .wd-cl li:nth-child(3){animation-delay:.12s}html body .wel.wl2 .wd-co.wdgo .wd-cl li:nth-child(4){animation-delay:.18s}
+html body .wel.wl2 .wd-cl i{flex:none;position:relative;width:18px;height:18px;border-radius:50%;border:1.5px solid rgba(255,255,255,.18)}
+html body .wel.wl2 .wd-cl li.d{color:#c9c9d1}
+html body .wel.wl2 .wd-cl li.d i{border-color:var(--weg);background:var(--weg)}
+html body .wel.wl2 .wd-cl li.d i::after{content:"";position:absolute;left:5px;top:2px;width:4px;height:8px;border:solid #0a0a0d;border-width:0 2px 2px 0;transform:rotate(45deg)}
+html body .wel.wl2 .wd-cl li.h{color:#f4f4f6}
+html body .wel.wl2 .wd-cl li.h i{border-color:var(--wea);background:conic-gradient(var(--wea) 0 50%,transparent 0)}
+html body .wel.wl2 .wd-qz{padding:13px;border-radius:14px;border:1px solid var(--wel);background:rgba(255,255,255,.025)}
+html body .wel.wl2 .wd-qz .k{font:600 11.5px/1 Inter;color:var(--wea)}
+html body .wel.wl2 .wd-qz .q{margin:7px 0 10px;font:600 14px/1.4 Inter;color:#f4f4f6}
+html body .wel.wl2 .wd-qz .o{display:grid;gap:6px}
+html body .wel.wl2 .wd-qz button{display:flex!important;align-items:center;gap:10px;width:100%;height:auto!important;min-height:0!important;padding:8px 10px!important;border-radius:10px!important;border:1px solid rgba(255,255,255,.1)!important;background:rgba(255,255,255,.03)!important;box-shadow:none!important;color:#c9c9d1!important;font:500 13px/1.3 Inter!important;text-align:left;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+html body .wel.wl2 .wd-qz button:hover{border-color:rgba(255,255,255,.22)!important;background:rgba(255,255,255,.06)!important}
+html body .wel.wl2 .wd-qz button i{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:6px;background:rgba(255,255,255,.07);font:700 11px/1 Inter;font-style:normal;color:#f4f4f6;transition:background .2s,color .2s}
+html body .wel.wl2 .wd-qz button.ok{border-color:rgba(61,220,151,.5)!important;background:rgba(61,220,151,.1)!important;color:#f4f4f6!important}
+html body .wel.wl2 .wd-qz button.ok i{background:var(--weg);color:#0a0a0d}
+html body .wel.wl2 .wd-qz button.no{border-color:rgba(255,107,107,.5)!important;background:rgba(255,107,107,.08)!important;animation:wdShake .35s}
+html body .wel.wl2 .wd-qz button.no i{background:var(--web);color:#0a0a0d}
+@keyframes wdShake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+html body .wel.wl2 .wd-qz .w{margin:0;font:400 12.5px/1.45 Inter;color:#8d8d98;min-height:0}
+html body .wel.wl2 .wd-qz .w:not(:empty){margin-top:9px}
+html body .wel.wl2 .wd-qz .w.ok{color:var(--weg)}html body .wel.wl2 .wd-qz .w.no{color:#f2b560}
+@media (max-width:520px){html body .wel.wl2 .wd-js{grid-template-columns:repeat(2,minmax(0,1fr))}html body .wel.wl2 .wd-jt li{grid-template-columns:46px 1fr auto 52px}html body .wel.wl2 .wd-jt .tm{display:none}html body .wel.wl2 .wd-sj,html body .wel.wl2 .wd-sk{display:none!important}}
+@media (prefers-reduced-motion:reduce){html body .wel.wl2 .wd-jr.wdgo *,html body .wel.wl2 .wd-co.wdgo *,html body .wel.wl2 .wd-pane,html body .wel.wl2 .wd-tpill{animation:none!important;transition:none!important}}
+html body .wel.wl2 .wd-jr,html body .wel.wl2 .wd-co{align-items:stretch!important;justify-content:flex-start!important;text-align:left!important;margin:0!important;max-width:none!important;width:auto!important}
+html body .wel.wl2 .wd-jr>*,html body .wel.wl2 .wd-co>*{width:auto!important;max-width:none!important;margin:0!important;text-align:left!important;align-self:stretch!important}
+html body .wel.wl2 .wd-pane[data-p="c"]{display:flex;flex-direction:column}
+html body .wel.wl2 .wd-pane[data-p="c"] .wd-body{flex:1;display:flex;align-items:center}
+@media (max-width:959px){html body .wel.wl2 .wd-pane:not(.on){display:none!important}}
 /* the recommended plan: a light that runs around its edge */
 @property --wda{syntax:"<angle>";inherits:false;initial-value:0deg}
 html body .wel.wl2 .wel-pc.best::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;background:conic-gradient(from var(--wda),rgba(167,139,250,.95),rgba(96,165,250,.6),rgba(167,139,250,.1),rgba(167,139,250,.95));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:wdSpin 6s linear infinite}
@@ -13495,6 +13576,10 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
       mirH: "Tvůj nejdražší zvyk", mirP: "Deník projde tvoje obchody a najde, co tě stojí nejvíc. Bez tabulek a počítání.", mir: ["Obchody mimo plán dne", "Vstup před potvrzením", "Posunutý stop", "Podle plánu"], mirTop: "nejdražší", mirN: "Ukázka, ne skutečná data.",
       dayH: "Den obchodníka ve tvém čase", dayP: "Seance na amerických indexech přepočtené na tvůj čas. Zelená je ranní New York, kdy se děje nejvíc. Bílá čára je teď.", now: "Teď",
       day: [["Před seancí", "Plán dne", "Bias, levely a kdy končíš. Tape ti ho připomene, až budeš chtít jít proti němu."], ["Během seance", "Zápis obchodu", "Vstup, stop, cíl a pocit. Pár vteřin, zbytek spočítá Tape."], ["Po zavření trhu", "Kurz a replay", "Lekce, kartičky a přehrání dne svíčku po svíčce. Bez rizika."]],
+      symJ: "Tento týden, ukázka", symC: "Týden 4 z 12",
+      jS: ["Výsledek", "Úspěšnost", "Obchodů", "Podle plánu"], jPlan: "z", jTags: ["A setup", "Mimo plán", "B setup", "Mimo plán", "A setup"], jHab: "Nejdražší zvyk tento týden", jHabT: "Obchody mimo plán dne", jCurve: "Křivka výsledku v R",
+      cWeek: "Týden 4", cTitle: "Likvidita", cDone: "hotovo", cLs: [["Kde leží stop-lossy", 1], ["Buy-side a sell-side likvidita", 1], ["Sweep a co po něm", .5], ["Kontrolní otázka týdne", 0]], cQ: "Kontrolní otázka",
+      quiz: ["Cena vyjede nad dvě stejná maxima a hned se vrátí. Co se nejspíš stalo?", ["Začíná silný trend nahoru", "Sebrala stop-lossy nad maximy, sweep", "Na trhu chybí likvidita"], 1, "Správně. Nad stejnými maximy leží stopky. Cena je sebrala a vrátila se, to je sweep.", "Ještě ne. Nad stejnými maximy leží stopky. Cena je sebrala a vrátila se, to je sweep."],
       loaded: "Načteno", of: "z", wks: ["Trh, svíčka a čas", "Struktura trhu I: swingy a trend", "Struktura trhu II: zlom a změna směru", "Likvidita", "Displacement a fair value gap", "Order blocky, premium a discount", "Čas", "Denní bias", "Model krok za krokem", "Řízení rizika", "Backtest a deník", "Demo účet a vlastní plán"],
       eK: "Recenze", eH: "Tape je nový. Recenze sem dáváme jen skutečné.", eP: "Vyzkoušej ho zdarma a pak nám napiš, co ti pomohlo a co ne. Klidně i kritiku. První recenze tady můžou být tvoje.", eB: "Vyzkoušet zdarma",
       eS: [["Založ si účet", "E-mailem nebo přes Google, bez karty."], ["Zapiš první týden obchodů", "Nebo projdi první lekce kurzu."], ["Napiš nám", "Co funguje, co chybí a co tě štve."]]},
@@ -13511,6 +13596,10 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
       mirH: "Your costliest habit", mirP: "The journal goes through your trades and finds what costs you most. No spreadsheets, no maths.", mir: ["Trades outside the daily plan", "Entry before confirmation", "Moved stop", "By the plan"], mirTop: "costliest", mirN: "An example, not real data.",
       dayH: "A trader's day in your time", dayP: "US index sessions in your local time. Green is the New York morning, when most happens. The white line is now.", now: "Now",
       day: [["Before the session", "Daily plan", "Bias, levels and when you stop. Tape reminds you when you want to go against it."], ["During the session", "Logging a trade", "Entry, stop, target and how you felt. A few seconds, Tape works out the rest."], ["After the close", "Course and replay", "Lessons, flashcards and the day replayed candle by candle. No risk."]],
+      symJ: "This week, example", symC: "Week 4 of 12",
+      jS: ["Result", "Win rate", "Trades", "By the plan"], jPlan: "of", jTags: ["A setup", "Off plan", "B setup", "Off plan", "A setup"], jHab: "Costliest habit this week", jHabT: "Trades outside the daily plan", jCurve: "Result curve in R",
+      cWeek: "Week 4", cTitle: "Liquidity", cDone: "done", cLs: [["Where the stop-losses sit", 1], ["Buy-side and sell-side liquidity", 1], ["The sweep and what follows", .5], ["Check question of the week", 0]], cQ: "Check question",
+      quiz: ["Price runs above two equal highs and comes straight back. What most likely happened?", ["A strong uptrend is starting", "It took the stop-losses above the highs, a sweep", "The market has no liquidity"], 1, "Right. Stops sit above equal highs. Price took them and came back, that is a sweep.", "Not yet. Stops sit above equal highs. Price took them and came back, that is a sweep."],
       loaded: "Loaded", of: "of", wks: ["Market, candle and time", "Market structure I: swings and trend", "Market structure II: break and change of direction", "Liquidity", "Displacement and fair value gap", "Order blocks, premium and discount", "Time", "Daily bias", "The model step by step", "Risk management", "Backtest and journal", "Demo account and your own plan"],
       eK: "Reviews", eH: "Tape is new. We only show real reviews.", eP: "Try it for free, then tell us what helped and what didn't. Criticism welcome. The first reviews here could be yours.", eB: "Try it free",
       eS: [["Create your account", "With e-mail or Google, no card."], ["Log your first week of trades", "Or go through the first course lessons."], ["Write to us", "What works, what's missing and what annoys you."]]}};
@@ -13530,10 +13619,15 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
   const wdArrow = '<b aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b>';
   const wdTick = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>';
   function welAppHtml(D, esc){
-    return '<div class="wd-stage rv"><div class="wd-app"><div class="wd-top"><div class="wd-tabs" aria-hidden="true">' + D.tabs.map((t, i) => '<span' + (i ? "" : ' class="on"') + ">" + esc(t) + "</span>").join("") + "</div>"
-      + '<div class="wd-sym">NQ <em>' + esc(D.sym) + '</em><span class="wd-px">21 402,00</span></div></div>'
-      + '<div class="wd-body"><svg class="wd-chart" viewBox="0 0 640 380" role="img" tabindex="0" aria-label="' + esc(D.chartD) + '"></svg></div>'
-      + '<div class="wd-foot"><button type="button" class="wd-ib" aria-label="' + esc(D.play) + '"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg></button><span class="wd-cap" aria-live="polite"></span><span class="wd-prog" aria-hidden="true"><i></i></span></div>'
+    const ids = ["c", "j", "k"];
+    return '<div class="wd-stage rv"><div class="wd-app" data-tab="c"><div class="wd-top"><div class="wd-tabs" role="tablist" aria-label="Tape"><span class="wd-tpill" aria-hidden="true"></span>'
+      + D.tabs.map((t, i) => '<button type="button" role="tab" data-t="' + ids[i] + '" aria-selected="' + !i + '"' + (i ? ' tabindex="-1"' : "") + ">" + esc(t) + "</button>").join("") + "</div>"
+      + '<div class="wd-sym"><span class="wd-sc">NQ <em>' + esc(D.sym) + '</em><span class="wd-px">21 402,00</span></span><span class="wd-sj">' + esc(D.symJ) + '</span><span class="wd-sk">' + esc(D.symC) + "</span></div></div>"
+      + '<div class="wd-panes">'
+      + '<div class="wd-pane on" data-p="c" role="tabpanel"><div class="wd-body"><svg class="wd-chart" viewBox="0 0 640 380" role="img" tabindex="0" aria-label="' + esc(D.chartD) + '"></svg></div>'
+      + '<div class="wd-foot"><button type="button" class="wd-ib" aria-label="' + esc(D.play) + '"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg></button><span class="wd-cap" aria-live="polite"></span><span class="wd-prog" aria-hidden="true"><i></i></span></div></div>'
+      + '<div class="wd-pane wd-jr" data-p="j" role="tabpanel" hidden></div>'
+      + '<div class="wd-pane wd-co" data-p="k" role="tabpanel" hidden></div></div>'
       + '<div class="wd-toast" aria-hidden="true"><div class="t1"><span class="ok">' + wdTick + "</span>" + esc(D.toast[0]) + '</div><div class="t2"><span class="r"></span><span class="m">' + esc(D.toast[1]) + "<br>" + esc(D.toast[2]) + ' <i class="e"></i></span></div><div class="tags">' + D.tags.map((t, i) => '<span' + (i ? "" : ' class="a"') + ">" + esc(t) + "</span>").join("") + "</div></div>"
       + "</div></div>"; }
   function welBentoHtml(T, D, esc, wkNames){
@@ -13636,6 +13730,52 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
       const stg = q(".wd-stage");
       if (!rm && matchMedia("(hover: hover)").matches){ stg.addEventListener("pointermove", e => { const r = stg.getBoundingClientRect(); app.style.setProperty("--ry", (((e.clientX - r.left) / r.width - .5) * 5).toFixed(2) + "deg"); app.style.setProperty("--rx", ((.5 - (e.clientY - r.top) / r.height) * 4).toFixed(2) + "deg"); });
         stg.addEventListener("pointerleave", () => { app.style.setProperty("--ry", "0deg"); app.style.setProperty("--rx", "0deg"); }); }
+    }
+
+    // the app window's tabs: chart, journal, course, each a small working piece of the app
+    const appW = q(".wd-app"), jr = q(".wd-jr"), co = q(".wd-co");
+    if (appW && jr && co){
+      const el2 = (tag, cls, txt, p) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; if (p) p.appendChild(n); return n; };
+      // journal: the week at a glance
+      const TR = [["s", "NQ", 942, 2.1], ["l", "MNQ", 958, -1], ["s", "NQ", 980, 1.4], ["l", "ES", 1007, -.5], ["s", "NQ", 1025, 2.6]], tot = TR.reduce((a, t) => a + t[3], 0), wins = TR.filter(t => t[3] > 0).length;
+      const sg = v => (v > 0 ? "+" : "−") + fmt(Math.abs(v), 1) + " R";
+      const stats = el2("div", "wd-js", null, jr);
+      [[sg(tot), "p"], [fmt(wins / TR.length * 100) + "\u00a0%", ""], [String(TR.length), ""], [(TR.length - 2) + " " + D.jPlan + " " + TR.length, ""]].forEach((v, i) => { const d = el2("div", null, null, stats); el2("span", null, D.jS[i], d); el2("b", v[1], v[0], d); });
+      const cv = E("svg", {class: "wd-jc", viewBox: "0 0 600 90", preserveAspectRatio: "none", role: "img", "aria-label": D.jCurve}, jr);
+      let acc = 0; const pts = [[0, 0]].concat(TR.map((t, i) => [i + 1, acc += t[3]])), cmax = 5, yy = v => 78 - v / cmax * 66, xx = i => 8 + i / TR.length * 584;
+      E("line", {x1: 8, x2: 592, y1: yy(0), y2: yy(0), stroke: LN, "stroke-dasharray": "3 4"}, cv);
+      const poly = pts.map(p => xx(p[0]).toFixed(1) + "," + yy(p[1]).toFixed(1)).join(" ");
+      E("polygon", {points: xx(0) + "," + yy(0) + " " + poly + " " + xx(TR.length) + "," + yy(0), fill: "url(#wdjg)"}, cv);
+      const df = E("defs", {}, cv), lg = E("linearGradient", {id: "wdjg", x1: 0, y1: 0, x2: 0, y2: 1}, df); E("stop", {offset: 0, "stop-color": GR, "stop-opacity": .25}, lg); E("stop", {offset: 1, "stop-color": GR, "stop-opacity": 0}, lg);
+      const line = E("polyline", {class: "wd-jl", points: poly, fill: "none", stroke: GR, "stroke-width": 2.2, "stroke-linejoin": "round", "vector-effect": "non-scaling-stroke", pathLength: 1}, cv);
+      pts.slice(1).forEach(p => E("circle", {class: "wd-jd", cx: xx(p[0]), cy: yy(p[1]), r: 3.5, fill: "#0e0e12", stroke: GR, "stroke-width": 2, "vector-effect": "non-scaling-stroke"}, cv));
+      const list = el2("ul", "wd-jt", null, jr);
+      TR.forEach((t, i) => { const li = el2("li", null, null, list); li.style.setProperty("--i", i);
+        el2("span", "dir " + t[0], t[0] === "s" ? "SHORT" : "LONG", li); el2("span", null, t[1] + " " + (t[0] === "s" ? "short" : "long"), li);
+        el2("span", "tg" + (D.jTags[i] === D.jTags[1] ? " off" : ""), D.jTags[i], li); el2("span", "tm", wdHm(t[2] - 360 + off), li); el2("span", "rs " + (t[3] > 0 ? "p" : "n"), sg(t[3]), li); });
+      const hb = el2("div", "wd-jh", null, jr); const hl = el2("div", null, null, hb); el2("span", null, D.jHab, hl); el2("b", null, D.jHabT, hl); el2("strong", null, sg(-1.5), hb);
+      // course: week 4 with lessons and a question that can be answered right here
+      const ch = el2("div", "wd-ch", null, co), ct = el2("div", null, null, ch); el2("span", null, D.cWeek, ct); el2("b", null, D.cTitle, ct); el2("em", null, "62\u00a0% " + D.cDone, ch);
+      const cb = el2("div", "wd-cb", null, co); el2("i", null, null, cb);
+      const ls = el2("ol", "wd-cl", null, co);
+      D.cLs.forEach(l => { const li = el2("li", l[1] === 1 ? "d" : l[1] ? "h" : "", null, ls); el2("i", null, null, li); el2("span", null, l[0], li); });
+      const qz = el2("div", "wd-qz", null, co); el2("span", "k", D.cQ, qz); el2("p", "q", D.quiz[0], qz);
+      const opts = el2("div", "o", null, qz), why = el2("p", "w", null, qz); why.setAttribute("aria-live", "polite");
+      D.quiz[1].forEach((o, i) => { const b = el2("button", null, null, opts); b.type = "button"; el2("i", null, "ABC"[i], b); el2("span", null, o, b);
+        b.addEventListener("click", () => { const good = i === D.quiz[2]; [...opts.children].forEach((x, j) => { x.classList.toggle("ok", j === D.quiz[2] && good); x.classList.toggle("no", x === b && !good); x.setAttribute("aria-pressed", String(x === b)); });
+          why.textContent = good ? D.quiz[3] : D.quiz[4]; why.className = "w " + (good ? "ok" : "no"); }); });
+      const tabs = qa(".wd-tabs [role=tab]"), pill = q(".wd-tpill");
+      const pillTo = b => { if (!pill || !b.offsetWidth) return; pill.style.width = b.offsetWidth + "px"; pill.style.transform = "translateX(" + (b.offsetLeft - 3) + "px)"; };
+      const show = (id, focus) => { appW.dataset.tab = id;
+        tabs.forEach(b => { const on = b.dataset.t === id; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; if (on){ pillTo(b); if (focus) b.focus(); } });
+        qa(".wd-pane").forEach(p => { const on = p.dataset.p === id; p.hidden = false; p.classList.toggle("on", on); p.setAttribute("aria-hidden", String(!on)); p.inert = !on; });
+        // replay the small entrance of the pane that just opened
+        if (id === "j"){ jr.classList.remove("wdgo"); void jr.offsetWidth; jr.classList.add("wdgo"); }
+        if (id === "k"){ co.classList.remove("wdgo"); void co.offsetWidth; co.classList.add("wdgo"); } };
+      tabs.forEach((b, i) => { b.addEventListener("click", () => show(b.dataset.t));
+        b.addEventListener("keydown", e => { const d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (d){ e.preventDefault(); show(tabs[(i + d + tabs.length) % tabs.length].dataset.t, true); } }); });
+      qa(".wd-pane:not(.on)").forEach(p => { p.hidden = false; p.inert = true; p.setAttribute("aria-hidden", "true"); });
+      requestAnimationFrame(() => pillTo(tabs[0])); const onR = () => pillTo(tabs.find(b => b.getAttribute("aria-selected") === "true")); addEventListener("resize", onR); ios.push({disconnect: () => removeEventListener("resize", onR)});
     }
 
     // the journal calculator: drag the stop or the target
