@@ -3381,6 +3381,8 @@ html body .wel-pc .tg{margin:0;font:400 13.5px/1.45 Inter;color:var(--wem)}
 html body .wel-pc .pr{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;min-height:44px}
 html body .wel-pc .pr b{font:700 34px/1 Inter;letter-spacing:-.04em;color:#f4f4f6;font-variant-numeric:tabular-nums}
 html body .wel-pc .pr span{font:400 13px/1.35 Inter;color:var(--wem)}
+html body .wel-pc .pr em{flex-basis:100%;font:600 13px/1.35 Inter;font-style:normal;color:var(--weg)}
+html body .wel-pc .pr em:empty{display:none}
 html body .wel-pc ul{display:grid;gap:9px;margin:4px 0 6px;padding:0;list-style:none;flex:1}
 html body .wel-pc li{display:flex;gap:9px;font:400 13.5px/1.45 Inter;color:#c9c9d1}
 html body .wel-pc li svg{flex:none;width:15px;height:15px;margin-top:2px;fill:none;stroke:var(--weg);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -13171,7 +13173,9 @@ html[data-tk="l"] .cmp-name.pn-founder{background:linear-gradient(100deg,#0369a1
       if (!p.price){ pr = "<b>" + esc(T.free) + "</b><span>" + esc(T.freeS) + "</span>"; btn = '<button type="button" class="wel-b" data-a="up">' + esc(T.startB) + "</button>"; }
       else { const ym = Math.round(p.year / 12), yTxt = T.yr + " (" + (p.year % 12 ? "≈ " : "") + nf(ym) + (en ? "/mo" : "/měs.") + ")";
         const mTxt = T.mo + (en ? " (≈\u00a0€" + Math.round(p.price / 24.5) + ")" : "");
-        pr = '<b data-m="' + esc(nf(p.price)) + '" data-y="' + esc(nf(p.year)) + '">' + esc(nf(p.price)) + '</b><span data-m="' + esc(mTxt) + '" data-y="' + esc(yTxt) + '">' + esc(mTxt) + "</span>";
+        pr = '<b data-m="' + esc(nf(p.price)) + '" data-y="' + esc(nf(p.year)) + '">' + esc(nf(p.price)) + '</b><span data-m="' + esc(mTxt) + '" data-y="' + esc(yTxt) + '">' + esc(mTxt) + "</span>"
+          // with the yearly price, how much the year saves against paying monthly
+          + (p.price * 12 > p.year ? '<em data-m="" data-y="' + esc((en ? "You save " : "Ušetříš ") + nf(p.price * 12 - p.year) + (en ? " a year" : " ročně")) + '"></em>' : "");
         btn = '<button type="button" class="wel-b' + (p.best ? " pri" : "") + '" data-a="buy" data-plan="' + p.id + '"><span class="lb">' + nm + "</span>" + (p.best ? arrow : "") + "</button>"; }
       return '<div class="wel-pc rv' + (p.best ? " best" : "") + (p.soon ? " soon" : "") + '"><div class="t"><h3>' + nm + "</h3>" + bd + '</div><p class="tg">' + tg + '</p><div class="pr">' + pr + "</div><ul>" + items + "</ul>" + (p.note ? '<p class="nt">' + esc(p.note[en ? 1 : 0]) + "</p>" : "") + btn + "</div>"; }).join("");
     return '<section class="wel-sec wel-pls" data-k="plans"><div class="ww"><p class="wel-k rv">' + esc(T.k5) + '</p><h2 class="rv ws">' + esc(T.h5a) + '<span class="m">' + esc(T.h5b) + '</span></h2><p class="wel-p rv">' + esc(T.p5) + "</p>"
