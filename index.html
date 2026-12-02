@@ -10,6 +10,7 @@
 window.fetch=function(u,o){var m=typeof u==="string"&&/^(?:data\/)?([a-z]+)\.json$/.exec(u);if(!m||m[1]==="en"||m[1]==="site"||m[1]==="manifest")return f0(u,o);
 return Promise.all([f0(u,o),f0("data/en/"+m[1]+".json").then(function(r){return r.ok?r.json():{}}).catch(function(){return{}})]).then(function(a){var r=a[0];if(!r.ok)return r;return r.json().then(function(v){var d=tr(v,a[1]||{});return{ok:true,status:200,headers:r.headers,json:function(){return Promise.resolve(d)},text:function(){return Promise.resolve(JSON.stringify(d))}}})})}})()}}catch(e){}</script>
 <script>try{var t=(JSON.parse(localStorage.getItem("tape-settings")||"{}").theme)||"";if(t&&t!=="noc"){var r=document.documentElement;r.dataset.t=t;r.dataset.tk=(t==="ametyst"||t==="bubblegum")?"l":"d"}}catch(e){}</script>
+<script>try{if(JSON.parse(localStorage.getItem("tape-settings")||"{}").ui==="v2")document.documentElement.dataset.ui="v2"}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Tape">
 <link rel="manifest" href="manifest.json">
@@ -5617,6 +5618,91 @@ html body .tb-up.t-ultra:not(:hover) .ho{animation:none!important;--px:68%}
 .pf-fxar svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .pf-fxar[hidden]{display:none!important}
 @media (hover:none){.pf-fxar{display:none!important}.pf-fxs{cursor:auto}}
+/* V2-BEGIN ===== Design V2 (Liquid): optional look, active only with html[data-ui="v2"]. The original design and themes are untouched. ===== */
+html[data-ui="v2"] body:not(.sakura){--bg:#08070c;--surface:#121118;--surface2:#1b1a23;--v2s3:#282631;--ink:#f5f4f8;--muted:#aaa7b6;--v2faint:#8f8c9d;--line:rgba(255,255,255,.08);--v2line2:rgba(255,255,255,.17);--v2ctl:#7b788d;--accent:#b9a3ff;--accent-soft:rgba(124,58,237,.18);--v2brand:#7c3aed;--v2brand2:#8150ee;--good:#5ee0a0;--bad:#ff8a7a;--amber:#f5c451;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+html[data-ui="v2"] body:not(.sakura) h1,html[data-ui="v2"] body:not(.sakura) h2,html[data-ui="v2"] body:not(.sakura) h3{font-stretch:normal;letter-spacing:-.02em}
+html[data-ui="v2"] body:not(.sakura) h2{font-weight:600}
+html[data-ui="v2"] body:not(.sakura) .kick{color:var(--v2faint);letter-spacing:.14em;font-weight:600}
+html[data-ui="v2"] body:not(.sakura) a:focus-visible,html[data-ui="v2"] body:not(.sakura) button:focus-visible,html[data-ui="v2"] body:not(.sakura) input:focus-visible,html[data-ui="v2"] body:not(.sakura) textarea:focus-visible,html[data-ui="v2"] body:not(.sakura) select:focus-visible{outline:2px solid #a78bfa;outline-offset:2px}
+/* surfaces */
+html[data-ui="v2"] body:not(.sakura) .card,html[data-ui="v2"] body:not(.sakura) details.week{background:var(--surface);border-color:var(--line);border-radius:24px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 12px 32px rgba(0,0,0,.4)}
+html[data-ui="v2"] body:not(.sakura) .tile,html[data-ui="v2"] body:not(.sakura) .rtrade,html[data-ui="v2"] body:not(.sakura) .tk{background:var(--surface2);border-color:var(--line)}
+html[data-ui="v2"] body:not(.sakura) .tile{border-radius:20px}
+html[data-ui="v2"] body:not(.sakura) .rtrade,html[data-ui="v2"] body:not(.sakura) .tk{border-radius:16px}
+html[data-ui="v2"] body:not(.sakura) .plan2{border-color:var(--line)!important}
+/* top bar: sticky glass, the open page shows its name */
+html[data-ui="v2"] body:not(.sakura) .topbar{background:rgba(8,7,12,.78);border-bottom-color:var(--line)}
+html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand){display:inline-flex;align-items:center;gap:8px;width:auto;padding:0 14px 0 11px;border-radius:999px;background:var(--v2s3);border:1px solid #a78bfa;box-shadow:none;font-size:14px;font-weight:600}
+html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) span{position:static;width:auto;height:auto;overflow:visible;clip:auto}
+html[data-ui="v2"] body:not(.sakura) .tb-ck{background:var(--v2s3);border-color:var(--line);color:var(--ink)}
+html[data-ui="v2"] body:not(.sakura) .tb-trade{filter:none}
+html[data-ui="v2"] body:not(.sakura) .tb-trade #tb-quick{background:var(--v2brand2)}
+html[data-ui="v2"] body:not(.sakura) .tb-trade #tb-quick:hover{background:#8b5cf6}
+/* buttons and chips */
+html[data-ui="v2"] body:not(.sakura) button.primary,html[data-ui="v2"] body:not(.sakura) .abtn.primary{background-color:var(--v2brand);border-color:transparent;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 4px 14px rgba(124,58,237,.3)}
+html[data-ui="v2"] body:not(.sakura) button.primary:not(:disabled):hover,html[data-ui="v2"] body:not(.sakura) .abtn.primary:hover,html[data-ui="v2"] body:not(.sakura) button.primary:focus-visible{background-color:var(--v2brand2);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 0 0 1px #8b5cf6,0 8px 28px rgba(124,58,237,.6)}
+html[data-ui="v2"] body:not(.sakura) button.primary,html[data-ui="v2"] body:not(.sakura) .abtn{border-radius:999px}
+html[data-ui="v2"] body:not(.sakura) .tb-trade #tb-new{border-radius:999px 0 0 999px}
+html[data-ui="v2"] body:not(.sakura) #j-new{background-color:var(--v2s3);border-color:var(--line);color:var(--ink);box-shadow:none}
+html[data-ui="v2"] body:not(.sakura) #j-new:hover{background-color:#322f3d;box-shadow:none}
+html[data-ui="v2"] body:not(.sakura) button.chip{background:var(--v2s3);border-color:var(--line);color:var(--muted);font-weight:600}
+html[data-ui="v2"] body:not(.sakura) button.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+html[data-ui="v2"] body:not(.sakura) #j-tabs{display:inline-flex;flex-wrap:nowrap;gap:2px;padding:4px;border-radius:999px;background:var(--v2s3);border:1px solid var(--line)}
+html[data-ui="v2"] body:not(.sakura) #j-tabs .chip{background:transparent;border-color:transparent;padding:7px 14px;font-size:14px}
+html[data-ui="v2"] body:not(.sakura) #j-tabs .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);box-shadow:0 1px 4px rgba(0,0,0,.25)}
+html[data-ui="v2"] body:not(.sakura) .pill{background:rgba(255,255,255,.06)}
+/* fields */
+html[data-ui="v2"] body:not(.sakura) input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]),html[data-ui="v2"] body:not(.sakura) textarea,html[data-ui="v2"] body:not(.sakura) select{background-color:var(--surface2);border-color:rgba(255,255,255,.2);border-radius:14px}
+html[data-ui="v2"] body:not(.sakura) input:not([type=checkbox]):not([type=radio]):focus,html[data-ui="v2"] body:not(.sakura) textarea:focus,html[data-ui="v2"] body:not(.sakura) select:focus{border-color:#a78bfa;box-shadow:0 0 0 3px rgba(124,58,237,.24)}
+/* the switch itself (also styled lightly outside V2, see below) */
+html[data-ui="v2"] body:not(.sakura) .rr-edit.todo{background:var(--v2s3);border-color:var(--line)}
+/* journal hero */
+html[data-ui="v2"] body:not(.sakura) .v2-hero{display:flex;flex-direction:column;align-items:center;gap:14px;padding:20px 24px 24px}
+html[data-ui="v2"] body:not(.sakura) .v2h-top{position:relative;width:100%;display:flex;justify-content:center;align-items:center;min-height:32px}
+html[data-ui="v2"] body:not(.sakura) .v2-seg{position:absolute;right:0;top:0;display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:var(--v2s3);border:1px solid var(--line)}
+html[data-ui="v2"] body:not(.sakura) .v2-seg button{height:26px;padding:0 11px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-size:12px;font-weight:600}
+html[data-ui="v2"] body:not(.sakura) .v2-seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+html[data-ui="v2"] body:not(.sakura) .v2h-val{font-size:88px;line-height:1;font-weight:800;letter-spacing:-.045em;color:var(--ink);text-shadow:0 0 32px rgba(255,255,255,.3);white-space:nowrap}
+html[data-ui="v2"] body:not(.sakura) .v2h-val .sg{font-weight:600;margin-right:.04em}
+html[data-ui="v2"] body:not(.sakura) .v2h-val .cu{font-size:.6em;font-weight:600;color:var(--muted);text-shadow:none;letter-spacing:0;margin-right:.06em}
+html[data-ui="v2"] body:not(.sakura) .v2h-val .cu.r{margin:0 0 0 .1em}
+html[data-ui="v2"] body:not(.sakura) .v2h-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+html[data-ui="v2"] body:not(.sakura) .v2-chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:999px;background:var(--v2s3);border:1px solid var(--line);font-size:13.5px;font-weight:600;white-space:nowrap}
+html[data-ui="v2"] body:not(.sakura) .v2-chip span{color:var(--muted);font-weight:500}
+html[data-ui="v2"] body:not(.sakura) .v2h-eq{width:100%;margin:0}
+html[data-ui="v2"] body:not(.sakura) .v2h-eq svg{display:block;width:100%;height:auto;overflow:visible}
+html[data-ui="v2"] body:not(.sakura) .v2h-eq .g{stroke:var(--v2line2);stroke-width:1;stroke-dasharray:2 6}
+html[data-ui="v2"] body:not(.sakura) .v2h-eq text{fill:var(--v2faint);font:500 11px var(--body)}
+html[data-ui="v2"] body:not(.sakura) .v2h-eq .a{fill:url(#v2eqg)}
+html[data-ui="v2"] body:not(.sakura) .v2h-eq .l{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+html[data-ui="v2"] body:not(.sakura) .v2h-eq .h{fill:#b9a3ff;opacity:.45}
+html[data-ui="v2"] body:not(.sakura) .v2h-eq .d{fill:var(--ink);stroke:var(--surface);stroke-width:2}
+html[data-ui="v2"] body:not(.sakura) .v2h-tiles{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+html[data-ui="v2"] body:not(.sakura) .v2-tile{gap:8px;padding:14px}
+html[data-ui="v2"] body:not(.sakura) .v2-tile>span{font-size:13px;color:var(--muted);font-weight:500;white-space:nowrap;text-transform:none;letter-spacing:0}
+html[data-ui="v2"] body:not(.sakura) .v2-tr{display:flex;align-items:center;justify-content:space-between;gap:8px}
+html[data-ui="v2"] body:not(.sakura) .v2-tile b{font-size:26px;line-height:30px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+html[data-ui="v2"] body:not(.sakura) .v2-tf{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:auto;min-height:20px}
+html[data-ui="v2"] body:not(.sakura) .v2-tag{text-transform:none;letter-spacing:0;display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:6px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--muted);font-size:11px;font-weight:600;white-space:nowrap}
+html[data-ui="v2"] body:not(.sakura) .v2-dl{font-size:12px;font-weight:600;white-space:nowrap}
+html[data-ui="v2"] body:not(.sakura) .v2-ring{flex:none;width:40px;height:40px;border-radius:50%;background:conic-gradient(var(--ink) calc(var(--p)*1%),var(--v2line2) 0);-webkit-mask:radial-gradient(circle,transparent 13px,#000 14px);mask:radial-gradient(circle,transparent 13px,#000 14px)}
+html[data-ui="v2"] body:not(.sakura) .v2-meter{position:relative;display:block;width:100%;height:4px;border-radius:2px;background:var(--v2line2)}
+html[data-ui="v2"] body:not(.sakura) .v2-meter::before{content:"";position:absolute;left:0;top:0;bottom:0;width:calc(var(--p)*1%);border-radius:2px;background:var(--ink)}
+html[data-ui="v2"] body:not(.sakura) .v2-meter::after{content:"";position:absolute;top:50%;left:calc(var(--p)*1%);width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--v2brand);box-shadow:0 0 0 3px var(--surface2)}
+html[data-ui="v2"] body:not(.sakura) .v2-split{display:flex;flex-direction:column;gap:6px}
+html[data-ui="v2"] body:not(.sakura) .v2-split span{text-transform:none;letter-spacing:0;font-size:13px;color:inherit}
+html[data-ui="v2"] body:not(.sakura) .v2-split div{display:flex;justify-content:space-between;align-items:center;height:30px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:600}
+html[data-ui="v2"] body:not(.sakura) .v2-split b{font-size:13px;line-height:1;font-weight:600;letter-spacing:0}
+html[data-ui="v2"] body:not(.sakura) .v2-split .w{background:var(--ink);color:var(--bg)}
+html[data-ui="v2"] body:not(.sakura) .v2-split .l{background:var(--v2s3);border:1px solid var(--line)}
+html[data-ui="v2"] body:not(.sakura) .v2h-empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:24px 0 8px;text-align:center}
+html[data-ui="v2"] body:not(.sakura) .v2h-empty b{font-size:20px;font-weight:600}
+@media (max-width:760px){html[data-ui="v2"] body:not(.sakura) .v2h-val{font-size:56px}html[data-ui="v2"] body:not(.sakura) .v2h-top{flex-direction:column;gap:10px}html[data-ui="v2"] body:not(.sakura) .v2-seg{position:static}html[data-ui="v2"] body:not(.sakura) .v2-seg button{height:36px;padding:0 16px;font-size:13px}html[data-ui="v2"] body:not(.sakura) .v2h-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}html[data-ui="v2"] body:not(.sakura) .v2-hero{padding:16px}}
+/* the V2 switch: visible in both designs */
+.v2-sw{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;font-weight:600;font-size:13.5px}
+.rl-lv .v2-sw{width:100%;margin-top:10px}
+.v2-set .v2-sw{align-self:flex-start}
+/* V2-END */
 </style>
 </head>
 <body>
@@ -15185,6 +15271,97 @@ html body .tb-up.t-ultra:not(:hover) .ho{animation:none!important;--px:68%}
       $("m-summary").textContent = "Data nejsou k dispozici."; $("m-status").textContent = "Bez dat";
     }
   }
+  // V2-BEGIN ==========================================================================
+  // Design V2 (Liquid): an optional second look. Off by default; the original design and
+  // every theme stay exactly as they are. Switched from the profile card in the left rail
+  // and from Settings, stored in cfg.ui ("v2"). V2 runs on the Noc theme; picking another
+  // theme returns to the original design. All V2 styles are scoped to html[data-ui="v2"].
+  // =====================================================================================
+  const v2On = () => cfg.ui === "v2";
+  function v2Set(on){
+    if (on){ if (cfg.theme && cfg.theme !== "noc") cfg.themeV1 = cfg.theme; cfg.theme = "noc"; cfg.ui = "v2"; }
+    else { cfg.ui = ""; if (cfg.themeV1){ cfg.theme = cfg.themeV1; delete cfg.themeV1; } }
+    cfgStore(); applyTheme(); try { refreshAll(); } catch(e){} try { if (document.body.dataset.view === "nastaveni") renderSettings(); } catch(e){}
+    toast(on ? LT("Design V2 je zapnutý. Stejným tlačítkem se vrátíš k původnímu.", "Design V2 is on. The same button takes you back to the original.") : LT("Původní design je zpět.", "The original design is back."));
+  }
+  function v2Btn(cls){
+    const on = v2On(), b = gT("button", "v2-sw" + (cls ? " " + cls : ""), on ? "Zpět na původní design" : "Vyzkoušet design V2", on ? "Back to the original design" : "Try design V2");
+    b.type = "button"; b.setAttribute("aria-pressed", String(on)); b.addEventListener("click", () => v2Set(!v2On())); return b;
+  }
+  // profile card in the left rail
+  function v2RailBtn(){ const c = $("rl-lv"); if (!c) return; const old = c.querySelector(".v2-sw"); if (old) old.remove(); c.appendChild(v2Btn()); }
+  { const _rr = renderRails; renderRails = function(){ _rr.apply(this, arguments); try { v2RailBtn(); } catch(e){} }; }
+  // Settings: a card above the theme picker
+  const v2Box = el("div", "card v2-set");
+  function v2SetPaint(){
+    clear(v2Box); const row = el("div", "row"); row.appendChild(el("h2", null, "Design V2")); row.appendChild(el("span", "pill info", "beta")); v2Box.appendChild(row);
+    v2Box.appendChild(gT("p", "small muted", "Nový vzhled Tape: tmavé sklo, klidnější barvy a velké číslo s grafem nahoře v deníku. Původní design i všechny vzhledy zůstávají a kdykoli se k nim vrátíš. Volba se uloží k účtu.",
+      "A new look for Tape: dark glass, calmer colours and one big number with a chart on top of the journal. The original design and every theme stay, and you can go back at any time. The choice is saved to your account."));
+    v2Box.appendChild(v2Btn(v2On() ? "" : "primary"));
+    if (v2On()) v2Box.appendChild(gT("p", "small muted", "V2 běží na vzhledu Noc. Když níže vybereš jiný vzhled, vrátíš se k původnímu designu.", "V2 runs on the Noc theme. Picking another theme below returns to the original design."));
+  }
+  { const _rs2 = renderSettings; renderSettings = function(){ _rs2(); const box = $("set"); if (softLock || !box) return; v2SetPaint(); if (themeBox.parentNode === box) box.insertBefore(v2Box, themeBox); else box.insertBefore(v2Box, box.firstChild); }; }
+
+  // ---- journal hero (V2 only): one figure, period, cumulative chart, four cards ----
+  let v2Per = "30", v2Counted = false;
+  try { v2Counted = sessionStorage.getItem("tape-v2-cu") === "1"; } catch(e){}
+  const v2Win = (days, off) => { const all = jSorted(); if (days === "all") return off ? [] : all; const n = Number(days) * 864e5, now = Date.now(); return all.filter(t => { const age = now - new Date(t.ts).getTime(); return age >= off * n && age < (off + 1) * n; }); };
+  const v2Unit = tr => cfg.unit === "$" && tr.some(t => tNet(t) != null) ? "$" : "R";
+  const v2Num = (v, u) => u === "$" ? Math.abs(Math.round(v)).toLocaleString(NLOC()) : fnum(Math.abs(Math.round(v * 100) / 100));
+  const v2Sign = v => v > 0 ? "+" : v < 0 ? "−" : "";
+  function v2Chart(tr, u){
+    const vals = u === "$" ? tr.map(tNet).filter(v => v != null) : tr.map(t => Number(t.r) || 0), W = innerWidth <= 760 ? 360 : 720, H = 132, pt = 14, pb = 8;
+    const cum = [0]; vals.forEach(v => cum.push(cum[cum.length - 1] + v));
+    const lo = Math.min.apply(null, cum), hi = Math.max.apply(null, cum), span = (hi - lo) || 1, n = cum.length - 1;
+    const X = i => n ? 2 + i / n * (W - 14) : W - 12, Y = v => pt + (1 - (v - lo) / span) * (H - pt - pb);
+    const d = cum.map((v, i) => (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1)).join(" ");
+    const lab = v => u === "$" ? usd(v) : fmtU(v, "R");
+    const guides = [lo, lo + span / 2, hi].map(g => '<line class="g" x1="0" x2="' + W + '" y1="' + Y(g).toFixed(1) + '" y2="' + Y(g).toFixed(1) + '"/><text x="2" y="' + (Y(g) - 5).toFixed(1) + '">' + lab(g) + '</text>').join("");
+    const fig = el("figure", "v2h-eq"); fig.setAttribute("role", "img"); fig.setAttribute("aria-label", LT("Kumulativní výsledek za období: ", "Cumulative result for the period: ") + lab(cum[n]));
+    fig.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true"><defs><linearGradient id="v2eqg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5f4f8" stop-opacity=".16"/><stop offset="1" stop-color="#f5f4f8" stop-opacity="0"/></linearGradient></defs>' + guides +
+      '<path class="a" d="' + d + ' L' + X(n).toFixed(1) + ' ' + (H - pb) + ' L' + X(0).toFixed(1) + ' ' + (H - pb) + 'Z"/><path class="l" d="' + d + '"/><circle class="h" cx="' + X(n).toFixed(1) + '" cy="' + Y(cum[n]).toFixed(1) + '" r="9"/><circle class="d" cx="' + X(n).toFixed(1) + '" cy="' + Y(cum[n]).toFixed(1) + '" r="4.5"/></svg>';
+    return fig;
+  }
+  function v2Delta(v, unit){ if (v == null || !isFinite(v) || Math.abs(v) < .005) return null; const s = el("span", "v2-dl " + (v > 0 ? "pos" : "neg"), (v > 0 ? "↗ +" : "↘ −") + fnum(Math.abs(Math.round(v * 10) / 10)) + (unit || "")); s.title = LT("Oproti předchozímu období", "Against the previous period"); return s; }
+  function v2Tile(label, value, extra, foot){ const t = el("div", "tile v2-tile"); t.appendChild(el("span", null, label)); const r = el("div", "v2-tr"); r.appendChild(el("b", null, value)); if (extra) r.appendChild(extra); t.appendChild(r); if (foot && foot.length){ const f = el("div", "v2-tf"); foot.forEach(x => { if (x) f.appendChild(x); }); if (f.firstChild) t.appendChild(f); } return t; }
+  function v2Paint(){
+    const tab = document.querySelector('#v-denik .jtab[data-tab="dnes"]'); let box = $("v2-hero");
+    if (!tab || !v2On()){ if (box) box.remove(); return; }
+    if (!box){ box = el("div", "card v2-hero"); box.id = "v2-hero"; } clear(box); if (tab.firstChild !== box) tab.insertBefore(box, tab.firstChild);
+    const tr = v2Win(v2Per, 0), u = v2Unit(tr), s = jStats(tr, u), prevTr = v2Per === "all" ? [] : v2Win(v2Per, 1), p = prevTr.length ? jStats(prevTr, u) : null;
+    const top = el("div", "v2h-top"); top.appendChild(el("span", "kick", u === "$" ? LT("Celkové P&L", "Total P&L") : LT("Celkem v R", "Total in R")));
+    const per = el("div", "v2-seg"); per.setAttribute("role", "group"); per.setAttribute("aria-label", LT("Období", "Period"));
+    [["7","7D"],["30","30D"],["90","90D"],["all", LT("Vše", "All")]].forEach(o => { const b = el("button", null, o[1]); b.type = "button"; b.setAttribute("aria-pressed", String(o[0] === v2Per)); b.addEventListener("click", () => { v2Per = o[0]; v2Paint(); }); per.appendChild(b); });
+    top.appendChild(per); box.appendChild(top);
+    if (!jSorted().length){
+      const e = el("div", "v2h-empty"); e.appendChild(gT("b", null, "Zatím žádný obchod", "No trades yet")); e.appendChild(gT("p", "small muted", "Zapiš první obchod a tady uvidíš výsledek, graf a statistiky.", "Log your first trade and your result, chart and stats will show here."));
+      const nb = gT("button", "primary", "Zapsat první obchod", "Log your first trade"); nb.type = "button"; nb.addEventListener("click", () => openTradeForm()); e.appendChild(nb); box.appendChild(e); return; }
+    const val = el("div", "v2h-val"); val.setAttribute("aria-label", (s.total >= 0 ? LT("zisk ", "profit ") : LT("ztráta ", "loss ")) + v2Num(s.total, u) + (u === "$" ? LT(" dolarů", " dollars") : " R"));
+    const sg = el("span", "sg", v2Sign(s.total)), cu = el("span", "cu", u === "$" ? "$" : "R"), nm = el("span", null, v2Num(s.total, u));
+    val.appendChild(sg); if (u === "$"){ val.appendChild(cu); val.appendChild(nm); } else { val.appendChild(nm); cu.classList.add("r"); val.appendChild(cu); } box.appendChild(val);
+    if (!v2Counted && !matchMedia("(prefers-reduced-motion: reduce)").matches){ v2Counted = true; try { sessionStorage.setItem("tape-v2-cu", "1"); } catch(e){}
+      const t0 = Date.now(), tick = () => { const k = Math.min(1, (Date.now() - t0) / 400); nm.textContent = v2Num(s.total * (1 - Math.pow(1 - k, 3)), u); if (k < 1 && nm.isConnected) requestAnimationFrame(tick); else nm.textContent = v2Num(s.total, u); }; tick(); setTimeout(() => { nm.textContent = v2Num(s.total, u); }, 700); }
+    const chips = el("div", "v2h-chips");
+    if (p){ const df = s.total - p.total, c = el("span", "v2-chip"); c.appendChild(el("b", df >= 0 ? "pos" : "neg", df >= 0 ? "↗" : "↘")); c.appendChild(el("b", null, u === "$" ? usd(df) : fmtU(df, "R"))); c.appendChild(el("span", null, LT("oproti předchozím " + v2Per + " dnům", "vs the previous " + v2Per + " days"))); chips.appendChild(c); }
+    chips.appendChild(el("span", "v2-chip", s.wins + "W / " + s.losses + "L")); chips.appendChild(el("span", "v2-chip", pl(s.n, LT("obchod", "trade"), LT("obchody", "trades"), LT("obchodů", "trades")))); box.appendChild(chips);
+    if (tr.length >= 2) box.appendChild(v2Chart(tr, u));
+    const tiles = el("div", "v2h-tiles"), ring = el("i", "v2-ring"); ring.style.setProperty("--p", Math.round(s.winrate));
+    tiles.appendChild(v2Tile("Winrate", Math.round(s.winrate) + " %", ring, [s.n < 30 ? gT("span", "v2-tag", "malý vzorek", "small sample") : null, p ? v2Delta(s.winrate - p.winrate, LT(" p. b.", " pp")) : null]));
+    const mt = el("i", "v2-meter"); mt.style.setProperty("--p", Math.max(0, Math.min(100, u === "$" ? (s.avgWin && s.avgLoss ? s.avgWin / (s.avgWin - s.avgLoss) * 100 : 0) : s.avgWin / 3 * 100)).toFixed(0));
+    tiles.appendChild(v2Tile(LT("Průměrný zisk", "Average win"), u === "$" ? usd(s.avgWin) : fmtU(s.avgWin, "R"), null, [mt]));
+    const sp = el("div", "v2-split"), w = el("div", "w"), l = el("div", "l"); w.appendChild(gT("span", null, "Zisk", "Win")); w.appendChild(el("b", null, u === "$" ? usd(s.avgWin) : fmtU(s.avgWin, "R"))); l.appendChild(gT("span", null, "Ztráta", "Loss")); l.appendChild(el("b", null, u === "$" ? usd(s.avgLoss) : fmtU(s.avgLoss, "R"))); sp.appendChild(w); sp.appendChild(l);
+    const t3 = el("div", "tile v2-tile"); t3.appendChild(gT("span", null, "Zisk / ztráta", "Win / loss")); t3.appendChild(sp); tiles.appendChild(t3);
+    tiles.appendChild(v2Tile("Profit factor", s.pf == null ? "–" : fnum(Math.round(s.pf * 100) / 100), null, [p && p.pf != null && s.pf != null ? v2Delta(s.pf - p.pf, "") : null, s.pf != null && s.pf < 1 ? gT("span", "v2-tag", "pod 1", "below 1") : null]));
+    box.appendChild(tiles);
+  }
+  { const _rt = renderToday; renderToday = function(){ _rt.apply(this, arguments); try { v2Paint(); } catch(e){ if (window.console) console.error(e); } }; }
+  { const _at = applyTheme; applyTheme = function(){
+      if (v2On() && cfg.theme && cfg.theme !== "noc"){ cfg.ui = ""; delete cfg.themeV1; try { cfgStore(); } catch(e){} }   // a theme was picked: back to the original design
+      _at(); const r = document.documentElement;
+      if (v2On()){ r.dataset.ui = "v2"; const m = document.querySelector('meta[name="theme-color"]'); if (m && !document.body.classList.contains("sakura")) m.setAttribute("content", "#08070c"); } else delete r.dataset.ui;
+      try { v2Paint(); v2RailBtn(); if (v2Box.isConnected) v2SetPaint(); } catch(e){} };
+    applyTheme(); }
+  // V2-END ============================================================================
   start();
 })();
 </script>
