@@ -7882,6 +7882,19 @@ html body .tb-up.t-ultra:not(:hover) .ho{animation:none!important;--px:68%}
     return groupTable(LT("Měsíc", "Month"), tr, t => { const k = mk(t); return k ? nm[k] : null; }, keys.map(k => nm[k]), unit);
   }
 
+  // result per calendar week (Monday to Sunday), the last 8 weeks with a trade, newest first: is the result steady week to week?
+  function weekTable(tr, unit){
+    const en = cfg.lang === "en", wk = t => { const d = new Date(t.ts); if (isNaN(d)) return null; const m = new Date(d.getFullYear(), d.getMonth(), d.getDate() - (d.getDay() + 6) % 7); return m.getFullYear() + "-" + String(m.getMonth() + 1).padStart(2, "0") + "-" + String(m.getDate()).padStart(2, "0"); }, ks = {};
+    tr.forEach(t => { const k = wk(t); if (k) ks[k] = 1; }); const keys = Object.keys(ks).sort().reverse().slice(0, 8); if (keys.length < 2) return null;
+    const nm = {}, fo = en ? {day: "numeric", month: "short"} : {day: "numeric", month: "numeric"}; keys.forEach(k => { const a = new Date(Number(k.slice(0, 4)), Number(k.slice(5, 7)) - 1, Number(k.slice(8))), b = new Date(a.getFullYear(), a.getMonth(), a.getDate() + 6); nm[k] = a.toLocaleDateString(LOCD, fo) + " – " + b.toLocaleDateString(LOCD, fo); });
+    const lab = t => { const k = wk(t); return k && nm[k] ? nm[k] : null; }, box = groupTable(LT("Týden", "Week"), tr, lab, keys.map(k => nm[k]), unit); if (!box) return null;
+    const sum = {}; tr.forEach(t => { const k = wk(t), v = unit === "$" ? tNet(t) : Number(t.r) || 0; if (!k || !nm[k] || v == null) return; sum[k] = (sum[k] || 0) + v; });
+    const n = Object.keys(sum).length, g = Object.keys(sum).filter(k => sum[k] > 0).length;
+    const p = el("p","small muted", en ? "The last " + n + " weeks with a trade, Monday to Sunday. Profitable weeks: " + g + " of " + n + ". Tap a week to see its trades." : (n < 5 ? "Poslední " + n + " týdny" : "Posledních " + n + " týdnů") + " s obchodem, od pondělí do neděle. Ziskových týdnů: " + g + " z " + n + ". Klepnutím na týden uvidíš jeho obchody.");
+    if (en && p.firstChild) p.firstChild.__en = p.firstChild.nodeValue; p.style.marginTop = "8px"; box.appendChild(p);
+    return box;
+  }
+
   // mistakes by month: share of trades tagged with a mistake and what they cost, so you can see whether a mistake is fading
   function mistakeMonthTable(tr, unit){
     const mk = t => { const d = new Date(t.ts); return isNaN(d) ? null : d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0"); }, v = t => unit === "$" ? tNet(t) : Number(t.r) || 0, by = {};
@@ -9479,7 +9492,7 @@ html body .tb-up.t-ultra:not(:hover) .ho{animation:none!important;--px:68%}
     const tb = $("j-tables"); clear(tb);
     if (tr.length){ const D = DAYS7(), hold = t => { if (!t.tsx) return null; const m = (new Date(t.tsx) - new Date(t.ts)) / 60000; return m < 0 ? null : m < 5 ? "do 5 min" : m < 15 ? "5–15 min" : m < 60 ? "15–60 min" : "přes hodinu"; };
       const bias = t => { const p = jr.plans[tDay(t)]; if (!p || !p.bias || p.bias === "none") return "Bez plánu"; return (p.bias === "long") === (t.dir !== "short") ? "Ve směru plánu" : "Proti plánu"; };
-      gtJ = true; try { [groupTable("Setup", tr, t => t.setup || "Jiný", null, unit), symsOf(tr) > 1 ? groupTable("Trh", tr, t => t.sym || "–", null, unit) : null, acctTable(tr, unit), monthTable(tr, unit), groupTable("Den", tr, t => D[(new Date(t.ts).getDay() + 6) % 7], D, unit),
+      gtJ = true; try { [groupTable("Setup", tr, t => t.setup || "Jiný", null, unit), symsOf(tr) > 1 ? groupTable("Trh", tr, t => t.sym || "–", null, unit) : null, acctTable(tr, unit), monthTable(tr, unit), weekTable(tr, unit), groupTable("Den", tr, t => D[(new Date(t.ts).getDay() + 6) % 7], D, unit),
        groupTable("Hodina", tr, t => { const h = new Date(t.ts).getHours(); return isNaN(h) ? null : String(h).padStart(2, "0") + ":00"; }, Array.from({length: 24}, (x, i) => String(i).padStart(2, "0") + ":00"), unit), dayHourTable(jf.dh ? planTrim(jFiltered(true)) : tr, unit), rankTable(tr, unit), cntTable(tr, unit), prevTable(tr, unit), gapTable(tr, unit), prevDayTable(tr, unit), tgtTable(tr, unit), stopTable(tr, unit), qtyTable(tr, unit),
        premOn() ? groupTable("Cyklus (New York)", tr, tradeCycle, CYCN.concat(["Londýn", "Asie", "Mimo cykly"]), unit) : null, groupTable("Směr", tr, t => t.dir === "short" ? "Short" : "Long", null, unit), groupTable("Plán dne", tr, bias, ["Ve směru plánu","Proti plánu","Bez plánu"], unit),
        groupTable("Spánek (1–5)", tr, t => { const p = jr.plans[tDay(t)]; return p && p.sleep ? String(p.sleep) : null; }, ["1","2","3","4","5"], unit),
