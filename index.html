@@ -8477,6 +8477,8 @@ html[data-ui="v2"] body:not(.sakura) .fab{background:var(--v2brand);border-color
       sm.appendChild(el("h3", null, name)); sm.appendChild(el("span","cnt " + (tr.length ? (st.total >= 0 ? "pos" : "neg") : ""), tr.length ? sgn(st.total) + " R · " + tr.length + "×" : "bez obchodů")); d.appendChild(sm);
       if (tr.length){ const g = el("div","tiles"); g.appendChild(tile("Winrate", Math.round(st.winrate) + " %")); g.appendChild(tile("Průměr", sgn(st.avg) + " R")); g.appendChild(tile("Profit factor", st.pf == null ? "–" : fnum(Math.round(st.pf * 100) / 100))); body.appendChild(g);
         const eb = edgeBox(tr.filter(t => !t.missed).map(t => Number(t.r) || 0), "tohoto setupu"); if (eb) body.appendChild(eb); }
+      else { const en = cfg.lang === "en", hp = el("p","small muted", en ? "No trade with this setup yet. Log one and its win rate, average and profit factor appear here." : "S tímto setupem zatím nemáš obchod. Zapiš ho a objeví se tu winrate, průměr a profit factor."), bt = el("button", null, en ? "Log a trade with this setup" : "Zapsat obchod s tímto setupem");
+        [hp, bt].forEach(n => { if (n.firstChild) n.firstChild.__en = n.firstChild.nodeValue; }); bt.type = "button"; bt.addEventListener("click", () => openTradeForm(null, {setup: name})); body.appendChild(hp); body.appendChild(bt); }
       const lb = el("label", null, "Moje pravidla pro tento setup"), ta = el("textarea"); ta.rows = 4; ta.maxLength = 800; ta.placeholder = "Kdy ho beru, kde je vstup, stop a cíl, kdy ho neberu."; ta.value = jr.playbook[name] || "";
       ta.addEventListener("change", () => { jr.playbook[name] = ta.value.trim(); jSoft(); }); lb.appendChild(ta); body.appendChild(lb);
       d.appendChild(body); box.appendChild(d);
