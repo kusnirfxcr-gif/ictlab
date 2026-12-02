@@ -5698,6 +5698,17 @@ html[data-ui="v2"] body:not(.sakura) .v2-split .l{background:var(--v2s3);border:
 html[data-ui="v2"] body:not(.sakura) .v2h-empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:24px 0 8px;text-align:center}
 html[data-ui="v2"] body:not(.sakura) .v2h-empty b{font-size:20px;font-weight:600}
 @media (max-width:760px){html[data-ui="v2"] body:not(.sakura) .v2h-val{font-size:56px}html[data-ui="v2"] body:not(.sakura) .v2h-top{flex-direction:column;gap:10px}html[data-ui="v2"] body:not(.sakura) .v2-seg{position:static}html[data-ui="v2"] body:not(.sakura) .v2-seg button{height:36px;padding:0 16px;font-size:13px}html[data-ui="v2"] body:not(.sakura) .v2h-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}html[data-ui="v2"] body:not(.sakura) .v2-hero{padding:16px}}
+/* home page: the top card shows the V2 figure, chart and cards in place of its own */
+html[data-ui="v2"] body:not(.sakura) .hero2,html[data-ui="v2"] body:not(.sakura) .hero2[data-h="b"],html[data-ui="v2"] body:not(.sakura) .hero2[data-h="c"]{background:var(--surface);border-color:var(--line);align-items:stretch;text-align:left;padding:22px 20px 18px}
+html[data-ui="v2"] body:not(.sakura) .hero2 .h2-big,html[data-ui="v2"] body:not(.sakura) .hero2 .h2-stats,html[data-ui="v2"] body:not(.sakura) .hero2 .h2-bar,html[data-ui="v2"] body:not(.sakura) .hero2 .h2-sub,html[data-ui="v2"] body:not(.sakura) .hero2 .h2-ringw,html[data-ui="v2"] body:not(.sakura) .hero2>div:not([class]):not([id]){display:none}
+html[data-ui="v2"] body:not(.sakura) .hero2 h1,html[data-ui="v2"] body:not(.sakura) .hero2[data-h="b"] h1{font-size:19px;letter-spacing:-.01em;font-weight:600}
+html[data-ui="v2"] body:not(.sakura) .hero2[data-h="c"] .h2-kick{justify-content:space-between}
+html[data-ui="v2"] body:not(.sakura) .hero2 .v2-in{padding:4px 0 2px;background:none;border:0;box-shadow:none}
+html[data-ui="v2"] body:not(.sakura) .hero2 .h2-next,html[data-ui="v2"] body:not(.sakura) .hero2[data-h="c"] .h2-next{width:100%;background:var(--surface2);color:var(--ink);border:1px solid var(--line);border-radius:20px;justify-content:space-between;padding:14px 16px}
+html[data-ui="v2"] body:not(.sakura) .hero2[data-h="c"] .h2-next small{display:block}
+html[data-ui="v2"] body:not(.sakura) .hero2[data-h="c"] .cta{justify-content:flex-start}
+html[data-ui="v2"] body:not(.sakura) .logrow .lg-quick{background:var(--v2s3);border:1px solid var(--line);border-left:0;color:var(--ink)}
+html[data-ui="v2"] body:not(.sakura) .fab{background:var(--v2brand);border-color:transparent;color:#fff;box-shadow:0 8px 24px rgba(124,58,237,.45)}
 /* the V2 switch: visible in both designs */
 .v2-sw{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;font-weight:600;font-size:13.5px}
 .rl-lv .v2-sw{width:100%;margin-top:10px}
@@ -15325,9 +15336,16 @@ html[data-ui="v2"] body:not(.sakura) .v2h-empty b{font-size:20px;font-weight:600
   function v2Delta(v, unit){ if (v == null || !isFinite(v) || Math.abs(v) < .005) return null; const s = el("span", "v2-dl " + (v > 0 ? "pos" : "neg"), (v > 0 ? "↗ +" : "↘ −") + fnum(Math.abs(Math.round(v * 10) / 10)) + (unit || "")); s.title = LT("Oproti předchozímu období", "Against the previous period"); return s; }
   function v2Tile(label, value, extra, foot){ const t = el("div", "tile v2-tile"); t.appendChild(el("span", null, label)); const r = el("div", "v2-tr"); r.appendChild(el("b", null, value)); if (extra) r.appendChild(extra); t.appendChild(r); if (foot && foot.length){ const f = el("div", "v2-tf"); foot.forEach(x => { if (x) f.appendChild(x); }); if (f.firstChild) t.appendChild(f); } return t; }
   function v2Paint(){
-    const tab = document.querySelector('#v-denik .jtab[data-tab="dnes"]'); let box = $("v2-hero");
-    if (!tab || !v2On()){ if (box) box.remove(); return; }
-    if (!box){ box = el("div", "card v2-hero"); box.id = "v2-hero"; } clear(box); if (tab.firstChild !== box) tab.insertBefore(box, tab.firstChild);
+    const on = v2On(), tab = document.querySelector('#v-denik .jtab[data-tab="dnes"]'); let box = $("v2-hero");
+    if (!tab || !on){ if (box) box.remove(); }
+    else { if (!box){ box = el("div", "card v2-hero"); box.id = "v2-hero"; } if (tab.firstChild !== box) tab.insertBefore(box, tab.firstChild); v2Fill(box, false); }
+    // the same block on the home page, inside the top card, in place of its own figure and stats
+    const h2 = document.querySelector("#v-prehled .hero2"); let hb = $("v2-home");
+    if (!h2 || !on){ if (hb) hb.remove(); }
+    else { if (!hb){ hb = el("div", "v2-hero v2-in"); hb.id = "v2-home"; } const h1 = h2.querySelector("h1"); if (hb.parentNode !== h2){ if (h1 && h1.nextSibling) h2.insertBefore(hb, h1.nextSibling); else h2.appendChild(hb); } v2Fill(hb, true); }
+  }
+  function v2Fill(box, home){
+    clear(box);
     const tr = v2Win(v2Per, 0), u = v2Unit(tr), s = jStats(tr, u), prevTr = v2Per === "all" ? [] : v2Win(v2Per, 1), p = prevTr.length ? jStats(prevTr, u) : null;
     const top = el("div", "v2h-top"); top.appendChild(el("span", "kick", u === "$" ? LT("Celkové P&L", "Total P&L") : LT("Celkem v R", "Total in R")));
     const per = el("div", "v2-seg"); per.setAttribute("role", "group"); per.setAttribute("aria-label", LT("Období", "Period"));
@@ -15343,7 +15361,9 @@ html[data-ui="v2"] body:not(.sakura) .v2h-empty b{font-size:20px;font-weight:600
       const t0 = Date.now(), tick = () => { const k = Math.min(1, (Date.now() - t0) / 400); nm.textContent = v2Num(s.total * (1 - Math.pow(1 - k, 3)), u); if (k < 1 && nm.isConnected) requestAnimationFrame(tick); else nm.textContent = v2Num(s.total, u); }; tick(); setTimeout(() => { nm.textContent = v2Num(s.total, u); }, 700); }
     const chips = el("div", "v2h-chips");
     if (p){ const df = s.total - p.total, c = el("span", "v2-chip"); c.appendChild(el("b", df >= 0 ? "pos" : "neg", df >= 0 ? "↗" : "↘")); c.appendChild(el("b", null, u === "$" ? usd(df) : fmtU(df, "R"))); c.appendChild(el("span", null, LT("oproti předchozím " + v2Per + " dnům", "vs the previous " + v2Per + " days"))); chips.appendChild(c); }
-    chips.appendChild(el("span", "v2-chip", s.wins + "W / " + s.losses + "L")); chips.appendChild(el("span", "v2-chip", pl(s.n, LT("obchod", "trade"), LT("obchody", "trades"), LT("obchodů", "trades")))); box.appendChild(chips);
+    chips.appendChild(el("span", "v2-chip", s.wins + "W / " + s.losses + "L")); chips.appendChild(el("span", "v2-chip", pl(s.n, LT("obchod", "trade"), LT("obchody", "trades"), LT("obchodů", "trades"))));
+    if (home){ try { const m = Math.floor((mins[dayKey()] || 0) / 60), g = goalMin(), c = el("span", "v2-chip"); c.appendChild(el("b", null, m + "/" + g + " min")); c.appendChild(gT("span", null, "učení dnes", "learning today")); chips.appendChild(c); } catch(e){} }
+    box.appendChild(chips);
     if (tr.length >= 2) box.appendChild(v2Chart(tr, u));
     const tiles = el("div", "v2h-tiles"), ring = el("i", "v2-ring"); ring.style.setProperty("--p", Math.round(s.winrate));
     tiles.appendChild(v2Tile("Winrate", Math.round(s.winrate) + " %", ring, [s.n < 30 ? gT("span", "v2-tag", "malý vzorek", "small sample") : null, p ? v2Delta(s.winrate - p.winrate, LT(" p. b.", " pp")) : null]));
@@ -15355,6 +15375,7 @@ html[data-ui="v2"] body:not(.sakura) .v2h-empty b{font-size:20px;font-weight:600
     box.appendChild(tiles);
   }
   { const _rt = renderToday; renderToday = function(){ _rt.apply(this, arguments); try { v2Paint(); } catch(e){ if (window.console) console.error(e); } }; }
+  { const _hp = heroPaint; heroPaint = function(){ _hp.apply(this, arguments); try { v2Paint(); } catch(e){ if (window.console) console.error(e); } }; }
   { const _at = applyTheme; applyTheme = function(){
       if (v2On() && cfg.theme && cfg.theme !== "noc"){ cfg.ui = ""; delete cfg.themeV1; try { cfgStore(); } catch(e){} }   // a theme was picked: back to the original design
       _at(); const r = document.documentElement;
