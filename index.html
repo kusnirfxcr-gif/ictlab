@@ -6254,7 +6254,7 @@ html[data-ui="v2"] body:not(.sakura) .fab{background:var(--v2brand);border-color
     </div>
 
     <div class="jtab" data-tab="statistiky" hidden>
-      <div class="card"><div class="row"><h2>Přehled</h2><div class="chips" id="j-unit"><button class="chip" type="button" data-u="R">R</button><button class="chip" type="button" data-u="$">$</button></div></div><div class="list" id="j-stats"></div></div>
+      <div class="card"><div class="row"><h2 id="j-stats-h">Přehled</h2><div class="chips" id="j-unit"><button class="chip" type="button" data-u="R">R</button><button class="chip" type="button" data-u="$">$</button></div></div><div class="list" id="j-stats"></div></div>
       <div class="card"><div class="row"><h2 id="j-cmp-h">Tento měsíc proti minulému</h2><div class="chips" id="j-cmp-per"><button class="chip" type="button" data-p="month">Měsíc</button><button class="chip" type="button" data-p="week">Týden</button></div></div><div class="list" id="j-cmp"></div></div>
       <div class="card"><h2>Rozdělení výsledků</h2><div class="list" id="j-hist"></div></div>
       <div class="card" id="j-wi-card" hidden><h2 id="j-wi-h">Co kdyby</h2><div class="list" id="j-wi"></div></div>
@@ -9444,6 +9444,8 @@ html[data-ui="v2"] body:not(.sakura) .fab{background:var(--v2brand);border-color
   }
   function renderStats(){
     const unit = cfg.unit === "$" ? "$" : "R", tr = planTrim(jFiltered()), st = jStats(tr, unit), box = $("j-stats"); clear(box);
+    // the card title is "Overview" in English; the dictionary maps "Přehled" to the Home tab
+    if (cfg.lang === "en"){ const sh = $("j-stats-h"); if (sh && sh.textContent !== "Overview"){ sh.textContent = "Overview"; sh.firstChild.__en = "Overview"; } }
     Array.prototype.forEach.call($("j-unit").children, b => b.setAttribute("aria-pressed", String(b.dataset.u === unit)));
     if (!tr.length){ const e = el("div","empty"); e.appendChild(el("b", null, jr.trades.length ? "Filtru neodpovídá žádný obchod." : "Statistiky se objeví po prvním obchodu.")); e.appendChild(el("span", null, "Od pěti obchodů začínají dávat smysl, od třiceti se na ně dá spolehnout víc.")); box.appendChild(e); }
     else {
