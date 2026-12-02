@@ -712,6 +712,9 @@ th.on .gt-ar{opacity:1}
 .stn.ok{background:var(--good);box-shadow:0 0 18px rgba(61,220,151,.4)}
 .sttime{flex:none;padding:5px 11px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);font-size:13px;font-weight:700;white-space:nowrap}
 .exam .exbody>span.small{line-height:1.5}
+.exam .exmiss{display:flex;flex-direction:column;gap:8px;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px}
+.exam .exmiss p{margin:0;line-height:1.5}
+.exam .exmiss p b{margin-right:6px;text-transform:none;letter-spacing:normal;font-size:inherit;font-weight:700;color:inherit}
 #v-prehled>.herocard,#v-prehled>#d-remind,#v-prehled>#d-move{order:0}
 #v-prehled>[data-card]{order:5}
 body[data-mode="trader"] #v-prehled>[data-card="hodiny"]{order:1}
@@ -8132,7 +8135,7 @@ html body .tb-up.t-ultra:not(:hover) .ho{animation:none!important;--px:68%}
       const b = el("button", null, lp.exam[n] ? "Zkusit znovu" : "Spustit zkoušku"); b.type = "button"; b.addEventListener("click", run); body.appendChild(b);
     };
     const run = () => {
-      const qs = examQuestions(n); let i = 0, right = 0;
+      const qs = examQuestions(n), miss = []; let i = 0, right = 0;
       if (qs.length < 3){ clear(body); body.appendChild(el("span", null, "Pro tento týden zatím není dost pojmů.")); return; }
       const ask = () => {
         clear(body);
@@ -8140,6 +8143,15 @@ html body .tb-up.t-ultra:not(:hover) .ho{animation:none!important;--px:68%}
           const prev = lp.exam[n]; if (!prev || right > prev.best) lp.exam[n] = {best: right, of: qs.length};
           touchDay(); persistLaura(); paint();
           body.appendChild(el("span", null, "Výsledek: " + right + " z " + qs.length + ". " + (right / qs.length >= 0.8 ? "Složeno." : "Zatím to nestačí, projdi si lekce a zkus to znovu.")));
+          if (miss.length){   // recap of the missed terms, so the learner knows what to go back to
+            const mw = el("div","exmiss"); mw.appendChild(el("span","pa-kicker", LT("Kde ses spletl", "Where you went wrong") + " · " + miss.length));
+            miss.forEach(g => { const r = el("p","small"); r.appendChild(el("b", null, g.term)); r.appendChild(el("span","muted", g.def)); mw.appendChild(r); });
+            mw.appendChild(el("p","small muted", LT("Tyhle pojmy se ti vrátí v dnešních kartičkách.", "These terms come back in today's flashcards.")));
+            body.appendChild(mw);
+            const fb = el("button","primary", LT("Procvičit je teď na kartičkách", "Practise them now on flashcards")); fb.type = "button";
+            fb.addEventListener("click", () => { fcQueue = shuffled(miss.slice()); fcIdx = 0; fcOpen = false; fcMiss = []; fcNote = ""; location.hash = "#laura"; setTimeout(() => { try { renderFc(); arriveAt($("fc-card")); } catch(e){ if (window.console) console.error(e); } }, 90); });
+            body.appendChild(fb);
+          }
           const b = el("button", null, "Zavřít"); b.type = "button"; b.addEventListener("click", idle); body.appendChild(b); return;
         }
         const q = qs[i]; let answered = false;
@@ -8147,7 +8159,7 @@ html body .tb-up.t-ultra:not(:hover) .ho{animation:none!important;--px:68%}
         body.appendChild(el("b","exq", "Co znamená „" + q.term + "“?"));
         const btns = q.opts.map(o => { const b = el("button","exo", o.text); b.type = "button";
           b.addEventListener("click", () => { if (answered) return; answered = true; if (o.ok) right++;
-            btns.forEach((x, j) => { x.disabled = true; if (q.opts[j].ok) x.classList.add("ok"); }); if (!o.ok){ b.classList.add("no"); body.appendChild(explain(q.g)); }
+            btns.forEach((x, j) => { x.disabled = true; if (q.opts[j].ok) x.classList.add("ok"); }); if (!o.ok){ b.classList.add("no"); miss.push(q.g); body.appendChild(explain(q.g)); }
             const nx = el("button","primary", i === qs.length - 1 ? "Vyhodnotit" : "Další otázka"); nx.type = "button"; nx.addEventListener("click", () => { i++; ask(); }); body.appendChild(nx); });
           body.appendChild(b); return b; });
       };
