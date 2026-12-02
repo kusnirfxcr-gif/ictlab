@@ -635,7 +635,9 @@ button.trow.l::before{background:var(--bad)} button.trow.miss::before{background
 .shots{display:flex;gap:8px;flex-wrap:wrap}
 .sh{position:relative;width:96px;height:68px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
 .sh img{width:100%;height:100%;object-fit:cover;display:block}
-.sh button{position:absolute;top:3px;right:3px;width:22px;height:22px;padding:0;border-radius:50%;background:rgba(9,9,11,.8);border:0;font-size:15px;line-height:1}
+.shots .sh button{position:absolute;top:4px;right:4px;width:22px;height:22px;min-width:0;min-height:0;padding:0;display:grid;place-items:center;border-radius:50%;background:rgba(9,9,11,.72);border:1px solid rgba(255,255,255,.28);color:#fff;box-shadow:0 1px 4px rgba(0,0,0,.35);cursor:pointer;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.shots .sh button svg{width:11px;height:11px;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;fill:none}
+.shots .sh button:hover{background:rgba(9,9,11,.9)}
 button.shadd{width:96px;height:68px;border-style:dashed;color:var(--muted);font-size:13px;background:transparent}
 .ptw{display:flex;flex-direction:column;gap:6px}
 .ptw:empty{display:none}
@@ -9066,7 +9068,7 @@ html[data-ui="v2"] body:not(.sakura) .fab{background:var(--v2brand);border-color
     const tpl = el("button","ck-del","Vložit otázky k poznámce"); tpl.type = "button"; tpl.addEventListener("click", () => { const q = "Proč jsem vstoupil: \nCo bylo dobře: \nCo příště jinak: "; if (fNote.value.indexOf("Proč jsem vstoupil") < 0) fNote.value = (fNote.value ? fNote.value.trim() + "\n" : "") + q; fNote.rows = 5; fNote.focus(); }); s8.appendChild(tpl);
     const s9 = sec("Obrázky", "nejvýš 3, jdou i vložit"), shBox = el("div","shots"), shIn = inp("file"); shIn.accept = "image/*"; shIn.multiple = true; shIn.hidden = true;
     const drawShots = () => { clear(shBox);
-      shots.forEach((sh, i) => { const w = el("div","sh"), im = el("img"), rm = el("button", null, "×"); im.src = sh; im.alt = "Obrázek " + (i + 1); rm.type = "button"; rm.setAttribute("aria-label", "Odebrat obrázek"); rm.addEventListener("click", () => { shots.splice(i, 1); drawShots(); }); w.appendChild(im); w.appendChild(rm); shBox.appendChild(w); });
+      shots.forEach((sh, i) => { const w = el("div","sh"), im = el("img"), rm = el("button"); rm.innerHTML = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg>'; im.src = sh; im.alt = "Obrázek " + (i + 1); rm.type = "button"; rm.setAttribute("aria-label", "Odebrat obrázek"); rm.addEventListener("click", () => { shots.splice(i, 1); drawShots(); }); w.appendChild(im); w.appendChild(rm); shBox.appendChild(w); });
       if (shots.length < 3){ const add = el("button","shadd","+ Obrázek"); add.type = "button"; add.addEventListener("click", () => shIn.click()); shBox.appendChild(add); } };
     const addFiles = async files => { for (const f of files){ if (shots.length >= 3) break; if (!/^image\//.test(f.type)) continue; const d = await fileToShot(f); if (d) shots.push(d); } shotsReady = true; drawShots(); };
     shIn.addEventListener("change", ev => { addFiles(Array.from(ev.target.files || [])); ev.target.value = ""; });
