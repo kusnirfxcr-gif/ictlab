@@ -4096,6 +4096,9 @@ body.fx-lite .plan.pl-ultra .pl-metal,body.fx-off .plan.pl-ultra .pl-metal{anima
 .plans-cmp .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (max-width:699px){.plans-cmp table{min-width:520px;font-size:.8rem}.plans-cmp tbody th{width:auto;min-width:118px;max-width:130px}.plans-cmp th,.plans-cmp td{padding:9px 7px;font-size:.8rem}}
 @media (prefers-reduced-motion:reduce){.plans-cmp summary::after{transition:none}}
+html body .wel-cmp .cmp-sw,.plans-cmp .cmp-sw{display:none}
+@media (max-width:559px){html body .wel-cmp .cmp-sw,.plans-cmp .cmp-sw{display:block;margin:0 18px 10px;font-size:12.5px;line-height:1.4;color:#a1a1aa}.plans-cmp .cmp-sw{margin:0 14px 8px;color:var(--muted)}html body .wel-cmp.cmp-moved .cmp-sw,.plans-cmp.cmp-moved .cmp-sw{display:none}
+html body .wel-cmpw:not(.at-end),.plans-cmp .wel-cmpw:not(.at-end){-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}}
 .plans-ft{text-align:center;max-width:620px;margin:0 auto;font-size:.8rem;line-height:1.45;color:var(--muted)}
 .pf-plan{display:flex;align-items:center;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;font-weight:600;color:var(--muted)}
 .pf-plan b{color:var(--ink);font-weight:800;margin-right:auto}.pf-plan button{width:auto!important;min-height:0;padding:7px 12px;font-size:13px}
@@ -14710,6 +14713,9 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
       + '<div class="wel-plg">' + cards + '</div><p class="wel-pn rv"></p>' + welCmpHtml(en, esc, ck) + '</div></section>'
       + '<section class="wel-sec"><div class="ww"><p class="wel-k rv">' + esc(T.k6) + '</p><h2 class="rv ws">' + esc(T.h6) + '</h2><div class="wel-fq rv">'
       + T.fq.map(q => "<details><summary>" + esc(q[0]) + "</summary><p>" + esc(q[1]) + "</p></details>").join("") + "</div></div></section>"; }
+  // on a phone the plan comparison scrolls sideways: the right edge fades until the last column is in view, and the swipe hint goes once the table was moved
+  document.addEventListener("scroll", e => { const t = e.target; if (!t || !t.classList || !t.classList.contains("wel-cmpw")) return;
+    try { t.classList.toggle("at-end", t.scrollLeft + t.clientWidth >= t.scrollWidth - 4); if (t.scrollLeft > 24 && t.parentNode) t.parentNode.classList.add("cmp-moved"); } catch(err){} }, true);
   // the plans side by side, feature by feature, folded under the cards so the difference is clear at a glance
   function welCmpHtml(en, esc, ck){
     const Y = 1, N = 0, rows = [
@@ -14729,7 +14735,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
       [["Cíl a stop spočítané z tvých čísel", "Target and stop from your numbers"], [N, N, N, Y]]];
     const L = (cz, e) => esc(en ? e : cz), cell = v => v === Y ? '<td class="y"><span class="sr">' + L("Ano", "Yes") + "</span>" + ck + "</td>" : v === N ? '<td class="n"><span class="sr">' + L("Ne", "No") + '</span><i aria-hidden="true">–</i></td>' : "<td>" + L(v[0], v[1]) + "</td>";
     const head = PLANS.map(p => '<th scope="col"' + (p.best ? ' class="best"' : "") + ">" + esc(p.name) + (p.soon ? "<small>" + L("Připravujeme", "Coming soon") + "</small>" : "") + "</th>").join("");
-    return '<details class="wel-cmp rv"><summary>' + L("Porovnat plány", "Compare plans") + '</summary><div class="wel-cmpw" tabindex="0" role="region" aria-label="' + L("Porovnání plánů", "Plan comparison") + '"><table><thead><tr><th scope="col"><span class="sr">' + L("Funkce", "Feature") + "</span></th>" + head + "</tr></thead><tbody>"
+    return '<details class="wel-cmp rv"><summary>' + L("Porovnat plány", "Compare plans") + '</summary><p class="cmp-sw" aria-hidden="true">' + L("Tabulka pokračuje do strany. Posuň ji prstem a uvidíš i ", "The table continues sideways. Swipe it to see ") + esc(PLANS.slice(2).map(p => p.name).join(en ? " and " : " a ")) + (en ? " too" : "") + ' →</p><div class="wel-cmpw" tabindex="0" role="region" aria-label="' + L("Porovnání plánů", "Plan comparison") + '"><table><thead><tr><th scope="col"><span class="sr">' + L("Funkce", "Feature") + "</span></th>" + head + "</tr></thead><tbody>"
       + rows.map(r => '<tr><th scope="row">' + L(r[0][0], r[0][1]) + "</th>" + r[1].map(cell).join("") + "</tr>").join("") + "</tbody></table></div></details>"; }
   function welPer(w, yr){ w._yr = yr; w.querySelectorAll("[data-per]").forEach(b => b.setAttribute("aria-pressed", String((b.dataset.per === "y") === yr))); w.querySelectorAll(".wel-pc [data-m]").forEach(n => { n.textContent = yr ? n.dataset.y : n.dataset.m; }); welPlanPaint(w); }
   // button labels follow the selling switch: Buy when the payment link exists, otherwise Choose (or I'm interested for a plan still being prepared)
