@@ -15462,10 +15462,10 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     const vals = u === "$" ? tr.map(tNet).filter(v => v != null) : tr.map(t => Number(t.r) || 0), W = innerWidth <= 760 ? 360 : 720, H = 132, pt = 14, pb = 8;
     const cum = [0]; vals.forEach(v => cum.push(cum[cum.length - 1] + v));
     const lo = Math.min.apply(null, cum), hi = Math.max.apply(null, cum), span = (hi - lo) || 1, n = cum.length - 1;
-    const X = i => n ? 2 + i / n * (W - 14) : W - 12, Y = v => pt + (1 - (v - lo) / span) * (H - pt - pb);
+    const G = W < 500 ? 46 : 62, X = i => n ? G + i / n * (W - G - 12) : W - 12, Y = v => pt + (1 - (v - lo) / span) * (H - pt - pb);
     const d = cum.map((v, i) => (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1)).join(" ");
-    const lab = v => u === "$" ? usd(v) : fmtU(v, "R");
-    const guides = [lo, lo + span / 2, hi].map(g => '<line class="g" x1="0" x2="' + W + '" y1="' + Y(g).toFixed(1) + '" y2="' + Y(g).toFixed(1) + '"/><text x="2" y="' + (Y(g) - 5).toFixed(1) + '">' + lab(g) + '</text>').join("");
+    const lab = v => Math.abs(v) < 0.005 ? (u === "$" ? "$0" : "0 R") : u === "$" ? usd(v) : fmtU(v, "R");
+    const guides = [lo, lo + span / 2, hi].map(g => '<line class="g" x1="' + G + '" x2="' + W + '" y1="' + Y(g).toFixed(1) + '" y2="' + Y(g).toFixed(1) + '"/><text x="0" y="' + (Y(g) + 4).toFixed(1) + '">' + lab(g) + '</text>').join("");
     const fig = el("figure", "v2h-eq"); fig.setAttribute("role", "img"); fig.setAttribute("aria-label", LT("Kumulativní výsledek za období: ", "Cumulative result for the period: ") + lab(cum[n]));
     fig.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true"><defs><linearGradient id="v2eqg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5f4f8" stop-opacity=".16"/><stop offset="1" stop-color="#f5f4f8" stop-opacity="0"/></linearGradient></defs>' + guides +
       '<path class="a" d="' + d + ' L' + X(n).toFixed(1) + ' ' + (H - pb) + ' L' + X(0).toFixed(1) + ' ' + (H - pb) + 'Z"/><path class="l" d="' + d + '"/><circle class="h" cx="' + X(n).toFixed(1) + '" cy="' + Y(cum[n]).toFixed(1) + '" r="9"/><circle class="d" cx="' + X(n).toFixed(1) + '" cy="' + Y(cum[n]).toFixed(1) + '" r="4.5"/></svg>';
