@@ -5717,6 +5717,8 @@ html[data-ui="v2"] body:not(.sakura) .fab{background:var(--v2brand);border-color
 .rl-lv .v2-sw{width:100%;margin-top:10px}
 .v2-set .v2-sw{align-self:flex-start}
 /* V2-END */
+/* phone: floating buttons slide out of the way while scrolling down */
+@media (max-width:859px){.fab,.orb{transition:translate .22s ease,opacity .22s ease}body.fab-away .fab,body.fab-away .orb{translate:90px 0;opacity:0;pointer-events:none}body.fab-away .fab:focus-visible,body.fab-away .orb:focus-visible{translate:0 0;opacity:1;pointer-events:auto}}
 </style>
 </head>
 <body>
@@ -9993,6 +9995,12 @@ html[data-ui="v2"] body:not(.sakura) .fab{background:var(--v2brand);border-color
   $("tb-search").addEventListener("click", openSearch);
   $("tb-new").addEventListener("click", () => openTradeForm());
   $("fab").addEventListener("click", () => openTradeForm());
+  // phone: the coach and + buttons step aside while you scroll down and come back when you scroll up, so they do not sit on the content
+  (function fabAway(){ const mq = matchMedia("(max-width:859px)"); let last = scrollY;
+    const show = () => document.body.classList.remove("fab-away");
+    addEventListener("scroll", () => { const y = scrollY, d = y - last; if (Math.abs(d) < 8) return; last = y;
+      if (!mq.matches || y < 120) show(); else if (d > 0) document.body.classList.add("fab-away"); else show(); }, {passive: true});
+    addEventListener("hashchange", () => { last = scrollY; show(); }); })();
   $("tb-rails").addEventListener("click", () => { cfg.rails = cfg.rails === false; cfgStore(); applyShell(); });
   document.addEventListener("keydown", ev => {
     if (ev.key === "Escape"){ const obs = document.querySelectorAll(".ob"); if (obs.length){ const last = obs[obs.length - 1]; if (last.closeOb) last.closeOb(); else last.remove(); } return; }
