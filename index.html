@@ -123,6 +123,7 @@ details.week>summary h3{font-size:17px}
 details.week>summary .cnt{font-family:var(--mono);font-size:13px;color:var(--muted);white-space:nowrap}
 details.week.done>summary .cnt{color:var(--good)}
 .weekbody{padding:0 16px 16px;display:flex;flex-direction:column;gap:14px}
+.pb-off-h{margin:14px 2px 0;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .lesson{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start}
 .lesson input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--accent);padding:0}
 .lesson label{display:block;color:var(--ink);font-size:15px;gap:0}
@@ -8582,8 +8583,10 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     if (softLock) return;
     const box = $("pb"); if (box.contains(document.activeElement) && document.activeElement.tagName === "TEXTAREA") return;
     clear(box);
-    J_SETUPS.filter(s => s !== "Jiný").forEach(name => {
-      const tr = jr.trades.filter(t => t.setup === name), st = jStats(tr), d = el("details","week"), sm = el("summary"), body = el("div","weekbody");
+    // trades keep the setup name they were logged with, so a renamed or removed setup, an import or "Jiný" is grouped as "outside the list"
+    const pbKey = t => t.setup || "Jiný";
+    const pbOne = (name, off) => {
+      const tr = jr.trades.filter(t => pbKey(t) === name), st = jStats(tr), d = el("details","week"), sm = el("summary"), body = el("div","weekbody");
       d.open = !!pbOpen[name]; d.addEventListener("toggle", () => { pbOpen[name] = d.open; });
       sm.appendChild(el("h3", null, name)); sm.appendChild(el("span","cnt " + (tr.length ? (st.total >= 0 ? "pos" : "neg") : ""), tr.length ? sgn(st.total) + " R · " + tr.length + "×" : "bez obchodů")); d.appendChild(sm);
       if (tr.length){ const g = el("div","tiles"); g.appendChild(tile("Winrate", Math.round(st.winrate) + " %")); g.appendChild(tile("Průměr", sgn(st.avg) + " R")); g.appendChild(tile("Profit factor", st.pf == null ? "–" : fnum(Math.round(st.pf * 100) / 100))); body.appendChild(g);
@@ -8591,9 +8594,16 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
       else { const en = cfg.lang === "en", hp = el("p","small muted", en ? "No trade with this setup yet. Log one and its win rate, average and profit factor appear here." : "S tímto setupem zatím nemáš obchod. Zapiš ho a objeví se tu winrate, průměr a profit factor."), bt = el("button", null, en ? "Log a trade with this setup" : "Zapsat obchod s tímto setupem");
         [hp, bt].forEach(n => { if (n.firstChild) n.firstChild.__en = n.firstChild.nodeValue; }); bt.type = "button"; bt.addEventListener("click", () => openTradeForm(null, {setup: name})); body.appendChild(hp); body.appendChild(bt); }
       const lb = el("label", null, "Moje pravidla pro tento setup"), ta = el("textarea"); ta.rows = 4; ta.maxLength = 800; ta.placeholder = "Kdy ho beru, kde je vstup, stop a cíl, kdy ho neberu."; ta.value = jr.playbook[name] || "";
+      if (off){ const en = cfg.lang === "en", op = el("p","small muted", name === "Jiný" ? (en ? "Trades logged without a specific setup. Give them a setup when you edit them, so they show up under it here." : "Obchody zapsané bez konkrétního setupu. Když jim při úpravě setup doplníš, ukážou se tady pod ním.") : en ? "This setup is not in your setup list, for example after renaming it or from an import. Its trades still count in the journal and the statistics. Add it back in Settings if you trade it." : "Tento setup není v tvém seznamu setupů, třeba po přejmenování nebo z importu. Jeho obchody se dál počítají v deníku i ve statistikách. Pokud ho obchoduješ, přidej ho zpět v Nastavení."),
+          ob = el("button", null, (en ? "Show these trades (" : "Ukázat tyto obchody (") + tr.length + ")"); [op, ob].forEach(n => { if (en && n.firstChild) n.firstChild.__en = n.firstChild.nodeValue; }); ob.type = "button";
+        ob.addEventListener("click", () => { jf.per = "all"; jf.setup = ""; jf.gf = {t: "pb", k: name, fn: pbKey, lab: "Setup: " + name}; listMax = 40; setJTab("obchody"); }); body.appendChild(op); body.appendChild(ob); }
       ta.addEventListener("change", () => { jr.playbook[name] = ta.value.trim(); jSoft(); }); lb.appendChild(ta); body.appendChild(lb);
       d.appendChild(body); box.appendChild(d);
-    });
+    };
+    J_SETUPS.filter(s => s !== "Jiný").forEach(name => pbOne(name, false));
+    const pbOff = {}; jr.trades.forEach(t => { const k = pbKey(t); if (k === "Jiný" || J_SETUPS.indexOf(k) < 0) pbOff[k] = (pbOff[k] || 0) + 1; });
+    const pbOk = Object.keys(pbOff).sort((x, y) => pbOff[y] - pbOff[x] || x.localeCompare(y));
+    if (pbOk.length){ const en = cfg.lang === "en", h = el("p","pb-off-h", en ? "Outside your setup list" : "Mimo seznam setupů"); if (en && h.firstChild) h.firstChild.__en = h.firstChild.nodeValue; box.appendChild(h); pbOk.forEach(name => pbOne(name, true)); }
   }
 
   // ---------- weekly review ----------
