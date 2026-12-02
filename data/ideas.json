@@ -1,5 +1,17 @@
 [
   {
+    "id": "hlidac-ote-pasmo",
+    "ts": "2026-12-02T05:58:00Z",
+    "date": "2026-12-02",
+    "title": "Hlídač: upozornění na vstup ceny do OTE",
+    "area": "hlidac",
+    "value": 2,
+    "effort": 2,
+    "status": "new",
+    "what": "Po zlomu struktury Hlídač sám natáhne rozsah od low sweepu po nový high a pošle upozornění, když se cena vrátí do pásma 62 až 79 %. Ve zprávě uvede, jestli v pásmu leží i FVG nebo blok.",
+    "why": "Na OTE se čeká často desítky minut a právě při čekání se nejvíc honí ceny nad polovinou. Upozornění dovolí od grafu odejít a vrátit se, až je cena na místě."
+  },
+  {
     "id": "denik-pd-poloha",
     "ts": "2026-12-01T05:58:00Z",
     "date": "2026-12-01",

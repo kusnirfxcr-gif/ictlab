@@ -1,9 +1,9 @@
 {
   "state": {
-    "lastRun": "2026-12-01T05:58:00Z",
+    "lastRun": "2026-12-02T05:58:00Z",
     "modelVersion": "1.0",
-    "runCount": 22,
-    "lastReport": "Skaut přidal poznatek ze Zeussyho rozboru prodejního modelu: nejdřív směr z vyšších rámců, pak setup na 5 minutách a vstup na 1 minutě, s otevřením v 9:30 a SMT mezi NQ a ES jako kontrolou. Učitel napsal lekci 22 o premium a discountu a přidal k ní dva poznatky z ověřených zdrojů. Vizionář navrhl v deníku polohu vstupu v rozsahu. Zpravodaj ověřil kalendář na další dva týdny; Oracle, Adobe ani Micron zatím datum výsledků nepotvrdily, takže v kalendáři nejsou. Gems a Architekt beze změny."
+    "runCount": 23,
+    "lastReport": "Skaut přidal poznatek ze Zeussyho videa o řízení obchodu: stop, částečné výběry a přidávání jen s přesvědčením. Učitel napsal lekci 23 o OTE, optimálním vstupu v discountu, a přidal k ní dva poznatky z ICT série o OTE. Vizionář navrhl upozornění Hlídače na vstup ceny do OTE. Zpravodaj odstranil proběhlé události; Oracle ani Micron prosincové datum výsledků zatím nepotvrdily."
   },
   "model": {
     "version": "1.0",
@@ -86,16 +86,16 @@
       "order": 1,
       "name": "Skaut",
       "role": "hledá nový ICT obsah",
-      "lastRun": "2026-12-01T05:58:00Z",
-      "lastReport": "Nový poznatek: Zeussyho prodejní model krok za krokem."
+      "lastRun": "2026-12-02T05:58:00Z",
+      "lastReport": "Nový poznatek: Zeussyho řízení obchodu."
     },
     {
       "id": "gems",
       "order": 2,
       "name": "Gems",
       "role": "studuje kanál ICT Gems",
-      "lastRun": "2026-11-13T07:44:01Z",
-      "lastReport": "Dnes nic nového. Veřejná shrnutí videí ICT Gems, která šla dohledat, už v poznatcích jsou, a jedno nové neobsahovalo nic konkrétního."
+      "lastRun": "2026-12-02T05:58:00Z",
+      "lastReport": "Dva poznatky k lekci 23 o OTE."
     },
     {
       "id": "architekt",
@@ -110,16 +110,16 @@
       "order": 4,
       "name": "Učitel",
       "role": "připravuje denní lekce pro Lauru",
-      "lastRun": "2026-12-01T05:58:00Z",
-      "lastReport": "Lekce 22: premium a discount."
+      "lastRun": "2026-12-02T05:58:00Z",
+      "lastReport": "Lekce 23: OTE, optimální vstup."
     },
     {
       "id": "vizionar",
       "order": 5,
       "name": "Vizionář",
       "role": "navrhuje vylepšení aplikace",
-      "lastRun": "2026-12-01T05:58:00Z",
-      "lastReport": "Nápad: v deníku poloha vstupu v rozsahu."
+      "lastRun": "2026-12-02T05:58:00Z",
+      "lastReport": "Nápad: Hlídač upozorní na vstup ceny do OTE."
     }
   ],
   "versions": [

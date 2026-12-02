@@ -1,5 +1,63 @@
 [
   {
+    "id": "20261202-L23",
+    "ts": "2026-12-02T05:58:00Z",
+    "date": "2026-12-02",
+    "n": 23,
+    "week": 6,
+    "title": "OTE: optimální vstup v discountu",
+    "body": [
+      "Včera jsme rozdělili poslední pohyb v polovině na premium a discount a zmínili hlubší pásmo kolem 62 až 79 % rozsahu. Tomu pásmu se říká OTE, optimal trade entry. Dnes si ukážeme, jak ho natáhnout a jak s ním vstoupit.",
+      "U longu vezmi stejný dealing range jako včera: od low, kde cena vybrala likviditu, po nový high po zlomu struktury. Nástroj Fibonacci táhni od low k high, tedy ve směru pohybu. U shortu táhneš opačně, od high k low.",
+      "V nástroji si nech úrovně 0,5, 0,62, 0,705 a 0,79. Pásmo mezi 62 a 79 % je OTE. Úroveň 70,5 % je jeho střed, kterému ICT říká sweet spot. Leží hluboko v discountu, takže když cena dojde až sem, kupuješ levně.",
+      "Samotné pásmo je zase jen místo, ne důvod. ICT sám říká, že kouzlo není ve Fibonaccim, ale v likviditě, ke které cena míří. Vstup hledej tam, kde se v OTE potká ještě blok nebo FVG z předchozích lekcí. Shodě více důvodů na jednom místě se říká konfluence.",
+      "Stop patří pod low rozsahu, tedy pod místo, kde cena vybrala likviditu. Když cena zavře pod low, rozsah neplatí a obchod se tím zavírá. Prvním cílem je high rozsahu, kde leží stopy shortařů. Jako další cíl ICT používá prodloužení Fibonacciho na −0,27 a −0,62.",
+      "Cena do OTE dojít nemusí. Když se otočí už u poloviny a rozjede se bez tebe, obchod jsi neminul chybou, jen nebyl tvůj. Honit ho nad polovinou znamená kupovat v premium."
+    ],
+    "example": "Na NQ je rozsah od low 20 990 po high 21 060, tedy 70 bodů. Fibonacci od low k high dává 62 % na 21 016,6, 70,5 % na 21 010,7 a 79 % na 21 004,7. Na návratu vznikne býčí FVG mezi 21 008 a 21 014, který leží celý v OTE a jeho polovina 21 011 sedí skoro přesně na 70,5 %. Vstup na 21 011, stop pod low na 20 987, riziko 24 bodů. První cíl je high 21 060 (+49 bodů, asi 2R), část pozice se tam vybere a zbytek míří k prodloužení −0,27 kolem 21 079. Je to modelová ukázka, ne doporučení k obchodu.",
+    "remember": "Fibonacci táhni ve směru pohybu, u longu od low k high. OTE je pásmo 62 až 79 % se středem 70,5 %. Vstup jen tam, kde v pásmu leží i blok nebo FVG; stop pod low rozsahu, první cíl high rozsahu.",
+    "terms": [
+      "ote",
+      "fib",
+      "discount",
+      "dealing-range",
+      "konfluence",
+      "fvg"
+    ],
+    "quiz": [
+      {
+        "q": "Jak táhneš Fibonacci pro long?",
+        "options": [
+          "Od high k low",
+          "Od low k high, ve směru pohybu",
+          "Od včerejšího close k dnešnímu open"
+        ],
+        "correct": 1,
+        "why": "U longu táhneš od low, kde cena vybrala likviditu, k novému high. U shortu obráceně."
+      },
+      {
+        "q": "Které pásmo je OTE?",
+        "options": [
+          "0 až 50 %",
+          "62 až 79 % se středem 70,5 %",
+          "100 až 127 %"
+        ],
+        "correct": 1,
+        "why": "OTE je hluboký návrat mezi 62 a 79 % rozsahu. Úroveň 70,5 % je jeho střed."
+      },
+      {
+        "q": "Kam patří stop u longu z OTE?",
+        "options": [
+          "Pod low rozsahu",
+          "Těsně pod úroveň 62 %",
+          "Stop netřeba, OTE drží"
+        ],
+        "correct": 0,
+        "why": "Když cena zavře pod low rozsahu, rozsah neplatí. Proto stop patří pod místo, kde cena vybrala likviditu."
+      }
+    ]
+  },
+  {
     "id": "20261201-L22",
     "ts": "2026-12-01T05:58:00Z",
     "date": "2026-12-01",

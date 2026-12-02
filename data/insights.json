@@ -1,5 +1,18 @@
 [
   {
+    "id": "20261202-01",
+    "ts": "2026-12-02T05:58:00Z",
+    "date": "2026-12-02",
+    "bot": "skaut",
+    "concept": "riziko",
+    "title": "Zeussy: řízení obchodu je stop, částečné výběry a přidávání jen s přesvědčením",
+    "source": "Zeussy, video Trade Management Explained, strojové shrnutí na videohighlight.com",
+    "url": "https://videohighlight.com/v/5wYGwCrBO4k",
+    "simple": "Zeussy dělí řízení obchodu na čtyři části: definici setupu, práci se stopem, vybírání zisku a pyramidování. Doporučuje vybrat část pozice, aby byl zisk zajištěný a zbytek mohl běžet dál. Stop po vstupu z mezery posouvá a hlídá likviditu pod místem vstupu. Přidávat do pozice radí jen tehdy, když si je směrem opravdu jistý, a začátečníkům to nedoporučuje.",
+    "takeaway": "Plán výstupu patří do plánu obchodu stejně jako vstup: kde vybereš část, kam posuneš stop a kdy nepřidáš. Shrnutí je strojové a konkrétní pravidla ani čísla v něm nejsou, takže ber jen strukturu, ne úrovně.",
+    "effect": "Model beze změny. Potvrzuje částečný výběr u nejbližší likvidity, se kterým už lekce o řízení obchodu počítá; pyramidování do modelu nepřidáváme."
+  },
+  {
     "id": "20261201-01",
     "ts": "2026-12-01T05:58:00Z",
     "date": "2026-12-01",

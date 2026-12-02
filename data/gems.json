@@ -342,6 +342,24 @@
 ]
 },
 "lesson": {
+"20261202-L23": [
+{
+"t": "OTE",
+"te": "OTE",
+"cs": "ICT bere Fibonacci jen jako rámec: o obchodu z OTE rozhoduje likvidita, ke které cena míří, například starý high předchozího dne. Pásmo 62 až 79 % hledá v newyorském dopoledni.",
+"en": "ICT treats the Fibonacci only as a frame: what decides a trade from the OTE is the liquidity price is heading for, such as the previous day's old high. He looks for the 62 to 79% zone in the New York morning.",
+"src": "ICT Optimal Trade Entry Pattern Recognition · Part 3 (lilys.ai)",
+"url": "https://lilys.ai/notes/336563"
+},
+{
+"t": "70,5 %",
+"te": "70.5%",
+"cs": "V sérii o OTE ICT označuje úroveň 70,5 % za sweet spot; v jednom příkladu se cena dotkla 79 % a pak znovu 70,5 % a teprve potom se rozjela nad high.",
+"en": "In his OTE series ICT calls the 70.5% level the sweet spot; in one example price touched 79%, then 70.5% again, and only then ran above the high.",
+"src": "ICT Optimal Trade Entry Pattern Recognition · Video 10 (lilys.ai)",
+"url": "https://lilys.ai/notes/920840"
+}
+],
 "20261111-L01": [
 {
 "t": "ES a NQ",
