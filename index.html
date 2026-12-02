@@ -4056,6 +4056,24 @@ body.fx-off .plan.pl-ultra:not(.ul-live) .pl-holo{animation:none}
 .tb-ultra{color:#141518!important}.tb-ultra::before{background:conic-gradient(from 0deg,#8e9299,#fff,#b4b8bf,#f4f5f7,#8e9299)!important}.tb-ultra::after{background:linear-gradient(135deg,#f4f5f7,#b4b8bf)!important}.tb-ultra svg{color:#141518}
 body.fx-lite .plan.pl-ultra .pl-metal,body.fx-off .plan.pl-ultra .pl-metal{animation:none;background-position:40% 0}
 @media (prefers-reduced-motion:reduce){.plan.pl-ultra .pl-metal{animation:none;background-position:40% 0}}
+.plans-cmp{width:100%;max-width:1040px;margin:0 auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.plans-cmp summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;min-height:44px;padding:10px 14px;font-size:.92rem;font-weight:700;color:var(--ink)}
+.plans-cmp summary::-webkit-details-marker{display:none}
+.plans-cmp summary::after{content:"+";margin-left:auto;flex:none;font-size:1.15rem;font-weight:600;color:var(--muted);transition:transform .2s}
+.plans-cmp[open] summary::after{transform:rotate(45deg)}
+.plans-cmp .wel-cmpw{overflow-x:auto;margin:0 6px;padding:0 0 8px;-webkit-overflow-scrolling:touch}
+.plans-cmp table{width:100%;min-width:560px;border-collapse:collapse;font-size:.84rem;line-height:1.4;color:var(--muted)}
+.plans-cmp th,.plans-cmp td{padding:10px 9px;font-size:.84rem;line-height:1.4;text-transform:none;letter-spacing:normal;border-top:1px solid var(--line);text-align:center;vertical-align:middle;font-weight:400}
+.plans-cmp thead th{border-top:0;font-weight:700;color:var(--ink)}
+.plans-cmp thead th.best{color:var(--accent)}
+.plans-cmp thead small{display:block;margin-top:3px;font-size:.72rem;font-weight:500;color:var(--muted)}
+.plans-cmp tbody th{text-align:left;font-weight:600;color:var(--ink);width:30%}
+.plans-cmp tbody th,.plans-cmp thead th:first-child{position:sticky;left:0;z-index:1;background:linear-gradient(var(--surface),var(--surface)),var(--bg)}
+.plans-cmp td.y svg{width:16px;height:16px;fill:none;stroke:var(--good);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.plans-cmp td.n i{font-style:normal;opacity:.5}
+.plans-cmp .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:699px){.plans-cmp table{min-width:520px;font-size:.8rem}.plans-cmp tbody th{width:auto;min-width:118px;max-width:130px}.plans-cmp th,.plans-cmp td{padding:9px 7px;font-size:.8rem}}
+@media (prefers-reduced-motion:reduce){.plans-cmp summary::after{transition:none}}
 .plans-ft{text-align:center;max-width:620px;margin:0 auto;font-size:.8rem;line-height:1.45;color:var(--muted)}
 .pf-plan{display:flex;align-items:center;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;font-weight:600;color:var(--muted)}
 .pf-plan b{color:var(--ink);font-weight:800;margin-right:auto}.pf-plan button{width:auto!important;min-height:0;padding:7px 12px;font-size:13px}
@@ -14483,6 +14501,9 @@ html body .tb-up.t-ultra:not(:hover) .ho{animation:none!important;--px:68%}
       cb.addEventListener("click", async () => { cb.disabled = true; const was = planNow(); await accessLoad(true); cb.disabled = false; const now = planNow();
         if (now !== "beginner" && now !== was){ toast(LT("Plán " + planOf(now).name + " je aktivní.", "The " + planOf(now).name + " plan is active.")); close(); } else toast(now === "beginner" ? LT("Platbu zatím nevidíme. Přístup zapínáme ručně, zpravidla do 24 hodin.", "We do not see the payment yet. Access is switched on by hand, usually within 24 hours.") : LT("Tvůj plán je " + planOf(now).name + ".", "Your plan is " + planOf(now).name + ".")); });
       inn.appendChild(a); }
+    // the plans side by side, feature by feature (the same table as on the welcome page), folded so the cards stay first
+    try { const cw = el("div"), esc = v => String(v).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"})[c]);
+      cw.innerHTML = welCmpHtml(cfg.lang === "en", esc, '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7.5"/></svg>'); const d = cw.firstChild; if (d){ d.className = "plans-cmp"; inn.appendChild(d); } } catch(e){}
     // common questions under the plans: the doubts people have before they pick, answered with what the app already promises
     { const fq = el("div", "plans-faq"), QS = [
         ["Potřebuju k plánu Beginner platební kartu?", "Do I need a payment card for Beginner?", "Ne. Beginner je zdarma napořád a nechce žádné platební údaje.", "No. Beginner is free forever and asks for no payment details."],
