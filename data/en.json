@@ -2512,5 +2512,5 @@
  "Jsem v killzóně: London 2:00–5:00, NY AM 8:30–11:00 nebo NY PM 13:30–16:00 newyorského času?": "Am I in a killzone: London 2:00–5:00, NY AM 8:30–11:00 or NY PM 13:30–16:00 New York time?",
  "Jsi mimo killzóny (London 2:00–5:00, NY AM 8:30–11:00 a NY PM 13:30–16:00 newyorského času).": "You are outside the killzones (London 2:00–5:00, NY AM 8:30–11:00 and NY PM 13:30–16:00 New York time).",
  "Stáhnout obchody (CSV)": "Download trades (CSV)",
- "Tabulka všech obchodů pro Excel nebo Tabulky Google.": "A table of all your trades for Excel or Google Sheets."
+ "Tabulka obchodů pro Excel nebo Tabulky Google. Když máš nahoře zapnutý filtr, stáhnou se jen obchody, které mu odpovídají.": "A table of your trades for Excel or Google Sheets. If a filter is on at the top, only the trades that match it are downloaded."
 }

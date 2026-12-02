@@ -6244,7 +6244,7 @@ html[data-ui="v2"] body:not(.sakura) .fab{background:var(--v2brand);border-color
 
     <div class="jtab" data-tab="obchody" hidden>
       <div class="card"><div class="row"><h2>Obchody</h2><span class="row" style="gap:10px;flex:none"><span class="small muted" id="j-count"></span><button type="button" class="chip" id="j-imp-top">Import</button></span></div><div class="list" id="j-list"></div></div>
-      <div class="card" id="j-missed-card" hidden><div class="row"><h2>Zmeškané obchody</h2><button type="button" id="j-miss">Zapsat zmeškaný</button></div><div class="list" id="j-missed"></div></div>
+      <div class="card" id="j-missed-card" hidden><div class="row"><h2>Zmeškané obchody</h2><span class="row" style="gap:10px;flex:none"><button type="button" class="chip" id="j-missed-csv">CSV</button><button type="button" id="j-miss">Zapsat zmeškaný</button></span></div><div class="list" id="j-missed"></div></div>
       <div class="card" id="j-imp-card"><div class="row"><h2>Import z brokera</h2><span class="small muted" id="j-imp-last"></span></div>
         <p class="small muted">Nahraj export z Tradovate. Tape z něj poskládá obchody od vstupu po výstup a před uložením ti je ukáže. Soubor se zpracuje jen v tomto prohlížeči.</p>
         <div class="rp-ctl"><button type="button" class="primary" id="j-imp-open">Importovat z Tradovate</button><button type="button" id="j-imp-undo" hidden>Vrátit poslední import</button></div>
@@ -6254,7 +6254,7 @@ html[data-ui="v2"] body:not(.sakura) .fab{background:var(--v2brand);border-color
           <div class="row"><label for="j-csv" class="small" style="cursor:pointer"><span class="pill info">Vybrat CSV</span><input id="j-csv" type="file" accept=".csv,text/csv" hidden></label><span class="small muted" id="j-imp-msg"></span></div>
         </details>
       </div>
-      <div class="card"><h2>Záloha</h2><p class="small muted">Deník je uložený jen v tomto prohlížeči. Zálohu včetně obrázků najdeš v <a href="#nastaveni">Nastavení</a>.</p><div class="rp-ctl"><button type="button" id="j-csv-exp">Stáhnout obchody (CSV)</button></div><p class="small muted">Tabulka všech obchodů pro Excel nebo Tabulky Google.</p></div>
+      <div class="card"><h2>Záloha</h2><p class="small muted">Deník je uložený jen v tomto prohlížeči. Zálohu včetně obrázků najdeš v <a href="#nastaveni">Nastavení</a>.</p><div class="rp-ctl"><button type="button" id="j-csv-exp">Stáhnout obchody (CSV)</button></div><p class="small muted">Tabulka obchodů pro Excel nebo Tabulky Google. Když máš nahoře zapnutý filtr, stáhnou se jen obchody, které mu odpovídají.</p></div>
     </div>
 
     <div class="jtab" data-tab="statistiky" hidden>
@@ -9468,8 +9468,11 @@ html[data-ui="v2"] body:not(.sakura) .fab{background:var(--v2brand);border-color
       if (xRs.length >= 5){ const cS = Math.sign(xRs[xRs.length - 1]); let cN = 0; for (let i = xRs.length - 1; i >= 0 && cS !== 0 && Math.sign(xRs[i]) === cS; i--) cN++; const g6 = el("div","tiles");
         g6.appendChild(xT(xEn ? "Current streak" : "Aktuální série", cS === 0 ? "–" : xEn ? cN + (cS > 0 ? (cN === 1 ? " win" : " wins") : (cN === 1 ? " loss" : " losses")) : cS > 0 ? pl(cN, "zisk", "zisky", "zisků") : pl(cN, "ztráta", "ztráty", "ztrát"), cS > 0 ? "pos" : cS < 0 ? "neg" : null));
         g6.appendChild(xT(xEn ? "Avg win / avg loss" : "Průměrný zisk / ztráta", st.wins && st.losses && st.avgLoss < 0 ? n2(st.avgWin / -st.avgLoss) : "–"));
-        g6.appendChild(xT("Recovery factor", st.dd > 0 ? n2(st.total / st.dd) : "–", st.dd > 0 ? (st.total >= st.dd ? "pos" : st.total < 0 ? "neg" : null) : null)); box.appendChild(g6);
-        const cp = el("p","small muted", (xEn ? "Recovery factor is the total result divided by the largest drawdown. The higher it is, the faster the account comes back from its dips; below 1 the largest drawdown was bigger than the whole result so far." : "Recovery factor je celkový výsledek dělený největším drawdownem. Čím je vyšší, tím rychleji se účet z poklesů vrací. Pod 1 byl největší pokles větší než celý dosavadní výsledek.") + (cS < 0 && cN >= 3 ? (xEn ? " You are on " + cN + " losses in a row. Check that your last trades followed your plan before the next one." : " Máš za sebou " + pl(cN, "ztrátu", "ztráty", "ztrát") + " v řadě. Před dalším obchodem zkontroluj, jestli ty poslední šly podle plánu.") : ""));
+        g6.appendChild(xT("Recovery factor", st.dd > 0 ? n2(st.total / st.dd) : "–", st.dd > 0 ? (st.total >= st.dd ? "pos" : st.total < 0 ? "neg" : null) : null));
+        // break-even win rate, computed exactly as in the edge verdict below (in R, breakeven trades count with the losses)
+        const bwR = tr.map(t => Number(t.r) || 0), bwW = bwR.filter(v => v > 0), bwL = bwR.filter(v => v <= 0), bwAw = bwW.length ? bwW.reduce((a, b) => a + b, 0) / bwW.length : 0, bwAl = bwL.length ? -bwL.reduce((a, b) => a + b, 0) / bwL.length : 0, bwBe = bwW.length && bwL.length && bwAw + bwAl > 0 ? Math.round(100 * bwAl / (bwAw + bwAl)) : null, bwWr = Math.round(100 * bwW.length / bwR.length), bwP = v => xEn ? v + "%" : v + " %";
+        g6.appendChild(xT(xEn ? "Break-even win rate" : "Winrate na nulu", bwBe == null ? "–" : bwP(bwBe), bwBe == null || bwWr === bwBe ? null : bwWr > bwBe ? "pos" : "neg")); box.appendChild(g6);
+        const cp = el("p","small muted", (xEn ? "Recovery factor is the total result divided by the largest drawdown. The higher it is, the faster the account comes back from its dips; below 1 the largest drawdown was bigger than the whole result so far." : "Recovery factor je celkový výsledek dělený největším drawdownem. Čím je vyšší, tím rychleji se účet z poklesů vrací. Pod 1 byl největší pokles větší než celý dosavadní výsledek.") + (bwBe == null ? "" : xEn ? " Break-even win rate is the share of winning trades at which your average win and the average of your other trades cancel out. You win " + bwP(bwWr) + "." : " Winrate na nulu je podíl ziskových obchodů, při kterém se tvoje průměrná výhra a průměr ostatních obchodů vyruší. Ty vyhráváš " + bwP(bwWr) + ".") + (cS < 0 && cN >= 3 ? (xEn ? " You are on " + cN + " losses in a row. Check that your last trades followed your plan before the next one." : " Máš za sebou " + pl(cN, "ztrátu", "ztráty", "ztrát") + " v řadě. Před dalším obchodem zkontroluj, jestli ty poslední šly podle plánu.") : ""));
         if (xEn && cp.firstChild) cp.firstChild.__en = cp.firstChild.nodeValue; box.appendChild(cp); }
       // distance from the equity peak: current drawdown, trades since the last high, longest stretch under a high
       if (xRs.length >= 5){ let uEq = 0, uPk = 0, uSince = 0, uLong = 0; xRs.forEach(v => { uEq += v; if (uEq >= uPk){ uPk = uEq; uSince = 0; } else { uSince++; uLong = Math.max(uLong, uSince); } }); const uDD = uPk - uEq, g7 = el("div","tiles");
@@ -10082,14 +10085,25 @@ html[data-ui="v2"] body:not(.sakura) .fab{background:var(--v2brand);border-color
   const LS_KEYS = ["tape-posts","knot-journal","knot-checklist","ictlab-laura","ictlab-course-done","knot-activity","knot-profile","knot-minutes","tape-settings","tape-learn-last","tape-coach-chat","tape-music-mine","tape-invest","tape-hlidac","tape-hlidac-sim"];
   function download(blob, name){ const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
   // trades as a CSV table for Excel / Google Sheets (Czech: semicolons and decimal commas)
-  { const xb = $("j-csv-exp"); if (xb) xb.addEventListener("click", () => {
+  function tradesCsv(trs, name){
     const en = cfg.lang === "en", sep = en ? "," : ";", p2 = n => String(n).padStart(2, "0"), q = v => { const x = v == null ? "" : String(v); return /[";,\n\r]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; }, qt = v => { const x = v == null ? "" : String(v); return q(/^[=+\-@\t\r]/.test(x) ? "'" + x : x); },
       nf = v => v == null || v === "" || !isFinite(Number(v)) ? "" : en ? String(Number(v)) : String(Number(v)).replace(".", ","), dt = iso => { const d = iso ? new Date(iso) : null; return !d || isNaN(d) ? "" : d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate()) + " " + p2(d.getHours()) + ":" + p2(d.getMinutes()); },
-      an = id => { const a = (cfg.accounts || []).find(x => x.id === id); return a ? a.name : ""; }, trs = jr.trades.slice().sort((a, b) => new Date(a.ts) - new Date(b.ts));
-    if (!trs.length){ toast(en ? "There are no trades to download yet." : "Zatím tu nejsou žádné obchody ke stažení."); return; }
-    const head = en ? ["Entry", "Exit", "Market", "Direction", "Contracts", "Entry price", "Stop", "Exit price", "R", "P&L $", "Fees $", "Net $", "Setup", "Account", "Mistakes", "Grade", "Missed", "Note"] : ["Vstup", "Výstup", "Trh", "Směr", "Kontrakty", "Cena vstupu", "Stop", "Cena výstupu", "R", "Výsledek $", "Poplatky $", "Čistý výsledek $", "Setup", "Účet", "Chyby", "Hodnocení", "Zmeškaný", "Poznámka"];
-    const rows = trs.map(t => [q(dt(t.ts)), q(dt(t.tsx)), qt(t.sym), t.dir === "short" ? "Short" : "Long", q(nf(t.qty)), q(nf(t.entry)), q(nf(t.stop)), q(nf(t.exit)), q(nf(t.r)), q(nf(t.usd)), q(nf(t.fee)), q(nf(tNet(t))), qt(t.setup), qt(an(t.acct)), qt((t.tags || []).join(" | ")), qt(t.grade ? gradeName(t.grade) : ""), t.missed ? (en ? "yes" : "ano") : "", qt(t.note)].join(sep));
-    download(new Blob(["\ufeff" + [head.map(q).join(sep)].concat(rows).join("\r\n")], {type: "text/csv;charset=utf-8"}), (en ? "tape-trades-" : "tape-obchody-") + dayKey() + ".csv"); }); }
+      an = t => { const a = (cfg.accounts || []).find(x => x.id === tAcct(t)); return a ? a.name : ""; };
+    trs = trs.slice().sort((a, b) => new Date(a.ts) - new Date(b.ts));
+    const head = en ? ["Entry", "Exit", "Market", "Direction", "Contracts", "Entry price", "Stop", "Exit price", "R", "P&L $", "Fees $", "Net $", "Setup", "Account", "Mistakes", "Grade", "Note"] : ["Vstup", "Výstup", "Trh", "Směr", "Kontrakty", "Cena vstupu", "Stop", "Cena výstupu", "R", "Výsledek $", "Poplatky $", "Čistý výsledek $", "Setup", "Účet", "Chyby", "Hodnocení", "Poznámka"];
+    const rows = trs.map(t => [q(dt(t.ts)), q(dt(t.tsx)), qt(t.sym), t.dir === "short" ? "Short" : "Long", q(nf(t.qty)), q(nf(t.entry)), q(nf(t.stop)), q(nf(t.exit)), q(nf(t.r)), q(nf(t.usd)), q(nf(t.fee)), q(nf(tNet(t))), qt(t.setup), qt(an(t)), qt((t.tags || []).join(" | ")), qt(t.grade ? gradeName(t.grade) : ""), qt(t.note)].join(sep));
+    download(new Blob(["\ufeff" + [head.map(q).join(sep)].concat(rows).join("\r\n")], {type: "text/csv;charset=utf-8"}), name + dayKey() + ".csv");
+  }
+  // trades as a CSV table for Excel / Google Sheets (Czech: semicolons and decimal commas); follows the filter and account picked above
+  { const xb = $("j-csv-exp"); if (xb) xb.addEventListener("click", () => {
+    const en = cfg.lang === "en", fl = !!jfActive(), trs = jFiltered();
+    if (!trs.length){ toast(fl ? (en ? "No trade matches the filter." : "Filtru neodpovídá žádný obchod.") : (en ? "There are no trades to download yet." : "Zatím tu nejsou žádné obchody ke stažení.")); return; }
+    tradesCsv(trs, (en ? "tape-trades-" : "tape-obchody-") + (fl ? (en ? "filtered-" : "filtr-") : ""));
+    if (fl) toast(en ? "Downloaded " + trs.length + (trs.length === 1 ? " trade" : " trades") + " that match the filter." : "Staženo " + pl(trs.length, "obchod", "obchody", "obchodů") + " podle filtru."); }); }
+  { const mx = $("j-missed-csv"); if (mx) mx.addEventListener("click", () => {
+    const en = cfg.lang === "en", ms = jr.trades.filter(t => t.missed && (cfg.acct === "all" || tAcct(t) === cfg.acct));
+    if (!ms.length){ toast(en ? "There are no missed trades to download." : "Zatím tu nejsou žádné zmeškané obchody ke stažení."); return; }
+    tradesCsv(ms, en ? "tape-missed-trades-" : "tape-zmeskane-obchody-"); }); }
   async function exportAll(){
     const ls = {}; LS_KEYS.forEach(k => { let v = null; try { v = localStorage.getItem(k); } catch(e){} if (v != null) ls[k] = v; });
     const shots = await shotAll(); download(new Blob([JSON.stringify({app: "tape", v: 2, date: new Date().toISOString(), ls: ls, shots: shots})], {type: "application/json"}), "tape-zaloha-" + dayKey() + ".json");
