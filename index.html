@@ -5765,17 +5765,18 @@ html[data-ui="v2"] body:not(.sakura) .v2-tr{flex-wrap:wrap}
 html[data-ui="v2"] body:not(.sakura) .v2-split div{gap:10px;min-width:0}
 html[data-ui="v2"] body:not(.sakura) .v2-split b{white-space:nowrap}
 
-/* top bar between tablet and wide desktop: nothing overlaps, less important items step aside */
+/* top bar on narrower desktops: items step aside one by one, the streak and the logo go last */
 @media (min-width:860px) and (max-width:1279px){
 .topbar .tb-ck span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .topbar .tb-ck{padding:0!important;width:40px;justify-content:center}
-.topbar #streak,.topbar .tb-up{display:none!important}
-.topbar .nav1 a.brand{display:none!important}
 .topbar .nav1{min-width:max-content}
 html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand){padding:0;width:40px;justify-content:center}
 html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 }
-@media (min-width:860px) and (max-width:979px){.topbar #tb-lvl,.topbar #tb-theme,.topbar .tb-lvl,.topbar .tb-theme{display:none!important}}
+@media (min-width:860px) and (max-width:1249px){.topbar .tb-up{display:none!important}}
+@media (min-width:860px) and (max-width:1089px){.topbar #tb-lvl,.topbar #tb-theme,.topbar .tb-lvl,.topbar .tb-theme,.topbar .tb-rails{display:none!important}}
+@media (min-width:860px) and (max-width:1029px){.topbar #streak{display:none!important}}
+@media (min-width:860px) and (max-width:919px){.topbar .nav1 a.brand{display:none!important}}
 /* conversation rows keep the name readable */
 .dm .soc-conv .soc-nm{max-width:100%}.dm .soc-conv .soc-n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:3ch}
 .dm .soc-conv .soc-nm>:not(.soc-n):not(svg):not(.soc-vf){display:none}
