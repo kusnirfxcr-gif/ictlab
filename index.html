@@ -4773,7 +4773,8 @@ body:not(.sakura) .tb-tools a{flex:1 0 40px;gap:0;position:relative}body:not(.sa
 body:not(.sakura) .tb-tools a i{width:100%;max-width:56px;height:36px;border-radius:11px}
 body:not(.sakura) .tb-tools a i svg{width:18px;height:18px}}
 body:not(.sakura) .pf-nm{font-size:18px!important}body:not(.sakura) .dscore .tbig{font-size:32px!important}body:not(.sakura) .lesson-body h3{font-size:17px!important}
-body:not(.sakura) .fcard .fterm{font-size:20px!important}body:not(.sakura) .cm-pk strong{font-size:17px!important}
+body:not(.sakura) .fcard .fterm{font-size:20px!important}
+.fc-go{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}body:not(.sakura) .cm-pk strong{font-size:17px!important}
 body:not(.sakura) .rp-empty b{font-size:16px;font-weight:600}
 body:not(.sakura) .pf-nm>b,body:not(.sakura) .pf-nm b{font-size:18px!important}
 /* one spacing grid: 12px between cards everywhere, cards 16px inside with 14px corners */
@@ -7679,6 +7680,8 @@ html[data-ui="v2"] body:not(.sakura) .fab{background:var(--v2brand);border-color
     });
   }
   $("g-q").addEventListener("input", renderGlossary);
+  // flashcards: the first daily lesson that works with the term, so a card you don't know leads straight to where it is explained
+  function fcLesson(g){ try { const ls = lessons.filter(x => x && Array.isArray(x.terms) && x.terms.indexOf(g.id) >= 0 && x.n).sort((a, b) => (Number(a.n) || 0) - (Number(b.n) || 0)); return ls[0] || null; } catch(e){ return null; } }
   // glossary: the daily lesson that first works with the term, one tap opens it
   function glLesson(g, d){ try { const ls = lessons.filter(x => x && Array.isArray(x.terms) && x.terms.indexOf(g.id) >= 0).sort((a, b) => (Number(a.n) || 0) - (Number(b.n) || 0)); if (!ls.length) return; const fl = ls[0], en = cfg.lang === "en";
     const lb = el("button","ck-del gl-les", (en ? "In lesson " : "V lekci ") + (fl.n ? fl.n + ": " : "") + (fl.title || "")); lb.type = "button"; if (en && lb.firstChild) lb.firstChild.__en = lb.firstChild.nodeValue;
@@ -8203,16 +8206,19 @@ html[data-ui="v2"] body:not(.sakura) .fab{background:var(--v2brand);border-color
     const rv = fcRev && !fcOpen;
     card.appendChild(el("b","fterm" + (rv ? " fc-q" : ""), rv ? "?" : (g.term || g.id)));
     if (g.en && String(g.en).toLowerCase() !== String(g.term || "").toLowerCase()){ const es = el("span","small muted", g.en); if (rv){ es.style.visibility = "hidden"; es.setAttribute("aria-hidden","true"); } card.appendChild(es); }
-    { const df = el("p","fdef", rv ? fcMask(g) : (g.def || "")); card.appendChild(df); const tp = topicFor(g); let tb = null; if (tp){ tb = el("button", null, "Ukázat v obrázcích"); tb.type = "button"; tb.addEventListener("click", () => openTopic(tp.id)); card.appendChild(tb); }
+    { const df = el("p","fdef", rv ? fcMask(g) : (g.def || "")); card.appendChild(df); const tp = topicFor(g), fl = fcLesson(g), go = (tp || fl) ? el("div","fc-go") : null; let tb = null, lb = null; if (go) card.appendChild(go); if (tp){ tb = el("button", null, "Ukázat v obrázcích"); tb.type = "button"; tb.addEventListener("click", () => openTopic(tp.id)); go.appendChild(tb); }
+      if (fl){ lb = el("button", null, LT("Přečíst v lekci " + fl.n, "Read in lesson " + fl.n)); lb.type = "button"; lb.title = fl.title || ""; lb.setAttribute("aria-label", LT("Otevřít lekci ", "Open lesson ") + fl.n + ": " + (fl.title || "")); if (cfg.lang === "en" && lb.firstChild) lb.firstChild.__en = lb.firstChild.nodeValue;
+        lb.addEventListener("click", ev => { ev.stopPropagation(); curLesson = fl.id; renderLesson(); const h = $("l-body"); if (h && h.scrollIntoView) h.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"}); }); go.appendChild(lb);
+        if (!fcOpen){ lb.style.visibility = "hidden"; lb.tabIndex = -1; lb.setAttribute("aria-hidden","true"); } }
       if (!fcOpen && !rv){ df.style.visibility = "hidden"; df.style.animation = "none"; df.setAttribute("aria-hidden","true"); if (tb){ tb.style.visibility = "hidden"; tb.tabIndex = -1; } } }
     if (!fcOpen){ card.classList.add("flip"); card.tabIndex = 0; card.setAttribute("role", "button"); card.setAttribute("aria-label", rv ? LT("Který pojem to je? Ukázat pojem", "Which term is it? Show the term") : (g.term || g.id) + LT(", ukázat význam", ", show meaning"));   // tap the card itself to turn it over, like a paper card
       const flip = ev => { if (ev && ev.type === "keydown"){ if (ev.key !== "Enter" && ev.key !== " ") return; ev.preventDefault(); } fcOpen = true; renderFc(); try { const nb = $("fc-body").querySelector(".pa-ctl button"); if (nb && ev && ev.type === "keydown") nb.focus({preventScroll: true}); } catch(e){} };
       card.addEventListener("click", flip); card.addEventListener("keydown", flip); }
     box.appendChild(card);
-    { const sig = box.clientWidth + ":" + fcQueue.length + ":" + (fcQueue[0] ? fcQueue[0].id : "") + ":" + document.body.classList.contains("sakura");   // one height for the whole set, measured once
-      if (box.clientWidth && sig !== fcW){ fcW = sig; fcH = 0; const pr = el("div","fcard"), k = el("span","pa-kicker","Kartička 00 z 00"), kt = el("span","fc-tag"), tm = el("b","fterm"), en = el("span","small muted"), df = el("p","fdef"), tb = el("button", null, "Ukázat v obrázcích");
-        box.style.position = "relative"; pr.style.cssText = "position:absolute;left:0;right:0;top:0;visibility:hidden;animation:none;min-height:0"; df.style.animation = "none"; [k, tm, en, df, tb].forEach(x => pr.appendChild(x)); box.appendChild(pr);
-        k.appendChild(kt); fcQueue.forEach(q => { kt.textContent = fcTag(q); tm.textContent = q.term || q.id; en.textContent = q.en || ""; en.style.display = q.en && String(q.en).toLowerCase() !== String(q.term || "").toLowerCase() ? "" : "none"; df.textContent = q.def || ""; tb.style.display = topicFor(q) ? "" : "none"; fcH = Math.max(fcH, pr.offsetHeight); }); pr.remove(); }
+    { const sig = box.clientWidth + ":" + fcQueue.length + ":" + (fcQueue[0] ? fcQueue[0].id : "") + ":" + document.body.classList.contains("sakura") + ":" + lessons.length;   // one height for the whole set, measured once
+      if (box.clientWidth && sig !== fcW){ fcW = sig; fcH = 0; const pr = el("div","fcard"), k = el("span","pa-kicker","Kartička 00 z 00"), kt = el("span","fc-tag"), tm = el("b","fterm"), en = el("span","small muted"), df = el("p","fdef"), tb = el("button", null, "Ukázat v obrázcích"), go = el("div","fc-go"), lb = el("button", null, LT("Přečíst v lekci 00", "Read in lesson 00"));
+        box.style.position = "relative"; pr.style.cssText = "position:absolute;left:0;right:0;top:0;visibility:hidden;animation:none;min-height:0"; df.style.animation = "none"; go.appendChild(tb); go.appendChild(lb); [k, tm, en, df, go].forEach(x => pr.appendChild(x)); box.appendChild(pr);
+        k.appendChild(kt); fcQueue.forEach(q => { kt.textContent = fcTag(q); tm.textContent = q.term || q.id; en.textContent = q.en || ""; en.style.display = q.en && String(q.en).toLowerCase() !== String(q.term || "").toLowerCase() ? "" : "none"; df.textContent = q.def || ""; tb.style.display = topicFor(q) ? "" : "none"; lb.style.display = fcLesson(q) ? "" : "none"; go.style.display = tb.style.display && lb.style.display ? "none" : ""; fcH = Math.max(fcH, pr.offsetHeight); }); pr.remove(); }
       if (box.clientWidth && fcH) card.style.minHeight = fcH + "px"; }
     const shown = Date.now();
     const ctl = el("div","pa-ctl");
