@@ -891,6 +891,8 @@ ol.lsteps li::before{content:counter(ls);display:grid;place-items:center;width:2
 .ln-say.on{border-color:var(--accent);color:var(--accent)}
 .ln-say-n{margin:-6px 0 0}
 @media (pointer:coarse){.ln-say{min-height:42px}}
+.l-say{margin:12px 0 4px}
+.l-say+.ln-say-n{margin:4px 0 0}
 .ln-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .ln-time{font-size:12.5px;color:var(--muted)}
 .lgl .ln-fc{align-self:flex-start;margin-top:4px;min-height:36px;padding:6px 13px;border-radius:999px;font-size:13px;font-weight:600}
@@ -14712,6 +14714,28 @@ html body .tb-up.t-ultra:not(:hover) .ho{animation:none!important;--px:68%}
       gs.forEach(g => { const b = el("button", "glt l-tc", g.term || g.id); b.type = "button"; b.dataset.g = g.id; b.setAttribute("aria-haspopup", "dialog"); b.setAttribute("aria-expanded", "false"); b.title = LT("Co to znamená?", "What does it mean?"); w.appendChild(b); });
       meta.parentNode.insertBefore(w, meta.nextSibling); } catch(e){ if (window.console) console.error(e); } }
   { const _rlT = renderLesson; renderLesson = function(){ _rlT(); lTerms(); }; }
+  // daily lessons: read the lesson aloud (title, paragraphs, example, remember) with the browser's own voice, like the course lessons; answering the quiz does not stop it
+  { const SS = window.speechSynthesis;
+    if (SS && window.SpeechSynthesisUtterance){
+      const lgOf = v => String(v && v.lang || "").toLowerCase().replace("_", "-"), voice = () => { const lg = cfg.lang === "en" ? "en" : "cs", m = (SS.getVoices() || []).filter(v => lgOf(v).split("-")[0] === lg); return m.find(v => v.localService) || m[0] || null; };
+      let lsRun = 0, lsId = null, lsB = null;
+      const lsLabel = b => { const on = b.classList.contains("on"); b.setAttribute("aria-pressed", String(on)); b.lastChild.textContent = on ? LT("Zastavit čtení", "Stop reading") : LT("Přečíst lekci nahlas", "Read the lesson aloud"); };
+      const lsIdle = () => { lsId = null; if (lsB){ lsB.classList.remove("on"); lsLabel(lsB); } };
+      const lsStop = () => { lsRun++; if (lsId != null){ try { SS.cancel(); } catch(e){} } lsIdle(); };
+      const lsParts = box => { const out = []; if (!box) return out; box.querySelectorAll(":scope > h3, :scope > p.l-p, :scope > .box").forEach(n => { if (n.tagName === "DIV"){ const b = n.querySelector("b"), sp = n.querySelector("span"); if (sp) out.push((b ? b.textContent + ": " : "") + sp.textContent); } else out.push(n.textContent); }); return out.map(t => String(t).trim()).filter(Boolean); };
+      const lsGo = async (b, note, id) => { const run = ++lsRun; let v = voice();
+        if (!v && !(SS.getVoices() || []).length) await new Promise(res => { const t = setTimeout(res, 1500); SS.addEventListener("voiceschanged", () => { clearTimeout(t); res(); }, {once: true}); });
+        if (run !== lsRun || !b.isConnected) return; v = voice();
+        if (!v){ note.hidden = false; note.textContent = LT("Tenhle prohlížeč nemá český hlas pro čtení nahlas. Zkus jiný prohlížeč nebo telefon.", "This browser has no English voice for reading aloud. Try another browser or your phone."); b.disabled = true; return; }
+        const parts = lsParts($("l-body")); if (!parts.length) return;
+        try { SS.cancel(); } catch(e){}
+        lsId = id; b.classList.add("on"); lsLabel(b);
+        parts.forEach((t, i) => { const u = new SpeechSynthesisUtterance(t); u.voice = v; u.lang = v.lang; u.rate = 0.95; if (i === parts.length - 1) u.onend = () => { if (run === lsRun) lsIdle(); }; u.onerror = () => { if (run === lsRun) lsIdle(); }; SS.speak(u); }); };
+      const _rlS = renderLesson; renderLesson = function(){ const keep = lsId != null && lsId === curLesson; if (!keep) lsStop(); lsB = null; _rlS();
+        try { const box = $("l-body"); if (!box || box.querySelector(".pl-veil, .plan-veil") || !box.querySelector(":scope > p.l-p")){ if (keep) lsStop(); return; } const at = box.querySelector(":scope > .l-terms") || box.querySelector(":scope > .meta"); if (!at){ if (keep) lsStop(); return; }
+          const b = el("button","ln-say l-say"), note = el("p","small muted ln-say-n"); b.type = "button"; b.insertAdjacentHTML("afterbegin", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'); b.appendChild(el("span")); note.hidden = true; if (keep) b.classList.add("on"); lsB = b; lsLabel(b);
+          b.addEventListener("click", () => { if (b.classList.contains("on")) lsStop(); else lsGo(b, note, curLesson); }); at.insertAdjacentElement("afterend", b); b.insertAdjacentElement("afterend", note); } catch(e){ if (window.console) console.error(e); } };
+      window.addEventListener("hashchange", () => { if (lsId != null) lsStop(); }); window.addEventListener("pagehide", () => { if (lsId != null) lsStop(); }); } }
   { const _rgT = renderGlossary; renderGlossary = function(){ _rgT(); lTerms(); }; }
   { const _rs2 = renderStats; renderStats = function(){ _rs2(); try { if (planHas("pro") || !jr.trades.length) return; const box = $("j-stats"), n = el("div", "pl-note"), b = gT("button", null, "Zobrazit plány", "See the plans"); b.type = "button"; b.addEventListener("click", () => planOpen(true, "pro")); n.appendChild(gT("span", null, "Plán Beginner počítá statistiky z posledních 30 dní. Celá historie je v plánu Pro.", "The Beginner plan counts statistics from the last 30 days. Your whole history is in the Pro plan.")); n.appendChild(b); box.insertBefore(n, box.firstChild); } catch(e){} }; }
   { const _rn = renderNow; renderNow = function(){ _rn(); try { if (planHas("pro") || !course) return; const box = $("c-now"); if (!box) return; const all = []; course.weeks.forEach(w => w.lessons.forEach(l => all.push({w: w, l: l})));
