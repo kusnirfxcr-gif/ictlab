@@ -577,6 +577,8 @@ button.icon svg,.bottombar svg{width:20px;height:20px;fill:none;stroke:currentCo
 body.modal{overflow:hidden}
 body.norails .rail{display:none!important}
 .card,details.week{scroll-margin-top:76px}
+#j-tables>*{scroll-margin-top:76px}#j-tables>*:focus{outline:none}
+.brk-jump{display:flex;align-items:center;gap:10px;margin:0 0 12px}.brk-jump label{font-size:13px;color:var(--muted);white-space:nowrap}.brk-jump select{flex:1;max-width:320px;min-height:40px}
 .ob{display:flex;align-items:flex-start;justify-content:center;place-items:initial;overflow-y:auto;z-index:40}
 .ob>.card{margin:auto;max-width:440px;width:100%;gap:14px}
 .ob>.card.tform,.ob>.card.tdetail,.ob>.card.search{max-width:580px}
@@ -8079,6 +8081,17 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     if (en && note.firstChild) note.firstChild.__en = note.firstChild.nodeValue; wrap.appendChild(note); return wrap;
   }
 
+  // jump list above the breakdowns: the card holds many tables, so pick one and scroll straight to it
+  function brkJump(tb){
+    const bx = Array.prototype.filter.call(tb.children, x => x.querySelector("th") && x.querySelector("th").textContent.trim()); if (bx.length < 6) return;
+    const en = cfg.lang === "en", row = el("div","brk-jump"), lb = el("label", null, en ? "Jump to" : "Přejít na"), s = el("select"), o0 = el("option", null, en ? "Pick a breakdown…" : "Vyber rozpad…");
+    s.id = "j-brk-jump"; lb.htmlFor = s.id; o0.value = ""; s.appendChild(o0); if (en){ lb.firstChild.__en = lb.firstChild.nodeValue; o0.firstChild.__en = o0.firstChild.nodeValue; }
+    bx.forEach((x, i) => { const o = el("option", null, x.querySelector("th").textContent.trim()); o.value = String(i); s.appendChild(o); });
+    s.addEventListener("change", () => { const x = bx[+s.value]; s.value = ""; if (!x || !x.isConnected) return; x.setAttribute("tabindex", "-1");
+      x.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"}); try { x.focus({preventScroll: true}); } catch(e){} });
+    row.appendChild(lb); row.appendChild(s); tb.insertBefore(row, tb.firstChild);
+  }
+
   // trade number within the day: does the result fade after the first trades?
   function rankTable(tr, unit){
     const rk = new Map(), cnt = {}; jSorted().forEach(t => { const d = tDay(t); cnt[d] = (cnt[d] || 0) + 1; rk.set(t, cnt[d]); });
@@ -9680,7 +9693,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
        groupTable("Draw on liquidity", tr, t => (t.dol && t.dol.length) ? t.dol : null, null, unit), groupTable("Confluence", tr, t => (t.conf && t.conf.length) ? t.conf : null, null, unit),
        groupTable("Potvrzení", tr, t => (t.cfm && t.cfm.length) ? t.cfm : null, null, unit), groupTable("Bonus", tr, t => (t.bonus && t.bonus.length) ? t.bonus : null, null, unit),
        groupTable("Co pomohlo", tr, t => (t.epos && t.epos.length) ? t.epos : null, null, unit), groupTable("Po ztrátě", tr, t => t.rev == null ? null : (t.rev ? "Revenge trade" : "Čistý vstup"), null, unit),
-       groupTable("Doba držení", tr, hold, ["do 5 min","5–15 min","15–60 min","přes hodinu"], unit)].forEach(x => { if (x) tb.appendChild(x); }); } finally { gtJ = false; } }
+       groupTable("Doba držení", tr, hold, ["do 5 min","5–15 min","15–60 min","přes hodinu"], unit)].forEach(x => { if (x) tb.appendChild(x); }); } finally { gtJ = false; } brkJump(tb); }
     else tb.appendChild(el("p","small muted","Rozpady podle setupu, dne, hodiny, chyb a dalších údajů se ukážou s prvními obchody."));
     renderGoals();
     const mc = $("j-mc"), rs = tr.map(t => Number(t.r) || 0), sig = rs.length + ":" + rs.reduce((s, v) => s + v, 0).toFixed(2); clear(mc);
