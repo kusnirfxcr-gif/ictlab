@@ -6250,7 +6250,7 @@ html[data-ui="v2"] body:not(.sakura) .fab{background:var(--v2brand);border-color
           <div class="row"><label for="j-csv" class="small" style="cursor:pointer"><span class="pill info">Vybrat CSV</span><input id="j-csv" type="file" accept=".csv,text/csv" hidden></label><span class="small muted" id="j-imp-msg"></span></div>
         </details>
       </div>
-      <div class="card"><h2>Záloha</h2><p class="small muted">Deník je uložený jen v tomto prohlížeči. Zálohu včetně obrázků najdeš v <a href="#nastaveni">Nastavení</a>.</p></div>
+      <div class="card"><h2>Záloha</h2><p class="small muted">Deník je uložený jen v tomto prohlížeči. Zálohu včetně obrázků najdeš v <a href="#nastaveni">Nastavení</a>.</p><div class="rp-ctl"><button type="button" id="j-csv-exp">Stáhnout obchody (CSV)</button></div><p class="small muted">Tabulka všech obchodů pro Excel nebo Tabulky Google.</p></div>
     </div>
 
     <div class="jtab" data-tab="statistiky" hidden>
@@ -10067,6 +10067,15 @@ html[data-ui="v2"] body:not(.sakura) .fab{background:var(--v2brand);border-color
   // ---------- backup, restore, wipe ----------
   const LS_KEYS = ["tape-posts","knot-journal","knot-checklist","ictlab-laura","ictlab-course-done","knot-activity","knot-profile","knot-minutes","tape-settings","tape-learn-last","tape-coach-chat","tape-music-mine","tape-invest","tape-hlidac","tape-hlidac-sim"];
   function download(blob, name){ const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
+  // trades as a CSV table for Excel / Google Sheets (Czech: semicolons and decimal commas)
+  { const xb = $("j-csv-exp"); if (xb) xb.addEventListener("click", () => {
+    const en = cfg.lang === "en", sep = en ? "," : ";", p2 = n => String(n).padStart(2, "0"), q = v => { const x = v == null ? "" : String(v); return /[";,\n\r]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; }, qt = v => { const x = v == null ? "" : String(v); return q(/^[=+\-@\t\r]/.test(x) ? "'" + x : x); },
+      nf = v => v == null || v === "" || !isFinite(Number(v)) ? "" : en ? String(Number(v)) : String(Number(v)).replace(".", ","), dt = iso => { const d = iso ? new Date(iso) : null; return !d || isNaN(d) ? "" : d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate()) + " " + p2(d.getHours()) + ":" + p2(d.getMinutes()); },
+      an = id => { const a = (cfg.accounts || []).find(x => x.id === id); return a ? a.name : ""; }, trs = jr.trades.slice().sort((a, b) => new Date(a.ts) - new Date(b.ts));
+    if (!trs.length){ toast(en ? "There are no trades to download yet." : "Zatím tu nejsou žádné obchody ke stažení."); return; }
+    const head = en ? ["Entry", "Exit", "Market", "Direction", "Contracts", "Entry price", "Stop", "Exit price", "R", "P&L $", "Fees $", "Net $", "Setup", "Account", "Mistakes", "Grade", "Missed", "Note"] : ["Vstup", "Výstup", "Trh", "Směr", "Kontrakty", "Cena vstupu", "Stop", "Cena výstupu", "R", "Výsledek $", "Poplatky $", "Čistý výsledek $", "Setup", "Účet", "Chyby", "Hodnocení", "Zmeškaný", "Poznámka"];
+    const rows = trs.map(t => [q(dt(t.ts)), q(dt(t.tsx)), qt(t.sym), t.dir === "short" ? "Short" : "Long", q(nf(t.qty)), q(nf(t.entry)), q(nf(t.stop)), q(nf(t.exit)), q(nf(t.r)), q(nf(t.usd)), q(nf(t.fee)), q(nf(tNet(t))), qt(t.setup), qt(an(t.acct)), qt((t.tags || []).join(" | ")), qt(t.grade ? gradeName(t.grade) : ""), t.missed ? (en ? "yes" : "ano") : "", qt(t.note)].join(sep));
+    download(new Blob(["\ufeff" + [head.map(q).join(sep)].concat(rows).join("\r\n")], {type: "text/csv;charset=utf-8"}), (en ? "tape-trades-" : "tape-obchody-") + dayKey() + ".csv"); }); }
   async function exportAll(){
     const ls = {}; LS_KEYS.forEach(k => { let v = null; try { v = localStorage.getItem(k); } catch(e){} if (v != null) ls[k] = v; });
     const shots = await shotAll(); download(new Blob([JSON.stringify({app: "tape", v: 2, date: new Date().toISOString(), ls: ls, shots: shots})], {type: "application/json"}), "tape-zaloha-" + dayKey() + ".json");
