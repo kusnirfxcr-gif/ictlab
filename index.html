@@ -544,6 +544,10 @@ ul.stl.ok li::before{background:var(--good)} ul.stl.no li::before{background:var
 .stflow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .stflow span{padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);font-size:13px;font-weight:600}
 .stflow i{font-style:normal;color:var(--muted)}
+.stflow .stfl{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);font-size:13px;font-weight:600;min-height:32px}
+.stflow .stfl:hover{border-color:var(--ink)}
+.stflow .stfl.ok{border-color:var(--good);color:var(--good)}
+.stflow .stfl.ok::after{content:" ✓"}
 .ststep button{align-self:flex-start}
 .cardprev canvas{width:100%;height:auto;border-radius:18px;display:block}
 .ob .card:has(.cardprev){max-width:420px}
@@ -10097,17 +10101,21 @@ html body .tb-up.t-ultra:not(:hover) .ho{animation:none!important;--px:68%}
     if (stTab === "model2022"){
       const m = study.model2022, head = el("div","card"), flow = el("div","stflow"), go = el("div","rp-ctl");
       head.appendChild(el("h2", null, m.title)); head.appendChild(el("p", null, m.intro));
-      ["Směr", "Likvidita", "Čas", "Sweep", "MSS", "FVG", "Vstup", "Stop", "Cíl"].forEach((x, i) => { if (i) flow.appendChild(el("i", null, "›")); flow.appendChild(el("span", null, x)); }); head.appendChild(flow);
+      // the nine steps double as a short contents list: a tap jumps to that step, a tick marks a step whose quiz is answered right
+      const flowB = {}, stEn = cfg.lang === "en";
+      ["Směr", "Likvidita", "Čas", "Sweep", "MSS", "FVG", "Vstup", "Stop", "Cíl"].forEach((x, i) => { if (i) flow.appendChild(el("i", null, "›")); const s = m.steps[i]; if (!s){ flow.appendChild(el("span", null, x)); return; }
+        const b = el("button", "stfl" + (lp.sq[s.n] ? " ok" : ""), x); b.type = "button"; b.title = (stEn ? "Go to step " : "Přejít na krok ") + s.n + ": " + s.title;
+        b.addEventListener("click", () => arriveAt($("st-step-" + s.n))); flowB[s.n] = b; flow.appendChild(b); }); head.appendChild(flow);
       [["model-2022-long","Celý model v obrázcích: long","primary"],["model-2022-short","Celý model v obrázcích: short",""]].forEach(x => { if (!pa.some(t => t.id === x[0])) return; const b = el("button", x[2] || null, x[1]); b.type = "button"; b.addEventListener("click", () => openTopic(x[0])); go.appendChild(b); });
       if (go.children.length) head.appendChild(go);
       const okN = m.steps.filter(s => lp.sq[s.n]).length; head.appendChild(el("span","small muted","Kvíz u kroků: " + okN + " z " + m.steps.length + " správně")); box.appendChild(head);
-      m.steps.forEach(s => { const c = el("div","card ststep"), h = el("div","sthead"); h.appendChild(el("span","stn" + (lp.sq[s.n] ? " ok" : ""), s.n)); h.appendChild(el("h3", null, s.title)); c.appendChild(h); c.appendChild(el("p", null, s.text));
+      m.steps.forEach(s => { const c = el("div","card ststep"), h = el("div","sthead"); c.id = "st-step-" + s.n; h.appendChild(el("span","stn" + (lp.sq[s.n] ? " ok" : ""), s.n)); h.appendChild(el("h3", null, s.title)); c.appendChild(h); c.appendChild(el("p", null, s.text));
         if (s.check && s.check.length){ const u = el("ul","stl ok"); s.check.forEach(x => u.appendChild(el("li", null, x))); c.appendChild(u); }
         const tb = s.topic && topicBtn(s.topic); if (tb) c.appendChild(tb);
         if (s.quiz){ const q = el("div","box exam"), body = el("div","exbody"); let done = false; q.appendChild(el("b", null, "Ověř si to")); body.appendChild(el("b","exq", s.quiz.q));
           const opts = shuffled(s.quiz.opts), btns = opts.map(o => { const b = el("button","exo", o); b.type = "button";
             b.addEventListener("click", () => { if (done) return; done = true; const ok = o === s.quiz.ok; weakNote("s-" + s.n, s.quiz.q, s.quiz.opts, s.quiz.ok, s.quiz.why, s.title, ok); btns.forEach((x, j) => { x.disabled = true; if (opts[j] === s.quiz.ok) x.classList.add("ok"); }); if (!ok) b.classList.add("no");
-              body.appendChild(el("span","small", (ok ? "Správně. " : "Tohle ne. ") + s.quiz.why)); if (ok && !lp.sq[s.n]){ lp.sq[s.n] = 1; persistLaura(); h.firstChild.classList.add("ok"); } });
+              body.appendChild(el("span","small", (ok ? "Správně. " : "Tohle ne. ") + s.quiz.why)); if (ok && !lp.sq[s.n]){ lp.sq[s.n] = 1; persistLaura(); h.firstChild.classList.add("ok"); if (flowB[s.n]) flowB[s.n].classList.add("ok"); } });
             body.appendChild(b); return b; });
           q.appendChild(body); c.appendChild(q); }
         box.appendChild(c); });
