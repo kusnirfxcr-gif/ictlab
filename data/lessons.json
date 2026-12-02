@@ -38,7 +38,7 @@
       {
         "q": "Co uděláš, když cena udělá nový high nad rozsahem?",
         "options": [
-          "Nic, rozsah zůstává",
+          "Nic, rozsah i jeho polovina zůstávají tam, kde byly ráno",
           "Natáhneš rozsah k novému high a přepočítáš polovinu",
           "Rozsah zrušíš a čekáš na další den"
         ],
@@ -50,7 +50,7 @@
         "options": [
           "Protože discount je vždy past",
           "Protože v něm potřebuješ i důvod, třeba order block, breaker nebo FVG",
-          "Protože se kupuje jen v premium"
+          "Protože v discountu se kupuje, jen když cena udělá nový high"
         ],
         "correct": 1,
         "why": "Discount říká, kde je levně. Důvod ke vstupu dává až blok nebo mezera v té části rozsahu."
@@ -87,7 +87,7 @@
         "q": "Z čeho vzniká býčí breaker?",
         "options": [
           "Z medvědího order blocku, nad kterým cena zavřela tělem",
-          "Z býčího order blocku, který držel",
+          "Z býčího order blocku, který cena otestovala a odrazila se",
           "Z jakékoli svíčky s dlouhým knotem nahoru"
         ],
         "correct": 0,
@@ -98,7 +98,7 @@
         "options": [
           "Breaker má vždy větší svíčky",
           "Breakeru předcházel sweep předchozího extrému, mitigation blocku ne",
-          "Mitigation block vzniká jen v Asii"
+          "Mitigation block vzniká jen v Asii, breaker jen v New Yorku"
         ],
         "correct": 1,
         "why": "Rozhoduje poslední swing: se sweepem je to breaker, bez něj mitigation block."
@@ -144,7 +144,7 @@
         "q": "Co je býčí order block?",
         "options": [
           "Poslední medvědí svíčka před silným pohybem nahoru",
-          "První býčí svíčka po poklesu",
+          "První býčí svíčka, která po poklesu zavře výš",
           "Jakákoli svíčka s dlouhým knotem dole"
         ],
         "correct": 0,
@@ -200,7 +200,7 @@
       {
         "q": "Kdy vzniká inverzní FVG z býčí mezery?",
         "options": [
-          "Když knot projde pod mezeru",
+          "Když knot projde pod mezeru a tělo zavře v ní",
           "Když tělo svíčky zavře pod spodní hranou mezery",
           "Když se cena dotkne CE"
         ],
@@ -221,7 +221,7 @@
         "q": "Kdy short z inverzního FVG přestává platit?",
         "options": [
           "Když cena klesne k dalšímu low",
-          "Když knot sáhne nad CE",
+          "Když knot sáhne nad CE a hned se vrátí",
           "Když tělo svíčky zavře zpátky nad mezerou"
         ],
         "correct": 2,
@@ -268,7 +268,7 @@
         "q": "Kam patří stop u longu z býčího FVG po sweepu?",
         "options": [
           "Pod swing low, ze kterého pohyb vyrazil",
-          "Těsně pod CE",
+          "Těsně pod CE, aby byl stop co nejmenší",
           "Nad horní hranu mezery"
         ],
         "correct": 0,
@@ -333,7 +333,7 @@
       {
         "q": "Která mezera má největší váhu?",
         "options": [
-          "Každá, kterou na grafu najdeš",
+          "Ta nejbližší aktuální ceně, ať vznikla jakkoli",
           "Ta, která vznikla po sweepu při displacementu",
           "Ta nejmenší"
         ],
@@ -380,7 +380,7 @@
       {
         "q": "Vidíš tři velké svíčky nahoru. Co uděláš?",
         "options": [
-          "Hned koupím, dokud to jede",
+          "Hned koupím na trhu, než mi pohyb uteče bez korekce",
           "Počkám na návrat do mezery, kterou pohyb nechal",
           "Prodám, protože cena je moc vysoko"
         ],
@@ -390,7 +390,7 @@
       {
         "q": "Cena se po silném pohybu vrátila celou cestu zpátky na začátek. Co to znamená?",
         "options": [
-          "Displacement se potvrdil",
+          "Displacement se potvrdil a mezera po něm je ještě silnější",
           "Síla byla jen zdánlivá a pohyb jako displacement neberu",
           "Nic, na tom nezáleží"
         ],
@@ -427,7 +427,7 @@
       {
         "q": "Co je draw on liquidity?",
         "options": [
-          "Místo, kam dáváš stop-loss",
+          "Místo, kam si dáváš stop-loss u longu",
           "Likvidita, ke které cena nejspíš půjde příště",
           "První svíčka po otevření trhu"
         ],
@@ -437,7 +437,7 @@
       {
         "q": "Cena právě vybrala noční low a zavřela zpátky nad ním. Kde nejspíš hledat DOL?",
         "options": [
-          "Ještě níž pod nočním low",
+          "Ještě níž, protože sweep znamená pokračování",
           "Nahoře u buyside likvidity, třeba u včerejšího high",
           "Nikde, po sweepu se neobchoduje"
         ],
@@ -447,7 +447,7 @@
       {
         "q": "Víš, že DOL je nahoře. Kdy nakupuješ?",
         "options": [
-          "Hned, protože víš, kam cena jde",
+          "Hned na trhu, protože cíl je jasný a korekce nepřijde",
           "Až v korekci ve směru k cíli a podle svých pravidel",
           "Až když cena DOL vybere"
         ],
@@ -483,7 +483,7 @@
       {
         "q": "Kdy poznáš, jestli šlo o sweep, nebo o průraz?",
         "options": [
-          "V okamžiku, kdy cena úroveň prorazí",
+          "V okamžiku, kdy cena úroveň prorazí o pár ticků",
           "Až podle close svíčky a toho, co cena udělá potom",
           "Podle barvy první svíčky v seanci"
         ],
@@ -559,7 +559,7 @@
       {
         "q": "Proč si úrovně vyznačit před seancí?",
         "options": [
-          "Aby graf vypadal odborně",
+          "Aby ses mohl řídit jen jimi a nesledoval svíčky",
           "Abys věděl, kam cena může zamířit a kam nedávat stop",
           "Protože to vyžaduje broker"
         ],
@@ -614,7 +614,7 @@
       {
         "q": "Proč cena často míří k likviditě?",
         "options": [
-          "Protože to tak vychází z indikátorů",
+          "Protože tam podle indikátorů vždycky končí trend a začíná nový",
           "Protože velký hráč tam najde dost protistrany pro svůj obchod",
           "Protože se tam mění den"
         ],
@@ -651,7 +651,7 @@
         "options": [
           "Konec hodinového trendu",
           "Korekce uvnitř hodinového trendu",
-          "Chyba v datech"
+          "Začátek nového trendu dolů na obou grafech"
         ],
         "correct": 1,
         "why": "Menší graf ukazuje detail. Pokles na něm bývá jen korekce většího růstu."
@@ -661,7 +661,7 @@
         "options": [
           "K určení směru",
           "K načasování vstupu",
-          "K ničemu"
+          "K určení cíle na celý den"
         ],
         "correct": 1,
         "why": "Směr dává vyšší timeframe. Nižší ukáže, kdy korekce končí."
@@ -706,7 +706,7 @@
         "options": [
           "Malé svíčky s dlouhými knoty",
           "Velké svíčky s plnými těly, cena jde dál",
-          "Cena se úrovně jen dotkne"
+          "Cena se úrovně dotkne knotem a vrátí se"
         ],
         "correct": 1,
         "why": "Rychlý pohyb s velkými těly ukazuje, že jedna strana měla opravdovou sílu."
@@ -726,7 +726,7 @@
         "options": [
           "Ano, vždy",
           "Ne, je to jen silnější důkaz",
-          "Ano, pokud je ráno"
+          "Ano, pokud přijde v New Yorku"
         ],
         "correct": 1,
         "why": "V tradingu žádná jistota není. Silný zlom má jen větší váhu než slabý."
@@ -781,7 +781,7 @@
         "options": [
           "Když přijde pomalu malými svíčkami",
           "Když přijde rychle a předcházel mu sweep likvidity",
-          "Když je v noci"
+          "Když přijde v noci, kdy obchoduje méně lidí"
         ],
         "correct": 1,
         "why": "Rychlý zlom po vybrání likvidity ukazuje, že druhá strana opravdu převzala trh."
@@ -816,7 +816,7 @@
         "options": [
           "Cena zavře tělem nad posledním swing high",
           "Cena zavře pod posledním dnem",
-          "Cena se zastaví v pásmu"
+          "Cena přesáhne swing high jen knotem"
         ],
         "correct": 0,
         "why": "BOS je průraz posledního swingu ve směru trendu, v růstu tedy posledního vrcholu."
@@ -824,7 +824,7 @@
       {
         "q": "Svíčka přesáhne poslední vrchol knotem a zavře pod ním. Je to BOS?",
         "options": [
-          "Ano, stačí dotyk",
+          "Ano, stačí, že knot úroveň přesáhl",
           "Ne, počítá se jen zavření těla za úrovní",
           "Ano, když je svíčka zelená"
         ],
@@ -834,7 +834,7 @@
       {
         "q": "Co uděláš hned po BOS?",
         "options": [
-          "Koupím na průrazu",
+          "Koupím hned na průrazu, dokud to jede",
           "Počkám na korekci a hledám vstup v ní",
           "Otevřu short proti trendu"
         ],
@@ -871,7 +871,7 @@
         "options": [
           "Malé svíčky, které se překrývají",
           "Velké svíčky s plnými těly jdoucí jedním směrem",
-          "Cena stojí na místě"
+          "Jedna svíčka s dlouhým knotem, po které se cena otočí"
         ],
         "correct": 1,
         "why": "Impuls je rychlý pohyb: velká těla a málo překryvu."
@@ -925,7 +925,7 @@
         "options": [
           "Cena dělá vyšší vrcholy a vyšší dna",
           "Cena se opakovaně otáčí ve stejném pásmu nahoře i dole",
-          "Jedna velká svíčka prorazí high dne"
+          "Jedna velká svíčka prorazí high dne a cena jde dál"
         ],
         "correct": 1,
         "why": "Range jsou opakovaná odmítnutí na obou stranách bez posunu vrcholů a den."
@@ -989,7 +989,7 @@
         "options": [
           "Trend nahoru je silnější",
           "Trend nahoru dostal první trhlinu",
-          "Začal jistý trend dolů"
+          "Trend dolů je tím jistě potvrzený"
         ],
         "correct": 1,
         "why": "Trend nahoru potřebuje vyšší vrcholy i vyšší dna. Nižší dno je varování, ne hotový obrat."
@@ -999,7 +999,7 @@
         "options": [
           "Na minutovém, je nejpřesnější",
           "Na vyšším timeframu, než na kterém vstupuješ",
-          "Na tom, kde to vypadá nejlíp"
+          "Na tom, kde se ti směr nejlíp hodí do obchodu"
         ],
         "correct": 1,
         "why": "Vyšší timeframe ukazuje směr, nižší jen načasování."
@@ -1043,7 +1043,7 @@
         "options": [
           "Jakmile cena udělá nové high",
           "Až zavře svíčka napravo s nižším high",
-          "Až cena klesne o 50 bodů"
+          "Až cena klesne aspoň o 50 bodů pod vrchol"
         ],
         "correct": 1,
         "why": "Dokud svíčka napravo nezavřela, může cena vrchol ještě překonat."
@@ -1096,7 +1096,7 @@
       {
         "q": "Co je overnight high?",
         "options": [
-          "Nejvyšší cena předchozího dne",
+          "Nejvyšší cena předchozího dne od 9:30 do 16:00",
           "Nejvyšší cena mezi 18:00 a 9:30 newyorského času",
           "První cena po otevření v 9:30"
         ],
@@ -1141,7 +1141,7 @@
         "options": [
           "Kde svíčka zavřela",
           "Nejvyšší cenu dosaženou během svíčky",
-          "Objem obchodů"
+          "Cenu, za kterou se svíčka otevřela"
         ],
         "correct": 1,
         "why": "Knoty sahají k high a low, tělo vede od open ke close."
@@ -1216,7 +1216,7 @@
         "options": [
           "MNQ se hýbe pomaleji",
           "Bod na MNQ má desetinovou hodnotu, takže chyba stojí méně",
-          "MNQ se obchoduje jen dopoledne"
+          "MNQ se obchoduje jen dopoledne, kdy je na trhu větší klid"
         ],
         "correct": 1,
         "why": "MNQ kopíruje cenu NQ, jen bod stojí 2 USD místo 20 USD."
