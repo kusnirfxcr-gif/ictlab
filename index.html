@@ -7491,10 +7491,11 @@ html body .tb-up.t-ultra:not(:hover) .ho{animation:none!important;--px:68%}
 
   // Pre-trade checklist, kept in this browser
   const CK_KEY = "knot-checklist";
-  const CK_DEFAULT = ["Jsem v okně 9:30 až 11:00 newyorského času?", "Vybrala cena likviditu (sweep)?", "Zavřela svíčka za strukturou (MSS nebo CISD) s displacementem?", "Mám FVG, do kterého se cena vrací?", "Vychází stop do mého limitu?", "Riskuju jen tolik, kolik mám v plánu?"];
+  const CK_DEFAULT = ["Jsem v killzóně: London 2:00–5:00, NY AM 8:30–11:00 nebo NY PM 13:30–16:00 newyorského času?", "Vybrala cena likviditu (sweep)?", "Zavřela svíčka za strukturou (MSS nebo CISD) s displacementem?", "Mám FVG, do kterého se cena vrací?", "Vychází stop do mého limitu?", "Riskuju jen tolik, kolik mám v plánu?"];
   let ck = {items: [], log: []}, ckOn = {};
   try { const v = JSON.parse(localStorage.getItem(CK_KEY) || "null"); if (v && Array.isArray(v.items)) ck = {items: v.items, log: Array.isArray(v.log) ? v.log : []}; } catch(e){}
   if (!ck.items.length) ck.items = CK_DEFAULT.map((t, i) => ({id: "d" + i, text: t}));
+  ck.items.forEach(i => { if (i && i.id === "d0" && i.text === "Jsem v okně 9:30 až 11:00 newyorského času?") i.text = CK_DEFAULT[0]; }); // the untouched first default follows the ICT killzones
   const ckStore = () => { try { localStorage.setItem(CK_KEY, JSON.stringify(ck)); } catch(e){} };
   function ckVerdict(){
     const n = ck.items.length, k = ck.items.filter(i => ckOn[i.id]).length, v = $("ck-verdict");
@@ -8794,7 +8795,7 @@ html body .tb-up.t-ultra:not(:hover) .ho{animation:none!important;--px:68%}
     if (!p.bias) w.push(["info", "Dnes nemáš napsaný plán dne."]);
     else if (dir && ((p.bias === "long" && dir === "short") || (p.bias === "short" && dir === "long"))) w.push(["warn", "Obchod jde proti rannímu biasu (" + p.bias + ")."]);
     const ev = soonEvent(); if (ev) w.push(["bad", ev]);
-    const ny = tzNow("America/New_York"); if (ny && !((ny.mins >= 510 && ny.mins <= 660) || (ny.mins >= 810 && ny.mins <= 960))) w.push(["info", "Jsi mimo hlavní okna (8:30–11:00 a 13:30–16:00 newyorského času)."]);
+    const ny = tzNow("America/New_York"); if (ny && !((ny.mins >= 120 && ny.mins <= 300) || (ny.mins >= 510 && ny.mins <= 660) || (ny.mins >= 810 && ny.mins <= 960))) w.push(["info", "Jsi mimo killzóny (London 2:00–5:00, NY AM 8:30–11:00 a NY PM 13:30–16:00 newyorského času)."]);
     return w;
   }
   function deleteTrade(t){ jr.trades = jr.trades.filter(x => x.id !== t.id); shotKeys(t).forEach(shotDel); jStore(); toast("Obchod smazán."); }
@@ -12746,7 +12747,7 @@ html body .tb-up.t-ultra:not(:hover) .ho{animation:none!important;--px:68%}
 
   // ---------- daily plan: seven sections, progress ring, MOROS bias hint, MOR ladder, news of the day ----------
   const PL_YC = [["above","Nad včerejším openem"],["below","Pod včerejším openem"]], PL_SLEEP = [["1","1"],["2","2"],["3","3"],["4","4"],["5","5"]];
-  const PL_MOOD = [["klid","Klidný"],["fokus","Soustředěný"],["nerv","Nervózní"],["unav","Unavený"],["vratit","Chci to vrátit"]], PL_SES = [["lon","London 2:00–5:00"],["am","NY AM 9:30–11:00"],["pm","NY PM 13:30–16:00"]], PL_KEPT = [["yes","Ano"],["part","Částečně"],["no","Ne"]];
+  const PL_MOOD = [["klid","Klidný"],["fokus","Soustředěný"],["nerv","Nervózní"],["unav","Unavený"],["vratit","Chci to vrátit"]], PL_SES = [["lon","London 2:00–5:00"],["am","NY AM 8:30–11:00"],["pm","NY PM 13:30–16:00"]], PL_KEPT = [["yes","Ano"],["part","Částečně"],["no","Ne"]];
   const PL_TXT = [["pl-draw","draw",160],["pl-morh","morH",20],["pl-morl","morL",20],["pl-poi","poi",200],["pl-a","planA",300],["pl-b","planB",300],["pl-lesson","lesson",200]];
   function plChips(id, opts, key, multi){ const box = $(id); if (!box) return;
     if (!box.children.length) opts.forEach(o => { const b = el("button","chip", o[1]); b.type = "button"; b.dataset.v = o[0]; b.addEventListener("click", () => { const p = planToday();
