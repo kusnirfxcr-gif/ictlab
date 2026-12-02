@@ -3793,6 +3793,8 @@ html body .wel.wl2 .wd-tabs .wd-tpill{display:block;position:absolute;top:3px;le
 html body .wel.wl2 .wd-tabs button{position:relative;z-index:1;height:auto!important;min-height:0!important;padding:5px 11px!important;border:0!important;border-radius:7px!important;background:transparent!important;box-shadow:none!important;color:#8d8d98!important;font:600 12.5px/1 Inter!important;cursor:pointer;transition:color .2s}
 html body .wel.wl2 .wd-tabs button:hover{color:#c9c9d1!important}
 html body .wel.wl2 .wd-tabs button[aria-selected="true"]{color:#f4f4f6!important}
+/* on touch screens the demo's small tabs, segment buttons and play button get an invisible, larger tap area (the look stays the same) */
+@media (pointer:coarse){html body .wel.wl2 .wd-seg button,html body .wel.wl2 button.wd-ib{position:relative}html body .wel.wl2 .wd-tabs button::before,html body .wel.wl2 .wd-seg button::before{content:"";position:absolute;left:0;right:0;top:-10px;bottom:-10px}html body .wel.wl2 button.wd-ib::before{content:"";position:absolute;inset:-6px;border-radius:50%}}
 html body .wel.wl2 .wd-sym>span{display:none;align-items:center;gap:8px}
 html body .wel.wl2 .wd-app[data-tab="c"] .wd-sc,html body .wel.wl2 .wd-app[data-tab="j"] .wd-sj,html body .wel.wl2 .wd-app[data-tab="k"] .wd-sk{display:inline-flex}
 html body .wel.wl2 .wd-sj,html body .wel.wl2 .wd-sk{font-weight:500;color:#8d8d98}
