@@ -6469,10 +6469,10 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
   const $ = id => document.getElementById(id);
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = String(text); return n; };
   const clear = n => { while (n.firstChild) n.removeChild(n.firstChild); };
-  const fmtDate = v => { if (!v) return "—"; const d = new Date(v); return isNaN(d) ? String(v) : d.toLocaleDateString(LOCD, {day:"numeric", month:"numeric", year:"numeric"}); };
+  const fmtDate = v => { if (!v) return "—"; const d = new Date(v); return isNaN(d) ? String(v) : d.toLocaleDateString(LOCD, {day:"numeric", month:LOCD === "en-GB" ? "short" : "numeric", year:"numeric"}); };
   const BRAND_IMG = new Image(); try { BRAND_IMG.src = "icon.svg"; } catch(e){}
   const brandImgOk = () => { try { return BRAND_IMG.complete && BRAND_IMG.naturalWidth > 0; } catch(e){ return false; } };
-  const fmtDateTime = v => { if (!v) return "zatím neproběhl"; const d = new Date(v); return isNaN(d) ? String(v) : d.toLocaleString(LOCD, {day:"numeric", month:"numeric", hour:"2-digit", minute:"2-digit"}); };
+  const fmtDateTime = v => { if (!v) return "zatím neproběhl"; const d = new Date(v); return isNaN(d) ? String(v) : d.toLocaleString(LOCD, {day:"numeric", month:LOCD === "en-GB" ? "short" : "numeric", hour:"2-digit", minute:"2-digit"}); };
   const BOT_NAMES = {skaut:"Skaut", gems:"Gems", architekt:"Architekt", ucitel:"Učitel", vizionar:"Vizionář"};
   const STATUS = {untested:["Neověřeno backtestem","warn"], testing:["V testování","info"], validated:["Ověřeno backtestem","good"], failing:["Backtest nevychází","bad"]};
 
@@ -8528,7 +8528,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
   function renderDash(){
     const tr = jSorted(), st = jStats(tr), d = new Date();
     $("d-date").textContent = d.toLocaleDateString(LOCD, {weekday: "long", day: "numeric", month: "long", year: "numeric"});
-    $("rr-date").textContent = d.getDate() + "/" + (d.getMonth() + 1);
+    $("rr-date").textContent = d.toLocaleDateString(LOCD, {day: "numeric", month: LOCD === "en-GB" ? "short" : "numeric"});
     const hero = $("d-hero"); hero.textContent = tr.length ? sgn(st.total) + " R" : ""; hero.hidden = !tr.length; hero.className = "hero " + (st.total < 0 ? "neg" : "");
     const week = tr.filter(t => Date.now() - new Date(t.ts).getTime() < 7 * 864e5), ws = jStats(week);
     $("d-sub").textContent = tr.length ? Math.round(st.winrate) + " % winrate · " + st.wins + " zisků / " + st.losses + " ztrát · za 7 dní " + sgn(ws.total) + " R" : "Čti graf. Veď deník. Zlepšuj se každý den.";
@@ -8964,7 +8964,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     if (ev.length) box.appendChild(fb);
     const evs = ev.filter(e => !nwF || (Number(e.impact) || 1) === nwF), nShow = nwAll ? evs : evs.slice(0, 4);
     nShow.forEach(e => {
-      if (e.date !== last){ last = e.date; const d = new Date(e.date + "T12:00:00"); box.appendChild(el("span","kick", e.date === today ? "Dnes" : d.toLocaleDateString(LOCD, {weekday: "long", day: "numeric", month: "numeric"}))); }
+      if (e.date !== last){ last = e.date; const d = new Date(e.date + "T12:00:00"); box.appendChild(el("span","kick", e.date === today ? "Dnes" : d.toLocaleDateString(LOCD, {weekday: "long", day: "numeric", month: LOCD === "en-GB" ? "short" : "numeric"}))); }
       const r = el("div","nrow"), m = el("div"); r.appendChild(el("b","ntime", e.time || "")); m.appendChild(el("b", null, e.title)); if (e.note) m.appendChild(el("span", null, e.note)); r.appendChild(m); r.appendChild(impEl(Number(e.impact) || 1)); r.classList.add("f" + Math.max(1, Math.min(3, Number(e.impact) || 1))); box.appendChild(r);
     });
     if (!ev.length) box.appendChild(el("p","small muted","V nejbližších dnech není v kalendáři nic zapsaného."));
@@ -8972,13 +8972,13 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     if (!nwAll && (evs.length > 4 || posts.length)){ const mb = el("button","nw-more", evs.length > 4 ? "Celý týden (" + evs.length + ") a výroky" : "Výroky, které hýbou trhem"); mb.type = "button"; mb.addEventListener("click", () => { nwAll = true; renderNews(); }); box.appendChild(mb); }
     if (nwAll && posts.length){
       box.appendChild(el("span","kick","Výroky, které hýbou trhem"));
-      posts.forEach(p => { const it = el("div","npost"), h = el("div","row"); h.appendChild(el("b", null, p.who)); h.appendChild(el("span","small muted", new Date(p.date + "T12:00:00").toLocaleDateString(LOCD, {day: "numeric", month: "numeric"}))); it.appendChild(h);
+      posts.forEach(p => { const it = el("div","npost"), h = el("div","row"); h.appendChild(el("b", null, p.who)); h.appendChild(el("span","small muted", new Date(p.date + "T12:00:00").toLocaleDateString(LOCD, {day: "numeric", month: LOCD === "en-GB" ? "short" : "numeric"}))); it.appendChild(h);
         it.appendChild(el("p","small", p.text)); if (/^https:\/\//.test(p.url || "")){ const a = el("a","small", p.source || "Zdroj"); a.href = p.url; a.target = "_blank"; a.rel = "noopener"; it.appendChild(a); } box.appendChild(it); });
     }
     $("nw-upd").textContent = news.updated ? "Aktualizováno " + fmtDateTime(news.updated) : "";
     const td = ev.filter(e => e.date === today), nx = td.length ? td : ev.slice(0, 1);
     if (!nx.length) rail.appendChild(el("p","small muted","Nic důležitého."));
-    nx.forEach(e => { const r = el("button","rrow nwr f" + Math.max(1, Math.min(3, Number(e.impact) || 1))); r.type = "button"; r.addEventListener("click", openNewsCal); r.appendChild(impEl(Number(e.impact) || 1)); r.appendChild(el("span", null, (td.length ? "" : new Date(e.date + "T12:00:00").toLocaleDateString(LOCD, {day: "numeric", month: "numeric"}) + " ") + (e.time || ""))); r.appendChild(el("b", null, e.title)); rail.appendChild(r); });
+    nx.forEach(e => { const r = el("button","rrow nwr f" + Math.max(1, Math.min(3, Number(e.impact) || 1))); r.type = "button"; r.addEventListener("click", openNewsCal); r.appendChild(impEl(Number(e.impact) || 1)); r.appendChild(el("span", null, (td.length ? "" : new Date(e.date + "T12:00:00").toLocaleDateString(LOCD, {day: "numeric", month: LOCD === "en-GB" ? "short" : "numeric"}) + " ") + (e.time || ""))); r.appendChild(el("b", null, e.title)); rail.appendChild(r); });
   }
   fetch("data/news.json", {cache: "no-store"}).then(r => { if (!r.ok) throw 0; return r.json(); }).then(v => { news = v; }).catch(() => {}).then(() => { newsTried = true; renderNews(); });
 
