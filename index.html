@@ -617,7 +617,8 @@ button.sitem .pill{flex:none;color:var(--muted);font-size:11px;margin-top:2px}
 .jbar{display:flex;flex-wrap:wrap;gap:8px}
 .jbar select,.jbar input{width:auto;flex:1 1 150px;padding:8px 10px;font-size:13.5px;background:var(--surface)}
 .jbar select.on{border-color:var(--ink)}
-.jbar input.jf-date{flex:0 1 150px;min-width:0}
+.jbar .jf-rng{display:flex;gap:8px;flex:1 1 300px;min-width:0}
+.jbar .jf-rng input.jf-date{flex:1 1 0;min-width:0}
 .jtab{display:flex;flex-direction:column;gap:16px}
 button.trow{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px 12px 17px;border-radius:16px;background:var(--surface2);position:relative;overflow:hidden;font-weight:400}
 button.trow::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--good)}
@@ -8746,7 +8747,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     if (n >= 20){ const ciLo = sgn(Math.round((mean - 1.96 * se) * 100) / 100).replace(/^-/, "−"), ciHi = sgn(Math.round((mean + 1.96 * se) * 100) / 100).replace(/^-/, "−");
       lines.push(cfg.lang === "en" ? {en: "With 95% confidence the true average " + (what === "tohoto setupu" ? "for this setup" : "per trade") + " is between " + ciLo + " R and " + ciHi + " R."} : "S 95% jistotou je skutečný průměr " + (what || "obchodu") + " mezi " + ciLo + " R a " + ciHi + " R."); }
     if (be != null && w.length && l.length){ const bN = l.filter(v => v === 0).length; if (!bN) lines.push("Úspěšnost " + Math.round(100 * w.length / n) + " %, na nulu stačí " + Math.round(be) + " % (průměrná výhra +" + r2(aw) + " R, ztráta −" + r2(al) + " R).");
-      else lines.push(cfg.lang === "en" ? {en: "Win rate " + Math.round(100 * w.length / n) + " %, break-even needs " + Math.round(be) + " % (average win +" + r2(aw) + " R, average of the other trades −" + r2(al) + " R, including " + bN + " at breakeven)."} : "Úspěšnost " + Math.round(100 * w.length / n) + " %, na nulu stačí " + Math.round(be) + " % (průměrná výhra +" + r2(aw) + " R, ostatní obchody v průměru −" + r2(al) + " R včetně " + bN + " na nule)."); }
+      else lines.push(cfg.lang === "en" ? {en: "Win rate " + Math.round(100 * w.length / n) + "%, break-even needs " + Math.round(be) + "% (average win +" + r2(aw) + " R, average of the other trades −" + r2(al) + " R, including " + bN + " at breakeven)."} : "Úspěšnost " + Math.round(100 * w.length / n) + " %, na nulu stačí " + Math.round(be) + " % (průměrná výhra +" + r2(aw) + " R, ostatní obchody v průměru −" + r2(al) + " R včetně " + bN + " na nule)."); }
     if (n < 20) lines.push("Teď " + pl(n, "obchod", "obchody", "obchodů") + ". Verdikt se ukáže od 20, spolehlivý bývá kolem 50 až 100.");
     else if (tt < 2 && need && need > n) lines.push("Kdyby se průměr udržel, na potvrzení by bylo potřeba asi " + pl(need, "obchod", "obchody", "obchodů") + ", chybí " + (need - n) + ".");
     lines.forEach(x => { const sp = el("span","small", x.en || x); if (x.en && sp.firstChild) sp.firstChild.__en = sp.firstChild.nodeValue; box.appendChild(sp); });
@@ -9627,8 +9628,8 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
       const s = sel(f[1], jf[f[0]]); s.setAttribute("aria-label", f[2]); if (jf[f[0]] && f[0] !== "per" || (f[0] === "per" && jf.per !== "all")) s.classList.add("on");
       s.addEventListener("change", () => { jf[f[0]] = s.value; if (f[0] === "per" && s.value === "range" && !jf.from && !jf.to){ const a = new Date(); a.setDate(a.getDate() - 29); jf.from = dayKey(a); jf.to = dayKey(); } listMax = 40; refreshAll(); }); box.appendChild(s);
       // custom period: two day pickers right after the period list
-      if (f[0] === "per" && jf.per === "range"){ const en = cfg.lang === "en"; [["from", en ? "From" : "Od"], ["to", en ? "To" : "Do"]].forEach(x => { const i = inp("date", jf[x[0]] || ""); i.className = "jf-date"; i.max = dayKey(); i.setAttribute("aria-label", x[1]); i.title = x[1];
-        i.addEventListener("change", () => { jf[x[0]] = i.value; if (jf.from && jf.to && jf.from > jf.to){ const t = jf.from; jf.from = jf.to; jf.to = t; } listMax = 40; i.blur(); refreshAll(); }); box.appendChild(i); }); } });
+      if (f[0] === "per" && jf.per === "range"){ const en = cfg.lang === "en", rg = el("div","jf-rng"); [["from", en ? "From" : "Od"], ["to", en ? "To" : "Do"]].forEach(x => { const i = inp("date", jf[x[0]] || ""); i.className = "jf-date"; i.max = dayKey(); i.setAttribute("aria-label", x[1]); i.title = x[1];
+        i.addEventListener("change", () => { jf[x[0]] = i.value; if (jf.from && jf.to && jf.from > jf.to){ const t = jf.from; jf.from = jf.to; jf.to = t; } listMax = 40; i.blur(); refreshAll(); }); rg.appendChild(i); }); box.appendChild(rg); } });
     const q = inp("search", jf.q, "Hledat v obchodech"); q.setAttribute("aria-label","Hledat v obchodech"); q.addEventListener("input", () => { jf.q = q.value; listMax = 40; renderTradeList(); renderStats(); }); box.appendChild(q);
     if (jf.dh){ const d = el("button","chip on dh-f", dhLabel() + " ×"); d.type = "button"; d.title = cfg.lang === "en" ? "Remove the day and hour filter" : "Zrušit filtr dne a hodiny"; d.setAttribute("aria-label", d.title + ": " + dhLabel()); d.addEventListener("click", () => { jf.dh = ""; listMax = 40; refreshAll(); }); box.appendChild(d); }
     if (jf.rb !== ""){ const d = el("button","chip on dh-f", rbLabel() + " ×"); d.type = "button"; d.title = cfg.lang === "en" ? "Remove the result filter" : "Zrušit filtr výsledku"; d.setAttribute("aria-label", d.title + ": " + rbLabel()); d.addEventListener("click", () => { jf.rb = ""; listMax = 40; refreshAll(); }); box.appendChild(d); }
