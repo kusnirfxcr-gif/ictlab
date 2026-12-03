@@ -7517,6 +7517,36 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
       out.appendChild(mk(el("p", null, tx)));
       out.appendChild(mk(el("p","small muted", en ? "One candle on its own says little, it matters where on the chart it forms. Just practice reading a candle, not a trade recommendation." : "Jedna svíčka sama moc neříká, záleží, kde v grafu vznikne. Jen procvičení čtení svíčky, ne doporučení k obchodu."))); }
     w.appendChild(g); w.appendChild(out); calc(); return mk(w); }
+  // the lesson about the order block: the reader types the open, high, low and close of the last opposite candle and the close of a return candle, and sees the mean threshold, the risk from both entries and whether the block holds
+  function obTry(l){
+    const tm = Array.isArray(l.terms) ? l.terms : []; if (tm[0] !== "order-block") return null;
+    const en = cfg.lang === "en", m = obTry.m || (obTry.m = {o: "21004", h: "21007", lo: "20986", c: "20992", rc: "21001"});
+    const mk = n => { if (en){ const tw = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let x; while ((x = tw.nextNode())) x.__en = x.nodeValue; } return n; };
+    const num = v => { const t = String(v).replace(/\s/g, "").replace(",", "."); return t === "" ? NaN : Number(t); };
+    const fmt = x => x.toLocaleString(en ? "en-US" : "cs-CZ", {maximumFractionDigits: 2}), pl = (x, a, b, c, d) => fmt(x) + " " + (x % 1 ? d : x === 1 ? a : x > 1 && x < 5 ? b : c);
+    const pt = x => en ? fmt(x) + (x === 1 ? " point" : " points") : pl(x, "bod", "body", "bodů", "bodu"), usd = x => en ? "$" + fmt(x) : pl(x, "dolar", "dolary", "dolarů", "dolaru");
+    const w = el("div","box l-fib l-ob"), g = el("div","fgrid"), out = el("div","l-fib-out");
+    w.setAttribute("role", "group"); w.setAttribute("aria-label", en ? "Try it: read an order block" : "Vyzkoušej si: přečti order block"); out.setAttribute("aria-live", "polite");
+    w.appendChild(el("b", null, en ? "Try it yourself" : "Vyzkoušej si"));
+    w.appendChild(el("span", null, en ? "Type the open, high, low and close of the last opposite candle before the displacement and where the body of a candle closed on the return. You will see the mean threshold, the risk from both entries and whether the block holds." : "Zadej open, high, low a close poslední protisměrné svíčky před displacementem a kde zavřelo tělo svíčky při návratu. Uvidíš mean threshold, riziko u obou vstupů a jestli blok drží."));
+    const fld = (cz, e, k) => { const lb = el("label", null, en ? e : cz), i = el("input"); i.setAttribute("inputmode", "decimal"); i.autocomplete = "off"; i.value = m[k]; i.addEventListener("input", () => { m[k] = i.value; calc(); }); lb.appendChild(i); g.appendChild(lb); return i; };
+    fld("Open", "Open", "o"); fld("High", "High", "h"); fld("Low", "Low", "lo"); fld("Close", "Close", "c"); fld("Návrat: zavření těla", "Return: body close", "rc");
+    const row = (k, t, v, c) => { const r = el("div","l-fib-r" + (c ? " " + c : "")); r.appendChild(el("span","k", k)); r.appendChild(el("span", null, t)); r.appendChild(el("span","p", v)); out.appendChild(mk(r)); };
+    function calc(){ clear(out); const O = num(m.o), H = num(m.h), L = num(m.lo), C = num(m.c), RC = num(m.rc);
+      if (![O, H, L, C].every(isFinite)){ out.appendChild(mk(el("p","small muted", en ? "Enter the four prices of the candle, for example 21004, 21007, 20986 and 20992." : "Zadej čtyři ceny svíčky, třeba 21004, 21007, 20986 a 20992."))); return; }
+      if (H < Math.max(O, C) || L > Math.min(O, C) || H <= L){ out.appendChild(mk(el("p","small muted", en ? "The high must be the highest of the four prices and the low the lowest, the open and close lie between them." : "High musí být nejvyšší ze čtyř cen a low nejnižší, open a close leží mezi nimi."))); return; }
+      if (O === C){ out.appendChild(mk(el("p","small muted", en ? "The close equals the open, the candle has no body and so no mean threshold. An order block is a candle that closed down (before a move up) or up (before a move down)." : "Close se rovná open, svíčka nemá tělo, a tak ani mean threshold. Order block je svíčka zavřená dolů (před pohybem nahoru), nebo nahoru (před pohybem dolů)."))); return; }
+      const bu = C < O, mt = (O + C) / 2, sl = bu ? L : H, r1 = Math.abs(O - sl), r2 = Math.abs(mt - sl);
+      out.appendChild(mk(el("p", null, bu ? (en ? "The candle closed down, so it is a bullish order block: the last falling candle before a move up." : "Svíčka zavřela dolů, takže jde o býčí order block: poslední klesající svíčku před pohybem nahoru.") : (en ? "The candle closed up, so it is a bearish order block: the last rising candle before a move down." : "Svíčka zavřela nahoru, takže jde o medvědí order block: poslední rostoucí svíčku před pohybem dolů."))));
+      const rows = [[O, "open", en ? "entry 1, a better chance of a fill, risk " + pt(r1) + " (" + usd(r1 * 2) + " on one MNQ)" : "vstup 1, větší šance na vyplnění, riziko " + pt(r1) + " (" + usd(r1 * 2) + " u jednoho MNQ)", ""],
+        [mt, "MT", en ? "mean threshold, the middle of the body, entry 2, risk " + pt(r2) + " (" + usd(r2 * 2) + " on one MNQ)" : "mean threshold, polovina těla, vstup 2, riziko " + pt(r2) + " (" + usd(r2 * 2) + " u jednoho MNQ)", "ote"],
+        [sl, bu ? "low" : "high", bu ? (en ? "low of the block, the stop goes below it" : "low bloku, stop patří pod něj") : (en ? "high of the block, the stop goes above it" : "high bloku, stop patří nad něj"), ""]];
+      if (isFinite(RC)) rows.push([RC, en ? "return" : "návrat", en ? "where the body closed on the return" : "kde zavřelo tělo při návratu", ""]);
+      rows.sort((a, b) => b[0] - a[0]).forEach(x => row(x[1], x[2], fmt(x[0]), x[3]));
+      if (isFinite(RC)){ const gone = bu ? RC < L : RC > H, warn = !gone && (bu ? RC < mt : RC > mt);
+        out.appendChild(mk(el("p", null, gone ? (en ? "The block is cancelled: the body closed " + (bu ? "below" : "above") + " the whole block." : "Blok je zrušený: tělo zavřelo " + (bu ? "pod" : "nad") + " celým blokem.") : warn ? (en ? "A warning: the body closed beyond the mean threshold. The block may not hold." : "Varování: tělo zavřelo za mean threshold. Blok nemusí držet.") : (en ? "The block holds: the body did not close beyond the mean threshold, a wick into the middle is fine." : "Blok drží: tělo nezavřelo za mean threshold, knot do poloviny je v pořádku.")))); }
+      out.appendChild(mk(el("p","small muted", en ? "Risk is measured to the " + (bu ? "low" : "high") + " of the block, a stop a few ticks beyond it adds to it. It is only an order block if the move away from it was a displacement with an MSS. Just the arithmetic for practice, not a trade recommendation." : "Riziko je počítané k " + (bu ? "low" : "high") + " bloku, stop o pár ticků dál ho zvětší. Order block to je, jen když z něj cena vyjela displacementem s MSS. Jen výpočet pro procvičení, ne doporučení k obchodu."))); }
+    w.appendChild(g); w.appendChild(out); calc(); return mk(w); }
   // the lesson about killzones: the reader picks a day and a New York time and sees every killzone in their own time that day, so the weeks around the clock change are visible
   function kzTry(l){
     const tm = Array.isArray(l.terms) ? l.terms : []; if (!tm.includes("killzone")) return null;
@@ -7610,6 +7640,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     { const iv = ifvgTry(l); if (iv) box.appendChild(iv); }
     { const rk = riskTry(l); if (rk) box.appendChild(rk); }
     { const cd = candleTry(l); if (cd) box.appendChild(cd); }
+    { const ob = obTry(l); if (ob) box.appendChild(ob); }
     const qz = quizOf(l);
     if (!qz.length){
       const b = el("button", lp.read[l.id] ? "" : "primary", lp.read[l.id] ? "Přečteno" : "Mám přečteno");
