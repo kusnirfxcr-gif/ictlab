@@ -3018,6 +3018,7 @@ html body .empty.es{flex-direction:row;align-items:center;gap:18px;padding:20px 
 .l-nav-d{font-size:11.5px;color:var(--muted)}
 .l-gap{display:grid;gap:8px;margin:0 0 14px;padding:0 0 14px;border-bottom:1px solid var(--line)} .l-gap p{margin:0}
 .l-fib .fgrid{margin:6px 0 0} .l-fib .seg{margin-top:8px;max-width:260px}
+.l-kz .chips{margin-top:8px} .l-kz .chip{min-height:44px} .l-kz .l-fib-r{grid-template-columns:58px minmax(0,1fr) auto} .l-kz .l-fib-r>span:nth-child(2){white-space:nowrap} .l-kz-d{display:block;color:var(--muted);font-size:12px;white-space:normal}
 .l-tick .seg{grid-template-columns:repeat(4,minmax(0,1fr));max-width:360px}
 .l-tick .seg button{min-height:44px}
 .l-fvg .seg{margin:6px 0 2px} .l-fvg .seg button{min-height:44px} .l-fvg .seg button[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 18%,transparent);border-color:var(--accent)}
@@ -7319,6 +7320,47 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
       row(en ? "bottom" : "dolní", up ? (en ? "bottom edge, high of candle 1. A body closing below it means the gap failed" : "dolní hrana, high 1. svíčky. Tělo pod ní znamená, že mezera selhala") : (en ? "bottom edge, high of candle 3" : "dolní hrana, high 3. svíčky"), fmt(bot));
       out.appendChild(mk(el("p","small muted", en ? (up ? "Bullish" : "Bearish") + " FVG " + fmt(gap) + " points high, " + fmt(gap * 4) + " ticks. The gap alone is not a reason to trade. Just the arithmetic for practice, not a trade recommendation." : (up ? "Býčí" : "Medvědí") + " FVG vysoký " + pl(gap, "bod", "body", "bodů", "bodu") + ", " + pl(gap * 4, "tick", "ticky", "ticků", "ticku") + ". Mezera sama důvod k obchodu není. Jen výpočet pro procvičení, ne doporučení k obchodu."))); }
     w.appendChild(sg); w.appendChild(g); w.appendChild(out); fill(); calc(); return mk(w); }
+  // the lesson about killzones: the reader picks a day and a New York time and sees every killzone in their own time that day, so the weeks around the clock change are visible
+  function kzTry(l){
+    const tm = Array.isArray(l.terms) ? l.terms : []; if (!tm.includes("killzone")) return null;
+    const en = cfg.lang === "en", NY = "America/New_York", KZ = [["Asie", "Asia", 1200, 1320], ["Londýn", "London", 120, 300], ["NY AM", "NY AM", 510, 660], ["NY PM", "NY PM", 810, 960]];
+    const mk = n => { if (en){ const tw = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let x; while ((x = tw.nextNode())) x.__en = x.nodeValue; } return n; };
+    const parts = (t, tz) => { const p = {}; new Intl.DateTimeFormat("en-US", {timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23"}).formatToParts(new Date(t)).forEach(x => { p[x.type] = x.value; }); return p; };
+    const off = (t, tz) => { const p = parts(t, tz); return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute) - Math.floor(t / 60000) * 60000; };
+    const loc = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch(e){ return ""; } })();
+    const today = () => { try { const p = parts(Date.now(), NY); return p.year + "-" + p.month + "-" + p.day; } catch(e){ return new Date().toISOString().slice(0, 10); } };
+    const m = kzTry.m || (kzTry.m = {d: today(), t: "09:50"});
+    const w = el("div","box l-fib l-kz"), g = el("div","fgrid"), ch = el("div","chips"), out = el("div","l-fib-out");
+    w.setAttribute("role", "group"); w.setAttribute("aria-label", en ? "Try it: killzones in your time" : "Vyzkoušej si: killzones v tvém čase"); out.setAttribute("aria-live", "polite");
+    w.appendChild(el("b", null, en ? "Try it yourself" : "Vyzkoušej si"));
+    w.appendChild(el("span", null, en ? "Pick a day and a New York time. You will see the killzones in your time that day and whether the time falls inside one." : "Vyber den a čas v New Yorku. Uvidíš killzones v tvém čase pro ten den a jestli čas padne do některé z nich."));
+    const fld = (cz, e, k, ty) => { const lb = el("label", null, en ? e : cz), i = el("input"); i.type = ty; if (ty === "time") i.step = 300; i.value = m[k]; i.addEventListener("input", () => { m[k] = i.value; calc(); }); lb.appendChild(i); g.appendChild(lb); return i; };
+    const di = fld("Den", "Day", "d", "date"); fld("Čas v New Yorku", "New York time", "t", "time");
+    // the first weekday after the US clock change in March, when the gap to Europe is one hour shorter
+    const gapDay = () => { const td = today(), y0 = +td.slice(0, 4); for (let y = y0; y <= y0 + 1; y++){ const d1 = new Date(Date.UTC(y, 2, 1)).getUTCDay(), sun = 1 + (7 - d1) % 7 + 7, s = y + "-03-" + String(sun + 3).padStart(2, "0"); if (s >= td) return s; } return td; };
+    [["Dnes", "Today", today], ["Týden po změně času v USA", "Week after the US clock change", gapDay]].forEach(o => { const b = el("button","chip", en ? o[1] : o[0]); b.type = "button"; b.addEventListener("click", () => { m.d = o[2](); di.value = m.d; calc(); }); ch.appendChild(b); });
+    const hm = x => { x = ((x % 1440) + 1440) % 1440; return Math.floor(x / 60) + ":" + String(x % 60).padStart(2, "0"); };
+    const row = (k, t, v, c) => { const r = el("div","l-fib-r" + (c ? " " + c : "")); r.appendChild(el("span","k", k)); r.appendChild(el("span", null, t)); r.appendChild(el("span","p", v)); out.appendChild(mk(r)); };
+    function calc(){ clear(out); const dm = /^(\d{4})-(\d{2})-(\d{2})$/.exec(m.d || ""), tmm = /^(\d{1,2}):(\d{2})/.exec(m.t || "");
+      if (!dm || !tmm || +tmm[1] > 23 || +tmm[2] > 59){ out.appendChild(mk(el("p","small muted", en ? "Pick a day and a time, for example 9:50." : "Vyber den a čas, třeba 9:50."))); return; }
+      const Y = +dm[1], M = +dm[2] - 1, D = +dm[3], T = +tmm[1] * 60 + +tmm[2];
+      let inst, lp0;
+      try { inst = mins => { const b = Date.UTC(Y, M, D, 0, mins); let t = b; for (let i = 0; i < 3; i++) t = b - off(t, NY); return t; }; lp0 = parts(inst(T), loc || NY); }
+      catch(e){ out.appendChild(mk(el("p","small muted", en ? "Your browser cannot convert time zones." : "Prohlížeč neumí převádět časová pásma."))); return; }
+      const lday = t => { const p = parts(t, loc || NY); return Date.UTC(+p.year, +p.month - 1, +p.day); }, base = Date.UTC(Y, M, D);
+      const lt = mins => { const t = inst(mins), p = parts(t, loc || NY); return hm((+p.hour % 24) * 60 + +p.minute); }, shf = mins => Math.round((lday(inst(mins)) - base) / 864e5);
+      const cur = KZ.find(z => T >= z[2] && T < z[3]);
+      KZ.forEach(z => { row(en ? z[1] : z[0], "NY " + hm(z[2]) + "–" + hm(z[3]), lt(z[2]) + "–" + lt(z[3]), z === cur ? "ote" : ""); const dd = shf(z[2]);
+        if (dd){ const r = out.lastChild, sm = el("small","l-kz-d", dd > 0 ? (en ? "your time: the next day" : "u tebe už další den") : (en ? "your time: the day before" : "u tebe ještě den předtím")); if (en && sm.firstChild) sm.firstChild.__en = sm.firstChild.nodeValue; r.children[1].appendChild(sm); } });
+      const lt0 = hm((+lp0.hour % 24) * 60 + +lp0.minute);
+      if (cur) out.appendChild(mk(el("p", null, en ? hm(T) + " in New York is " + lt0 + " your time, inside the " + cur[1] + " killzone." : hm(T) + " v New Yorku je " + lt0 + " u tebe, uvnitř killzone " + cur[0] + ".")));
+      else { const nx = KZ.slice().sort((a, b) => a[2] - b[2]).find(z => z[2] > T) || KZ.slice().sort((a, b) => a[2] - b[2])[0], ln = T >= 660 && T < 810;
+        out.appendChild(mk(el("p", null, en ? hm(T) + " in New York is " + lt0 + " your time, outside the killzones" + (ln ? " (lunch, the market mostly drifts)" : "") + ". Next window: " + nx[1] + " from " + hm(nx[2]) + "." : hm(T) + " v New Yorku je " + lt0 + " u tebe, mimo killzones" + (ln ? " (oběd, trh většinou přešlapuje)" : "") + ". Další okno: " + nx[0] + " od " + hm(nx[2]) + "."))); }
+      const dh = Math.round((off(inst(T), loc || NY) - off(inst(T), NY)) / 6e4), dw = new Date(base).getUTCDay();
+      const dtx = dh === 0 ? (en ? "Your device is set to New York time." : "Tvoje zařízení je v newyorském čase.") : (en ? "Your time is " + (dh > 0 ? "+" : "−") + hm(Math.abs(dh)).replace(":00", "") + " h against New York that day" : "Tvůj čas je ten den proti New Yorku " + (dh > 0 ? "+" : "−") + hm(Math.abs(dh)).replace(":00", "") + " h") + (loc === "Europe/Prague" && dh === 300 ? (en ? ", only five hours: the US and Europe change the clocks on different days, so every window is an hour earlier here." : ", jen pět hodin: USA a Evropa mění čas v jiné dny, takže jsou všechna okna u nás o hodinu dřív.") : ".");
+      const cl = dw === 6 || (dw === 5 && T >= 1020) || (dw === 0 && T < 1080);
+      out.appendChild(mk(el("p","small muted", dtx + (cl ? (en ? " Futures are closed at that time, they reopen on Sunday at 18:00 New York time." : " V tu dobu jsou futures zavřené, otevírají v neděli v 18:00 newyorského času.") : "") + (en ? " Just a time conversion for practice, not a trade recommendation." : " Jen převod času pro procvičení, ne doporučení k obchodu.")))); }
+    w.appendChild(g); w.appendChild(ch); w.appendChild(out); calc(); return mk(w); }
   function renderLesson(){
     const box = $("l-body"), pick = $("l-pick");
     box.style.minHeight = box.offsetHeight + "px"; requestAnimationFrame(() => { box.style.minHeight = ""; });
@@ -7363,6 +7405,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     { const ft = fibTry(l); if (ft) box.appendChild(ft); }
     { const tt = tickTry(l); if (tt) box.appendChild(tt); }
     { const fv = fvgTry(l); if (fv) box.appendChild(fv); }
+    { const kz = kzTry(l); if (kz) box.appendChild(kz); }
     const qz = quizOf(l);
     if (!qz.length){
       const b = el("button", lp.read[l.id] ? "" : "primary", lp.read[l.id] ? "Přečteno" : "Mám přečteno");
