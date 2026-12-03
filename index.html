@@ -9817,13 +9817,18 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
     if (en){ const tw = document.createTreeWalker(h, NodeFilter.SHOW_TEXT); let x; while ((x = tw.nextNode())) x.__en = x.nodeValue; }
     return h;
   }
+  // under a day header the row shows only the time: the date is already in the header, so on a phone the setup name fits instead of being cut off
+  function jRowTime(row, t){
+    const m = row.querySelector(".tk-m > span:first-child"), d = new Date(t.ts); if (!m || isNaN(d)) return;
+    m.title = d.toLocaleDateString(LOCD, {weekday: "long", day: "numeric", month: "long"}); m.textContent = d.toLocaleTimeString(LOCD, {hour: "2-digit", minute: "2-digit"});
+  }
   function renderTradeList(){
     const list = $("j-list"), tr = jFiltered().reverse(); clear(list);
     $("j-count").textContent = tr.length ? (jfActive() ? pl(tr.length, "obchod odpovídá", "obchody odpovídají", "obchodů odpovídá") + (cfg.lang === "en" ? " the filter" : " filtru") : pl(tr.length, "obchod", "obchody", "obchodů")) : "";
     if (!tr.length){ list.appendChild(jr.trades.length ? emptyState("chart", "Filtru neodpovídá žádný obchod.", "Zkus filtry zrušit nebo změnit období.") : emptyState("journal", "Zatím tu není žádný obchod.", "Zapiš první obchod. Stačí směr, setup a výsledek v R, ostatní můžeš doplnit později.", "Zapsat první obchod", () => openTradeForm())); }
     // a day header above each trading day: date, number of trades and the day's result (counted over all filtered trades of that day)
     const dSum = {}; tr.forEach(t => { const k = tDay(t), o = dSum[k] = dSum[k] || {n: 0, r: 0, u: 0, hu: false}, v = tNet(t); o.n++; o.r += Number(t.r) || 0; if (v != null){ o.u += v; o.hu = true; } });
-    let lastD = null; tr.slice(0, listMax).forEach(t => { const k = tDay(t); if (tr.length > 1 && k !== lastD && dSum[k]){ lastD = k; list.appendChild(jDayHead(k, dSum[k])); } list.appendChild(tradeRow(t)); });
+    let lastD = null; tr.slice(0, listMax).forEach(t => { const k = tDay(t); if (tr.length > 1 && k !== lastD && dSum[k]){ lastD = k; list.appendChild(jDayHead(k, dSum[k])); } const row = tradeRow(t); if (tr.length > 1) jRowTime(row, t); list.appendChild(row); });
     if (tr.length > listMax){ const b = el("button", null, "Zobrazit další (" + (tr.length - listMax) + ")"); b.type = "button"; b.addEventListener("click", () => { listMax += 40; renderTradeList(); }); list.appendChild(b); }
     const ms = jr.trades.filter(t => t.missed && (cfg.acct === "all" || tAcct(t) === cfg.acct)).sort((a, b) => String(b.ts).localeCompare(String(a.ts))), mb = $("j-missed"), mc = $("j-missed-card"); clear(mb); mc.hidden = !ms.length;
     if (ms.length){ const s = ms.reduce((p, t) => p + (Number(t.r) || 0), 0); mb.appendChild(el("p","small muted", pl(ms.length, "zmeškaný obchod by dal", "zmeškané obchody by dohromady daly", "zmeškaných obchodů by dohromady dalo") + " " + sgn(s) + " R.")); ms.slice(0, 20).forEach(t => mb.appendChild(tradeRow(t))); }
