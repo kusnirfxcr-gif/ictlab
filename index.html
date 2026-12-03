@@ -7551,6 +7551,45 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
         out.appendChild(mk(el("p", null, gone ? (en ? "The block is cancelled: the body closed " + (bu ? "below" : "above") + " the whole block." : "Blok je zrušený: tělo zavřelo " + (bu ? "pod" : "nad") + " celým blokem.") : warn ? (en ? "A warning: the body closed beyond the mean threshold. The block may not hold." : "Varování: tělo zavřelo za mean threshold. Blok nemusí držet.") : (en ? "The block holds: the body did not close beyond the mean threshold, a wick into the middle is fine." : "Blok drží: tělo nezavřelo za mean threshold, knot do poloviny je v pořádku.")))); }
       out.appendChild(mk(el("p","small muted", en ? "Risk is measured to the " + (bu ? "low" : "high") + " of the block, a stop a few ticks beyond it adds to it. It is only an order block if the move away from it was a displacement with an MSS. Just the arithmetic for practice, not a trade recommendation." : "Riziko je počítané k " + (bu ? "low" : "high") + " bloku, stop o pár ticků dál ho zvětší. Order block to je, jen když z něj cena vyjela displacementem s MSS. Jen výpočet pro procvičení, ne doporučení k obchodu."))); }
     w.appendChild(g); w.appendChild(out); calc(); return mk(w); }
+  // the lesson about sweep or break: the reader types the level, how far price ran past it, the close of that candle and of the next one, and sees whether it reads as a sweep or a break
+  function sweepTry(l){
+    const tm = Array.isArray(l.terms) ? l.terms : []; if (tm[0] !== "sweep") return null;
+    const en = cfg.lang === "en", m = sweepTry.m || (sweepTry.m = {lv: "21010", x: "20996", c: "21018", n: "21024"});
+    const mk = n => { if (en){ const tw = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let x; while ((x = tw.nextNode())) x.__en = x.nodeValue; } return n; };
+    const num = v => { const t = String(v).replace(/\s/g, "").replace(",", "."); return t === "" ? NaN : Number(t); };
+    const fmt = x => x.toLocaleString(en ? "en-US" : "cs-CZ", {maximumFractionDigits: 2}), pl = (x, a, b, c, d) => fmt(x) + " " + (x % 1 ? d : x === 1 ? a : x > 1 && x < 5 ? b : c);
+    const pt = x => en ? fmt(x) + (x === 1 ? " point" : " points") : pl(x, "bod", "body", "bodů", "bodu"), tk = x => en ? fmt(x) + (x === 1 ? " tick" : " ticks") : pl(x, "tick", "ticky", "ticků", "ticku");
+    const w = el("div","box l-fib l-sw"), g = el("div","fgrid"), out = el("div","l-fib-out");
+    w.setAttribute("role", "group"); w.setAttribute("aria-label", en ? "Try it: sweep or breakout" : "Vyzkoušej si: sweep, nebo průraz"); out.setAttribute("aria-live", "polite");
+    w.appendChild(el("b", null, en ? "Try it yourself" : "Vyzkoušej si"));
+    w.appendChild(el("span", null, en ? "Type the level with the liquidity, how far the candle ran past it, where it closed and where the next candle closed. You will see whether it reads as a sweep or a breakout." : "Zadej úroveň s likviditou, kam za ni svíčka vyjela, kde zavřela a kde zavřela další svíčka. Uvidíš, jestli to vypadá na sweep, nebo na průraz."));
+    const fld = (cz, e, k, ph) => { const lb = el("label", null, en ? e : cz), i = el("input"); i.setAttribute("inputmode", "decimal"); i.autocomplete = "off"; i.value = m[k]; if (ph) i.placeholder = ph; i.addEventListener("input", () => { m[k] = i.value; calc(); }); lb.appendChild(i); g.appendChild(lb); return i; };
+    fld("Úroveň (high nebo low)", "Level (high or low)", "lv"); fld("Kam cena vyjela", "How far price ran", "x"); fld("Close svíčky", "Candle close", "c"); fld("Close další svíčky", "Next candle close", "n", en ? "optional" : "nepovinné");
+    const row = (k, t, v, c) => { const r = el("div","l-fib-r" + (c ? " " + c : "")); r.appendChild(el("span","k", k)); r.appendChild(el("span", null, t)); r.appendChild(el("span","p", v)); out.appendChild(mk(r)); };
+    function calc(){ clear(out); const LV = num(m.lv), X = num(m.x), C = num(m.c), N = num(m.n);
+      if (![LV, X, C].every(isFinite) || LV <= 0){ out.appendChild(mk(el("p","small muted", en ? "Enter the level, how far price ran and the close, for example 21010, 20996 and 21018." : "Zadej úroveň, kam cena vyjela a close, třeba 21010, 20996 a 21018."))); return; }
+      if (X === LV){ out.appendChild(mk(el("p","small muted", en ? "Price only touched the level and did not run past it. There is nothing to judge yet." : "Cena se úrovně jen dotkla a za ni nevyjela. Zatím není co posuzovat."))); return; }
+      const lo = X < LV;
+      if (lo ? C < X : C > X){ out.appendChild(mk(el("p","small muted", lo ? (en ? "The close cannot be below the lowest point the candle reached." : "Close nemůže být pod nejnižším místem, kam svíčka došla.") : (en ? "The close cannot be above the highest point the candle reached." : "Close nemůže být nad nejvyšším místem, kam svíčka došla.")))); return; }
+      const ex = Math.abs(X - LV), ins = lo ? C > LV : C < LV, bey = lo ? C < LV : C > LV, hasN = isFinite(N), nIns = hasN && (lo ? N > LV : N < LV), nAway = hasN && (lo ? N > C : N < C), nBey = hasN && (lo ? N < LV : N > LV);
+      const sd = lo ? (en ? "below" : "pod") : (en ? "above" : "nad"), back = lo ? (en ? "up" : "nahoru") : (en ? "down" : "dolů");
+      let tx;
+      if (!bey && !ins) tx = en ? "The candle closed right on the level. Wait for the next candle, it decides." : "Svíčka zavřela přesně na úrovni. Počkej na další svíčku, rozhodne ona.";
+      else if (ins && !hasN) tx = en ? "Looks like a sweep so far: the candle closed back inside. The next candle confirms it if it moves " + back + "." : "Zatím to vypadá na sweep: svíčka zavřela zpátky uvnitř. Potvrdí ho další svíčka, když půjde " + back + ".";
+      else if (ins && nAway) tx = en ? "Sweep. Price ran " + pt(ex) + " " + sd + " the level, closed back inside and the next candle moved " + back + ". The stops " + sd + " " + fmt(LV) + " were taken and price returned." : "Sweep. Cena vyjela " + pt(ex) + " " + sd + " úroveň, zavřela zpátky uvnitř a další svíčka šla " + back + ". Stopy " + sd + " " + fmt(LV) + " se vybraly a cena se vrátila.";
+      else if (ins && nBey) tx = en ? "Not decided yet: the candle closed back inside, but the next one closed " + sd + " the level again. The return did not hold, the next candles decide." : "Zatím nerozhodnuto: svíčka zavřela zpátky uvnitř, ale další zase zavřela " + sd + " úrovní. Návrat se neudržel, rozhodnou další svíčky.";
+      else if (ins) tx = en ? "Leaning towards a sweep, but without confirmation: the close stayed inside, yet the next candle did not move " + back + "." : "Spíš sweep, ale bez potvrzení: close zůstal uvnitř, jenže další svíčka nešla " + back + ".";
+      else if (!hasN) tx = en ? "Looks like a breakout so far: the candle closed " + sd + " the level. It is confirmed if the next candles stay there." : "Zatím to vypadá na průraz: svíčka zavřela " + sd + " úrovní. Potvrdí ho další svíčky, když tam zůstanou.";
+      else if (nBey) tx = en ? "Breakout. The candle closed " + sd + " the level and the next one stayed there too. Price did not return, the level at " + fmt(LV) + " can now work as a " + (lo ? "ceiling." : "floor.") : "Průraz. Svíčka zavřela " + sd + " úrovní a další tam zůstala taky. Cena se nevrátila, úroveň " + fmt(LV) + " teď může fungovat jako " + (lo ? "strop." : "podlaha.");
+      else tx = en ? "Not decided yet: the candle closed " + sd + " the level, but the next one returned inside. It may be a slower sweep, the next candles decide." : "Zatím nerozhodnuto: svíčka zavřela " + sd + " úrovní, ale další se vrátila dovnitř. Může jít o pomalejší sweep, rozhodnou další svíčky.";
+      out.appendChild(mk(el("p", null, tx)));
+      const rows = [[LV, en ? "level" : "úroveň", lo ? (en ? "the low with the sell stops below it" : "low, pod kterým leží prodejní stopy") : (en ? "the high with the buy stops above it" : "high, nad kterým leží nákupní stopy"), "ote"],
+        [X, en ? "wick" : "knot", en ? "how far price ran, " + pt(ex) + " (" + tk(ex * 4) + ") " + sd + " the level" : "kam cena vyjela, " + pt(ex) + " (" + tk(ex * 4) + ") " + sd + " úroveň", ""],
+        [C, "close", bey ? (en ? "the candle closed " + sd + " the level" : "svíčka zavřela " + sd + " úrovní") : ins ? (en ? "the candle closed back inside" : "svíčka zavřela zpátky uvnitř") : (en ? "the candle closed on the level" : "svíčka zavřela na úrovni"), ""]];
+      if (hasN) rows.push([N, en ? "next" : "další", nBey ? (en ? "the next candle closed " + sd + " the level" : "další svíčka zavřela " + sd + " úrovní") : nIns ? (en ? "the next candle closed inside" : "další svíčka zavřela uvnitř") : (en ? "the next candle closed on the level" : "další svíčka zavřela na úrovni"), ""]);
+      rows.sort((a, b) => b[0] - a[0]).forEach(x => row(x[1], x[2], fmt(x[0]), x[3]));
+      out.appendChild(mk(el("p","small muted", en ? "The close decides, not the wick. A sweep in a killzone followed by a strong move the other way reads best. Ticks are for NQ and ES (4 per point). Just practice in reading the chart, not a trade recommendation." : "Rozhoduje close, ne knot. Nejčitelnější je sweep v killzoně, po kterém přijde silný pohyb opačným směrem. Ticky platí pro NQ a ES (4 na bod). Jen procvičení čtení grafu, ne doporučení k obchodu."))); }
+    w.appendChild(g); w.appendChild(out); calc(); return mk(w); }
   // the lesson about killzones: the reader picks a day and a New York time and sees every killzone in their own time that day, so the weeks around the clock change are visible
   function kzTry(l){
     const tm = Array.isArray(l.terms) ? l.terms : []; if (!tm.includes("killzone")) return null;
@@ -7645,6 +7684,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     { const rk = riskTry(l); if (rk) box.appendChild(rk); }
     { const cd = candleTry(l); if (cd) box.appendChild(cd); }
     { const ob = obTry(l); if (ob) box.appendChild(ob); }
+    { const sw = sweepTry(l); if (sw) box.appendChild(sw); }
     const qz = quizOf(l);
     if (!qz.length){
       const b = el("button", lp.read[l.id] ? "" : "primary", lp.read[l.id] ? "Přečteno" : "Mám přečteno");
