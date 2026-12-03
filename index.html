@@ -15036,6 +15036,11 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
     if (/^#(plany|plans|cenik|pricing)$/i.test(location.hash)){ try { history.replaceState(history.state, "", location.pathname + location.search); } catch(e){}
       const s = w.querySelector('[data-k="plans"]'); let y0 = -1; const to = () => { if (welEl !== w || !s || (y0 >= 0 && Math.abs(w.scrollTop - y0) > 2)) return; y0 = Math.max(0, s.offsetTop - 64); w.scrollTop = y0; };
       requestAnimationFrame(to); setTimeout(to, 600); }
+    // a shared link to the common questions (#otazky, #faq) opens the welcome page there; #otazky-3 also opens the third question
+    { const fm = /^#(otazky|faq)(?:-(\d{1,2}))?$/i.exec(location.hash); if (fm){ try { history.replaceState(history.state, "", location.pathname + location.search); } catch(e){}
+      const qs = w.querySelectorAll('[data-k="faq"] details'), d = fm[2] ? qs[+fm[2] - 1] : null, s = d || w.querySelector('[data-k="faq"]'); if (d) d.open = true;
+      let y0 = -1; const to = () => { if (welEl !== w || !s || (y0 >= 0 && Math.abs(w.scrollTop - y0) > 2)) return; let y = 0, n = s; while (n && n !== w){ y += n.offsetTop; n = n.offsetParent; } y0 = Math.max(0, y - (d ? 120 : 64)); w.scrollTop = y0; };
+      requestAnimationFrame(to); setTimeout(to, 600); } }
     const esc = ev => { if (ev.key === "Escape" && welEl === w) go("in"); }; document.addEventListener("keydown", esc); w._esc = esc;
     setTimeout(() => { const b = w.querySelector('.wel-cta [data-a="up"]'); if (b) try { b.focus({preventScroll: true}); } catch(e){} }, 300);
   }
@@ -15059,7 +15064,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
     return '<section class="wel-sec wel-pls" data-k="plans"><div class="ww"><p class="wel-k rv">' + esc(T.k5) + '</p><h2 class="rv ws">' + esc(T.h5a) + '<span class="m">' + esc(T.h5b) + '</span></h2><p class="wel-p rv">' + esc(T.p5) + "</p>"
       + '<div class="wel-per rv" role="group" aria-label="' + esc(T.k5) + '"><button type="button" data-per="m" aria-pressed="true">' + esc(T.pm) + '</button><button type="button" data-per="y" aria-pressed="false">' + esc(T.py) + "<em>" + esc(T.pyx) + "</em></button></div>"
       + '<div class="wel-plg">' + cards + '</div><p class="wel-pn rv"></p>' + welCmpHtml(en, esc, ck) + '</div></section>'
-      + '<section class="wel-sec"><div class="ww"><p class="wel-k rv">' + esc(T.k6) + '</p><h2 class="rv ws">' + esc(T.h6) + '</h2><div class="wel-fq rv">'
+      + '<section class="wel-sec" data-k="faq"><div class="ww"><p class="wel-k rv">' + esc(T.k6) + '</p><h2 class="rv ws">' + esc(T.h6) + '</h2><div class="wel-fq rv">'
       + T.fq.map(q => "<details" + (q[2] ? ' data-k="' + q[2] + '"' : "") + "><summary>" + esc(q[0]) + "</summary><p>" + esc(q[1]) + "</p></details>").join("") + "</div></div></section>"; }
   // on a phone the plan comparison scrolls sideways: the right edge fades until the last column is in view, and the swipe hint goes once the table was moved
   document.addEventListener("scroll", e => { const t = e.target; if (!t || !t.classList || !t.classList.contains("wel-cmpw")) return;
@@ -15225,6 +15230,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
     // common questions under the plans: the doubts people have before they pick, answered with what the app already promises
     { const fq = el("div", "plans-faq"), QS = [
         ["Potřebuju k plánu Beginner platební kartu?", "Do I need a payment card for Beginner?", "Ne. Beginner je zdarma napořád a nechce žádné platební údaje.", "No. Beginner is free forever and asks for no payment details."],
+        ["Je Tape i pro úplné začátečníky?", "Is Tape for complete beginners too?", "Ano. Kurz začíná od struktury trhu a krok za krokem vede až k celému modelu. První 4 týdny kurzu a prvních 6 obrázkových témat máš zdarma v plánu Beginner.", "Yes. The course starts with market structure and leads you step by step to the full model. The first 4 weeks of the course and the first 6 picture topics are free in the Beginner plan."],
         ["Co se stane s mým deníkem, když placený plán skončí?", "What happens to my journal when a paid plan ends?", "Obchody v deníku zůstanou a dál je můžeš zapisovat. V plánu Beginner ukazují statistiky posledních 30 dní. Zálohu deníku si můžeš kdykoli stáhnout v Nastavení.", "Your trades stay in the journal and you can keep logging. On Beginner the statistics show the last 30 days. You can download a backup of the journal in Settings at any time."],
         on ? ["Jak funguje platba a zrušení?", "How do payment and cancelling work?", "Platbu zpracovává Stripe a předplatné se obnovuje automaticky. Zrušit ho můžeš kdykoli a první platbu ti do 14 dnů na požádání vrátíme. Přístup zapínáme po připsání platby, zpravidla do 24 hodin.", "Payments are processed by Stripe and the subscription renews automatically. You can cancel at any time and we refund the first payment within 14 days on request. Access is switched on once the payment arrives, usually within 24 hours."]
            : ["Můžu si placený plán koupit už teď?", "Can I buy a paid plan already?", "Zatím ne. Teď máš odemčené všechno. Když u placeného plánu klikneš na Mám zájem, ozveme se ti e-mailem, až půjde koupit.", "Not yet. Right now everything is unlocked. If you click I'm interested on a paid plan, we will e-mail you when it can be bought."],
