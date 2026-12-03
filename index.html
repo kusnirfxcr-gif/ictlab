@@ -8322,7 +8322,8 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     const cp = fg.querySelector("figcaption"); if (en && cp && cp.firstChild) cp.firstChild.__en = cp.firstChild.nodeValue;
     return fg;
   }
-  function tile(label, value, cls){ const d = el("div","tile"); d.appendChild(el("span", null, label)); d.appendChild(el("b", cls || null, value)); return d; }
+  // a non-breaking space keeps the unit with its number, so "+0,63 R" never leaves a lone "R" on the next line of a narrow tile
+  function tile(label, value, cls){ const d = el("div","tile"); d.appendChild(el("span", null, label)); d.appendChild(el("b", cls || null, typeof value === "string" ? value.replace(/(\d) (R|%)(?![A-Za-zÀ-ž])/g, "$1\u00a0$2") : value)); return d; }
   var gtSort = {}, gtJ = false;   // gtJ: tables drawn now belong to the journal statistics, so their rows can filter the trade list
   function groupTable(title, tr, keyFn, order, unit){
     const gtGo = gtJ ? keyFn : null;
