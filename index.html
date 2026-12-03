@@ -3036,6 +3036,7 @@ html body .empty.es{flex-direction:row;align-items:center;gap:18px;padding:20px 
 .l-fib-out{display:grid;gap:2px;margin-top:10px;font-variant-numeric:tabular-nums}
 .l-fib-r{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:5px 8px;border-radius:8px;font-size:13.5px;letter-spacing:0;text-transform:none}
 .l-fib-r.ote{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.l-cd-b{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;align-items:center} .l-cd-b svg{width:44px;height:130px;display:block} .l-cd .l-fib-r{grid-template-columns:50px minmax(0,1fr) auto;gap:8px}
 .l-fib-r .k{color:var(--muted);font-weight:700} .l-fib-r .p{font-weight:700;text-align:right;white-space:nowrap}
 .l-sum{margin-top:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 .l-sum>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;padding:10px 14px}
@@ -7480,6 +7481,42 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
       out.appendChild(mk(el("p", null, tx)));
       out.appendChild(mk(el("p","small muted", en ? "Range " + fmt(R) + " points. Just the arithmetic for practice, not a trade recommendation." : "Rozsah " + fmt(R) + " bodů. Jen výpočet pro procvičení, ne doporučení k obchodu."))); }
     w.appendChild(g); w.appendChild(out); calc(); return mk(w); }
+  // the lesson about the candle: the reader types open, high, low and close and sees the candle drawn, its body and wicks in points and whether it rose or fell
+  function candleTry(l){
+    const tm = Array.isArray(l.terms) ? l.terms : []; if (!tm.includes("ohlc")) return null;
+    const en = cfg.lang === "en", m = candleTry.m || (candleTry.m = {o: "21000", h: "21006", lo: "20998", c: "21004"}), ns = "http://www.w3.org/2000/svg";
+    const mk = n => { if (en){ const tw = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let x; while ((x = tw.nextNode())) x.__en = x.nodeValue; } return n; };
+    const w = el("div","box l-fib l-cd"), g = el("div","fgrid"), out = el("div","l-fib-out");
+    w.setAttribute("role", "group"); w.setAttribute("aria-label", en ? "Try it: read a candle" : "Vyzkoušej si: přečti svíčku"); out.setAttribute("aria-live", "polite");
+    w.appendChild(el("b", null, en ? "Try it yourself" : "Vyzkoušej si"));
+    w.appendChild(el("span", null, en ? "Type the open, high, low and close of one candle. You will see it drawn, how big its body and wicks are and whether it rose or fell." : "Zadej open, high, low a close jedné svíčky. Uvidíš ji nakreslenou, jak velké má tělo a knoty a jestli rostla, nebo klesala."));
+    const num = v => { const t = String(v).replace(/\s/g, "").replace(",", "."); return t === "" ? NaN : Number(t); };
+    const fmt = x => x.toLocaleString(en ? "en-US" : "cs-CZ", {maximumFractionDigits: 2}), pl = x => en ? fmt(x) + (x === 1 ? " point" : " points") : fmt(x) + (x % 1 ? " bodu" : x === 1 ? " bod" : x > 1 && x < 5 ? " body" : " bodů"), pc = x => en ? Math.round(x) + "%" : Math.round(x) + " %";
+    const fld = (cz, e, k) => { const lb = el("label", null, en ? e : cz), i = el("input"); i.setAttribute("inputmode", "decimal"); i.autocomplete = "off"; i.value = m[k]; i.addEventListener("input", () => { m[k] = i.value; calc(); }); lb.appendChild(i); g.appendChild(lb); return i; };
+    fld("Open", "Open", "o"); fld("High", "High", "h"); fld("Low", "Low", "lo"); fld("Close", "Close", "c");
+    function calc(){ clear(out); const O = num(m.o), H = num(m.h), L = num(m.lo), C = num(m.c);
+      if (![O, H, L, C].every(isFinite)){ out.appendChild(mk(el("p","small muted", en ? "Enter all four prices, for example 21000, 21006, 20998 and 21004." : "Zadej všechny čtyři ceny, třeba 21000, 21006, 20998 a 21004."))); return; }
+      if (H < Math.max(O, C) || L > Math.min(O, C) || H <= L){ out.appendChild(mk(el("p","small muted", en ? "The high must be the highest of the four prices and the low the lowest, the open and close lie between them." : "High musí být nejvyšší ze čtyř cen a low nejnižší, open a close leží mezi nimi."))); return; }
+      const R = H - L, top = Math.max(O, C), bot = Math.min(O, C), B = top - bot, uw = H - top, lw = bot - L, up = C > O, dn = C < O;
+      const box = el("div","l-cd-b"), sv = document.createElementNS(ns, "svg"), Y = v => 6 + (H - v) / R * 128, col = up ? "var(--good)" : dn ? "var(--bad)" : "var(--muted)";
+      sv.setAttribute("viewBox", "0 0 60 140"); sv.setAttribute("role", "img"); sv.setAttribute("aria-label", en ? "The candle drawn from your prices" : "Svíčka nakreslená z tvých cen");
+      const ln = document.createElementNS(ns, "line"); [["x1", 30], ["x2", 30], ["y1", Y(H)], ["y2", Y(L)]].forEach(a => ln.setAttribute(a[0], a[1])); ln.setAttribute("stroke", col); ln.setAttribute("stroke-width", "2"); sv.appendChild(ln);
+      const rc = document.createElementNS(ns, "rect"); rc.setAttribute("x", "16"); rc.setAttribute("width", "28"); rc.setAttribute("y", String(Y(top))); rc.setAttribute("height", String(Math.max(2, Y(bot) - Y(top)))); rc.setAttribute("rx", "2"); rc.setAttribute("fill", col); sv.appendChild(rc);
+      box.appendChild(sv); const rs = el("div"); box.appendChild(rs);
+      const row = (k, t, v, c) => { const r = el("div","l-fib-r" + (c ? " " + c : "")); r.appendChild(el("span","k", k)); r.appendChild(el("span", null, t)); r.appendChild(el("span","p", v)); rs.appendChild(mk(r)); };
+      row("H", en ? "upper wick, from the body up to the high" : "horní knot, od těla k high", pl(uw));
+      row(en ? "body" : "tělo", en ? "from the open to the close, " + pc(B / R * 100) + " of the range" : "od open ke close, " + pc(B / R * 100) + " rozsahu", pl(B), "ote");
+      row("L", en ? "lower wick, from the body down to the low" : "dolní knot, od těla k low", pl(lw));
+      row(en ? "range" : "rozsah", en ? "from the low to the high" : "od low k high", pl(R));
+      out.appendChild(box);
+      let tx = up ? (en ? "A rising candle: it closed " + pl(C - O) + " above the open." : "Rostoucí svíčka: zavřela o " + pl(C - O) + " nad open.") : dn ? (en ? "A falling candle: it closed " + pl(O - C) + " below the open." : "Klesající svíčka: zavřela o " + pl(O - C) + " pod open.") : (en ? "The close equals the open: no body at all." : "Close se rovná open: svíčka nemá žádné tělo.");
+      if (B > 0 && B / R < 0.1) tx += en ? " The body is tiny against the wicks (a doji): neither side won the candle." : " Tělo je proti knotům malé (doji): svíčku nevyhrála ani jedna strana.";
+      else if (B / R >= 0.7) tx += en ? " A big body with small wicks: one side led for the whole candle." : " Velké tělo a malé knoty: jedna strana vedla celou svíčku.";
+      else if (uw >= 2 * B && uw >= R * 0.4) tx += en ? " A long upper wick: the price got up there but did not hold." : " Dlouhý horní knot: cena se nahoru dostala, ale neudržela se tam.";
+      else if (lw >= 2 * B && lw >= R * 0.4) tx += en ? " A long lower wick: the price got down there but did not hold." : " Dlouhý dolní knot: cena se dolů dostala, ale neudržela se tam.";
+      out.appendChild(mk(el("p", null, tx)));
+      out.appendChild(mk(el("p","small muted", en ? "One candle on its own says little, it matters where on the chart it forms. Just practice reading a candle, not a trade recommendation." : "Jedna svíčka sama moc neříká, záleží, kde v grafu vznikne. Jen procvičení čtení svíčky, ne doporučení k obchodu."))); }
+    w.appendChild(g); w.appendChild(out); calc(); return mk(w); }
   // the lesson about killzones: the reader picks a day and a New York time and sees every killzone in their own time that day, so the weeks around the clock change are visible
   function kzTry(l){
     const tm = Array.isArray(l.terms) ? l.terms : []; if (!tm.includes("killzone")) return null;
@@ -7572,6 +7609,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     { const pd = pdTry(l); if (pd) box.appendChild(pd); }
     { const iv = ifvgTry(l); if (iv) box.appendChild(iv); }
     { const rk = riskTry(l); if (rk) box.appendChild(rk); }
+    { const cd = candleTry(l); if (cd) box.appendChild(cd); }
     const qz = quizOf(l);
     if (!qz.length){
       const b = el("button", lp.read[l.id] ? "" : "primary", lp.read[l.id] ? "Přečteno" : "Mám přečteno");
