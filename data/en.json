@@ -2513,5 +2513,7 @@
  "Jsi mimo killzóny (London 2:00–5:00, NY AM 8:30–11:00 a NY PM 13:30–16:00 newyorského času).": "You are outside the killzones (London 2:00–5:00, NY AM 8:30–11:00 and NY PM 13:30–16:00 New York time).",
  "Stáhnout obchody (CSV)": "Download trades (CSV)",
  "Tabulka obchodů pro Excel nebo Tabulky Google. Když máš nahoře zapnutý filtr, stáhnou se jen obchody, které mu odpovídají.": "A table of your trades for Excel or Google Sheets. If a filter is on at the top, only the trades that match it are downloaded.",
- "Vlastní období": "Custom range"
+ "Vlastní období": "Custom range",
+ "Úrovně Fibonacciho a OTE": "Fibonacci and OTE levels",
+ "Zadej low a high dealing range a zvol směr. Spočítá polovinu, pásmo OTE, stranu stopu a prodloužení jako v lekcích o OTE.": "Type the dealing range low and high and pick a direction. It works out the half, the OTE band, the stop side and the extensions, as in the OTE lessons."
 }

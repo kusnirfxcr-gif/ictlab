@@ -5984,6 +5984,10 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
       </div>
       <div class="list" id="calc-out"></div>
     </div>
+    <div class="card"><h2>Úrovně Fibonacciho a OTE</h2>
+      <p class="small muted">Zadej low a high dealing range a zvol směr. Spočítá polovinu, pásmo OTE, stranu stopu a prodloužení jako v lekcích o OTE.</p>
+      <div id="fib-tool"></div>
+    </div>
     <div class="card"><h2>Další nástroje</h2>
       <a class="go" href="#backtest"><div><b>Přehrávání trhu</b><span>Trénink na vlastních minutových datech s cvičnými obchody</span></div><i>›</i></a>
       <a class="go" href="#denik"><div><b>Simulace dalších sto obchodů</b><span>V deníku na kartě Statistiky, od dvaceti obchodů</span></div><i>›</i></a>
@@ -7268,14 +7272,14 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
       out.appendChild(mk(el("p","small muted", en ? "Just the arithmetic for practice, without fees. Not a trade recommendation." : "Jen výpočet pro procvičení, bez poplatků. Ne doporučení k obchodu."))); }
     w.appendChild(g); w.appendChild(sg); w.appendChild(out); calc(); return mk(w); }
   // lessons about Fibonacci / OTE: the reader types the range low and high and sees where 50 %, the OTE band, the stop side and the targets land
-  function fibTry(l){
-    const tm = Array.isArray(l.terms) ? l.terms : []; if (!tm.includes("ote") && !tm.includes("fib")) return null;
-    const en = cfg.lang === "en", m = fibTry.m || (fibTry.m = {lo: "20990", hi: "21060", dir: "long"});
+  function fibTry(l, tool){
+    const tm = l && Array.isArray(l.terms) ? l.terms : []; if (!tool && !tm.includes("ote") && !tm.includes("fib")) return null;
+    const en = cfg.lang === "en", m = tool ? fibTry.t || (fibTry.t = {lo: "20990", hi: "21060", dir: "long"}) : fibTry.m || (fibTry.m = {lo: "20990", hi: "21060", dir: "long"});
     const mk = n => { if (en){ const tw = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let x; while ((x = tw.nextNode())) x.__en = x.nodeValue; } return n; };
-    const w = el("div","box l-fib"), g = el("div","fgrid"), sg = el("div","seg"), out = el("div","l-fib-out");
-    w.setAttribute("role", "group"); w.setAttribute("aria-label", en ? "Try it: draw the Fibonacci" : "Vyzkoušej si: natáhni Fibonacci"); out.setAttribute("aria-live", "polite");
-    w.appendChild(el("b", null, en ? "Try it yourself" : "Vyzkoušej si"));
-    w.appendChild(el("span", null, en ? "Type the low and high of the dealing range. You will see where the half, the OTE and the targets lie." : "Zadej low a high dealing range. Uvidíš, kde leží polovina, OTE a cíle."));
+    const w = el("div", tool ? "l-fib" : "box l-fib"), g = el("div","fgrid"), sg = el("div","seg"), out = el("div","l-fib-out");
+    w.setAttribute("role", "group"); w.setAttribute("aria-label", tool ? (en ? "Fibonacci and OTE levels" : "Úrovně Fibonacciho a OTE") : en ? "Try it: draw the Fibonacci" : "Vyzkoušej si: natáhni Fibonacci"); out.setAttribute("aria-live", "polite");
+    if (!tool) w.appendChild(el("b", null, en ? "Try it yourself" : "Vyzkoušej si"));
+    if (!tool) w.appendChild(el("span", null, en ? "Type the low and high of the dealing range. You will see where the half, the OTE and the targets lie." : "Zadej low a high dealing range. Uvidíš, kde leží polovina, OTE a cíle."));
     const num = v => { const t = String(v).replace(/\s/g, "").replace(",", "."); return t === "" ? NaN : Number(t); };
     const fmt = x => x.toLocaleString(en ? "en-US" : "cs-CZ", {maximumFractionDigits: 2}), rs = r => (r < 0 ? "−" : "") + (en ? String(Math.abs(r)) : String(Math.abs(r)).replace(".", ","));
     const fld = (cz, e, k) => { const lb = el("label", null, en ? e : cz), i = el("input"); i.setAttribute("inputmode", "decimal"); i.autocomplete = "off"; i.value = m[k]; i.addEventListener("input", () => { m[k] = i.value; calc(); }); lb.appendChild(i); g.appendChild(lb); return i; };
@@ -10389,6 +10393,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
   }
   if (cfg.lang === "en") $("calc-pct").placeholder = "0.5";
   ["calc-acct","calc-pct","calc-stop"].forEach(id => { const k = id.slice(5); if (cfg.calc[k] != null) $(id).value = cfg.calc[k]; $(id).addEventListener("input", () => { cfg.calc[k] = $(id).value; cfgStore(); renderCalc(); }); });
+  { const ft = fibTry(null, true), h = $("fib-tool"); if (ft && h) h.appendChild(ft); }
 
   // ---------- backup, restore, wipe ----------
   const LS_KEYS = ["tape-posts","knot-journal","knot-checklist","ictlab-laura","ictlab-course-done","knot-activity","knot-profile","knot-minutes","tape-settings","tape-learn-last","tape-coach-chat","tape-music-mine","tape-invest","tape-hlidac","tape-hlidac-sim"];
