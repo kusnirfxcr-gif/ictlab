@@ -3019,6 +3019,7 @@ html body .empty.es{flex-direction:row;align-items:center;gap:18px;padding:20px 
 .l-fib .fgrid{margin:6px 0 0} .l-fib .seg{margin-top:8px;max-width:260px}
 .l-tick .seg{grid-template-columns:repeat(4,minmax(0,1fr));max-width:360px}
 .l-tick .seg button{min-height:44px}
+.l-fvg .seg{margin:6px 0 2px} .l-fvg .seg button{min-height:44px} .l-fvg .seg button[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 18%,transparent);border-color:var(--accent)}
 .l-tick .seg button[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 18%,transparent);border-color:var(--accent)} .l-fib input{min-height:44px}
 .l-fib-out{display:grid;gap:2px;margin-top:10px;font-variant-numeric:tabular-nums}
 .l-fib-r{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:5px 8px;border-radius:8px;font-size:13.5px;letter-spacing:0;text-transform:none}
@@ -7288,6 +7289,35 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
         .map(x => [px(x[0])].concat(x)).sort((a, b) => b[0] - a[0]).forEach(x => { const r = el("div","l-fib-r" + (x[4] ? " " + x[4] : "")); r.appendChild(el("span","k", rs(x[1]))); r.appendChild(el("span", null, en ? x[3] : x[2])); r.appendChild(el("span","p", fmt(x[0]))); out.appendChild(mk(r)); });
       out.appendChild(mk(el("p","small muted", en ? "Range " + fmt(R) + " points. Just the arithmetic for practice, not a trade recommendation." : "Rozsah " + fmt(R) + " bodů. Jen výpočet pro procvičení, ne doporučení k obchodu."))); }
     w.appendChild(g); w.appendChild(sg); w.appendChild(out); calc(); return mk(w); }
+  // lessons about the fair value gap: the reader types the wicks of the first and third candle and sees whether a gap is there, its edges, the CE and its size
+  function fvgTry(l){
+    const tm = Array.isArray(l.terms) ? l.terms : []; if (tm[0] !== "fvg") return null;
+    const en = cfg.lang === "en", m = fvgTry.m || (fvgTry.m = {dir: "up", up: {a: "21048", b: "21071"}, down: {a: "21071", b: "21048"}});
+    const mk = n => { if (en){ const tw = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let x; while ((x = tw.nextNode())) x.__en = x.nodeValue; } return n; };
+    const w = el("div","box l-fib l-fvg"), g = el("div","fgrid"), sg = el("div","seg"), out = el("div","l-fib-out");
+    w.setAttribute("role", "group"); w.setAttribute("aria-label", en ? "Try it: find the fair value gap" : "Vyzkoušej si: najdi fair value gap"); out.setAttribute("aria-live", "polite");
+    w.appendChild(el("b", null, en ? "Try it yourself" : "Vyzkoušej si"));
+    w.appendChild(el("span", null, en ? "Pick the direction of the move and type the wicks of the first and the third candle. You will see whether a gap is there, its edges and the CE." : "Vyber směr pohybu a zadej knoty první a třetí svíčky. Uvidíš, jestli tam mezera je, její hrany a CE."));
+    const num = v => { const t = String(v).replace(/\s/g, "").replace(",", "."); return t === "" ? NaN : Number(t); };
+    const fmt = x => x.toLocaleString(en ? "en-US" : "cs-CZ", {maximumFractionDigits: 2}), pl = (x, a, b, c, d) => fmt(x) + " " + (x % 1 ? d : x === 1 ? a : x < 5 ? b : c);
+    const LB = {up: [["High 1. svíčky", "High of candle 1"], ["Low 3. svíčky", "Low of candle 3"]], down: [["Low 1. svíčky", "Low of candle 1"], ["High 3. svíčky", "High of candle 3"]]}, lbs = [], ins = [];
+    ["a", "b"].forEach((k, j) => { const lb = el("label"), tx = document.createTextNode(""), i = el("input"); i.setAttribute("inputmode", "decimal"); i.autocomplete = "off";
+      i.addEventListener("input", () => { m[m.dir][k] = i.value; calc(); }); lb.appendChild(tx); lb.appendChild(i); g.appendChild(lb); lbs.push(tx); ins.push(i); });
+    const fill = () => { const t = LB[m.dir]; lbs.forEach((tx, j) => { tx.nodeValue = en ? t[j][1] : t[j][0]; if (en) tx.__en = tx.nodeValue; }); ins[0].value = m[m.dir].a; ins[1].value = m[m.dir].b; };
+    [["up", "Růst", "Up move"], ["down", "Pokles", "Down move"]].forEach(o => { const b = el("button", null, en ? o[2] : o[1]); b.type = "button"; b.dataset.v = o[0]; b.setAttribute("aria-pressed", String(m.dir === o[0]));
+      b.addEventListener("click", () => { m.dir = o[0]; sg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.v === o[0]))); fill(); calc(); }); sg.appendChild(b); });
+    const row = (k, t, v, c) => { const r = el("div","l-fib-r" + (c ? " " + c : "")); r.appendChild(el("span","k", k)); r.appendChild(el("span", null, t)); r.appendChild(el("span","p", v)); out.appendChild(mk(r)); };
+    function calc(){ clear(out); const A = num(m[m.dir].a), B = num(m[m.dir].b), up = m.dir === "up";
+      if (!isFinite(A) || !isFinite(B) || A <= 0 || B <= 0){ out.appendChild(mk(el("p","small muted", en ? "Enter both prices, for example 21048 and 21071." : "Zadej obě ceny, třeba 21048 a 21071."))); return; }
+      const gap = up ? B - A : A - B;
+      if (gap <= 0){ out.appendChild(mk(el("p", null, en ? "No FVG here. The wicks overlap" + (gap < 0 ? " by " + fmt(-gap) + " points" : "") + ", so however big the middle candle is, no gap is left." : "FVG tu není. Knoty se překrývají" + (gap < 0 ? " o " + pl(-gap, "bod", "body", "bodů", "bodu") : "") + ", takže ať je prostřední svíčka jakkoli velká, mezera nezůstala.")));
+        out.appendChild(mk(el("p","small muted", en ? (up ? "In an up move the low of candle 3 must be above the high of candle 1." : "In a down move the high of candle 3 must be below the low of candle 1.") : (up ? "Při růstu musí být low 3. svíčky nad high 1. svíčky." : "Při poklesu musí být high 3. svíčky pod low 1. svíčky.")))); return; }
+      const top = Math.max(A, B), bot = Math.min(A, B), ce = (top + bot) / 2;
+      row(en ? "top" : "horní", up ? (en ? "top edge, low of candle 3" : "horní hrana, low 3. svíčky") : (en ? "top edge, low of candle 1. A body closing above it means the gap failed" : "horní hrana, low 1. svíčky. Tělo nad ní znamená, že mezera selhala"), fmt(top));
+      row("CE", en ? "half of the gap. A body closing beyond the CE is a warning" : "polovina mezery. Tělo za CE je varování", fmt(ce), "ote");
+      row(en ? "bottom" : "dolní", up ? (en ? "bottom edge, high of candle 1. A body closing below it means the gap failed" : "dolní hrana, high 1. svíčky. Tělo pod ní znamená, že mezera selhala") : (en ? "bottom edge, high of candle 3" : "dolní hrana, high 3. svíčky"), fmt(bot));
+      out.appendChild(mk(el("p","small muted", en ? (up ? "Bullish" : "Bearish") + " FVG " + fmt(gap) + " points high, " + fmt(gap * 4) + " ticks. The gap alone is not a reason to trade. Just the arithmetic for practice, not a trade recommendation." : (up ? "Býčí" : "Medvědí") + " FVG vysoký " + pl(gap, "bod", "body", "bodů", "bodu") + ", " + pl(gap * 4, "tick", "ticky", "ticků", "ticku") + ". Mezera sama důvod k obchodu není. Jen výpočet pro procvičení, ne doporučení k obchodu."))); }
+    w.appendChild(sg); w.appendChild(g); w.appendChild(out); fill(); calc(); return mk(w); }
   function renderLesson(){
     const box = $("l-body"), pick = $("l-pick");
     box.style.minHeight = box.offsetHeight + "px"; requestAnimationFrame(() => { box.style.minHeight = ""; });
@@ -7331,6 +7361,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     { const gb = gemBox(GEMS && GEMS.lesson && GEMS.lesson[l.id]); if (gb) box.appendChild(gb); }
     { const ft = fibTry(l); if (ft) box.appendChild(ft); }
     { const tt = tickTry(l); if (tt) box.appendChild(tt); }
+    { const fv = fvgTry(l); if (fv) box.appendChild(fv); }
     const qz = quizOf(l);
     if (!qz.length){
       const b = el("button", lp.read[l.id] ? "" : "primary", lp.read[l.id] ? "Přečteno" : "Mám přečteno");
