@@ -7320,6 +7320,33 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
       row(en ? "bottom" : "dolní", up ? (en ? "bottom edge, high of candle 1. A body closing below it means the gap failed" : "dolní hrana, high 1. svíčky. Tělo pod ní znamená, že mezera selhala") : (en ? "bottom edge, high of candle 3" : "dolní hrana, high 3. svíčky"), fmt(bot));
       out.appendChild(mk(el("p","small muted", en ? (up ? "Bullish" : "Bearish") + " FVG " + fmt(gap) + " points high, " + fmt(gap * 4) + " ticks. The gap alone is not a reason to trade. Just the arithmetic for practice, not a trade recommendation." : (up ? "Býčí" : "Medvědí") + " FVG vysoký " + pl(gap, "bod", "body", "bodů", "bodu") + ", " + pl(gap * 4, "tick", "ticky", "ticků", "ticku") + ". Mezera sama důvod k obchodu není. Jen výpočet pro procvičení, ne doporučení k obchodu."))); }
     w.appendChild(sg); w.appendChild(g); w.appendChild(out); fill(); calc(); return mk(w); }
+  // the lesson about premium and discount: the reader types the range and a price and sees where in the range the price sits, premium or discount, and whether it is in the OTE
+  function pdTry(l){
+    const tm = Array.isArray(l.terms) ? l.terms : []; if (tm[0] !== "premium") return null;
+    const en = cfg.lang === "en", m = pdTry.m || (pdTry.m = {lo: "20990", hi: "21060", px: "21012"});
+    const mk = n => { if (en){ const tw = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let x; while ((x = tw.nextNode())) x.__en = x.nodeValue; } return n; };
+    const w = el("div","box l-fib l-pd"), g = el("div","fgrid"), out = el("div","l-fib-out");
+    w.setAttribute("role", "group"); w.setAttribute("aria-label", en ? "Try it: premium or discount" : "Vyzkoušej si: premium, nebo discount"); out.setAttribute("aria-live", "polite");
+    w.appendChild(el("b", null, en ? "Try it yourself" : "Vyzkoušej si"));
+    w.appendChild(el("span", null, en ? "Type the low and high of the dealing range and a price. You will see where in the range the price sits and which side it is on." : "Zadej low a high dealing range a cenu. Uvidíš, kde v rozsahu cena leží a na které straně je."));
+    const num = v => { const t = String(v).replace(/\s/g, "").replace(",", "."); return t === "" ? NaN : Number(t); };
+    const fmt = x => x.toLocaleString(en ? "en-US" : "cs-CZ", {maximumFractionDigits: 2}), pc = x => en ? Math.round(x) + "%" : Math.round(x) + " %";
+    const fld = (cz, e, k) => { const lb = el("label", null, en ? e : cz), i = el("input"); i.setAttribute("inputmode", "decimal"); i.autocomplete = "off"; i.value = m[k]; i.addEventListener("input", () => { m[k] = i.value; calc(); }); lb.appendChild(i); g.appendChild(lb); return i; };
+    fld("Low rozsahu", "Range low", "lo"); fld("High rozsahu", "Range high", "hi"); fld("Cena", "Price", "px");
+    const row = (k, t, v, c) => { const r = el("div","l-fib-r" + (c ? " " + c : "")); r.appendChild(el("span","k", k)); r.appendChild(el("span", null, t)); r.appendChild(el("span","p", v)); out.appendChild(mk(r)); };
+    function calc(){ clear(out); const L = num(m.lo), H = num(m.hi), P = num(m.px);
+      if (!isFinite(L) || !isFinite(H) || !isFinite(P) || H <= L){ out.appendChild(mk(el("p","small muted", en ? "Enter three numbers, the high above the low." : "Zadej tři čísla, high nad low."))); return; }
+      const R = H - L, eq = L + R / 2, q = (P - L) / R * 100, x = [[H, "100 %", en ? "range high" : "high rozsahu"], [eq, "50 %", en ? "equilibrium, the half" : "equilibrium, polovina"], [L, "0 %", en ? "range low" : "low rozsahu"], [P, pc(q), en ? "your price" : "tvoje cena", "ote"]];
+      x.sort((a, b) => b[0] - a[0] || (a[3] ? -1 : 1)).forEach(r => row(en ? r[1].replace(" %", "%") : r[1], r[2], fmt(r[0]), r[3]));
+      let tx;
+      if (q > 100 || q < 0) tx = en ? "The price is " + (q > 100 ? "above the range high" : "below the range low") + ". The range is broken, so draw a new one from the new swing." : "Cena je " + (q > 100 ? "nad high rozsahu" : "pod low rozsahu") + ". Rozsah je prolomený, natáhni nový od nového swingu.";
+      else if (Math.abs(P - eq) < 1e-9) tx = en ? "The price sits exactly on equilibrium, neither cheap nor expensive." : "Cena je přesně na equilibriu, ani levná, ani drahá.";
+      else { const pr = P > eq, ote = pr ? q >= 62 && q <= 79 : q >= 21 && q <= 38;
+        tx = en ? "The price is at " + pc(q) + " of the range, " + fmt(Math.abs(P - eq)) + " points " + (pr ? "above" : "below") + " equilibrium: " + (pr ? "premium, the expensive half. ICT looks for sells here, not buys." : "discount, the cheap half. ICT looks for buys here, not sells.") + (ote ? (pr ? " It is also inside the OTE for a short (62 to 79 % from the low)." : " It is also inside the OTE for a long (62 to 79 % down from the high).").replace(/ %/g, "%") : "")
+          : "Cena je ve výšce " + pc(q) + " rozsahu, " + (d => fmt(d) + (d % 1 ? " bodu " : d === 1 ? " bod " : d < 5 ? " body " : " bodů "))(Math.abs(P - eq)) + (pr ? "nad" : "pod") + " equilibriem: " + (pr ? "premium, drahá polovina. ICT tu hledá prodeje, ne nákupy." : "discount, levná polovina. ICT tu hledá nákupy, ne prodeje.") + (ote ? (pr ? " Je zároveň v OTE pro short (62 až 79 % od low)." : " Je zároveň v OTE pro long (62 až 79 % dolů od high).") : ""); }
+      out.appendChild(mk(el("p", null, tx)));
+      out.appendChild(mk(el("p","small muted", en ? "Range " + fmt(R) + " points. Just the arithmetic for practice, not a trade recommendation." : "Rozsah " + fmt(R) + " bodů. Jen výpočet pro procvičení, ne doporučení k obchodu."))); }
+    w.appendChild(g); w.appendChild(out); calc(); return mk(w); }
   // the lesson about killzones: the reader picks a day and a New York time and sees every killzone in their own time that day, so the weeks around the clock change are visible
   function kzTry(l){
     const tm = Array.isArray(l.terms) ? l.terms : []; if (!tm.includes("killzone")) return null;
@@ -7406,6 +7433,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     { const tt = tickTry(l); if (tt) box.appendChild(tt); }
     { const fv = fvgTry(l); if (fv) box.appendChild(fv); }
     { const kz = kzTry(l); if (kz) box.appendChild(kz); }
+    { const pd = pdTry(l); if (pd) box.appendChild(pd); }
     const qz = quizOf(l);
     if (!qz.length){
       const b = el("button", lp.read[l.id] ? "" : "primary", lp.read[l.id] ? "Přečteno" : "Mám přečteno");
