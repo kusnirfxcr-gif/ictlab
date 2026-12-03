@@ -3023,6 +3023,7 @@ html body .empty.es{flex-direction:row;align-items:center;gap:18px;padding:20px 
 .l-fib .fgrid{margin:6px 0 0} .l-fib .seg{margin-top:8px;max-width:260px}
 .l-kz .chips{margin-top:8px} .l-kz .chip{min-height:44px} .l-kz .l-fib-r{grid-template-columns:58px minmax(0,1fr) auto} .l-kz .l-fib-r>span:nth-child(2){white-space:nowrap} .l-kz-day{margin:0 0 4px;font-weight:700} .l-kz-d{display:block;color:var(--muted);font-size:12px;white-space:normal}
 .l-tick .seg{grid-template-columns:repeat(4,minmax(0,1fr));max-width:360px}
+.l-risk .seg{grid-template-columns:repeat(4,minmax(0,1fr));max-width:360px} .l-risk .seg button{min-height:44px} .l-risk .seg button[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 18%,transparent);border-color:var(--accent)}
 .l-tick .seg button{min-height:44px}
 .l-sess .l-sess-now{min-height:44px;width:100%}
 .l-note{display:grid;gap:6px;margin:14px 0 0}
@@ -7389,6 +7390,36 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
       row(en ? "bottom" : "dolní", up ? (en ? "bottom edge, high of candle 1. A body closing below it means the gap failed" : "dolní hrana, high 1. svíčky. Tělo pod ní znamená, že mezera selhala") : (en ? "bottom edge, high of candle 3" : "dolní hrana, high 3. svíčky"), fmt(bot));
       out.appendChild(mk(el("p","small muted", en ? (up ? "Bullish" : "Bearish") + " FVG " + fmt(gap) + " points high, " + fmt(gap * 4) + " ticks. The gap alone is not a reason to trade. Just the arithmetic for practice, not a trade recommendation." : (up ? "Býčí" : "Medvědí") + " FVG vysoký " + pl(gap, "bod", "body", "bodů", "bodu") + ", " + pl(gap * 4, "tick", "ticky", "ticků", "ticku") + ". Mezera sama důvod k obchodu není. Jen výpočet pro procvičení, ne doporučení k obchodu."))); }
     w.appendChild(sg); w.appendChild(g); w.appendChild(out); fill(); calc(); return mk(w); }
+  // the lesson with the stop: the reader types entry, stop and an optional target, picks a market and sees the risk in points, ticks and dollars and the reward in R
+  function riskTry(l){
+    const tm = Array.isArray(l.terms) ? l.terms : []; if (!tm.includes("stop")) return null;
+    const en = cfg.lang === "en", m = riskTry.m || (riskTry.m = {mk: "MNQ", en: "21059.5", st: "21004", tg: "", n: "1"}), VAL = {NQ: 20, MNQ: 2, ES: 50, MES: 5};
+    const mk = n => { if (en){ const tw = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let x; while ((x = tw.nextNode())) x.__en = x.nodeValue; } return n; };
+    const num = v => { const t = String(v).replace(/\s/g, "").replace(",", "."); return t === "" ? NaN : Number(t); };
+    const fmt = x => x.toLocaleString(en ? "en-US" : "cs-CZ", {maximumFractionDigits: 2}), pl = (x, a, b, c, d) => fmt(x) + " " + (x % 1 ? d : x === 1 ? a : x < 5 ? b : c);
+    const fld = (cz, e, k, ph) => { const lb = el("label", null, en ? e : cz), i = el("input"); i.setAttribute("inputmode", "decimal"); i.autocomplete = "off"; i.value = m[k]; if (ph) i.placeholder = ph; i.addEventListener("input", () => { m[k] = i.value; calc(); }); lb.appendChild(i); g.appendChild(lb); return i; };
+    const row = (k, t, v, c) => { const r = el("div","l-fib-r" + (c ? " " + c : "")); r.appendChild(el("span","k", k)); r.appendChild(el("span", null, t)); r.appendChild(el("span","p", v)); out.appendChild(mk(r)); };
+    const w = el("div","box l-fib l-risk"), g = el("div","fgrid"), sg = el("div","seg"), out = el("div","l-fib-out");
+    w.setAttribute("role", "group"); w.setAttribute("aria-label", en ? "Try it: what the stop costs" : "Vyzkoušej si: kolik stojí stop"); out.setAttribute("aria-live", "polite");
+    w.appendChild(el("b", null, en ? "Try it yourself" : "Vyzkoušej si"));
+    w.appendChild(el("span", null, en ? "Type the entry and the stop, and a target if you have one. You will see how much the trade risks and what the target is worth in R." : "Zadej vstup a stop, případně i cíl. Uvidíš, kolik obchod riskuje a kolik R je cíl."));
+    fld("Vstup", "Entry", "en"); fld("Stop", "Stop", "st"); fld("Cíl (nepovinné)", "Target (optional)", "tg"); const ni = fld("Počet kontraktů", "Contracts", "n"); ni.setAttribute("inputmode", "numeric");
+    ["NQ", "MNQ", "ES", "MES"].forEach(v => { const b = el("button", null, v); b.type = "button"; b.dataset.v = v; b.setAttribute("aria-pressed", String(m.mk === v));
+      b.addEventListener("click", () => { m.mk = v; sg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.v === v))); calc(); }); sg.appendChild(b); });
+    const usd = x => en ? "$" + x.toLocaleString("en-US", {maximumFractionDigits: 2}) : fmt(x) + " USD";
+    function calc(){ clear(out); const E = num(m.en), S = num(m.st), T = num(m.tg), N = num(m.n), v = VAL[m.mk];
+      if (!isFinite(E) || !isFinite(S) || E <= 0 || S <= 0 || E === S || !isFinite(N) || N < 1 || N > 1000 || N % 1){ out.appendChild(mk(el("p","small muted", en ? "Enter the entry and a different stop price, and a whole number of contracts." : "Zadej vstup, jinou cenu stopu a celý počet kontraktů."))); return; }
+      const lg = S < E, rp = Math.abs(E - S);
+      row(lg ? "Long" : "Short", en ? (lg ? "the stop is below the entry, so it is a long" : "the stop is above the entry, so it is a short") : (lg ? "stop je pod vstupem, takže jde o long" : "stop je nad vstupem, takže jde o short"), "");
+      row(en ? "risk" : "riziko", en ? "distance to the stop, " + fmt(rp * 4) + " ticks" : "vzdálenost ke stopu, " + pl(rp * 4, "tick", "ticky", "ticků", "ticku"), en ? fmt(rp) + " pts" : pl(rp, "bod", "body", "bodů", "bodu"));
+      row("1R", en ? "lost at the stop, " + N + " × " + m.mk + " at " + usd(v) + " a point" : "ztráta na stopu, " + N + " × " + m.mk + " po " + usd(v) + " za bod", usd(rp * v * N), "ote");
+      if (isFinite(T) && T > 0){ const rw = lg ? T - E : E - T;
+        if (rw <= 0) out.appendChild(mk(el("p","small muted", en ? "The target must be on the other side of the entry than the stop." : "Cíl musí být na opačné straně vstupu než stop.")));
+        else { const R = rw / rp; row(R.toLocaleString(en ? "en-US" : "cs-CZ", {maximumFractionDigits: 1}) + "R", en ? "target " + fmt(rw) + " points away" : "cíl " + pl(rw, "bod", "body", "bodů", "bodu") + " daleko", usd(rw * v * N));
+          if (R < 1) out.appendChild(mk(el("p","small muted", en ? "The target is closer than the stop: a win pays less than a loss costs." : "Cíl je blíž než stop: výhra vynese méně, než stojí ztráta."))); } }
+      if ((rp * 4) % 1) out.appendChild(mk(el("p","small muted", en ? "Prices move in steps of 0.25, so the stop distance gets rounded in practice." : "Cena se hýbe po 0,25 bodu, takže vzdálenost stopu se v praxi zaokrouhlí.")));
+      out.appendChild(mk(el("p","small muted", en ? "Without fees and slippage. Just the arithmetic for practice, not a trade recommendation." : "Bez poplatků a skluzu. Jen výpočet pro procvičení, ne doporučení k obchodu."))); }
+    w.appendChild(g); w.appendChild(sg); w.appendChild(out); calc(); return mk(w); }
   // the lesson about premium and discount: the reader types the range and a price and sees where in the range the price sits, premium or discount, and whether it is in the OTE
   function pdTry(l){
     const tm = Array.isArray(l.terms) ? l.terms : []; if (tm[0] !== "premium") return null;
@@ -7506,6 +7537,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     { const fv = fvgTry(l); if (fv) box.appendChild(fv); }
     { const kz = kzTry(l); if (kz) box.appendChild(kz); }
     { const pd = pdTry(l); if (pd) box.appendChild(pd); }
+    { const rk = riskTry(l); if (rk) box.appendChild(rk); }
     const qz = quizOf(l);
     if (!qz.length){
       const b = el("button", lp.read[l.id] ? "" : "primary", lp.read[l.id] ? "Přečteno" : "Mám přečteno");
