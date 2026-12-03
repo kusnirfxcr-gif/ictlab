@@ -381,6 +381,8 @@ form.inline input{flex:1;min-width:0}
 button.ck-del{padding:2px 9px;border-radius:8px;font-size:15px;line-height:1.2;color:var(--muted);background:transparent;border-color:transparent}
 button.ck-del:hover{color:var(--bad);border-color:var(--line)}
 @media (pointer:coarse){.ck-row>button.ck-del{min-width:40px;min-height:40px;margin:-8px -8px -8px 0;font-size:18px}}
+/* on touch screens the whole row of the pre-entry checklist (box and question, up to the delete button) ticks the box: an invisible tap area fills the gap between rows */
+@media (pointer:coarse){.ck-row{position:relative}.ck-row>label::before{content:"";position:absolute;left:-4px;right:44px;top:-4px;bottom:-4px}.ck-row>button.ck-del{position:relative;z-index:1}}
 .ck-row input[type=checkbox]{appearance:none;-webkit-appearance:none;width:22px;height:22px;margin:2px 0 0;padding:0;border-radius:7px;border:1.5px solid #3a3a43;background:#0d0d10;display:grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s,transform .15s}
 .ck-row input[type=checkbox]::after{content:"";width:10px;height:5px;margin-top:-2px;border-left:2px solid var(--bg);border-bottom:2px solid var(--bg);transform:rotate(-45deg) scale(0);transition:transform .2s cubic-bezier(.2,.8,.2,1)}
 .ck-row input[type=checkbox]:checked{background:var(--ink);border-color:var(--ink)}
