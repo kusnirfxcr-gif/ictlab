@@ -3014,7 +3014,10 @@ html body .empty.es{flex-direction:row;align-items:center;gap:18px;padding:20px 
 .l-nav-t{font-size:13.5px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .l-nav-d{font-size:11.5px;color:var(--muted)}
 .l-gap{display:grid;gap:8px;margin:0 0 14px;padding:0 0 14px;border-bottom:1px solid var(--line)} .l-gap p{margin:0}
-.l-fib .fgrid{margin:6px 0 0} .l-fib .seg{margin-top:8px;max-width:260px} .l-fib input{min-height:44px}
+.l-fib .fgrid{margin:6px 0 0} .l-fib .seg{margin-top:8px;max-width:260px}
+.l-tick .seg{grid-template-columns:repeat(4,minmax(0,1fr));max-width:360px}
+.l-tick .seg button{min-height:44px}
+.l-tick .seg button[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 18%,transparent);border-color:var(--accent)} .l-fib input{min-height:44px}
 .l-fib-out{display:grid;gap:2px;margin-top:10px;font-variant-numeric:tabular-nums}
 .l-fib-r{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:5px 8px;border-radius:8px;font-size:13.5px;letter-spacing:0;text-transform:none}
 .l-fib-r.ote{background:color-mix(in srgb,var(--accent) 14%,transparent)}
@@ -7231,6 +7234,32 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
       b.addEventListener("click", () => { if (x.id === l.id) return; curLesson = x.id; renderLesson(); const t = $("l-body"); if (t && t.scrollIntoView) t.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"}); });
       ul.appendChild(b); });
     d.appendChild(ul); return d; }
+  // the lesson about points and ticks: the reader picks a market, types a move in points and sees the ticks and the dollars per contract
+  function tickTry(l){
+    const tm = Array.isArray(l.terms) ? l.terms : []; if (!tm.includes("tick")) return null;
+    const en = cfg.lang === "en", m = tickTry.m || (tickTry.m = {mk: "NQ", pts: "10", n: "1"}), VAL = {NQ: 20, MNQ: 2, ES: 50, MES: 5}, SIB = {NQ: "MNQ", MNQ: "NQ", ES: "MES", MES: "ES"};
+    const mk = n => { if (en){ const tw = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let x; while ((x = tw.nextNode())) x.__en = x.nodeValue; } return n; };
+    const w = el("div","box l-fib l-tick"), g = el("div","fgrid"), sg = el("div","seg"), out = el("div","l-fib-out");
+    w.setAttribute("role", "group"); w.setAttribute("aria-label", en ? "Try it: points, ticks and dollars" : "Vyzkoušej si: body, ticky a dolary"); out.setAttribute("aria-live", "polite");
+    w.appendChild(el("b", null, en ? "Try it yourself" : "Vyzkoušej si"));
+    w.appendChild(el("span", null, en ? "Pick a market and type how many points the price moved. You will see the ticks and what it means in dollars." : "Vyber trh a zadej, o kolik bodů se cena pohnula. Uvidíš ticky a kolik to dělá v dolarech."));
+    const num = v => { const t = String(v).replace(/\s/g, "").replace(",", "."); return t === "" ? NaN : Number(t); };
+    const fmt = (x, d) => x.toLocaleString(en ? "en-US" : "cs-CZ", {minimumFractionDigits: d || 0, maximumFractionDigits: d == null ? 2 : d}), usd = x => en ? "$" + fmt(x, x % 1 ? 2 : 0) : fmt(x, x % 1 ? 2 : 0) + " USD";
+    const fld = (cz, e, k, im) => { const lb = el("label", null, en ? e : cz), i = el("input"); i.setAttribute("inputmode", im); i.autocomplete = "off"; i.value = m[k]; i.addEventListener("input", () => { m[k] = i.value; calc(); }); lb.appendChild(i); g.appendChild(lb); return i; };
+    fld("Pohyb v bodech", "Move in points", "pts", "decimal"); fld("Počet kontraktů", "Contracts", "n", "numeric");
+    ["NQ", "MNQ", "ES", "MES"].forEach(v => { const b = el("button", null, v); b.type = "button"; b.dataset.v = v; b.setAttribute("aria-pressed", String(m.mk === v));
+      b.addEventListener("click", () => { m.mk = v; sg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.v === v))); calc(); }); sg.appendChild(b); });
+    const row = (k, t, v) => { const r = el("div","l-fib-r"); r.appendChild(el("span","k", k)); r.appendChild(el("span", null, t)); r.appendChild(el("span","p", v)); out.appendChild(mk(r)); };
+    function calc(){ clear(out); const P = Math.abs(num(m.pts)), N = num(m.n), v = VAL[m.mk], sb = SIB[m.mk];
+      if (!isFinite(P) || P <= 0 || P > 100000 || !isFinite(N) || N < 1 || N > 1000 || N % 1){ out.appendChild(mk(el("p","small muted", en ? "Enter the points (for example 10 or 2.5) and a whole number of contracts." : "Zadej body (třeba 10 nebo 2,5) a celý počet kontraktů."))); return; }
+      const tk = P * 4;
+      row(en ? "ticks" : "ticky", en ? "a tick is 0.25 of a point, 4 ticks make a point" : "tick je 0,25 bodu, 4 ticky dělají bod", fmt(tk));
+      row("1×", (en ? "one " + m.mk + " contract, " + usd(v) + " a point" : "jeden kontrakt " + m.mk + ", " + usd(v) + " za bod"), usd(P * v));
+      if (N > 1) row(fmt(N) + "×", en ? N + " contracts" : N + (N < 5 ? " kontrakty" : " kontraktů"), usd(P * v * N));
+      row(sb, en ? "the same move on one " + sb + ", " + usd(VAL[sb]) + " a point" : "stejný pohyb na jednom " + sb + ", " + usd(VAL[sb]) + " za bod", usd(P * VAL[sb]));
+      if (tk % 1) out.appendChild(mk(el("p","small muted", en ? "The price moves in steps of 0.25, so a move of " + fmt(P) + " points cannot happen. Closest: " + fmt(Math.round(tk) / 4) + " points." : "Cena se hýbe po 0,25 bodu, takže pohyb o " + fmt(P) + " bodu nenastane. Nejblíž je " + fmt(Math.round(tk) / 4) + " bodu.")));
+      out.appendChild(mk(el("p","small muted", en ? "Just the arithmetic for practice, without fees. Not a trade recommendation." : "Jen výpočet pro procvičení, bez poplatků. Ne doporučení k obchodu."))); }
+    w.appendChild(g); w.appendChild(sg); w.appendChild(out); calc(); return mk(w); }
   // lessons about Fibonacci / OTE: the reader types the range low and high and sees where 50 %, the OTE band, the stop side and the targets land
   function fibTry(l){
     const tm = Array.isArray(l.terms) ? l.terms : []; if (!tm.includes("ote") && !tm.includes("fib")) return null;
@@ -7299,6 +7328,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     if (l.remember){ const rm = el("div","box"); rm.appendChild(el("b", null, "Zapamatuj si")); rm.appendChild(el("span", null, l.remember)); box.appendChild(rm); }
     { const gb = gemBox(GEMS && GEMS.lesson && GEMS.lesson[l.id]); if (gb) box.appendChild(gb); }
     { const ft = fibTry(l); if (ft) box.appendChild(ft); }
+    { const tt = tickTry(l); if (tt) box.appendChild(tt); }
     const qz = quizOf(l);
     if (!qz.length){
       const b = el("button", lp.read[l.id] ? "" : "primary", lp.read[l.id] ? "Přečteno" : "Mám přečteno");
