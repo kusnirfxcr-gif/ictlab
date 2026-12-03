@@ -7420,6 +7420,36 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
       if ((rp * 4) % 1) out.appendChild(mk(el("p","small muted", en ? "Prices move in steps of 0.25, so the stop distance gets rounded in practice." : "Cena se hýbe po 0,25 bodu, takže vzdálenost stopu se v praxi zaokrouhlí.")));
       out.appendChild(mk(el("p","small muted", en ? "Without fees and slippage. Just the arithmetic for practice, not a trade recommendation." : "Bez poplatků a skluzu. Jen výpočet pro procvičení, ne doporučení k obchodu."))); }
     w.appendChild(g); w.appendChild(sg); w.appendChild(out); calc(); return mk(w); }
+  // the lesson about the inverse FVG: the reader types the gap edges and where a candle body closed and sees whether the gap held, is under pressure or has turned into an inverse FVG
+  function ifvgTry(l){
+    const tm = Array.isArray(l.terms) ? l.terms : []; if (tm[0] !== "ifvg") return null;
+    const en = cfg.lang === "en", m = ifvgTry.m || (ifvgTry.m = {dir: "bull", hi: "21071", lo: "21048", cl: "21039"});
+    const mk = n => { if (en){ const tw = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let x; while ((x = tw.nextNode())) x.__en = x.nodeValue; } return n; };
+    const num = v => { const t = String(v).replace(/\s/g, "").replace(",", "."); return t === "" ? NaN : Number(t); };
+    const fmt = x => x.toLocaleString(en ? "en-US" : "cs-CZ", {maximumFractionDigits: 2}), pl = (x, a, b, c, d) => fmt(x) + " " + (x % 1 ? d : x === 1 ? a : x < 5 ? b : c);
+    const fld = (cz, e, k, ph) => { const lb = el("label", null, en ? e : cz), i = el("input"); i.setAttribute("inputmode", "decimal"); i.autocomplete = "off"; i.value = m[k]; if (ph) i.placeholder = ph; i.addEventListener("input", () => { m[k] = i.value; calc(); }); lb.appendChild(i); g.appendChild(lb); return i; };
+    const row = (k, t, v, c) => { const r = el("div","l-fib-r" + (c ? " " + c : "")); r.appendChild(el("span","k", k)); r.appendChild(el("span", null, t)); r.appendChild(el("span","p", v)); out.appendChild(mk(r)); };
+    const w = el("div","box l-fib l-fvg"), g = el("div","fgrid"), sg = el("div","seg"), out = el("div","l-fib-out");
+    w.setAttribute("role", "group"); w.setAttribute("aria-label", en ? "Try it: did the gap turn?" : "Vyzkoušej si: otočila se mezera?"); out.setAttribute("aria-live", "polite");
+    w.appendChild(el("b", null, en ? "Try it yourself" : "Vyzkoušej si"));
+    w.appendChild(el("span", null, en ? "Pick the original gap, type its edges and where the candle body closed. You will see whether the gap held or turned into an inverse FVG." : "Vyber původní mezeru, zadej její hrany a kde zavřelo tělo svíčky. Uvidíš, jestli mezera drží, nebo se z ní stal inverzní FVG."));
+    [["bull", "Býčí mezera", "Bullish gap"], ["bear", "Medvědí mezera", "Bearish gap"]].forEach(o => { const b = el("button", null, en ? o[2] : o[1]); b.type = "button"; b.dataset.v = o[0]; b.setAttribute("aria-pressed", String(m.dir === o[0]));
+      b.addEventListener("click", () => { m.dir = o[0]; sg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.v === o[0]))); calc(); }); sg.appendChild(b); });
+    fld("Horní hrana", "Top edge", "hi"); fld("Dolní hrana", "Bottom edge", "lo"); fld("Zavření těla", "Body close", "cl");
+    function calc(){ clear(out); const H = num(m.hi), L = num(m.lo), C = num(m.cl), bu = m.dir === "bull";
+      if (!isFinite(H) || !isFinite(L) || !isFinite(C) || H <= L || L <= 0){ out.appendChild(mk(el("p","small muted", en ? "Enter three prices, the top edge above the bottom edge." : "Zadej tři ceny, horní hranu nad dolní."))); return; }
+      const ce = (H + L) / 2, inv = bu ? C < L : C > H, warn = !inv && (bu ? C < ce : C > ce);
+      out.appendChild(mk(el("p", null, inv ? (en ? "Inverse FVG. The body closed " + (bu ? "below" : "above") + " the whole gap, so it failed. On the next return it often works the other way round: " + (bu ? "as a ceiling, support turned into resistance." : "as a floor, resistance turned into support.") : "Inverzní FVG. Tělo zavřelo " + (bu ? "pod" : "nad") + " celou mezerou, takže selhala. Při dalším návratu často funguje obráceně: " + (bu ? "jako strop, z podpory je odpor." : "jako podlaha, z odporu je podpora."))
+        : warn ? (en ? "Not inverse yet. The body closed beyond the CE but not beyond the whole gap: a warning, the gap is under pressure." : "Inverze zatím není. Tělo zavřelo za CE, ale ne za celou mezerou: varování, mezera je pod tlakem.")
+        : (en ? "The gap holds. The body did not close beyond the CE, a wick through it changes nothing." : "Mezera drží. Tělo nezavřelo za CE, knot skrz nic neruší."))));
+      const far = inv ? (bu ? H : L) : (bu ? L : H), near = inv ? (bu ? L : H) : (bu ? H : L);
+      [[H, en ? "top" : "horní", far === H ? (en ? (inv ? "the far edge, the stop goes beyond it. A body closing back above it ends the inversion" : "top edge, a body closing above it would turn the gap") : (inv ? "vzdálenější hrana, stop patří za ni. Tělo zpět nad ní inverzi ruší" : "horní hrana, tělo nad ní by mezeru otočilo")) : inv ? (en ? "the near edge, price reaches it first" : "bližší hrana, k ní cena dojde první") : (en ? "top edge" : "horní hrana"), ""],
+       [ce, "CE", inv ? (en ? "half of the gap, where the entry is usually looked for" : "polovina mezery, kolem ní se nejčastěji hledá vstup") : (en ? "half of the gap" : "polovina mezery"), "ote"],
+       [L, en ? "bottom" : "dolní", far === L ? (en ? (inv ? "the far edge, the stop goes beyond it. A body closing back below it ends the inversion" : "bottom edge, a body closing below it would turn the gap") : (inv ? "vzdálenější hrana, stop patří za ni. Tělo zpět pod ní inverzi ruší" : "dolní hrana, tělo pod ní by mezeru otočilo")) : inv ? (en ? "the near edge, price reaches it first" : "bližší hrana, k ní cena dojde první") : (en ? "bottom edge" : "dolní hrana"), ""],
+       [C, en ? "body" : "tělo", en ? "where the candle body closed" : "kde zavřelo tělo svíčky", ""]]
+        .sort((a, b) => b[0] - a[0]).forEach(x => row(x[1], x[2], fmt(x[0]), x[3]));
+      out.appendChild(mk(el("p","small muted", inv ? (en ? "From the CE to the far edge is " + fmt(H - ce) + " points before any buffer. It counts most together with a break of structure. Just the arithmetic for practice, not a trade recommendation." : "Od CE k vzdálenější hraně je to " + pl(H - ce, "bod", "body", "bodů", "bodu") + " bez rezervy. Nejvíc váží spolu se zlomem struktury. Jen výpočet pro procvičení, ne doporučení k obchodu.") : (en ? "Only the body close decides, not the wick. Just the arithmetic for practice, not a trade recommendation." : "Rozhoduje jen zavření těla, ne knot. Jen výpočet pro procvičení, ne doporučení k obchodu.")))); }
+    w.appendChild(sg); w.appendChild(g); w.appendChild(out); calc(); return mk(w); }
   // the lesson about premium and discount: the reader types the range and a price and sees where in the range the price sits, premium or discount, and whether it is in the OTE
   function pdTry(l){
     const tm = Array.isArray(l.terms) ? l.terms : []; if (tm[0] !== "premium") return null;
@@ -7537,6 +7567,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     { const fv = fvgTry(l); if (fv) box.appendChild(fv); }
     { const kz = kzTry(l); if (kz) box.appendChild(kz); }
     { const pd = pdTry(l); if (pd) box.appendChild(pd); }
+    { const iv = ifvgTry(l); if (iv) box.appendChild(iv); }
     { const rk = riskTry(l); if (rk) box.appendChild(rk); }
     const qz = quizOf(l);
     if (!qz.length){
