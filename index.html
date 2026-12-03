@@ -3809,6 +3809,17 @@ html body .wel.wl2 .wd-early ol{display:grid;gap:14px;margin:0;padding:0;list-st
 html body .wel.wl2 .wd-early li{counter-increment:wd;display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;font:400 14.5px/1.45 Inter;color:#c9c9d1}
 html body .wel.wl2 .wd-early li::before{content:counter(wd);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.14);font:650 12.5px/1 Inter;color:#f4f4f6}
 html body .wel.wl2 .wd-early li b{display:block;font-weight:600;color:#f4f4f6}
+/* under the reviews call to action: the latest entry of What's new, folded */
+html body .wel.wl2 .wel-upd{margin-top:22px;font:500 13.5px/1.5 Inter,system-ui,sans-serif;color:#a9a9b4}
+html body .wel.wl2 .wel-upd i{display:inline-block;width:7px;height:7px;margin-right:9px;border-radius:50%;background:#34d399;vertical-align:1px;box-shadow:0 0 0 3px rgba(52,211,153,.15)}
+html body .wel.wl2 .wel-upd p{margin:0}
+html body .wel.wl2 .wel-upd summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;min-height:44px;color:#c9c9d1}
+html body .wel.wl2 .wel-upd summary::-webkit-details-marker{display:none}
+html body .wel.wl2 .wel-upd summary::after{content:"+";margin-left:10px;font-size:16px;color:#8d8d98}
+html body .wel.wl2 .wel-upd details[open] summary::after{content:"\2212"}
+html body .wel.wl2 .wel-upd ul{margin:6px 0 0;padding:0 0 0 18px;display:grid;gap:7px;max-width:560px}
+html body .wel.wl2 .wel-upd li{display:list-item;font:400 13.5px/1.5 Inter,system-ui,sans-serif;color:#a9a9b4;counter-increment:none}
+html body .wel.wl2 .wel-upd li::before{content:none}
 /* the app window's tabs and its journal and course panes */
 html body .wel.wl2 .wd-tabs{position:relative}
 html body .wel.wl2 .wd-tabs span{display:none}
@@ -14602,7 +14613,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
     return '<div class="rv"><div class="wd-imp"><div class="wd-imph"><span class="lg2" aria-hidden="true"><img src="tradovate.png" alt="" width="24" height="24" decoding="async"></span><div><b>Tradovate</b><small><i aria-hidden="true"></i>' + esc(T.sync) + '</small></div><span class="icnt">0 ' + esc(D.of) + ' 5</span></div><ul class="wd-rows"></ul></div>'
       + '<div class="wel-soon"><span>' + esc(T.soon) + "</span></div></div>"; }
   function welEarlyHtml(D, esc){
-    return '<section class="wel-sec"><div class="ww"><div class="wd-early rv"><div><p class="wel-k">' + esc(D.eK) + "</p><h2>" + esc(D.eH) + '</h2><p class="wel-p">' + esc(D.eP) + '</p><div class="wel-cta"><button type="button" class="wel-b pri" data-a="up">' + esc(D.eB) + wdArrow + "</button></div></div>"
+    return '<section class="wel-sec"><div class="ww"><div class="wd-early rv"><div><p class="wel-k">' + esc(D.eK) + "</p><h2>" + esc(D.eH) + '</h2><p class="wel-p">' + esc(D.eP) + '</p><div class="wel-cta"><button type="button" class="wel-b pri" data-a="up">' + esc(D.eB) + wdArrow + '</button></div><div class="wel-upd" hidden></div></div>'
       + "<ol>" + D.eS.map(s => "<li><span><b>" + esc(s[0]) + "</b>" + esc(s[1]) + "</span></li>").join("") + "</ol></div></div></section>"; }
   // everything that moves on the welcome page; returns a function that stops it all when the page closes
   function welDemo(w, rm){
@@ -14893,6 +14904,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
       // a plan picked on the welcome page: remembered, then the sign-up opens with it, and payment follows the moment the account exists
       else if (k === "buy"){ planIntentSet(a.dataset.plan, !!w._yr); go("up"); try { gateBuyPaint(); } catch(e){} } });
     welPlanPaint(w);
+    try { welUpd(w); } catch(e){ if (window.console) console.error(e); }
     try { w._wd = welDemo(w, rm); } catch(e){ if (window.console) console.error(e); }
     // the nav gets a hairline once the page moves; the mountains drift a little slower than the page
     const end = w.querySelector(".wel-end>i"); let st = 0;
@@ -14955,6 +14967,16 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
       + rows.map(r => '<tr><th scope="row">' + L(r[0][0], r[0][1]) + "</th>" + r[1].map(cell).join("") + "</tr>").join("") + "</tbody></table></div></details>"; }
   function welPer(w, yr){ w._yr = yr; w.querySelectorAll("[data-per]").forEach(b => b.setAttribute("aria-pressed", String((b.dataset.per === "y") === yr))); w.querySelectorAll(".wel-pc [data-m]").forEach(n => { n.textContent = yr ? n.dataset.y : n.dataset.m; }); welPlanPaint(w); }
   // button labels follow the selling switch: Buy when the payment link exists, otherwise Choose (or I'm interested for a plan still being prepared)
+  // a new product without reviews: show that it keeps improving, with the latest entry of What's new (the list in #novinky)
+  function welUpd(w){ const box = w.querySelector(".wel-upd"), sec = document.getElementById("v-novinky"); if (!box || !sec) return;
+    const k = sec.querySelector(".kick"), ul = k && k.nextElementSibling, dm = k && /^(\d{1,2})\. ?(\d{1,2})\. ?(\d{4})$/.exec(k.textContent.trim()); if (!dm || !ul || ul.tagName !== "UL") return;
+    const items = [...ul.children].map(li => li.textContent.replace(/\s+/g, " ").trim()).filter(Boolean); if (!items.length) return;
+    const draw = map => { const en = cfg.lang === "en", d = new Date(+dm[3], +dm[2] - 1, +dm[1]), ds = en ? d.toLocaleDateString("en-GB", {day: "numeric", month: "short", year: "numeric"}) : dm[1] + ". " + dm[2] + ". " + dm[3], n = items.length;
+      const list = en ? (map ? items.map(t => map[t]).filter(v => typeof v === "string") : []) : items, esc = v => String(v).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"})[c]);
+      const head = en ? "Updated " + ds + " · " + n + (n === 1 ? " improvement" : " improvements") : "Aktualizováno " + ds + " · " + n + " vylepšení";
+      box.innerHTML = (list.length ? '<details><summary><i aria-hidden="true"></i>' + esc(head) + '</summary><ul>' + list.map(t => "<li>" + esc(t) + "</li>").join("") + "</ul></details>" : '<p><i aria-hidden="true"></i>' + esc(head) + "</p>");
+      box.hidden = false; };
+    if (cfg.lang === "en"){ draw(null); try { enLoad().then(m => { if (w.isConnected && cfg.lang === "en") draw(m); }); } catch(e){} } else draw(); }
   function welPlanPaint(w){ w = w || welEl; if (!w) return; const T = WEL_TX[cfg.lang === "en" ? "en" : "cs"], st = siteNow(), pay = (st && st.pay) || {}, ok = v => /^https:\/\//.test(v || ""), on = !!planLock;
     // a way to reach a person, shown once the operator e-mail is filled in data/site.json ("op": {"email"})
     try { const ct = w.querySelector(".wel-ct"), em = st && st.op && st.op.email; if (ct){ const good = typeof em === "string" && /^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(em); ct.hidden = !good; if (good) ct.href = "mailto:" + em; } } catch(e){}
