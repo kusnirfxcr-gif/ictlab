@@ -616,6 +616,7 @@ button.sitem .pill{flex:none;color:var(--muted);font-size:11px;margin-top:2px}
 .jbar{display:flex;flex-wrap:wrap;gap:8px}
 .jbar select,.jbar input{width:auto;flex:1 1 150px;padding:8px 10px;font-size:13.5px;background:var(--surface)}
 .jbar select.on{border-color:var(--ink)}
+.jbar input.jf-date{flex:0 1 150px;min-width:0}
 .jtab{display:flex;flex-direction:column;gap:16px}
 button.trow{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px 12px 17px;border-radius:16px;background:var(--surface2);position:relative;overflow:hidden;font-weight:400}
 button.trow::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--good)}
@@ -9458,7 +9459,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
   const jf = {per: "all", sym: "", setup: "", dir: "", res: "", tag: "", q: "", dh: "", rb: "", gf: null};
   // jf.gf: {t: table title, k: row key, fn: the table's key function, lab: label shown on the filter chip}
   const gfOk = t => { const k = jf.gf.fn(t); return Array.isArray(k) ? k.map(String).indexOf(jf.gf.k) >= 0 : k != null && String(k) === jf.gf.k; };
-  const PERIODS = [["all","Celé období"],["today","Dnes"],["7","Posledních 7 dní"],["30","Posledních 30 dní"],["month","Tento měsíc"],["prev","Minulý měsíc"],["year","Letos"]];
+  const PERIODS = [["all","Celé období"],["today","Dnes"],["7","Posledních 7 dní"],["30","Posledních 30 dní"],["month","Tento měsíc"],["prev","Minulý měsíc"],["year","Letos"],["range","Vlastní období"]];
   function inPeriod(t, per){
     const d = new Date(t.ts), n = new Date();
     if (per === "today") return dayKey(d) === dayKey(n);
@@ -9466,6 +9467,8 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     if (per === "month") return d.getFullYear() === n.getFullYear() && d.getMonth() === n.getMonth();
     if (per === "prev"){ const p = new Date(n.getFullYear(), n.getMonth() - 1, 1); return d.getFullYear() === p.getFullYear() && d.getMonth() === p.getMonth(); }
     if (per === "year") return d.getFullYear() === n.getFullYear();
+    // custom range from the period filter: both days included, compared as local YYYY-MM-DD keys
+    if (per === "range"){ const k = dayKey(d); return (!jf.from || k >= jf.from) && (!jf.to || k <= jf.to); }
     if (per === "week" || per === "prevweek"){ const ws = new Date(n.getFullYear(), n.getMonth(), n.getDate() - (n.getDay() + 6) % 7), pw = new Date(ws.getFullYear(), ws.getMonth(), ws.getDate() - 7); return per === "week" ? d >= ws : d >= pw && d < ws; }
     return true;
   }
@@ -9495,7 +9498,10 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     [["per", PERIODS, "Období"]].concat(symsUsed.length > 1 ? [["sym", [["","Všechny trhy"]].concat(symsUsed.map(x => [x, x])), "Trh"]] : []).concat([["setup", [["","Všechny setupy"]].concat(setups.map(x => [x, x])), "Setup"], ["dir", [["","Long i short"],["long","Long"],["short","Short"]], "Směr"],
      ["res", [["","Zisky i ztráty"],["win","Jen zisky"],["loss","Jen ztráty"]], "Výsledek"], ["tag", [["","Všechny chyby"]].concat(tgs.map(x => [x, x])), "Chyba"]]).forEach(f => {
       const s = sel(f[1], jf[f[0]]); s.setAttribute("aria-label", f[2]); if (jf[f[0]] && f[0] !== "per" || (f[0] === "per" && jf.per !== "all")) s.classList.add("on");
-      s.addEventListener("change", () => { jf[f[0]] = s.value; listMax = 40; refreshAll(); }); box.appendChild(s); });
+      s.addEventListener("change", () => { jf[f[0]] = s.value; if (f[0] === "per" && s.value === "range" && !jf.from && !jf.to){ const a = new Date(); a.setDate(a.getDate() - 29); jf.from = dayKey(a); jf.to = dayKey(); } listMax = 40; refreshAll(); }); box.appendChild(s);
+      // custom period: two day pickers right after the period list
+      if (f[0] === "per" && jf.per === "range"){ const en = cfg.lang === "en"; [["from", en ? "From" : "Od"], ["to", en ? "To" : "Do"]].forEach(x => { const i = inp("date", jf[x[0]] || ""); i.className = "jf-date"; i.max = dayKey(); i.setAttribute("aria-label", x[1]); i.title = x[1];
+        i.addEventListener("change", () => { jf[x[0]] = i.value; if (jf.from && jf.to && jf.from > jf.to){ const t = jf.from; jf.from = jf.to; jf.to = t; } listMax = 40; i.blur(); refreshAll(); }); box.appendChild(i); }); } });
     const q = inp("search", jf.q, "Hledat v obchodech"); q.setAttribute("aria-label","Hledat v obchodech"); q.addEventListener("input", () => { jf.q = q.value; listMax = 40; renderTradeList(); renderStats(); }); box.appendChild(q);
     if (jf.dh){ const d = el("button","chip on dh-f", dhLabel() + " ×"); d.type = "button"; d.title = cfg.lang === "en" ? "Remove the day and hour filter" : "Zrušit filtr dne a hodiny"; d.setAttribute("aria-label", d.title + ": " + dhLabel()); d.addEventListener("click", () => { jf.dh = ""; listMax = 40; refreshAll(); }); box.appendChild(d); }
     if (jf.rb !== ""){ const d = el("button","chip on dh-f", rbLabel() + " ×"); d.type = "button"; d.title = cfg.lang === "en" ? "Remove the result filter" : "Zrušit filtr výsledku"; d.setAttribute("aria-label", d.title + ": " + rbLabel()); d.addEventListener("click", () => { jf.rb = ""; listMax = 40; refreshAll(); }); box.appendChild(d); }
