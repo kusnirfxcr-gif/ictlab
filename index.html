@@ -10316,7 +10316,11 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
     const show = () => document.body.classList.remove("fab-away");
     addEventListener("scroll", () => { const y = scrollY, d = y - last; if (Math.abs(d) < 8) return; last = y;
       if (!mq.matches || y < 120) show(); else if (d > 0) document.body.classList.add("fab-away"); else show(); }, {passive: true});
-    addEventListener("hashchange", () => { last = scrollY; show(); }); })();
+    addEventListener("hashchange", () => { last = scrollY; show(); });
+    // while typing into a field they also step aside, so they do not cover the field or its numbers
+    const typing = n => !!n && n.matches && n.matches("textarea, select, [contenteditable=true], input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]):not([type=range]):not([type=file]):not([type=color])");
+    document.addEventListener("focusin", ev => { if (mq.matches && typing(ev.target)) document.body.classList.add("fab-away"); });
+    document.addEventListener("focusout", () => setTimeout(() => { if (!typing(document.activeElement) && scrollY < 120) show(); }, 60)); })();
   $("tb-rails").addEventListener("click", () => { cfg.rails = cfg.rails === false; cfgStore(); applyShell(); });
   document.addEventListener("keydown", ev => {
     if (ev.key === "Escape"){ const obs = document.querySelectorAll(".ob"); if (obs.length){ const last = obs[obs.length - 1]; if (last.closeOb) last.closeOb(); else last.remove(); } return; }
