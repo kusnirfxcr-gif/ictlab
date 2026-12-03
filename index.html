@@ -2937,6 +2937,7 @@ html body .cg-orbit.rbw{animation:cgin .22s ease forwards}html body .cg-orbit.rb
 .dtf-row>.dtf-zone{flex:0 1 150px;min-width:120px}
 button.dtf-now{flex:none;min-height:0;padding:0 14px!important;font-size:13px;font-weight:700}
 .dtf-alt{font-size:12px;color:var(--muted);min-height:15px;font-weight:500}
+.dtf-alt.dtf-kz{min-height:0} .dtf-alt.dtf-kz:empty{display:none} .dtf-kz::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--good);margin-right:6px;vertical-align:1px} .dtf-kz.off::before{background:var(--amber,#f5a524)}
 @media (max-width:440px){.dtf:has(>.dtf-now){flex-wrap:wrap}.dtf:has(>.dtf-now) input[type=date]{flex:1 1 100%}.dtf:has(>.dtf-now) input[type=time]{flex:1 1 120px}}
 /* replay: the tool column never makes the chart row taller than the chart */
 .rp-area>.rp-tools{max-height:var(--rp-h,none);overflow-y:auto;scrollbar-width:none}.rp-area>.rp-tools::-webkit-scrollbar{display:none}
@@ -9271,9 +9272,15 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     const fZone = el("select","dtf-zone"), ZS = dtZones(); fZone.setAttribute("aria-label", LT("Časové pásmo", "Time zone"));
     ZS.forEach(z => { const o = el("option", null, z[1]); o.value = z[0]; if (o.firstChild) o.firstChild.__en = z[1]; fZone.appendChild(o); }); fZone.value = ZS.some(z => z[0] === cfg.tradeTz) ? cfg.tradeTz : ZS[0][0];
     const fTs = dtField(t.ts || "", fZone, {now: true}), fTsAlt = el("span","dtf-alt"), tsBox = el("div","dtf-box");
-    const tsRow = el("div","dtf-row"); tsRow.appendChild(fTs); tsRow.appendChild(fZone); tsBox.appendChild(tsRow); tsBox.appendChild(fTsAlt);
+    const tsRow = el("div","dtf-row"), fTsKz = el("span","dtf-alt dtf-kz"); tsRow.appendChild(fTs); tsRow.appendChild(fZone); tsBox.appendChild(tsRow); tsBox.appendChild(fTsAlt); tsBox.appendChild(fTsKz);
     const paintAlt = () => { const v = fTs.value, oz = fZone.value === "America/New_York" ? (ZS.find(z => z[0] !== "America/New_York") || ZS[0]) : ZS.find(z => z[0] === "America/New_York"); if (!v || !oz || oz[0] === fZone.value){ fTsAlt.textContent = ""; return; } const p = dtWall(new Date(v).getTime(), oz[0]); fTsAlt.textContent = p ? "= " + p.t.replace(/^0/, "") + " " + oz[1] + (p.d !== fTs.dateIn.value ? " (" + new Date(p.d + "T12:00").toLocaleDateString(LOCD, cfg.lang === "en" ? {day: "numeric", month: "short"} : {day: "numeric", month: "numeric"}) + ")" : "") : ""; if (fTsAlt.firstChild) fTsAlt.firstChild.__en = fTsAlt.textContent; };
-    tsBox.addEventListener("input", paintAlt); tsBox.addEventListener("change", ev => { if (ev.target === fZone){ cfg.tradeTz = fZone.value; cfgStore(); } paintAlt(); }); setTimeout(paintAlt, 0);
+        // which ICT killzone the entry falls in (New York time, the same windows as the checklist), so a trade outside them is visible before it is saved
+    const paintKz = () => { const v = fTs.value, p = v ? dtWall(new Date(v).getTime(), "America/New_York") : null; fTsKz.className = "dtf-alt dtf-kz"; fTsKz.textContent = ""; if (!p) return;
+      const mn = Number(p.t.slice(0, 2)) * 60 + Number(p.t.slice(3)), dw = new Date(p.d + "T12:00Z").getUTCDay(), z = [[120, 300, "London"], [510, 660, "NY AM"], [810, 960, "NY PM"]].find(k => mn >= k[0] && mn < k[1]);
+      if (dw === 6 || (dw === 5 && mn >= 1020) || (dw === 0 && mn < 1080)) return;
+      fTsKz.textContent = z ? LT("Killzóna " + z[2], z[2] + " killzone") : LT("Mimo killzóny", "Outside the killzones") + (mn >= 660 && mn < 810 ? LT(", oběd v New Yorku", ", New York lunch") : "");
+      if (!z) fTsKz.className += " off"; fTsKz.title = LT("London 2:00–5:00, NY AM 8:30–11:00, NY PM 13:30–16:00 newyorského času", "London 2:00–5:00, NY AM 8:30–11:00, NY PM 13:30–16:00 New York time"); if (fTsKz.firstChild) fTsKz.firstChild.__en = fTsKz.textContent; };
+tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEventListener("change", ev => { if (ev.target === fZone){ cfg.tradeTz = fZone.value; cfgStore(); } paintAlt(); paintKz(); }); setTimeout(() => { paintAlt(); paintKz(); }, 0);
     const mine = ((profile && profile.syms) || []).filter(k => PV[k]), syms = mine.concat(Object.keys(PV).filter(k => mine.indexOf(k) < 0)); if (t.sym && syms.indexOf(t.sym) < 0) syms.push(t.sym);
     const fSym = sel(syms, t.sym), fAcct = sel(cfg.accounts.map(a => [a.id, a.name]), cfg.accounts.some(a => a.id === t.acct) ? t.acct : cfg.accounts[0].id);
     const seg = el("div","seg"), segWrap = el("div","flab wide");
