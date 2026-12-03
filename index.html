@@ -3024,6 +3024,11 @@ html body .empty.es{flex-direction:row;align-items:center;gap:18px;padding:20px 
 .l-kz .chips{margin-top:8px} .l-kz .chip{min-height:44px} .l-kz .l-fib-r{grid-template-columns:58px minmax(0,1fr) auto} .l-kz .l-fib-r>span:nth-child(2){white-space:nowrap} .l-kz-day{margin:0 0 4px;font-weight:700} .l-kz-d{display:block;color:var(--muted);font-size:12px;white-space:normal}
 .l-tick .seg{grid-template-columns:repeat(4,minmax(0,1fr));max-width:360px}
 .l-tick .seg button{min-height:44px}
+.l-sess .l-sess-now{min-height:44px;width:100%}
+.l-note{display:grid;gap:6px;margin:14px 0 0}
+.l-note label{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.l-note textarea{width:100%;min-height:64px;resize:vertical}
+.l-note p{margin:0}
 .l-fvg .seg{margin:6px 0 2px} .l-fvg .seg button{min-height:44px} .l-fvg .seg button[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 18%,transparent);border-color:var(--accent)}
 .l-tick .seg button[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 18%,transparent);border-color:var(--accent)} .l-fib input{min-height:44px}
 .l-fib-out{display:grid;gap:2px;margin-top:10px;font-variant-numeric:tabular-nums}
@@ -7258,6 +7263,51 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
       b.addEventListener("click", () => { if (x.id === l.id) return; curLesson = x.id; renderLesson(); const t = $("l-body"); if (t && t.scrollIntoView) t.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"}); });
       ul.appendChild(b); });
     d.appendChild(ul); return d; }
+  // own note under each daily lesson, kept with the picture-topic notes (lp.notes) and shown in My notes
+  function lessonNote(l){ const en = cfg.lang === "en", w = el("div","l-note"), id = "l-note-" + String(l.id).replace(/[^\w-]/g, ""), lb = el("label", null, en ? "My note on the lesson" : "Moje poznámka k lekci"), ta = el("textarea"), hint = el("p","small muted", en ? "Explain the lesson in your own words or write down what is not clear yet. Saved in this browser." : "Vysvětli lekci vlastními slovy nebo si zapiš, co ti zatím není jasné. Ukládá se v tomto prohlížeči.");
+    [lb, hint].forEach(n => { if (en && n.firstChild) n.firstChild.__en = n.firstChild.nodeValue; }); lb.htmlFor = id; ta.id = id; ta.rows = 2; ta.maxLength = 800; ta.placeholder = en ? "In my own words…" : "Vlastními slovy…";
+    lp.notes = lp.notes && typeof lp.notes === "object" ? lp.notes : {}; ta.value = lp.notes[l.id] || "";
+    const put = () => { const v = ta.value.trim().slice(0, 800); if (v) lp.notes[l.id] = v; else delete lp.notes[l.id]; };
+    ta.addEventListener("input", () => { put(); clearTimeout(ta._t); ta._t = setTimeout(persistLaura, 700); }); ta.addEventListener("change", () => { clearTimeout(ta._t); put(); persistLaura(); });
+    w.appendChild(lb); w.appendChild(ta); w.appendChild(hint); return w; }
+  // the lesson about sessions: the reader types a time on their own clock and sees New York time and the session it falls into
+  function sessTry(l){
+    const tm = Array.isArray(l.terms) ? l.terms : []; if (!tm.includes("seance")) return null;
+    const en = cfg.lang === "en", pad = x => (x < 10 ? "0" : "") + x, hm = d => pad(d.getHours()) + ":" + pad(d.getMinutes());
+    const m = sessTry.m || (sessTry.m = {t: hm(new Date())});
+    const mk = n => { if (en){ const tw = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let x; while ((x = tw.nextNode())) x.__en = x.nodeValue; } return n; };
+    const w = el("div","box l-fib l-sess"), g = el("div","fgrid"), out = el("div","l-fib-out");
+    w.setAttribute("role", "group"); w.setAttribute("aria-label", en ? "Try it: which session is it" : "Vyzkoušej si: která seance běží"); out.setAttribute("aria-live", "polite");
+    w.appendChild(el("b", null, en ? "Try it yourself" : "Vyzkoušej si"));
+    w.appendChild(el("span", null, en ? "Type a time on your clock today. You will see the New York time and which session it falls into." : "Zadej čas na tvých hodinách dnes. Uvidíš newyorský čas a do které seance spadá."));
+    const lb = el("label", null, en ? "Time on my clock" : "Čas u mě"), inp = el("input"), now = el("button", null, en ? "Now" : "Teď");
+    inp.type = "time"; inp.value = m.t; inp.addEventListener("input", () => { m.t = inp.value; calc(); }); lb.appendChild(inp); g.appendChild(lb);
+    now.type = "button"; now.className = "l-sess-now"; now.addEventListener("click", () => { m.t = inp.value = hm(new Date()); calc(); });
+    const nl = el("label", null, " "); nl.appendChild(now); g.appendChild(nl);
+    const row = (k, t, v, c) => { const r = el("div","l-fib-r" + (c ? " " + c : "")); r.appendChild(el("span","k", k)); r.appendChild(el("span", null, t)); r.appendChild(el("span","p", v)); out.appendChild(mk(r)); };
+    const ny = d => { const o = {}; new Intl.DateTimeFormat("en-US", {timeZone: "America/New_York", hourCycle: "h23", hour: "2-digit", minute: "2-digit", weekday: "short", year: "numeric", month: "2-digit", day: "2-digit"}).formatToParts(d).forEach(x => { o[x.type] = x.value; }); return {h: Number(o.hour) % 24, mi: Number(o.minute), wd: o.weekday, ut: Date.UTC(Number(o.year), Number(o.month) - 1, Number(o.day), Number(o.hour) % 24, Number(o.minute))}; };
+    function calc(){ clear(out); const mm = /^(\d{1,2}):(\d{2})/.exec(m.t || "");
+      if (!mm){ out.appendChild(mk(el("p","small muted", en ? "Enter a time, for example 15:30." : "Zadej čas, třeba 15:30."))); return; }
+      let d; try { d = new Date(); d.setHours(Number(mm[1]), Number(mm[2]), 0, 0); } catch(e){ return; }
+      let n; try { n = ny(d); } catch(e){ out.appendChild(mk(el("p","small muted", en ? "This browser cannot convert time zones." : "Tenhle prohlížeč neumí převádět časová pásma."))); return; }
+      const t = n.h * 60 + n.mi, diff = Math.round((n.ut - (d.getTime() - d.getTimezoneOffset() * 60000)) / 3600000);
+      const closed = n.wd === "Sat" || (n.wd === "Fri" && t >= 1020) || (n.wd === "Sun" && t < 1080);
+      const S = closed ? [en ? "closed" : "zavřeno", en ? "weekend, futures do not trade (Friday 17:00 to Sunday 18:00 New York)" : "víkend, futures se neobchodují (pátek 17:00 až neděle 18:00 New York)"]
+        : t >= 1020 && t < 1080 ? [en ? "break" : "přestávka", en ? "daily break 17:00–18:00, a new trading day starts at 18:00" : "denní přestávka 17:00–18:00, v 18:00 začíná nový obchodní den"]
+        : t >= 1080 || t < 150 ? [en ? "Asia" : "Asie", en ? "18:00–2:30, part of the overnight" : "18:00–2:30, část overnightu"]
+        : t < 420 ? [en ? "London" : "Londýn", en ? "2:30–7:00, part of the overnight" : "2:30–7:00, část overnightu"]
+        : t < 720 ? ["NY AM", t < 570 ? (en ? "7:00–12:00, before the 9:30 cash open, still overnight" : "7:00–12:00, před cash open v 9:30, pořád overnight") : (en ? "7:00–12:00, after the 9:30 cash open" : "7:00–12:00, po cash open v 9:30")]
+        : t < 780 ? [en ? "lunch" : "oběd", en ? "12:00–13:00, usually quiet" : "12:00–13:00, bývá klid"]
+        : t < 960 ? ["NY PM", en ? "13:00–16:00, the stock exchange closes at 16:00" : "13:00–16:00, akciová burza zavírá v 16:00"]
+        : [en ? "after close" : "po zavření", en ? "16:00–17:00, futures still trade, stocks are closed" : "16:00–17:00, futures ještě běží, akcie jsou zavřené"];
+      row("NY", en ? "New York time" : "newyorský čas", n.h + ":" + pad(n.mi));
+      row(en ? "session" : "seance", S[1], S[0], closed ? "" : "ote");
+      const open = new Date(d.getTime() + ((570 - t) * 60000));
+      row("9:30", en ? "cash open on your clock today" : "cash open na tvých hodinách dnes", open.getHours() + ":" + pad(open.getMinutes()));
+      row(en ? "gap" : "rozdíl", diff < 0 ? (en ? "New York is " + (-diff) + " h behind you today" : "New York je dnes o " + (-diff) + " h pozadu") : diff > 0 ? (en ? "New York is " + diff + " h ahead of you today" : "New York je dnes o " + diff + " h napřed") : (en ? "you are on New York time" : "jsi v newyorském čase"), (diff > 0 ? "+" : diff < 0 ? "−" : "") + Math.abs(diff) + " h");
+      if (!closed && t >= 570 && t < 660) out.appendChild(mk(el("p","small muted", en ? "This is the 9:30–11:00 window in which the Tape model looks for a trade." : "Tohle je okno 9:30–11:00, ve kterém model Tape hledá obchod.")));
+      out.appendChild(mk(el("p","small muted", en ? "Session borders are not official, everyone draws them a little differently. This is the split Tape uses." : "Hranice seancí nejsou úřední, každý je kreslí trochu jinak. Tohle je dělení, které používá Tape."))); }
+    w.appendChild(g); w.appendChild(out); calc(); return mk(w); }
   // the lesson about points and ticks: the reader picks a market, types a move in points and sees the ticks and the dollars per contract
   function tickTry(l){
     const tm = Array.isArray(l.terms) ? l.terms : []; if (!tm.includes("tick")) return null;
@@ -7421,7 +7471,8 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     pick.hidden = false;
     if (!curLesson || !lessons.some(l => l.id === curLesson)) curLesson = lessons[0].id;
     lessons.forEach(l => {
-      const o = el("option", null, (l.n ? l.n + ". " : "") + (l.title || "Lekce") + (lp.quiz[l.id] && Number(lp.quiz[l.id].total) > 0 ? " (kvíz " + lp.quiz[l.id].score + "/" + lp.quiz[l.id].total + ")" : lp.read[l.id] ? " (přečteno)" : ""));
+      const en = cfg.lang === "en", qs = lp.quiz[l.id], qt = qs && Number(qs.total) > 0 ? (en ? "quiz " : "kvíz ") + qs.score + "/" + qs.total : "", mk = [lp.read[l.id] ? (en ? "read" : "přečteno") : "", qt].filter(Boolean).join(" · ");
+      const o = el("option", null, (l.n ? l.n + ". " : "") + (l.title || (en ? "Lesson" : "Lekce")) + (mk ? " (" + mk + ")" : "")); if (en && o.firstChild) o.firstChild.__en = o.firstChild.nodeValue;
       o.value = l.id; pick.appendChild(o);
     });
     pick.value = curLesson;
@@ -7451,6 +7502,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     { const gb = gemBox(GEMS && GEMS.lesson && GEMS.lesson[l.id]); if (gb) box.appendChild(gb); }
     { const ft = fibTry(l); if (ft) box.appendChild(ft); }
     { const tt = tickTry(l); if (tt) box.appendChild(tt); }
+    { const st = sessTry(l); if (st) box.appendChild(st); }
     { const fv = fvgTry(l); if (fv) box.appendChild(fv); }
     { const kz = kzTry(l); if (kz) box.appendChild(kz); }
     { const pd = pdTry(l); if (pd) box.appendChild(pd); }
@@ -7460,6 +7512,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
       b.type = "button"; b.disabled = !!lp.read[l.id];
       b.addEventListener("click", () => { lp.read[l.id] = true; persistLaura(); renderLesson(); });
       box.appendChild(b);
+      box.appendChild(lessonNote(l));
       { const nv = lessonNav(l); if (nv) box.appendChild(nv); }
       { const ls = lessonSum(l); if (ls) box.appendChild(ls); }
       return;
@@ -7515,6 +7568,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
       if (fx){ const nt = el("p","small muted", en ? "Mistakes retried. Your saved score stays from the full quiz." : "Opakování chyb. Uložené skóre zůstává z celého kvízu."); if (en && nt.firstChild) nt.firstChild.__en = nt.firstChild.nodeValue; wrap.appendChild(nt); }
     }
     box.appendChild(wrap);
+    box.appendChild(lessonNote(l));
     { const nv = lessonNav(l); if (nv) box.appendChild(nv); }
     { const ls = lessonSum(l); if (ls) box.appendChild(ls); }
   }
@@ -11915,6 +11969,8 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
           x.addEventListener("click", () => { const i = mine.indexOf(m); if (i < 0) return; mine.splice(i, 1); nbSave(true); nbRender(); toast(T("Poznámka smazána.", "Note deleted."), [T("Vrátit", "Undo"), () => { myNotes().splice(Math.min(i, myNotes().length), 0, m); nbSave(true); nbRender(); }]); });
           r.appendChild(ck); r.appendChild(body); r.appendChild(x); list.appendChild(r); }); nb.appendChild(list); }
       if (lnList.length){ nb.appendChild(el("b","lgh nb-h", T("K lekcím kurzu", "On course lessons"))); lnList.forEach(x => { const r = el("div","nb-ln"), go = el("button","nb-go", T("Lekce ", "Lesson ") + x.n + " · " + x.l.title); go.type = "button"; go.addEventListener("click", () => lnOpen(x.l.id)); r.appendChild(go); r.appendChild(el("div","nb-t", ln[x.l.id])); nb.appendChild(r); }); }
+      { const dl = (Array.isArray(lessons) ? lessons : []).filter(x => x && tn[x.id]).sort((a, b) => (Number(a.n) || 0) - (Number(b.n) || 0));
+        if (dl.length){ nb.appendChild(el("b","lgh nb-h", T("K denním lekcím", "On daily lessons"))); dl.forEach(x => { const r = el("div","nb-ln"), go = el("button","nb-go", T("Lekce ", "Lesson ") + (x.n || "?") + " · " + (x.title || "")); go.type = "button"; go.addEventListener("click", () => { curLesson = x.id; location.hash = "#laura"; setTimeout(() => { try { renderLesson(); const h = $("l-body"); if (h && h.scrollIntoView) h.scrollIntoView({block: "start"}); } catch(e){} }, 120); }); r.appendChild(go); r.appendChild(el("div","nb-t", tn[x.id])); nb.appendChild(r); }); } }
       if (tpList.length){ nb.appendChild(el("b","lgh nb-h", T("K obrázkovým tématům", "On picture topics"))); tpList.forEach(t => { const r = el("div","nb-ln"), go = el("button","nb-go", t.title || t.id); go.type = "button"; go.addEventListener("click", () => { try { openTopic(t.id); } catch(e){} }); r.appendChild(go); r.appendChild(el("div","nb-t", tn[t.id])); nb.appendChild(r); }); }
     }
     const _renderNowX = renderNow; renderNow = function(){ _renderNowX(); try { nbRender(); } catch(e){ if (window.console) console.error(e); }
