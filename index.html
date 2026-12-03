@@ -7408,7 +7408,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     pick.hidden = false;
     if (!curLesson || !lessons.some(l => l.id === curLesson)) curLesson = lessons[0].id;
     lessons.forEach(l => {
-      const o = el("option", null, (l.n ? l.n + ". " : "") + (l.title || "Lekce") + (lp.read[l.id] ? " (přečteno)" : ""));
+      const o = el("option", null, (l.n ? l.n + ". " : "") + (l.title || "Lekce") + (lp.quiz[l.id] && Number(lp.quiz[l.id].total) > 0 ? " (kvíz " + lp.quiz[l.id].score + "/" + lp.quiz[l.id].total + ")" : lp.read[l.id] ? " (přečteno)" : ""));
       o.value = l.id; pick.appendChild(o);
     });
     pick.value = curLesson;
