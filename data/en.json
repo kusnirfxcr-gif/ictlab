@@ -2516,5 +2516,7 @@
  "Vlastní období": "Custom range",
  "Úrovně Fibonacciho a OTE": "Fibonacci and OTE levels",
  "Zadej low a high dealing range a zvol směr. Spočítá polovinu, pásmo OTE, stranu stopu a prodloužení jako v lekcích o OTE.": "Type the dealing range low and high and pick a direction. It works out the half, the OTE band, the stop side and the extensions, as in the OTE lessons.",
- "kvíz": "quiz"
+ "kvíz": "quiz",
+ "Stop po ztrátách v řadě": "Stop after losses in a row",
+ "2 (0 vypne)": "2 (0 turns it off)"
 }

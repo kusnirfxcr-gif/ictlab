@@ -6323,7 +6323,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
           </section>
           <section class="pl-sec"><header><i>6</i><div><b>Seance a limity</b><span>Kdy obchoduju a kdy končím</span></div><em class="pl-ok" data-k="ses"></em></header>
             <div class="chips" id="pl-ses"></div>
-            <div class="lim"><label for="lim-n">Nejvíc obchodů za den<input id="lim-n" inputmode="numeric" placeholder="například 2"></label><label for="lim-loss">Nejvyšší ztráta za den (R)<input id="lim-loss" inputmode="decimal" placeholder="například 2"></label></div>
+            <div class="lim"><label for="lim-n">Nejvíc obchodů za den<input id="lim-n" inputmode="numeric" placeholder="například 2"></label><label for="lim-loss">Nejvyšší ztráta za den (R)<input id="lim-loss" inputmode="decimal" placeholder="například 2"></label><label for="lim-row">Stop po ztrátách v řadě<input id="lim-row" inputmode="numeric" placeholder="2 (0 vypne)"></label></div>
             <p class="small neg" id="lim-msg" hidden></p>
           </section>
           <section class="pl-sec pl-eve"><header><i>7</i><div><b>Večer</b><span>Kam trh opravdu šel</span></div><em class="pl-ok" data-k="eve"></em></header>
@@ -8815,15 +8815,19 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     const tr = todayTrades(), n = parseInt(jr.limits.n, 10), loss = parseFloat(String(jr.limits.loss).replace(",", ".")), sum = tr.reduce((a, t) => a + (Number(t.r) || 0), 0);
     if (isFinite(loss) && loss > 0 && sum <= -loss) return "Denní limit ztráty je pryč (" + sgn(sum) + " R). Pro dnešek konec.";
     if (isFinite(n) && n > 0 && tr.length >= n) return "Máš " + tr.length + " z " + n + " dnešních obchodů. Další už je mimo plán.";
+    // losses in a row today: the stop rule from the psychology lessons (default 2, 0 turns it off)
+    const rw = String(jr.limits.row == null ? "" : jr.limits.row).trim(), rowN = rw === "" ? 2 : parseInt(rw, 10); if (isFinite(rowN) && rowN > 0){ const st = tr.slice().sort((a, b) => new Date(a.ts) - new Date(b.ts)); let k = 0; for (let i = st.length - 1; i >= 0 && (Number(st[i].r) || 0) < 0; i--) k++;
+      if (k >= rowN){ let en = false; try { en = cfg.lang === "en"; } catch(e){} return en ? k + " losses in a row today. Your rule says stop for today, or take at least a 30-minute break." : k + " ztráty po sobě. Podle pravidla pro dnešek konec, nebo aspoň 30 minut pauza."; } }
     return null;
   }
   function renderLimits(){
     if (document.activeElement !== $("lim-n")) $("lim-n").value = jr.limits.n || "";
     if (document.activeElement !== $("lim-loss")) $("lim-loss").value = jr.limits.loss || "";
+    if (document.activeElement !== $("lim-row")) $("lim-row").value = jr.limits.row == null ? "" : jr.limits.row;
     const m = limitState(), p = $("lim-msg"); p.hidden = !m; p.textContent = m || "";
     if (m){ const P = $("rr-plan"); P.appendChild(el("p","small neg", m)); }
   }
-  ["lim-n","lim-loss"].forEach(id => $(id).addEventListener("change", () => { jr.limits = {n: $("lim-n").value.trim(), loss: $("lim-loss").value.trim()}; jStore(); }));
+  ["lim-n","lim-loss","lim-row"].forEach(id => $(id).addEventListener("change", () => { jr.limits = {n: $("lim-n").value.trim(), loss: $("lim-loss").value.trim(), row: $("lim-row").value.trim()}; jStore(); }));
 
   // ---------- calendar ----------
   const calM = new Date(); calM.setDate(1);
@@ -9001,10 +9005,10 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
   const examOk = n => !!(lp.exam && lp.exam[n] && lp.exam[n].best / lp.exam[n].of >= 0.8);
   const PATHS = {
     scalper: {cz: "Scalper", en: "Scalper", dcz: "Obchody na minuty až desítky minut. Nejvíc rozhodnutí a největší nároky na disciplínu.", den: "Trades lasting minutes to tens of minutes. The most decisions and the highest demands on discipline.", ic: '<path d="M13 3L5 13h6l-1 8 8-10h-6z"/>',
-      first: ["struktura","bos-mss","likvidita","fvg-up","fvg-down","seance-cas","cisd","ifvg","model-2022-long","model-2022-short","rizeni-obchodu","psychologie","spatny-den"], st: [["adv","makra"],["adv","org"],["adv","fvg-first"],["adv","testovani"]]},
+      first: ["struktura","bos-mss","likvidita","fvg-up","fvg-down","seance-cas","cisd","ifvg","model-2022-long","model-2022-short","rizeni-obchodu","psychologie","tilt","jeden-obchod","tlak-na-vysledek","rutina","spatny-den"], st: [["adv","makra"],["adv","org"],["adv","fvg-first"],["adv","testovani"]]},
     day: {cz: "Day trader", en: "Day trader", dcz: "Jeden až dva obchody denně v newyorské seanci. Přes noc nic nedržíš.", den: "One or two trades a day in the New York session. You hold nothing overnight.", ic: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/>', first: [], st: []},
     swing: {cz: "Swing trader", en: "Swing trader", dcz: "Obchody na dny až týdny. Méně času u grafu, rozhoduje denní a týdenní směr.", den: "Trades lasting days to weeks. Less screen time; the daily and weekly direction decides.", ic: '<path d="M3 16c3 0 3-8 6-8s3 8 6 8 3-8 6-8"/>',
-      first: ["struktura","bos-mss","likvidita","premium-discount","fvg-up","fvg-down","ob-up","ob-down","ranni-priprava","rizeni-obchodu","psychologie"], st: [["adv","profil-tydne"],["adv","ipda"],["adv","irl"],["adv","gaps"],["adv","mmxm"],["adv","testovani"]]},
+      first: ["struktura","bos-mss","likvidita","premium-discount","fvg-up","fvg-down","ob-up","ob-down","ranni-priprava","rizeni-obchodu","psychologie","tilt","jeden-obchod","tlak-na-vysledek","rutina"], st: [["adv","profil-tydne"],["adv","ipda"],["adv","irl"],["adv","gaps"],["adv","mmxm"],["adv","testovani"]]},
     stocks: {cz: "Akcie a indexy", en: "Stocks and indices", grp: "inv", kcz: "Investování", ken: "Investing", dcz: "Dlouhodobě a pravidelně do akcií a indexových fondů. Složené úročení, ETF, poplatky a daně.", den: "Long-term, regular investing in stocks and index funds. Compound interest, ETFs, fees and taxes.", ic: '<path d="M2.5 18.5c3 0 3.5-4 6-4s2.5 2 4.5 2 3-7 5.5-9.5c1.2-1.2 2.3-1.5 3-1.5"/><path d="M2.5 21.5h19"/>', order: ["invest", "crypto"]},
     crypto: {cz: "Krypto", en: "Crypto", grp: "inv", kcz: "Investování", ken: "Investing", dcz: "Bitcoin a kryptoměny na dlouho. Propady, cykly, bezpečná úschova, podvody a daně.", den: "Bitcoin and cryptocurrencies for the long run. Drops, cycles, safe custody, scams and taxes.", ic: '<path d="M12 3.5l7.4 4.25v8.5L12 20.5l-7.4-4.25v-8.5z"/><path d="M12 3.5V20.5M4.6 7.75L12 12l7.4-4.25"/>', order: ["crypto", "invest"]}
   };

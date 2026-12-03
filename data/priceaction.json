@@ -4452,6 +4452,758 @@
   }
  },
  {
+  "id": "tilt",
+  "title": "Tilt: jak ho poznat dřív, než ti vezme den",
+  "en": "tilt · emotions",
+  "week": 10,
+  "intro": "Tilt je stav, kdy za tebe přestane rozhodovat plán a začne rozhodovat vztek. Dá se poznat včas, když víš, co hledat.",
+  "h": 260,
+  "lo": 99.39,
+  "hi": 103.61,
+  "candles": [
+   [
+    100.0,
+    100.8,
+    99.8,
+    100.6
+   ],
+   [
+    100.6,
+    101.2,
+    100.3,
+    101.0
+   ],
+   [
+    101.0,
+    101.3,
+    99.9,
+    100.4
+   ],
+   [
+    100.4,
+    101.8,
+    100.3,
+    101.7
+   ],
+   [
+    101.7,
+    103.1,
+    101.5,
+    102.9
+   ],
+   [
+    102.9,
+    103.2,
+    102.3,
+    102.5
+   ],
+   [
+    102.5,
+    102.8,
+    102.0,
+    102.2
+   ],
+   [
+    102.2,
+    102.4,
+    101.6,
+    101.8
+   ],
+   [
+    101.8,
+    102.3,
+    101.6,
+    102.1
+   ],
+   [
+    102.1,
+    102.4,
+    101.7,
+    101.9
+   ]
+  ],
+  "steps": [
+   {
+    "show": 3,
+    "text": "Long podle plánu, stop pod strukturou. Cena stop vybere o pár ticků. Ztráta 1R, zatím se nic zvláštního nestalo.",
+    "add": [
+     {
+      "t": "line",
+      "y": 101.0,
+      "x1": 0.6,
+      "x2": 2.4,
+      "c": "good",
+      "dash": true,
+      "label": "vstup",
+      "la": "start",
+      "lv": "above"
+     },
+     {
+      "t": "line",
+      "y": 100.0,
+      "x1": 0.6,
+      "x2": 2.4,
+      "c": "bad",
+      "dash": true,
+      "label": "stop",
+      "la": "start",
+      "lv": "below"
+     },
+     {
+      "t": "text",
+      "x": 2.55,
+      "y": 99.85,
+      "s": "−1R",
+      "a": "start",
+      "dy": 4,
+      "c": "bad"
+     }
+    ],
+    "focus": [
+     1,
+     2
+    ]
+   },
+   {
+    "show": 5,
+    "text": "Pak trh bez tebe dojde přesně tam, kam jsi mířil. Plán byl dobrý, výsledek špatný. Tohle je chvíle, kdy tilt začíná: máš pocit křivdy.",
+    "add": [
+     {
+      "t": "line",
+      "y": 103.0,
+      "x1": 2.6,
+      "x2": 4.4,
+      "c": "good",
+      "dash": true,
+      "label": "tvůj cíl",
+      "la": "end",
+      "lv": "above"
+     }
+    ],
+    "focus": [
+     3,
+     4
+    ]
+   },
+   {
+    "show": 7,
+    "text": "Tři signály tiltu: chceš to trhu vrátit, přestaneš čekat na setup a klikáš rychleji než obvykle. Tělo to ví dřív než hlava: horko, zatnutá čelist, mělký dech.",
+    "add": [
+     {
+      "t": "text",
+      "x": 6,
+      "y": 102.0,
+      "s": "vstup ze vzteku",
+      "a": "middle",
+      "dy": 16,
+      "c": "amber"
+     }
+    ],
+    "focus": [
+     5,
+     6
+    ]
+   },
+   {
+    "show": 10,
+    "text": "Vstup bez setupu uprostřed pohybu končí další ztrátou. Trh se jen převaluje, a ty platíš za to, že jsi chtěl mít pravdu.",
+    "add": [
+     {
+      "t": "box",
+      "x1": 5.6,
+      "x2": 9.4,
+      "y1": 101.5,
+      "y2": 102.9,
+      "c": "muted",
+      "label": "bez setupu",
+      "la": "end",
+      "lv": "above"
+     },
+     {
+      "t": "text",
+      "x": 9,
+      "y": 101.7,
+      "s": "−2R",
+      "a": "middle",
+      "dy": 14,
+      "c": "bad"
+     }
+    ],
+    "focus": [
+     7,
+     8,
+     9
+    ]
+   },
+   {
+    "show": 10,
+    "text": "Co s tím: jakmile si všimneš jednoho ze signálů, vstaň od grafu aspoň na 20 minut. Do deníku napiš jednu větu, co cítíš. Vrátíš se, až budeš umět říct, na jaký setup čekáš.",
+    "add": [
+     {
+      "t": "line",
+      "y": 103.4,
+      "x1": 5.6,
+      "x2": 9.4,
+      "c": "good",
+      "dash": false,
+      "label": "pauza 20 minut",
+      "la": "middle",
+      "lv": "above"
+     }
+    ],
+    "focus": [
+     5
+    ]
+   }
+  ],
+  "remember": "Tilt nezačíná ztrátou, ale pocitem křivdy po ní. Poznáš ho podle těla a podle toho, že přestaneš čekat.",
+  "traps": [
+   "Stop o pár ticků není důkaz, že to neumíš. Je to náhoda, se kterou plán počítá.",
+   "Trh ti nic nedluží. Obchod, který ti utekl, se zpátky nevrací tím, že vezmeš jiný."
+  ],
+  "check": {
+   "q": "Po ztrátě cítíš horko a chuť hned vstoupit znovu. Co uděláš?",
+   "opts": [
+    "Vstoupím hned, dokud je pohyb čerstvý",
+    "Odejdu od grafu aspoň na 20 minut",
+    "Zvětším pozici, ať se ztráta vrátí rychleji"
+   ],
+   "ok": "Odejdu od grafu aspoň na 20 minut",
+   "why": "Horko a chuť vstoupit hned jsou signály tiltu. Pauza vrátí rozhodování zpátky plánu."
+  }
+ },
+ {
+  "id": "jeden-obchod",
+  "title": "Jeden obchod nic neznamená",
+  "en": "probabilities · series",
+  "week": 10,
+  "intro": "Výsledek jednoho obchodu je z velké části náhoda. O tom, jestli plán funguje, vypovídá až série.",
+  "h": 260,
+  "lo": 97.21,
+  "hi": 103.79,
+  "candles": [
+   [
+    100.0,
+    100.15,
+    98.9,
+    99.0
+   ],
+   [
+    99.0,
+    99.15,
+    97.9,
+    98.0
+   ],
+   [
+    98.0,
+    100.1,
+    97.85,
+    100.0
+   ],
+   [
+    100.0,
+    100.15,
+    98.9,
+    99.0
+   ],
+   [
+    99.0,
+    101.1,
+    98.85,
+    101.0
+   ],
+   [
+    101.0,
+    101.15,
+    99.9,
+    100.0
+   ],
+   [
+    100.0,
+    100.15,
+    98.9,
+    99.0
+   ],
+   [
+    99.0,
+    101.1,
+    98.85,
+    101.0
+   ],
+   [
+    101.0,
+    103.1,
+    100.85,
+    103.0
+   ],
+   [
+    103.0,
+    103.15,
+    101.9,
+    102.0
+   ]
+  ],
+  "steps": [
+   {
+    "show": 2,
+    "text": "V tomhle grafu je každá svíčka jeden obchod. Zelená je výhra +2R, červená ztráta −1R. Začátek: dvě ztráty po sobě. Kdybys plán soudil teď, zahodíš ho.",
+    "add": [
+     {
+      "t": "text",
+      "x": 1,
+      "y": 98.0,
+      "s": "−2R",
+      "a": "middle",
+      "dy": 16,
+      "c": "bad"
+     }
+    ],
+    "focus": [
+     0,
+     1
+    ]
+   },
+   {
+    "show": 5,
+    "text": "Dalších pár obchodů: výhra, ztráta, výhra. Jsi zpátky nad nulou, a přitom jsi nic nezměnil. Pravidla byla celou dobu stejná.",
+    "add": [
+     {
+      "t": "line",
+      "y": 100.0,
+      "x1": -0.4,
+      "x2": 4.4,
+      "c": "muted",
+      "dash": true,
+      "label": "začátek",
+      "la": "start",
+      "lv": "below"
+     }
+    ],
+    "focus": [
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "show": 7,
+    "text": "Znovu dvě ztráty za sebou. Při úspěšnosti kolem 40 % je to úplně běžné a stane se to mnohokrát. Není to chyba, je to statistika.",
+    "add": [
+     {
+      "t": "text",
+      "x": 6,
+      "y": 98.9,
+      "s": "zase dvě ztráty",
+      "a": "middle",
+      "dy": 16,
+      "c": "amber"
+     }
+    ],
+    "focus": [
+     5,
+     6
+    ]
+   },
+   {
+    "show": 10,
+    "text": "Deset obchodů: 4 výhry, 6 ztrát a výsledek +2R. Většina obchodů byla ztrátová, a série přesto skončila v plusu. Je to modelový příklad s poměrem 1 : 2, ne slib výsledku.",
+    "add": [
+     {
+      "t": "text",
+      "x": 8,
+      "y": 103.2,
+      "s": "+2R po 10 obchodech",
+      "a": "middle",
+      "dy": -8,
+      "c": "good"
+     }
+    ],
+    "focus": [
+     7,
+     8,
+     9
+    ]
+   },
+   {
+    "show": 10,
+    "text": "Proto se plán hodnotí po 20 až 30 obchodech, ne po jednom. U jednoho obchodu se ptej jen na jedno: dodržel jsem pravidla?",
+    "focus": [
+     9
+    ]
+   }
+  ],
+  "remember": "Jeden obchod je náhoda, série je statistika. Ptej se, jestli jsi dodržel pravidla, ne jestli jsi vyhrál.",
+  "traps": [
+   "Dobrý obchod může skončit ztrátou a špatný výhrou. Kvalitu obchodu určuje dodržení plánu, ne výsledek.",
+   "Po dvou ztrátách neměň pravidla. Měň je jen mimo obchodování a podle dat z deníku."
+  ],
+  "check": {
+   "q": "Stop tě vybral o dva ticky a cena pak došla na tvůj cíl. Co to říká o tvém plánu?",
+   "opts": [
+    "Že plán nefunguje a je čas ho změnit",
+    "Skoro nic, jeden obchod je náhoda",
+    "Že mám příště dát stop dvakrát dál"
+   ],
+   "ok": "Skoro nic, jeden obchod je náhoda",
+   "why": "Jeden výsledek o plánu nevypovídá. Jestli stopy bývají těsné opakovaně, ukáže to až série v deníku."
+  }
+ },
+ {
+  "id": "tlak-na-vysledek",
+  "title": "Tlak na výsledek: když dnes musíš vydělat",
+  "en": "pressure · expectations",
+  "week": 10,
+  "intro": "Trh neví, kolik potřebuješ. Čím víc na výsledku dne závisí, tím hůř se rozhoduješ.",
+  "h": 260,
+  "lo": 99.31,
+  "hi": 101.29,
+  "candles": [
+   [
+    100.0,
+    100.5,
+    99.7,
+    100.2
+   ],
+   [
+    100.2,
+    100.6,
+    99.9,
+    100.4
+   ],
+   [
+    100.4,
+    100.7,
+    100.0,
+    100.1
+   ],
+   [
+    100.1,
+    100.5,
+    99.8,
+    100.3
+   ],
+   [
+    100.3,
+    100.6,
+    99.9,
+    100.0
+   ],
+   [
+    100.0,
+    101.0,
+    99.9,
+    100.9
+   ],
+   [
+    100.9,
+    101.1,
+    100.1,
+    100.2
+   ],
+   [
+    100.2,
+    100.4,
+    99.5,
+    99.7
+   ],
+   [
+    99.7,
+    100.3,
+    99.6,
+    100.2
+   ],
+   [
+    100.2,
+    100.5,
+    99.9,
+    100.1
+   ]
+  ],
+  "steps": [
+   {
+    "show": 3,
+    "text": "Ráno si řekneš: dnes musím vydělat. V tu chvíli se změnil cíl. Už nehledáš dobrý obchod, hledáš jakýkoli obchod.",
+    "focus": [
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "show": 5,
+    "text": "Hodinu se nic neděje. Žádný sweep, žádný displacement, cena se převaluje v úzkém pásmu. Plán říká čekat.",
+    "add": [
+     {
+      "t": "box",
+      "x1": -0.4,
+      "x2": 4.4,
+      "y1": 99.6,
+      "y2": 100.8,
+      "c": "muted",
+      "label": "bez setupu",
+      "la": "end",
+      "lv": "above"
+     }
+    ],
+    "focus": [
+     3,
+     4
+    ]
+   },
+   {
+    "show": 6,
+    "text": "Tlak říká něco jiného. Jedna větší svíčka a ty vstoupíš, protože se konečně něco hýbe. Setup to není, je to jen pohyb.",
+    "add": [
+     {
+      "t": "text",
+      "x": 5,
+      "y": 101.0,
+      "s": "vstup z nutnosti",
+      "a": "middle",
+      "dy": -8,
+      "c": "amber"
+     }
+    ],
+    "focus": [
+     5
+    ]
+   },
+   {
+    "show": 8,
+    "text": "Cena se vrátí zpátky do pásma a vybere stop. Ztráta přišla z obchodu, který v plánu vůbec nebyl. A tlak je teď ještě větší.",
+    "add": [
+     {
+      "t": "text",
+      "x": 7,
+      "y": 99.5,
+      "s": "−1R",
+      "a": "middle",
+      "dy": 16,
+      "c": "bad"
+     }
+    ],
+    "focus": [
+     6,
+     7
+    ]
+   },
+   {
+    "show": 10,
+    "text": "Co s tím: cílem dne není částka, ale dodržený plán. Den bez obchodu je splněný den. A když na výsledku tohoto týdne závisí nájem nebo odvody, je to důvod riskovat méně, ne více.",
+    "add": [
+     {
+      "t": "line",
+      "y": 101.3,
+      "x1": -0.4,
+      "x2": 9.4,
+      "c": "good",
+      "dash": false,
+      "label": "cíl dne: dodržet plán",
+      "la": "middle",
+      "lv": "above"
+     }
+    ],
+    "focus": [
+     9
+    ]
+   }
+  ],
+  "remember": "Cílem dne je dodržet plán, ne vydělat částku. Den bez obchodu je v pořádku.",
+  "traps": [
+   "Když dnes musíš vydělat, nejsi ve stavu, kdy máš obchodovat naplno. Sniž riziko, nebo si dej den volna.",
+   "Peníze na běžný život nemají stát na výsledku jednoho týdne. Rezerva nebo jiný příjem je i nástroj na psychiku."
+  ],
+  "check": {
+   "q": "Je konec seance, setup nepřišel a ty jsi dnes nevzal žádný obchod. Jak den hodnotíš?",
+   "opts": [
+    "Jako ztracený, měl jsem něco zkusit",
+    "Jako dobrý, dodržel jsem plán",
+    "Jako důvod zítra riskovat dvojnásobek"
+   ],
+   "ok": "Jako dobrý, dodržel jsem plán",
+   "why": "Plán říká, kdy neobchodovat. Když ho dodržíš, den je splněný i bez obchodu."
+  }
+ },
+ {
+  "id": "rutina",
+  "title": "Rutina před seancí a po ní",
+  "en": "routine · journal",
+  "week": 10,
+  "intro": "Disciplína není síla vůle. Je to pár stejných kroků každý den, které rozhodnou dřív, než přijdou emoce.",
+  "h": 260,
+  "lo": 99.05,
+  "hi": 102.65,
+  "candles": [
+   [
+    100.0,
+    100.4,
+    99.8,
+    100.2
+   ],
+   [
+    100.2,
+    100.5,
+    100.0,
+    100.3
+   ],
+   [
+    100.3,
+    100.6,
+    100.1,
+    100.4
+   ],
+   [
+    100.4,
+    100.5,
+    99.4,
+    99.6
+   ],
+   [
+    99.6,
+    100.9,
+    99.5,
+    100.8
+   ],
+   [
+    100.8,
+    101.6,
+    100.6,
+    101.5
+   ],
+   [
+    101.5,
+    102.2,
+    101.3,
+    102.0
+   ],
+   [
+    102.0,
+    102.3,
+    101.6,
+    101.8
+   ],
+   [
+    101.8,
+    102.0,
+    101.4,
+    101.6
+   ],
+   [
+    101.6,
+    101.9,
+    101.3,
+    101.7
+   ]
+  ],
+  "steps": [
+   {
+    "show": 3,
+    "text": "Deset minut před seancí: kalendář zpráv, high a low Asie a Londýna, směr dne a nejvyšší ztráta, kterou si dnes dovolíš. Všechno zapsané dřív, než se trh rozjede.",
+    "add": [
+     {
+      "t": "box",
+      "x1": -0.4,
+      "x2": 2.4,
+      "y1": 99.7,
+      "y2": 100.7,
+      "c": "muted",
+      "label": "příprava",
+      "la": "end",
+      "lv": "above"
+     }
+    ],
+    "focus": [
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "show": 3,
+    "text": "Pak jedna otázka na sebe: jak mi dnes je? Když jsi nevyspalý, naštvaný nebo pod tlakem, riskuj polovinu, nebo neobchoduj. Tvůj stav je součást přípravy stejně jako úrovně.",
+    "focus": [
+     2
+    ]
+   },
+   {
+    "show": 7,
+    "text": "Obchod podle plánu: sweep, návrat, vstup, cíl. Hned po něm zapiš do deníku setup a jedním slovem emoci. Dřív, než otevřeš další graf.",
+    "add": [
+     {
+      "t": "line",
+      "y": 99.4,
+      "x1": 2.6,
+      "x2": 4.4,
+      "c": "amber",
+      "dash": true,
+      "label": "sweep",
+      "la": "start",
+      "lv": "below"
+     },
+     {
+      "t": "text",
+      "x": 6,
+      "y": 102.2,
+      "s": "zapsat hned",
+      "a": "middle",
+      "dy": -8,
+      "c": "good"
+     }
+    ],
+    "focus": [
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "show": 10,
+    "text": "Po seanci platformu zavři. Pohyb, který přijde potom, už není tvůj. Většina zbytečných obchodů vzniká z toho, že graf zůstal otevřený.",
+    "add": [
+     {
+      "t": "box",
+      "x1": 6.6,
+      "x2": 9.4,
+      "y1": 101.2,
+      "y2": 102.4,
+      "c": "muted",
+      "label": "zavřeno",
+      "la": "end",
+      "lv": "above"
+     }
+    ],
+    "focus": [
+     7,
+     8,
+     9
+    ]
+   },
+   {
+    "show": 10,
+    "text": "Večer dvě minuty: dodržel jsem plán? Ano znamená dobrý den, i když skončil ztrátou. Ne znamená den k poučení, i když skončil ziskem.",
+    "focus": [
+     9
+    ]
+   }
+  ],
+  "remember": "Stejná příprava, zápis hned po obchodu a zavřená platforma po seanci. Den hodnoť podle pravidel, ne podle peněz.",
+  "traps": [
+   "Příprava v hlavě se nepočítá. Co není napsané, to pod tlakem změníš.",
+   "Zisk z obchodu mimo plán je nejdražší výhra: naučí tě, že pravidla porušovat jde."
+  ],
+  "check": {
+   "q": "Seance skončila se ztrátou −1R, ale všechna pravidla jsi dodržel. Jaký to byl den?",
+   "opts": [
+    "Špatný, skončil jsem v mínusu",
+    "Dobrý, plán jsem dodržel",
+    "Nedokončený, mám otevřít graf znovu"
+   ],
+   "ok": "Dobrý, plán jsem dodržel",
+   "why": "Výsledek jednoho dne neovlivníš, dodržení plánu ano. Hodnotí se to, co máš v rukou."
+  }
+ },
+ {
   "id": "spatny-den",
   "title": "Jak vypadá špatný den: chop a zprávy",
   "en": "chop · news days",
