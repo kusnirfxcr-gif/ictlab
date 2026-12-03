@@ -2448,7 +2448,7 @@ html[data-tk="l"] .rp-studio,body.sakura .rp-studio{--rp-bg:#ffffff;--rp-bd:rgba
 .rp-ttl>b{font-size:15px;letter-spacing:-.01em}
 .rp-ohlc{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 .rp-ohlc b{font-weight:650}.rp-ohlc .up,.rp-hist .up{color:#16b67f}.rp-ohlc .dn{color:#f0475a}
-.rp-clock{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--rp-ch);border:1px solid var(--rp-bd);font-variant-numeric:tabular-nums}
+.rp-clock{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--rp-ch);border:1px solid var(--rp-bd);font-variant-numeric:tabular-nums}.rp-clock:empty{display:none}
 .rp-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .rp-grp{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
 .rp-bar select,.rp-bar input{width:auto;padding:6px 8px;font-size:13px;border-radius:9px}
@@ -8241,7 +8241,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     const w = vs.filter(v => v > 0).length, cap = en ? "Net result of each trading day" + (all.length > 60 ? ", the last 60 days with a trade" : "") + ". Green days " + w + " of " + ks.length + ". Tap a day to see its trades." : "Výsledek jednotlivých obchodních dnů" + (all.length > 60 ? ", posledních 60 dnů s obchodem" : "") + ". Zelených dnů " + w + " z " + ks.length + ". Klepnutím na den uvidíš jeho obchody.";
     const fg = figEl(svgWrap(H, s).replace(' role="img"', ' role="group" aria-label="' + (en ? "Result by day" : "Výsledek po dnech") + '"'), cap), cp = fg.querySelector("figcaption"); if (en && cp && cp.firstChild) cp.firstChild.__en = cp.firstChild.nodeValue;
     fg.classList.add("nozm", "db-fig");
-    const pick = g => { const k = g.getAttribute("data-k"), p = k.split("-"); jf.gf = {t: "db", k: k, fn: tDay, lab: new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString(LOCD, {day: "numeric", month: "numeric", year: "numeric"})}; listMax = 40; setJTab("obchody"); };
+    const pick = g => { const k = g.getAttribute("data-k"), p = k.split("-"); jf.gf = {t: "db", k: k, fn: tDay, lab: new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString(LOCD, {day: "numeric", month: LOCD === "en-GB" ? "short" : "numeric", year: "numeric"})}; listMax = 40; setJTab("obchody"); };
     fg.querySelectorAll(".db-go").forEach(g => { g.addEventListener("click", () => pick(g)); g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); pick(g); } }); });
     return fg;
   }
@@ -8585,7 +8585,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
       { const cs = lp.cards || {}, now = Date.now(), d0 = new Date(); d0.setHours(24, 0, 0, 0); const t1 = d0.getTime(), t2 = t1 + 864e5, wk = now + 7 * 864e5, up = Object.keys(cs).map(k => Number(cs[k] && cs[k].due) || 0).filter(t => t > now);   // review outlook: when the terms in review come back
         if (up.length){ const td = up.filter(t => t < t1).length, tm = up.filter(t => t >= t1 && t < t2).length, w7 = up.filter(t => t < wk).length, nx = Math.min.apply(null, up), en = cfg.lang === "en";
           const ps = [td ? (en ? "later today " + td : "ještě dnes " + td) : "", en ? "tomorrow " + tm : "zítra " + tm, en ? "within 7 days " + w7 : "během 7 dní " + w7].filter(Boolean);
-          const o = el("p","small fc-out", (en ? "Review outlook: " : "Výhled opakování: ") + ps.join(" · ") + (w7 ? "" : (en ? ". Next one on " : ". Další až ") + new Date(nx).toLocaleDateString(en ? "en-GB" : "cs-CZ", {day: "numeric", month: "numeric"}) + "."));
+          const o = el("p","small fc-out", (en ? "Review outlook: " : "Výhled opakování: ") + ps.join(" · ") + (w7 ? "" : (en ? ". Next one on " : ". Další až ") + new Date(nx).toLocaleDateString(en ? "en-GB" : "cs-CZ", {day: "numeric", month: en ? "short" : "numeric"}) + "."));
           if (en && o.firstChild) o.firstChild.__en = o.firstChild.nodeValue; o.title = en ? "Terms you know come back on their own, so the review stays short" : "Pojmy, které umíš, se vracejí samy, aby opakování zůstalo krátké"; box.appendChild(o); } }
       if (fcQueue.length && fcMiss.length) box.appendChild(el("p","small", LT("Ještě neumíš: ", "Not yet known: ") + fcMiss.map(x => x.term || x.id).join(", ") + "."));
       if (due || fcMiss.length){ const r = el("div","pa-ctl");
@@ -10198,7 +10198,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
   }
   function periodRange(kind){
     const n = new Date(); n.setHours(0, 0, 0, 0);
-    if (kind === "day"){ const b = new Date(n); b.setDate(b.getDate() + 1); const nm = n.toLocaleDateString(LOCD, {weekday: "long", day: "numeric", month: "numeric", year: "numeric"}); return {a: n, b: b, title: nm.charAt(0).toUpperCase() + nm.slice(1)}; }
+    if (kind === "day"){ const b = new Date(n); b.setDate(b.getDate() + 1); const nm = n.toLocaleDateString(LOCD, {weekday: "long", day: "numeric", month: LOCD === "en-GB" ? "short" : "numeric", year: "numeric"}); return {a: n, b: b, title: nm.charAt(0).toUpperCase() + nm.slice(1)}; }
     if (kind === "week"){ const a = new Date(n); a.setDate(a.getDate() - ((a.getDay() + 6) % 7)); const b = new Date(a); b.setDate(b.getDate() + 7); const e = new Date(b); e.setDate(e.getDate() - 1);
       return {a: a, b: b, title: "Týden " + a.getDate() + ". " + (a.getMonth() + 1) + ". – " + e.getDate() + ". " + (e.getMonth() + 1) + ". " + e.getFullYear()}; }
     const a = new Date(n.getFullYear(), n.getMonth(), 1), b = new Date(n.getFullYear(), n.getMonth() + 1, 1), nm = a.toLocaleDateString(LOCD, {month: "long", year: "numeric"});
@@ -10494,7 +10494,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
     if (!k) return; const p = jr.plans[k]; if (p.skip || jr.trades.some(t => tDay(t) === k)) return;
     const dd = new Date(k + "T15:30:00"), row = el("div","rp-ctl"), a = el("button","primary","Zapsat obchod"), b = el("button", null, "Neobchodoval jsem"); a.type = b.type = "button";
     c.hidden = false; c.appendChild(el("b", null, "Chybí zápis"));
-    c.appendChild(el("p","small muted", "Na " + dd.toLocaleDateString(LOCD, {weekday: "long", day: "numeric", month: "numeric"}) + " máš napsaný plán dne, ale v deníku není žádný obchod. Deník má cenu jen tehdy, když je úplný."));
+    c.appendChild(el("p","small muted", "Na " + dd.toLocaleDateString(LOCD, {weekday: "long", day: "numeric", month: LOCD === "en-GB" ? "short" : "numeric"}) + " máš napsaný plán dne, ale v deníku není žádný obchod. Deník má cenu jen tehdy, když je úplný."));
     a.addEventListener("click", () => openTradeForm(null, {ts: dd.toISOString()})); b.addEventListener("click", () => { p.skip = "Bez obchodu"; jStore(); });
     row.appendChild(a); row.appendChild(b); c.appendChild(row);
   }
@@ -11087,7 +11087,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
     const r = await fetch(SB.url + "/rest/v1/" + path, {method: method || "GET", headers: {"apikey": SB.key, "Authorization": "Bearer " + t, "Content-Type": "application/json", "Prefer": prefer || "return=representation"}, body: body ? JSON.stringify(body) : undefined});
     if (!r.ok){ const e = new Error("rest " + r.status); e.status = r.status; try { e.body = await r.text(); } catch(_){} throw e; } const tx = await r.text(); return tx ? JSON.parse(tx) : null; };
   const SOC_P = "user_id,handle,name,avatar,deco,plan,founder,verified";
-  const socAgo = iso => { const s = (Date.now() - Date.parse(iso)) / 1000; if (!isFinite(s)) return ""; if (s < 60) return LT("teď", "now"); if (s < 3600) return Math.floor(s / 60) + " min"; if (s < 86400) return Math.floor(s / 3600) + " h"; if (s < 7 * 86400) return Math.floor(s / 86400) + LT(" d", "d"); return new Date(iso).toLocaleDateString(LOCD, {day: "numeric", month: "numeric"}); };
+  const socAgo = iso => { const s = (Date.now() - Date.parse(iso)) / 1000; if (!isFinite(s)) return ""; if (s < 60) return LT("teď", "now"); if (s < 3600) return Math.floor(s / 60) + " min"; if (s < 86400) return Math.floor(s / 3600) + " h"; if (s < 7 * 86400) return Math.floor(s / 86400) + LT(" d", "d"); return new Date(iso).toLocaleDateString(LOCD, {day: "numeric", month: LOCD === "en-GB" ? "short" : "numeric"}); };
   const socMine = uid => !!(auth && uid === auth.id);
   function socAv(p, sz, noDeco){ if (p && p.deco === "wraith" && !p.founder && !(auth && p.user_id === auth.id && isFdr())) p = Object.assign({}, p, {deco: "none"}); const w = el("span","soc-av fx-host" + (!noDeco && p && p.deco && p.deco !== "none" ? " has-deco" : "")); w.style.setProperty("--s", sz + "px"); const a = el("span","soc-avi");
     if (p && p.avatar) { const i = el("img"); i.src = p.avatar; i.alt = ""; i.loading = "lazy"; a.appendChild(i); } else a.appendChild(el("b", null, String((p && (p.name || p.handle)) || "?").charAt(0).toUpperCase())); w.appendChild(a);
@@ -11231,7 +11231,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
     // recent trades as cards to pick from; the form opens for the picked one
     if (pk && !pk.contains(document.activeElement)){ clear(pk); tr.slice(0, 8).forEach(t => { const b = el("button","cm-pk" + (t.id === cmPick ? " on" : "")), rr = Number(t.r) || 0; b.type = "button"; b.setAttribute("role","option"); b.setAttribute("aria-selected", String(t.id === cmPick));
         const top = el("span","cm-pkt"); top.appendChild(el("b", null, t.sym || "")); top.appendChild(el("span","pill " + (t.dir === "short" ? "bad" : "good"), t.dir === "short" ? "Short" : "Long")); b.appendChild(top);
-        b.appendChild(el("strong", rr >= 0 ? "pos" : "neg", sgn(rr) + " R")); b.appendChild(el("span","cm-pkd", new Date(t.ts).toLocaleDateString(LOCD, {day: "numeric", month: "numeric"}) + (t.setup ? " · " + t.setup : "")));
+        b.appendChild(el("strong", rr >= 0 ? "pos" : "neg", sgn(rr) + " R")); b.appendChild(el("span","cm-pkd", new Date(t.ts).toLocaleDateString(LOCD, {day: "numeric", month: LOCD === "en-GB" ? "short" : "numeric"}) + (t.setup ? " · " + t.setup : "")));
         b.addEventListener("click", () => { cmPick = cmPick === t.id ? "" : t.id; pick.value = cmPick; renderCommunity(); if (cmPick) setTimeout(() => { try { $("cm-bias").focus({preventScroll: true}); } catch(e){} }, 60); }); pk.appendChild(b); }); }
     $("cm-form").hidden = !cmPick || !tr.some(t => t.id === cmPick); if (cmPick) pick.value = cmPick;
     Array.prototype.forEach.call($("cm-flt").children, b => b.setAttribute("aria-pressed", String(b.dataset.f === cmF)));
@@ -11295,7 +11295,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
   const _postEl = postEl;
   postEl = function(p, opts){
     const c = _postEl(p, opts), ACT = {up: "nahoru", down: "dolů", flat: "do strany"};
-    if (p.kind === "plan"){ const big = c.querySelector(".tbig"); if (big) big.remove(); const sub = c.querySelector(".tinfo span"); if (sub) sub.textContent = "Plán dne" + (p.ts && !isNaN(new Date(p.ts)) ? " · " + new Date(p.ts).toLocaleDateString(LOCD, {day: "numeric", month: "numeric"}) : "");
+    if (p.kind === "plan"){ const big = c.querySelector(".tbig"); if (big) big.remove(); const sub = c.querySelector(".tinfo span"); if (sub) sub.textContent = "Plán dne" + (p.ts && !isNaN(new Date(p.ts)) ? " · " + new Date(p.ts).toLocaleDateString(LOCD, {day: "numeric", month: LOCD === "en-GB" ? "short" : "numeric"}) : "");
       const act = c.querySelector(".rp-ctl"); [["Bias", p.dir === "short" ? "Short" : "Long"], ["Úrovně", p.levels], ["Co chci vidět", p.note], ["Jak to dopadlo", p.actual ? "Trh šel " + (ACT[p.actual] || p.actual) : ""]].forEach(x => { if (x[1]){ const b = el("div","box"); b.appendChild(el("b", null, x[0])); b.appendChild(el("span", null, x[1])); c.insertBefore(b, act); } });
       Array.prototype.forEach.call(act.children, b => { if (b.textContent === "Karta jako obrázek" || b.textContent === trEn("Karta jako obrázek")) b.remove(); }); }
     const meta = el("div","chips"); if (p.src) meta.appendChild(el("span","pill " + (p.src === "import" ? "good" : ""), p.src === "import" ? "Z importu od brokera" : "Ruční zápis")); if (p.score != null) meta.appendChild(el("span","pill info","Disciplína " + p.score + " / 100"));
@@ -12013,7 +12013,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
     let nbT = 0; const nbSave = soon => { clearTimeout(nbT); if (soon) persistLaura(); else nbT = setTimeout(persistLaura, 800); };
     const words = l => [l.title, l.text, l.key, l.q && l.q.q, l.q && (l.q.o || []).join(" "), l.tf && l.tf.s].filter(Boolean).join(" ").split(/\s+/).filter(Boolean).length;
     const lnOpen = id => { lnCur = id; renderNow(); const b = $("c-now"); if (b) try { b.scrollIntoView({behavior: calm() ? "auto" : "smooth", block: "start"}); } catch(e){} };
-    const dShort = ts => { try { return new Date(ts).toLocaleDateString(cfg.lang === "en" ? "en-GB" : "cs-CZ", {day: "numeric", month: "numeric", year: "numeric"}); } catch(e){ return ""; } };
+    const dShort = ts => { try { return new Date(ts).toLocaleDateString(cfg.lang === "en" ? "en-GB" : "cs-CZ", {day: "numeric", month: cfg.lang === "en" ? "short" : "numeric", year: "numeric"}); } catch(e){ return ""; } };
     function nbRender(){
       if (!nb.isConnected) return; clear(nb); const mine = myNotes(), ln = lnNotes(), all = lnAll(), tn = lp.notes && typeof lp.notes === "object" ? lp.notes : {};
       const lnList = all.map((x, i) => Object.assign({n: i + 1}, x)).filter(x => ln[x.l.id]), tpList = (Array.isArray(pa) ? pa : []).filter(t => t && tn[t.id]);
@@ -12886,8 +12886,8 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
     return {a: a, b: b, tr: tr, st: st, actD: actD, minW: minW, ch: ch, ks: ks, tg: tg, tags: tags, task: task};
   }
   function weekReportEl(w, onHide){
-    const c = el("div","card wrep"), row = el("div","row"), d1 = w.a.toLocaleDateString(LOCD, {day: "numeric", month: "numeric"}), e = new Date(w.b); e.setDate(e.getDate() - 1);
-    row.appendChild(el("h2", null, "Zpráva od kouče")); row.appendChild(el("span","small muted", d1 + " – " + e.toLocaleDateString(LOCD, {day: "numeric", month: "numeric"}))); c.appendChild(row);
+    const c = el("div","card wrep"), row = el("div","row"), d1 = w.a.toLocaleDateString(LOCD, {day: "numeric", month: LOCD === "en-GB" ? "short" : "numeric"}), e = new Date(w.b); e.setDate(e.getDate() - 1);
+    row.appendChild(el("h2", null, "Zpráva od kouče")); row.appendChild(el("span","small muted", d1 + " – " + e.toLocaleDateString(LOCD, {day: "numeric", month: LOCD === "en-GB" ? "short" : "numeric"}))); c.appendChild(row);
     const n = nickOf(); { const tx = cfg.lang === "en" ? (n ? n + ", here" : "Here") + " is your last week." : (n ? n + ", tady" : "Tady") + " je tvůj minulý týden.", pe = el("p", null, tx); if (pe.firstChild) pe.firstChild.__en = tx; c.appendChild(pe); }
     const g = el("div","tiles");
     g.appendChild(tile("Výsledek", w.tr.length ? sgn(Math.round(w.st.total * 100) / 100) + " R" : (cfg.lang === "en" ? "no trades" : "žádné obchody"), w.tr.length ? (w.st.total >= 0 ? "pos" : "neg") : null));
@@ -13609,7 +13609,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
     const who = el("div","tk-l"), nm = el("div","tk-n"), meta = el("div","tk-m"), res = el("div","tk-r");
     nm.appendChild(el("b", null, t.sym || "")); nm.appendChild(el("span","tk-d " + (t.dir === "short" ? "s" : "l"), t.dir === "short" ? "Short" : "Long"));
     const hold = t.tsx ? Math.round((Date.parse(t.tsx) - Date.parse(t.ts)) / 6e4) : null;
-    [d.toLocaleDateString(LOCD, {day: "numeric", month: "numeric"}) + " " + d.toLocaleTimeString(LOCD, {hour: "2-digit", minute: "2-digit"}), tkSession(t.ts), t.setup || "", hold != null && hold >= 0 ? (hold < 60 ? hold + " min" : Math.floor(hold / 60) + " h " + (hold % 60) + " min") : ""].filter(Boolean).forEach(x => meta.appendChild(el("span", null, x)));
+    [d.toLocaleDateString(LOCD, {day: "numeric", month: LOCD === "en-GB" ? "short" : "numeric"}) + " " + d.toLocaleTimeString(LOCD, {hour: "2-digit", minute: "2-digit"}), tkSession(t.ts), t.setup || "", hold != null && hold >= 0 ? (hold < 60 ? hold + " min" : Math.floor(hold / 60) + " h " + (hold % 60) + " min") : ""].filter(Boolean).forEach(x => meta.appendChild(el("span", null, x)));
     (t.tags || []).slice(0, 2).forEach(x => meta.appendChild(el("span","tk-tag", x)));
     who.appendChild(symBadge(t.sym)); const tx = el("div","tk-t"); tx.appendChild(nm); tx.appendChild(meta); who.appendChild(tx);
     const rv = el("b", r > 0 ? "pos" : r < 0 ? "neg" : "", (r > 0 ? "+" : r < 0 ? "−" : "") + Math.abs(r).toLocaleString(NLOC(), {maximumFractionDigits: 2})); rv.appendChild(el("small", null, " R")); res.appendChild(rv);
@@ -14351,7 +14351,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
     const stats = () => { const d = store().d, ks = Object.keys(d); return {days: ks.length, right: ks.reduce((a, k) => a + (Number(d[k][0]) || 0), 0)}; };
     function open(key, free){
       const sc = scene(key), o = overlay("drd"), c = o.card, was = free ? null : doneOf(key), marks = []; let i = 0, score = 0, firstMiss = null;
-      const head = el("div","drd-h"), kick = el("span","kick", free ? LT("Trénink · scéna navíc", "Practice · extra scene") : LT("Čtení grafu · ", "Chart read · ") + new Date(key + "T12:00:00").toLocaleDateString(LOCD, {day: "numeric", month: "numeric"})), x = el("button","lv-x"); x.type = "button"; x.setAttribute("aria-label", LT("Zavřít", "Close")); x.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>'; x.addEventListener("click", o.close);
+      const head = el("div","drd-h"), kick = el("span","kick", free ? LT("Trénink · scéna navíc", "Practice · extra scene") : LT("Čtení grafu · ", "Chart read · ") + new Date(key + "T12:00:00").toLocaleDateString(LOCD, {day: "numeric", month: LOCD === "en-GB" ? "short" : "numeric"})), x = el("button","lv-x"); x.type = "button"; x.setAttribute("aria-label", LT("Zavřít", "Close")); x.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>'; x.addEventListener("click", o.close);
       if (kick.firstChild) kick.firstChild.__en = kick.firstChild.nodeValue; head.appendChild(kick); const dots = el("div","drd-dots"); for (let k = 0; k < sc.stages.length + 1; k++) dots.appendChild(el("i")); head.appendChild(dots); head.appendChild(x); c.appendChild(head);
       const q = el("p","pr-q drd-q"), fig = el("figure","fig pa-fig drd-fig"), bar = el("div","pa-bar"), kk = el("span","pa-kicker", LT("Cvičná scéna", "Practice scene")), note = el("p","drd-note", LT("Scéna je sestavená podle modelu. Není to záznam skutečného trhu.", "The scene is built from the model. It is not a recording of the real market.")), sv = el("div","pa-svg"), opts = el("div","dropts drd-opts"), fb = el("div","pr-fb"), ctl = el("div","drd-ctl");
       if (kk.firstChild) kk.firstChild.__en = kk.firstChild.nodeValue; bar.appendChild(kk); fig.appendChild(bar); fig.appendChild(sv); if (note.firstChild) note.firstChild.__en = note.firstChild.nodeValue; [q, fig, note, opts, fb, ctl].forEach(n => c.appendChild(n));
@@ -14443,7 +14443,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
     return {list: list, skip: skip};
   }
   function tvUndoPaint(){ const b = $("j-imp-undo"), l = $("j-imp-last"); if (!b || !l) return; const last = (jr.imports || []).slice(-1)[0], n = last ? jr.trades.filter(t => t.imp === last.id).length : 0; b.hidden = !n;
-    l.textContent = n ? LT("Poslední import: ", "Last import: ") + new Date(last.ts).toLocaleDateString(LOCD, {day: "numeric", month: "numeric"}) + " · " + n + " " + LT(n === 1 ? "obchod" : n < 5 ? "obchody" : "obchodů", n === 1 ? "trade" : "trades") : ""; if (l.firstChild) l.firstChild.__en = l.firstChild.nodeValue; }
+    l.textContent = n ? LT("Poslední import: ", "Last import: ") + new Date(last.ts).toLocaleDateString(LOCD, {day: "numeric", month: LOCD === "en-GB" ? "short" : "numeric"}) + " · " + n + " " + LT(n === 1 ? "obchod" : n < 5 ? "obchody" : "obchodů", n === 1 ? "trade" : "trades") : ""; if (l.firstChild) l.firstChild.__en = l.firstChild.nodeValue; }
   function tvOpen(file){
     if (!planNeed("pro")) return;
     const o = overlay("tvi"), c = o.card, en = n => { if (n && n.firstChild && n.firstChild.nodeType === 3) n.firstChild.__en = n.firstChild.nodeValue; return n; }, T2 = (cz, e2) => LT(cz, e2);
@@ -14483,7 +14483,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
         if (okRisk && take.length){ const tr = take.reduce((s, t) => s + (t.r || 0), 0), tu = take.reduce((s, t) => s + t.net, 0); chip(T2("celkem ", "total ") + sgn(tr) + " R · " + usd(tu), tr >= 0 ? "good" : "bad"); }
         clear(wrap); const tb = el("table","tvi-t"), hr = el("tr"); [T2("Kdy", "When"), T2("Trh", "Market"), T2("Směr", "Side"), T2("Ks", "Qty"), T2("Vstup", "Entry"), T2("Výstup", "Exit"), "P&L", "R", ""].forEach(h => hr.appendChild(en(el("th", null, h)))); tb.appendChild(hr);
         L.slice(0, 200).forEach(t => { const r = el("tr", t.st === "new" ? "" : t.st === "manual" && o2.withManual ? "" : "off"), td = (v, cls) => r.appendChild(en(el("td", cls || null, v)));
-          td(new Date(t.t1).toLocaleString(LOCD, {day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit"})); td(t.root); td(t.dir === "long" ? "Long" : "Short", t.dir === "long" ? "pos" : "neg"); td(String(t.qty)); td(fnum(t.entry)); td(fnum(t.exit)); td(usd(t.net), t.net >= 0 ? "pos" : "neg"); td(okRisk && t.r != null ? sgn(t.r) : "–", t.net >= 0 ? "pos" : "neg");
+          td(new Date(t.t1).toLocaleString(LOCD, {day: "numeric", month: LOCD === "en-GB" ? "short" : "numeric", hour: "2-digit", minute: "2-digit"})); td(t.root); td(t.dir === "long" ? "Long" : "Short", t.dir === "long" ? "pos" : "neg"); td(String(t.qty)); td(fnum(t.entry)); td(fnum(t.exit)); td(usd(t.net), t.net >= 0 ? "pos" : "neg"); td(okRisk && t.r != null ? sgn(t.r) : "–", t.net >= 0 ? "pos" : "neg");
           td(t.st === "dup" ? T2("už v deníku", "in the journal") : t.st === "manual" ? T2("ručně?", "by hand?") : o2.useStop && t.stop != null ? T2("se stopem", "with stop") : "", "st"); tb.appendChild(r); }); wrap.appendChild(tb);
         if (L.length > 200) wrap.appendChild(en(el("p","small muted", T2("Náhled ukazuje prvních 200 obchodů. Importují se všechny.", "The preview shows the first 200 trades. All of them are imported."))));
         go.disabled = !okRisk || !take.length; go.textContent = !okRisk ? T2("Vyplň, kolik dolarů je 1 R", "Fill in how many dollars 1 R is") : take.length ? T2("Importovat ", "Import ") + take.length + " " + T2(take.length === 1 ? "obchod" : take.length <= 4 ? "obchody" : "obchodů", take.length === 1 ? "trade" : "trades") : T2("Nic nového k importu", "Nothing new to import"); en(go); };
@@ -15510,7 +15510,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
   const invLoc = () => LT("cs-CZ", "en-US"), invNum = (v, d) => Number(v).toLocaleString(invLoc(), {minimumFractionDigits: 0, maximumFractionDigits: d == null ? 0 : d});
   const invMoney = (v, cur) => invNum(v, Math.abs(v) < 100 && v % 1 ? 2 : 0) + " " + (cur === "CZK" || !cur ? LT("Kč", "CZK") : cur);
   const invDate = k => { const p = String(k).split("-"); return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]) || 1); };
-  const invDay = k => invDate(k).toLocaleDateString(invLoc(), {day: "numeric", month: "numeric", year: "numeric"});
+  const invDay = k => invDate(k).toLocaleDateString(invLoc(), {day: "numeric", month: invLoc() === "en-US" ? "short" : "numeric", year: "numeric"});
   const invMon = d => d.toLocaleDateString(invLoc(), {month: "long"});
   const invKinds = () => [["etf", "ETF"], ["stock", LT("Akcie", "Stock")], ["crypto", LT("Krypto", "Crypto")], ["other", LT("Jiné", "Other")]];
   function invTotals(){ const by = {}; inv.buys.forEach(b => { by[b.cur || "CZK"] = (by[b.cur || "CZK"] || 0) + (Number(b.amt) || 0); }); return by; }
@@ -15553,7 +15553,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
         rr.appendChild(el("b", null, invMoney(p.amt, p.cur))); rr.appendChild(el("span", p.free === p.n ? "ok" : "", p.free + LT(" z ", " of ") + p.n + LT(" po časovém testu", " past the holding test"))); r.appendChild(l); r.appendChild(rr); pl.appendChild(r); }); c.appendChild(pl);
       c.appendChild(el("span","kick advg", LT("Nákupy", "Purchases"))); const bl = el("div","inv-list");
       inv.buys.slice().sort((a, b) => a.d < b.d ? 1 : -1).forEach(b => { const r = el("div","inv-row"), l = el("div"), rr = el("div","inv-r"), t = invTest(b), del = el("button","inv-del", "×"); let arm = false; l.appendChild(el("b", null, b.name)); l.appendChild(el("span", null, invDay(b.d) + (b.qty ? " · " + invNum(b.qty, 6) + LT(" ks", " units") : "")));
-        rr.appendChild(el("b", null, invMoney(b.amt, b.cur))); rr.appendChild(el("span", t.ok ? "ok" : "", t.ok ? LT("časový test splněn", "holding test passed") : LT("test do ", "test until ") + t.free.toLocaleDateString(invLoc(), {day: "numeric", month: "numeric", year: "numeric"}) + " (" + [t.y ? t.y + LT(" r", " y") : "", t.m || !t.y ? t.m + LT(" m", " m") : ""].filter(Boolean).join(" ") + ")"));
+        rr.appendChild(el("b", null, invMoney(b.amt, b.cur))); rr.appendChild(el("span", t.ok ? "ok" : "", t.ok ? LT("časový test splněn", "holding test passed") : LT("test do ", "test until ") + t.free.toLocaleDateString(invLoc(), {day: "numeric", month: invLoc() === "en-US" ? "short" : "numeric", year: "numeric"}) + " (" + [t.y ? t.y + LT(" r", " y") : "", t.m || !t.y ? t.m + LT(" m", " m") : ""].filter(Boolean).join(" ") + ")"));
         del.type = "button"; del.title = LT("Smazat nákup", "Delete the purchase"); del.setAttribute("aria-label", del.title); del.addEventListener("click", () => { if (!arm){ arm = true; del.textContent = LT("Smazat?", "Delete?"); del.classList.add("arm"); setTimeout(() => { arm = false; del.textContent = "×"; del.classList.remove("arm"); }, 3000); return; } inv.buys = inv.buys.filter(y => y.id !== b.id); invSave(); draw(); invHome(); });
         r.appendChild(l); r.appendChild(rr); r.appendChild(del); bl.appendChild(r); }); c.appendChild(bl);
       c.appendChild(el("p","small muted", LT("Časový test je orientační: u cenných papírů i krypta je příjem z prodeje osvobozen, když od nákupu uplynou víc než tři roky. Pravidla se mění a mají výjimky, není to daňové poradenství. Tape nezná aktuální ceny, takže neukazuje hodnotu ani výnos.", "The holding test is a guide: for securities and crypto the sale income is exempt once more than three years have passed since the purchase. The rules change and have exceptions; this is not tax advice. Tape does not know current prices, so it shows no value or return."))); };
@@ -15596,7 +15596,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
         const body = el("div","hl-hb"), top = el("div","hl-ht"), dt = new Date(e.ts), ago = Math.round((Date.now() - e.ts) / 60000);
         const title = st === "tap" ? LT("Dotek levelu", "Level tap") + (d.lvl ? " " + d.lvl : "") : st === "cisd" ? "CISD" + (d.lvl ? " · " + d.lvl : "") : st === "x" ? LT("Zrušeno", "Cancelled") + (d.why ? " · " + String(d.why).slice(0, 40) : "") : String(d.text || JSON.stringify(d)).slice(0, 70);
         const tb = el("b", null, title); if (d.demo) tb.appendChild(el("span","hl-demo", LT("Zkouška", "Test"))); top.appendChild(tb);
-        top.appendChild(el("span","small muted", (ago < 1 ? LT("právě teď", "just now") : ago < 60 ? LT("před " + ago + " min", ago + " min ago") : dt.toDateString() === today ? dt.toLocaleTimeString(LOCD, {hour: "2-digit", minute: "2-digit"}) : dt.toLocaleString(LOCD, {day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit"})))); body.appendChild(top);
+        top.appendChild(el("span","small muted", (ago < 1 ? LT("právě teď", "just now") : ago < 60 ? LT("před " + ago + " min", ago + " min ago") : dt.toDateString() === today ? dt.toLocaleTimeString(LOCD, {hour: "2-digit", minute: "2-digit"}) : dt.toLocaleString(LOCD, {day: "numeric", month: LOCD === "en-GB" ? "short" : "numeric", hour: "2-digit", minute: "2-digit"})))); body.appendChild(top);
         if (st === "tap" || st === "cisd"){ const parts = [(d.sym ? String(d.sym).slice(0, 16) + " · " : "") + (long ? "Long" : "Short")]; if (st === "cisd"){ if (isFinite(Number(d.entry))) parts.push(LT("Vstup ", "Entry ") + hlNum(Number(d.entry))); if (isFinite(Number(d.stop))) parts.push("Stop " + hlNum(Number(d.stop))); const smt = d.smt === true || d.smt === "true" ? LT("SMT podle indikátoru ano", "SMT by the indicator: yes") : d.smt === false || d.smt === "false" ? LT("SMT podle indikátoru ne", "SMT by the indicator: no") : ""; if (smt) parts.push(smt); } else if (isFinite(Number(d.px))) parts.push(LT("Cena ", "Price ") + hlNum(Number(d.px))); body.appendChild(el("p","small muted", parts.join(" · "))); }
         if (st === "cisd"){ const taken = sim.t.some(x => x.run === e.ts);
           if (taken) body.appendChild(el("span","hl-htk", LT("Zapsáno v simulovaném účtu", "Logged in the simulated account")));
@@ -15617,7 +15617,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
       const open = v.t.filter(x => !x.res).slice().reverse();
       if (!v.t.length) c.appendChild(el("p","small muted", LT("Až potvrdíš „SMT tam je“, Tape setup vezme nanečisto a zapíše ho sem. Ty pak jen řekneš, jestli vyšel.", "When you confirm “The SMT is there”, Tape takes the setup on paper and logs it here. You then just say whether it worked.")));
       const row = (x, live) => { const it = el("div","hl-sit" + (x.res ? " " + x.res : "")), top = el("div","hl-sith"), long = x.dir === "long";
-        { const tb0 = el("b", null, (x.sym ? x.sym + " · " : "") + (long ? "Long" : "Short") + (x.lvl ? " · " + x.lvl : "")); if (x.demo) tb0.appendChild(el("span","hl-demo", LT("Zkouška", "Test"))); top.appendChild(tb0); } top.appendChild(el("span","small muted", new Date(x.ts).toLocaleString(LOCD, {day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit"}))); it.appendChild(top);
+        { const tb0 = el("b", null, (x.sym ? x.sym + " · " : "") + (long ? "Long" : "Short") + (x.lvl ? " · " + x.lvl : "")); if (x.demo) tb0.appendChild(el("span","hl-demo", LT("Zkouška", "Test"))); top.appendChild(tb0); } top.appendChild(el("span","small muted", new Date(x.ts).toLocaleString(LOCD, {day: "numeric", month: LOCD === "en-GB" ? "short" : "numeric", hour: "2-digit", minute: "2-digit"}))); it.appendChild(top);
         it.appendChild(el("p","small muted", LT("Vstup ", "Entry ") + hlNum(x.entry) + " · Stop " + hlNum(x.stop) + " · " + LT("Cíl ", "Target ") + hlNum(x.tp) + " (" + hlNum(x.rm) + " R)"));
         if (live){ const q = el("div","hl-q"), mk = (cls, t, res) => { const b = el("button", cls, t); b.type = "button"; b.addEventListener("click", () => { const w = simLoad(), y = w.t.find(z => z.id === x.id); if (y){ y.res = res; y.end = Date.now(); simSave(w); } hlRender(); }); q.appendChild(b); };
           mk("primary", LT("Vyšel +" + hlNum(x.rm) + " R", "Worked +" + hlNum(x.rm) + " R"), "tp"); mk(null, LT("Nevyšel −1 R", "Failed −1 R"), "sl"); mk("ghost", LT("Na nule", "Breakeven"), "be"); it.appendChild(q); }
@@ -15685,7 +15685,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
       head.appendChild(el("h2","hl-sil", LT("Hlídač setupu", "Setup watcher")));
       head.appendChild(el("p", null, LT("Tvůj indikátor v TradingView pošle do Tape zprávu, kdykoli je splněná další z tvých podmínek. Tape ti ukáže, kde v checklistu jsi, a spočítá stop a cíl z tvých čísel.", "Your indicator in TradingView sends Tape a message whenever the next of your conditions is met. Tape shows where you are in your checklist and calculates the stop and target from your numbers.")));
       if (hlOk() && hl.ok){ let ts = 0; try { ts = Number(localStorage.getItem("tape-hlidac-seen")) || 0; } catch(e){} const ago = ts ? Math.max(0, Math.round((Date.now() - ts) / 60000)) : -1;
-        const mt = el("div","hl-meta"), m1 = el("span", null, LT("Poslední zpráva ", "Last message ")); m1.appendChild(el("b", null, ago < 0 ? LT("zatím žádná", "none yet") : ago < 1 ? LT("právě teď", "just now") : ago < 60 ? LT("před " + ago + " min", ago + " min ago") : new Date(ts).toLocaleString(LOCD, {day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit"}))); mt.appendChild(m1);
+        const mt = el("div","hl-meta"), m1 = el("span", null, LT("Poslední zpráva ", "Last message ")); m1.appendChild(el("b", null, ago < 0 ? LT("zatím žádná", "none yet") : ago < 1 ? LT("právě teď", "just now") : ago < 60 ? LT("před " + ago + " min", ago + " min ago") : new Date(ts).toLocaleString(LOCD, {day: "numeric", month: LOCD === "en-GB" ? "short" : "numeric", hour: "2-digit", minute: "2-digit"}))); mt.appendChild(m1);
         const m2 = el("span", null, LT("Cíl ", "Target ")); m2.appendChild(el("b", null, Number(hl.r) > 0 ? hlNum(hl.r) + " R" : LT("nenastaven", "not set"))); mt.appendChild(m2); head.appendChild(mt); }
       head.appendChild(el("p","hl-warn", HL_WARN())); box.appendChild(head);
       if (!hlOk()){ const c = el("div","card"); c.appendChild(el("p", null, LT("Hlídač je jen v plánu Ultra. Plán Ultra připravujeme, v plánech si můžeš zapsat zájem.", "The watcher is in the Ultra plan only. The Ultra plan is coming; you can register your interest in the plans."))); const b = el("button","primary", LT("Zobrazit plány", "See the plans")); b.type = "button"; b.addEventListener("click", () => { try { planOpen(true, "ultra"); } catch(e){} }); c.appendChild(b);
