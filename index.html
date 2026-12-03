@@ -9735,7 +9735,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
       (async () => { let px = null; try { px = await Promise.race([cardBars(t), new Promise(r => setTimeout(() => r(null), 9000))]); } catch(e){} if (!ch.isConnected) return; if (px && px.b && px.b.length){ try { await tdTfChart(t, px, ch); return; } catch(e){ if (window.console) console.error(e); } } clear(ch); ch.appendChild(tdRbar(t)); })(); }
     // levels, compact
     const lv = el("div","td-lv"), addL = (l, x, c) => { if (x == null) return; const d = el("div", c || null); d.appendChild(el("span", null, l)); d.appendChild(el("b", null, x)); lv.appendChild(d); };
-    addL("Vstup", f(t.entry)); addL("Stop", f(t.stop), "bad"); if (t.tp != null) addL("Cíl", f(t.tp), "good"); addL("Výstup", f(t.exit) + (t.tsx && !isNaN(new Date(t.tsx)) ? " · " + tmLoc(t.tsx) : ""));
+    addL("Vstup", f(t.entry)); addL("Stop", f(t.stop), "bad"); if (t.tp != null) addL("Cíl", f(t.tp), "good"); { const xp = f(t.exit), xt = t.tsx && !isNaN(new Date(t.tsx)) ? tmLoc(t.tsx) : null; addL("Výstup", xp != null ? xp + (xt ? " · " + xt : "") : xt); }
     if (lv.children.length) card.appendChild(lv);
     // everything else as a quiet list
     const g = el("dl","td-dl"), add = (l, x) => { if (x == null || x === "") return; g.appendChild(el("dt", null, l)); g.appendChild(el("dd", null, String(x))); };
