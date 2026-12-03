@@ -12984,7 +12984,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
     const n = nickOf(); { const tx = cfg.lang === "en" ? (n ? n + ", here" : "Here") + " is your last week." : (n ? n + ", tady" : "Tady") + " je tvůj minulý týden.", pe = el("p", null, tx); if (pe.firstChild) pe.firstChild.__en = tx; c.appendChild(pe); }
     const g = el("div","tiles");
     g.appendChild(tile("Výsledek", w.tr.length ? sgn(Math.round(w.st.total * 100) / 100) + " R" : (cfg.lang === "en" ? "no trades" : "žádné obchody"), w.tr.length ? (w.st.total >= 0 ? "pos" : "neg") : null));
-    if (w.tr.length) g.appendChild(tile("Úspěšnost", Math.round(w.st.winrate) + " % z " + w.tr.length));
+    if (w.tr.length) g.appendChild(tile("Úspěšnost", cfg.lang === "en" ? Math.round(w.st.winrate) + "% of " + w.tr.length : Math.round(w.st.winrate) + " % z " + w.tr.length));
     g.appendChild(tile("Dny v Tape", w.actD + " ze 7")); g.appendChild(tile("Učení", w.minW + " min"));
     if (w.ch.length) g.appendChild(tile("Výzvy dne", w.ch.length + "× · ø " + fnum(Math.round(w.ch.reduce((x, y) => x + y.ok, 0) / w.ch.length * 10) / 10) + "/8"));
     c.appendChild(g);
