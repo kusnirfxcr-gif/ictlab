@@ -342,6 +342,24 @@
 ]
 },
 "lesson": {
+"20261203-L24": [
+{
+"t": "killzone",
+"te": "killzone",
+"cs": "Killzone je úzký výřez seance kolem jejího otevření nebo zavření, kdy se čeká hlavní pohyb. Varianta pro indexové futures bere newyorské dopoledne jako 8:30 až 11:00.",
+"en": "A killzone is a narrow slice of a session around its open or close, when the main move is expected. The index-futures variant takes the New York morning as 8:30 to 11:00.",
+"src": "LuxAlgo Library · Killzones",
+"url": "https://www.luxalgo.com/library/concept/killzones/"
+},
+{
+"t": "Asie",
+"te": "Asia",
+"cs": "ICT bere asijskou likviditu jako celé noční rozpětí 19:00 až 5:00 newyorského času, ne jen killzónu.",
+"en": "ICT treats Asian liquidity as the whole overnight range, 19:00 to 5:00 New York time, not just the killzone.",
+"src": "ICT 2026 Lecture, 12 Jan 2026 · Recapio",
+"url": "https://recapio.com/digest/ict-2026-smart-money-concepts-lecture-january-12-2026-by-the-inner-circle-trader"
+}
+],
 "20261202-L23": [
 {
 "t": "OTE",

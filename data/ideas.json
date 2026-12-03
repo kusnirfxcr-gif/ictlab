@@ -1,5 +1,17 @@
 [
   {
+    "id": "denik-killzone-stitek",
+    "ts": "2026-12-03T05:58:00Z",
+    "date": "2026-12-03",
+    "title": "Deník: štítek killzone u každého obchodu a rozpad výsledků podle okna",
+    "area": "denik",
+    "value": 2,
+    "effort": 1,
+    "status": "new",
+    "what": "Z času vstupu deník sám doplní, ve které killzone obchod vznikl (Asie, Londýn, NY dopoledne, oběd, NY odpoledne, mimo), se správným posunem kolem změny času. V Rozpadech přibude tabulka výsledků podle okna.",
+    "why": "Trader uvidí na vlastních číslech, kolik ho stojí obchody mimo killzone. Je to stejné pravidlo jako v lekci 24, jen doložené jeho deníkem."
+  },
+  {
     "id": "hlidac-ote-pasmo",
     "ts": "2026-12-02T05:58:00Z",
     "date": "2026-12-02",

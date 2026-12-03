@@ -1,5 +1,63 @@
 [
   {
+    "id": "20261203-L24",
+    "ts": "2026-12-03T05:58:00Z",
+    "date": "2026-12-03",
+    "n": 24,
+    "week": 7,
+    "title": "Killzones: kdy má setup největší váhu",
+    "body": [
+      "Včera jsme hledali OTE a zaznělo, že ho ICT hledá hlavně v newyorském dopoledni. Dnes k ceně přidáme čas. Killzone je časové okno, kdy je na trhu nejvíc aktivity a kdy se podle ICT nejčastěji dějí pohyby, se kterými model počítá.",
+      "Všechny časy ICT udává v newyorském čase. Pro indexy se používají čtyři okna: Asie 20:00 až 22:00, Londýn 2:00 až 5:00, newyorské dopoledne 8:30 až 11:00 a newyorské odpoledne 13:30 až 16:00. Mezi dopolednem a odpolednem je oběd, kdy trh většinou jen přešlapuje.",
+      "V Česku je o šest hodin víc. Asie tedy vychází na 2:00 až 4:00 ráno, Londýn na 8:00 až 11:00, newyorské dopoledne na 14:30 až 17:00 a odpoledne na 19:30 až 22:00.",
+      "Pozor na změnu času. USA přecházejí na letní čas druhou neděli v březnu a zpět první neděli v listopadu. Evropa mění čas poslední neděli v březnu a poslední neděli v říjnu. Zhruba tři týdny v březnu a jeden týden na přelomu října a listopadu je proto rozdíl jen pět hodin a všechna okna jsou v Česku o hodinu dřív.",
+      "Pro NQ a ES je nejdůležitější newyorské dopoledne. V 8:30 vycházejí americká data, v 9:30 otevírá akciová burza a v trhu je nejvíc objemu. Asie a Londýn pro nás hlavně připraví likviditu: jejich high a low jsou cíle a místa pro sweep.",
+      "Stejný setup mimo killzone má podle ICT výrazně menší váhu. Sweep s FVG ve 12:30 newyorského času vypadá na grafu stejně jako v 9:50, ale v poledne za ním chybí objem. Čas je proto filtr: nejdřív se zeptej, jestli je killzone, a až potom hledej vstup."
+    ],
+    "example": "Včerejší obchod na NQ měl vstup z FVG na 21 011 uvnitř OTE. Když se cena do pásma vrátí v 9:50 newyorského času, tedy v 15:50 našeho, je to uprostřed dopolední killzone a setup má plnou váhu. Když se tam vrátí až ve 12:20 newyorského času, v 18:20 našeho, je oběd a model říká počkat na odpolední okno od 13:30, nebo obchod vynechat. Úrovně jsou v obou případech stejné, liší se jen čas. Je to modelová ukázka, ne doporučení k obchodu.",
+    "remember": "Killzones pro indexy v newyorském čase: Asie 20:00–22:00, Londýn 2:00–5:00, dopoledne 8:30–11:00, odpoledne 13:30–16:00. U nás plus šest hodin, kolem změny času jen pět. Pro NQ a ES je hlavní newyorské dopoledne a setup mimo killzone má menší váhu.",
+    "terms": [
+      "killzone",
+      "am-session",
+      "pm-session",
+      "asia-range",
+      "lunch",
+      "open-830"
+    ],
+    "quiz": [
+      {
+        "q": "Kdy je v Česku newyorská dopolední killzone (mimo týdny kolem změny času)?",
+        "options": [
+          "8:00 až 11:00",
+          "14:30 až 17:00",
+          "19:30 až 22:00"
+        ],
+        "correct": 1,
+        "why": "Dopolední killzone je 8:30 až 11:00 newyorského času. V Česku je o šest hodin víc, tedy 14:30 až 17:00."
+      },
+      {
+        "q": "Proč se kolem změny času killzones v Česku posouvají?",
+        "options": [
+          "USA a Evropa mění čas v jiné dny",
+          "Burza v New Yorku mění otevírací dobu",
+          "Killzones se posouvají podle volatility"
+        ],
+        "correct": 0,
+        "why": "USA mění čas dřív na jaře a později na podzim než Evropa. V těch týdnech je rozdíl jen pět hodin, takže okna jsou u nás o hodinu dřív."
+      },
+      {
+        "q": "Sweep s FVG se objeví ve 12:30 newyorského času. Jak to model bere?",
+        "options": [
+          "Stejně jako v 9:50",
+          "Jako silnější, protože je klid",
+          "Jako slabší, je oběd mimo killzone"
+        ],
+        "correct": 2,
+        "why": "Mimo killzone má stejný setup podle ICT výrazně menší váhu. Kolem poledne newyorského času trh většinou jen přešlapuje."
+      }
+    ]
+  },
+  {
     "id": "20261202-L23",
     "ts": "2026-12-02T05:58:00Z",
     "date": "2026-12-02",
