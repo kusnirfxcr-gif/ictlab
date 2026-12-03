@@ -579,7 +579,7 @@ body.modal{overflow:hidden}
 body.norails .rail{display:none!important}
 .card,details.week{scroll-margin-top:76px}
 #j-tables>*{scroll-margin-top:76px}#j-tables>*:focus{outline:none}
-.brk-jump{display:flex;align-items:center;gap:10px;margin:0 0 12px}.brk-jump label{font-size:13px;color:var(--muted);white-space:nowrap}.brk-jump select{flex:1;max-width:320px;min-height:40px}
+.brk-jump{display:flex;align-items:center;gap:10px;margin:0 0 12px}.brk-jump label{flex-direction:row;font-size:13px;color:var(--muted);white-space:nowrap}.brk-jump select{flex:1 1 180px;max-width:320px;min-height:40px}.brk-jump{flex-wrap:wrap}.brk-jump .chip{min-height:36px}.brk-ed{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px}.brk-ed>p{flex-basis:100%;margin:0 0 4px}.brk-ck{display:flex;flex-direction:row;align-items:center;gap:6px;font-size:13.5px;color:var(--ink);min-height:32px;cursor:pointer}.brk-ck input{width:18px;height:18px;margin:0}.brk-note{margin:0 0 10px}.brk-back{display:block;margin:8px 0 0 auto;font-size:13px;padding:6px 10px;min-height:36px}
 .ob{display:flex;align-items:flex-start;justify-content:center;place-items:initial;overflow-y:auto;z-index:40}
 .ob>.card{margin:auto;max-width:440px;width:100%;gap:14px}
 .ob>.card.tform,.ob>.card.tdetail,.ob>.card.search{max-width:580px}
@@ -8256,15 +8256,31 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     if (en && note.firstChild) note.firstChild.__en = note.firstChild.nodeValue; wrap.appendChild(note); return wrap;
   }
 
-  // jump list above the breakdowns: the card holds many tables, so pick one and scroll straight to it
+  // jump list above the breakdowns: the card holds many tables, so pick one and scroll straight to it;
+  // favourite tables can be kept and the rest hidden (cfg.brkFav holds their titles, cfg.brkOnly the switch)
   function brkJump(tb){
     const bx = Array.prototype.filter.call(tb.children, x => x.querySelector("th") && x.querySelector("th").textContent.trim()); if (bx.length < 6) return;
-    const en = cfg.lang === "en", row = el("div","brk-jump"), lb = el("label", null, en ? "Jump to" : "Přejít na"), s = el("select"), o0 = el("option", null, en ? "Pick a breakdown…" : "Vyber rozpad…");
-    s.id = "j-brk-jump"; lb.htmlFor = s.id; o0.value = ""; s.appendChild(o0); if (en){ lb.firstChild.__en = lb.firstChild.nodeValue; o0.firstChild.__en = o0.firstChild.nodeValue; }
-    bx.forEach((x, i) => { const o = el("option", null, x.querySelector("th").textContent.trim()); o.value = String(i); s.appendChild(o); });
+    const en = cfg.lang === "en", mk = (tag, cls, cz, eng) => { const n = el(tag, cls, en ? eng : cz); if (en && n.firstChild) n.firstChild.__en = n.firstChild.nodeValue; return n; }, nm = bx.map(x => x.querySelector("th").textContent.trim());
+    const row = el("div","brk-jump"), lb = mk("label", null, "Přejít na", "Jump to"), s = el("select"), fb = mk("button","chip", "Jen oblíbené", "Favourites only"), eb = mk("button","chip", "Upravit oblíbené", "Edit favourites"), ed = el("div","brk-ed"), note = el("p","small muted brk-note");
+    s.id = "j-brk-jump"; lb.htmlFor = s.id; fb.type = eb.type = "button"; ed.hidden = true; eb.setAttribute("aria-expanded", "false");
+    const fav = () => (Array.isArray(cfg.brkFav) ? cfg.brkFav : []).filter(k => nm.indexOf(k) >= 0), smooth = () => matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    const apply = () => { const f = fav(), only = !!cfg.brkOnly && f.length > 0; fb.setAttribute("aria-pressed", String(only));
+      bx.forEach((x, i) => { x.hidden = only && f.indexOf(nm[i]) < 0; });
+      clear(s); const o0 = mk("option", null, "Vyber rozpad…", "Pick a breakdown…"); o0.value = ""; s.appendChild(o0);
+      bx.forEach((x, i) => { if (x.hidden) return; const o = el("option", null, nm[i]); o.value = String(i); s.appendChild(o); });
+      const v = bx.filter(x => !x.hidden).length; note.textContent = ""; note.hidden = !only; if (only) note.appendChild(mk("span", null, "Zobrazeno " + v + " z " + bx.length + " tabulek. Ostatní uvidíš, když vypneš Jen oblíbené.", "Showing " + v + " of " + bx.length + " tables. Turn off Favourites only to see the rest.")); };
+    const edOpen = on => { ed.hidden = !on; eb.setAttribute("aria-expanded", String(on)); };
+    nm.forEach(k => { const l = el("label","brk-ck"), c = el("input"); c.type = "checkbox"; c.checked = fav().indexOf(k) >= 0; l.appendChild(c); l.appendChild(el("span", null, k)); ed.appendChild(l);
+      c.addEventListener("change", () => { const f = fav().filter(x => x !== k); if (c.checked) f.push(k); cfg.brkFav = f; if (c.checked && f.length === 1) cfg.brkOnly = true; cfgStore(); apply(); }); });
+    ed.insertBefore(mk("p","small muted", "Zaškrtni tabulky, které chceš mít po ruce. S Jen oblíbené uvidíš jen je.", "Tick the tables you want at hand. With Favourites only you see just those."), ed.firstChild);
+    fb.addEventListener("click", () => { if (!fav().length){ edOpen(true); return; } cfg.brkOnly = !cfg.brkOnly; cfgStore(); apply(); });
+    eb.addEventListener("click", () => edOpen(ed.hidden));
     s.addEventListener("change", () => { const x = bx[+s.value]; s.value = ""; if (!x || !x.isConnected) return; x.setAttribute("tabindex", "-1");
-      x.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"}); try { x.focus({preventScroll: true}); } catch(e){} });
-    row.appendChild(lb); row.appendChild(s); tb.insertBefore(row, tb.firstChild);
+      const old = tb.querySelector(".brk-back"); if (old) old.remove(); const bk = mk("button","brk-back", "↑ Zpět na výběr", "↑ Back to the list"); bk.type = "button";
+      bk.addEventListener("click", () => { row.scrollIntoView({behavior: smooth(), block: "start"}); try { s.focus({preventScroll: true}); } catch(e){} bk.remove(); }); x.appendChild(bk);
+      x.scrollIntoView({behavior: smooth(), block: "start"}); try { x.focus({preventScroll: true}); } catch(e){} });
+    [lb, s, fb, eb].forEach(n => row.appendChild(n)); apply();
+    tb.insertBefore(note, tb.firstChild); tb.insertBefore(ed, note); tb.insertBefore(row, ed);
   }
 
   // trade number within the day: does the result fade after the first trades?
