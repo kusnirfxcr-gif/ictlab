@@ -3037,6 +3037,8 @@ html body .empty.es{flex-direction:row;align-items:center;gap:18px;padding:20px 
 .l-fib-r{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:5px 8px;border-radius:8px;font-size:13.5px;letter-spacing:0;text-transform:none}
 .l-fib-r.ote{background:color-mix(in srgb,var(--accent) 14%,transparent)}
 .l-cd-b{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;align-items:center} .l-cd-b svg{width:44px;height:130px;display:block} .l-cd .l-fib-r{grid-template-columns:50px minmax(0,1fr) auto;gap:8px}
+.l-tr-b{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;align-items:center} .l-tr-b svg{width:120px;height:110px;display:block;color:var(--ink)} .l-tr .l-fib-r{grid-template-columns:44px minmax(0,1fr) auto;gap:8px}
+@media (max-width:480px){.l-tr-b{grid-template-columns:minmax(0,1fr)} .l-tr-b svg{margin:0 auto}}
 .l-fib-r .k{color:var(--muted);font-weight:700} .l-fib-r .p{font-weight:700;text-align:right;white-space:nowrap}
 .l-sum{margin-top:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 .l-sum>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;padding:10px 14px}
@@ -7521,6 +7523,46 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
       out.appendChild(mk(el("p", null, tx)));
       out.appendChild(mk(el("p","small muted", en ? "One candle on its own says little, it matters where on the chart it forms. Just practice reading a candle, not a trade recommendation." : "Jedna svíčka sama moc neříká, záleží, kde v grafu vznikne. Jen procvičení čtení svíčky, ne doporučení k obchodu."))); }
     w.appendChild(g); w.appendChild(out); calc(); return mk(w); }
+  // the lesson about trend: the reader types two lows and two highs in the order they formed and sees them drawn and labelled HH or LH, HL or LL, and whether that is a trend up, a trend down or neither
+  function trendTry(l){
+    const tm = Array.isArray(l.terms) ? l.terms : []; if (!tm.includes("hh-hl") || !tm.includes("lh-ll")) return null;
+    const en = cfg.lang === "en", m = trendTry.m || (trendTry.m = {l1: "21000", h1: "21060", l2: "21030", h2: "21090"}), ns = "http://www.w3.org/2000/svg";
+    const mk = n => { if (en){ const tw = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let x; while ((x = tw.nextNode())) x.__en = x.nodeValue; } return n; };
+    const w = el("div","box l-fib l-tr"), g = el("div","fgrid"), out = el("div","l-fib-out");
+    w.setAttribute("role", "group"); w.setAttribute("aria-label", en ? "Try it: read the trend" : "Vyzkoušej si: přečti trend"); out.setAttribute("aria-live", "polite");
+    w.appendChild(el("b", null, en ? "Try it yourself" : "Vyzkoušej si"));
+    w.appendChild(el("span", null, en ? "Type two swing lows and two swing highs in the order they formed. You will see them drawn, marked HH or LH and HL or LL, and whether it is a trend up, a trend down or neither." : "Zadej dvě dna a dva vrcholy v pořadí, jak vznikly. Uvidíš je nakreslené, označené HH nebo LH a HL nebo LL, a jestli je to trend nahoru, dolů, nebo ani jedno."));
+    const num = v => { const t = String(v).replace(/\s/g, "").replace(",", "."); return t === "" ? NaN : Number(t); };
+    const fmt = x => x.toLocaleString(en ? "en-US" : "cs-CZ", {maximumFractionDigits: 2}), pl = x => en ? fmt(x) + (x === 1 ? " point" : " points") : fmt(x) + (x % 1 ? " bodu" : x === 1 ? " bod" : x > 1 && x < 5 ? " body" : " bodů");
+    const fld = (cz, e, k) => { const lb = el("label", null, en ? e : cz), i = el("input"); i.setAttribute("inputmode", "decimal"); i.autocomplete = "off"; i.value = m[k]; i.addEventListener("input", () => { m[k] = i.value; calc(); }); lb.appendChild(i); g.appendChild(lb); return i; };
+    fld("1. dno", "1st low", "l1"); fld("1. vrchol", "1st high", "h1"); fld("2. dno", "2nd low", "l2"); fld("2. vrchol", "2nd high", "h2");
+    function calc(){ clear(out); const L1 = num(m.l1), H1 = num(m.h1), L2 = num(m.l2), H2 = num(m.h2);
+      if (![L1, H1, L2, H2].every(isFinite)){ out.appendChild(mk(el("p","small muted", en ? "Enter all four prices, for example 21000, 21060, 21030 and 21090." : "Zadej všechny čtyři ceny, třeba 21000, 21060, 21030 a 21090."))); return; }
+      if (H1 <= L1 || H1 <= L2 || H2 <= L2){ out.appendChild(mk(el("p","small muted", en ? "Each high must be above the lows next to it: the 1st high above both lows, the 2nd high above the 2nd low." : "Každý vrchol musí být nad dny vedle sebe: 1. vrchol nad oběma dny, 2. vrchol nad 2. dnem."))); return; }
+      const hu = H2 > H1, hd = H2 < H1, lu = L2 > L1, ld = L2 < L1, hk = hu ? "HH" : hd ? "LH" : "EQH", lk = lu ? "HL" : ld ? "LL" : "EQL";
+      const up = hu && lu, dn = hd && ld, col = up ? "var(--good)" : dn ? "var(--bad)" : "var(--muted)";
+      const pts = [L1, H1, L2, H2], mx = Math.max(...pts), mn = Math.min(...pts), R = mx - mn || 1, Y = v => 16 + (mx - v) / R * 78, X = i => 12 + i * 32;
+      const box = el("div","l-tr-b"), sv = document.createElementNS(ns, "svg");
+      sv.setAttribute("viewBox", "0 0 120 110"); sv.setAttribute("role", "img"); sv.setAttribute("aria-label", en ? "Your four swings drawn as a zigzag" : "Tvé čtyři swingy nakreslené jako cikcak");
+      const pln = document.createElementNS(ns, "polyline"); pln.setAttribute("points", pts.map((v, i) => X(i) + "," + Y(v)).join(" ")); pln.setAttribute("fill", "none"); pln.setAttribute("stroke", col); pln.setAttribute("stroke-width", "2.5"); pln.setAttribute("stroke-linejoin", "round"); sv.appendChild(pln);
+      [[1, H1], [0, L1]].forEach(a => { const d = document.createElementNS(ns, "line"); [["x1", X(a[0])], ["x2", 118], ["y1", Y(a[1])], ["y2", Y(a[1])]].forEach(b => d.setAttribute(b[0], b[1])); d.setAttribute("stroke", "var(--muted)"); d.setAttribute("stroke-width", "1"); d.setAttribute("stroke-dasharray", "2 3"); d.setAttribute("opacity", ".6"); sv.insertBefore(d, pln); });
+      [[0, L1, null, 1], [2, L2, lk, 1], [1, H1, null, 0], [3, H2, hk, 0]].forEach(a => { const c = document.createElementNS(ns, "circle"); c.setAttribute("cx", X(a[0])); c.setAttribute("cy", Y(a[1])); c.setAttribute("r", "3"); c.setAttribute("fill", col); sv.appendChild(c);
+        if (a[2]){ const t = document.createElementNS(ns, "text"); t.setAttribute("x", X(a[0])); t.setAttribute("y", a[3] ? Y(a[1]) + 13 : Y(a[1]) - 6); t.setAttribute("text-anchor", "middle"); t.setAttribute("font-size", "10"); t.setAttribute("font-weight", "700"); t.setAttribute("fill", "currentColor"); t.textContent = a[2]; sv.appendChild(t); } });
+      box.appendChild(sv); const rs = el("div"); box.appendChild(rs);
+      const row = (k, t, v, c) => { const r = el("div","l-fib-r" + (c ? " " + c : "")); r.appendChild(el("span","k", k)); r.appendChild(el("span", null, t)); r.appendChild(el("span","p", v)); rs.appendChild(mk(r)); };
+      const dh = Math.abs(H2 - H1), dl = Math.abs(L2 - L1);
+      row(hk, hu ? (en ? "higher high, " + pl(dh) + " above the 1st high" : "vyšší vrchol, o " + pl(dh) + " nad 1. vrcholem") : hd ? (en ? "lower high, " + pl(dh) + " below the 1st high" : "nižší vrchol, o " + pl(dh) + " pod 1. vrcholem") : (en ? "equal high, the same as the 1st high" : "stejný vrchol jako ten 1."), fmt(H2), up || dn ? "ote" : "");
+      row(lk, lu ? (en ? "higher low, " + pl(dl) + " above the 1st low" : "vyšší dno, o " + pl(dl) + " nad 1. dnem") : ld ? (en ? "lower low, " + pl(dl) + " below the 1st low" : "nižší dno, o " + pl(dl) + " pod 1. dnem") : (en ? "equal low, the same as the 1st low" : "stejné dno jako to 1."), fmt(L2), up || dn ? "ote" : "");
+      out.appendChild(box);
+      let tx;
+      if (up) tx = en ? "Trend up: a higher high and a higher low. Both hold, so the structure points up." : "Trend nahoru: vyšší vrchol i vyšší dno. Platí obojí, struktura míří nahoru.";
+      else if (dn) tx = en ? "Trend down: a lower high and a lower low. Both hold, so the structure points down." : "Trend dolů: nižší vrchol i nižší dno. Platí obojí, struktura míří dolů.";
+      else if (hu && ld) tx = en ? "Not a trend: the high is higher, but the low is lower. Only one holds, so a trend up has a crack, or the market is swinging sideways." : "Trend to není: vrchol je výš, ale dno níž. Platí jen jedno, takže trend nahoru dostal trhlinu, nebo trh jde do strany.";
+      else if (hd && lu) tx = en ? "Not a trend: the high is lower and the low is higher. The swings are getting narrower, the market is going sideways." : "Trend to není: vrchol je níž a dno výš. Výkyvy se zužují, trh jde do strany.";
+      else tx = en ? "Not a trend yet: " + (hu || hd ? "the low" : lu || ld ? "the high" : "the high and the low") + " is level with the previous one. Equal highs or lows hold liquidity, the next swing decides." : "Zatím to trend není: " + (hu || hd ? "dno je" : lu || ld ? "vrchol je" : "vrchol i dno jsou") + " na stejné úrovni jako minule. Stejné vrcholy nebo dna drží likviditu, rozhodne další swing.";
+      out.appendChild(mk(el("p", null, tx)));
+      out.appendChild(mk(el("p","small muted", en ? "Read the direction on a higher timeframe than the one you enter on. Just practice reading structure, not a trade recommendation." : "Směr čti na vyšším timeframu, než na kterém vstupuješ. Jen procvičení čtení struktury, ne doporučení k obchodu."))); }
+    w.appendChild(g); w.appendChild(out); calc(); return mk(w); }
   // the lesson about the order block: the reader types the open, high, low and close of the last opposite candle and the close of a return candle, and sees the mean threshold, the risk from both entries and whether the block holds
   function obTry(l){
     const tm = Array.isArray(l.terms) ? l.terms : []; if (tm[0] !== "order-block") return null;
@@ -7683,6 +7725,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     { const iv = ifvgTry(l); if (iv) box.appendChild(iv); }
     { const rk = riskTry(l); if (rk) box.appendChild(rk); }
     { const cd = candleTry(l); if (cd) box.appendChild(cd); }
+    { const tr = trendTry(l); if (tr) box.appendChild(tr); }
     { const ob = obTry(l); if (ob) box.appendChild(ob); }
     { const sw = sweepTry(l); if (sw) box.appendChild(sw); }
     const qz = quizOf(l);
