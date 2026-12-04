@@ -3026,7 +3026,7 @@ html body .empty.es{flex-direction:row;align-items:center;gap:18px;padding:20px 
 .l-kz .chips{margin-top:8px} .l-kz .chip{min-height:44px} .l-kz .l-fib-r{grid-template-columns:58px minmax(0,1fr) auto} .l-kz .l-fib-r>span:nth-child(2){white-space:nowrap} .l-kz-day{margin:0 0 4px;font-weight:700} .l-kz-d{display:block;color:var(--muted);font-size:12px;white-space:normal}
 .l-tick .seg{grid-template-columns:repeat(4,minmax(0,1fr));max-width:360px}
 .l-risk .seg{grid-template-columns:repeat(4,minmax(0,1fr));max-width:360px} .l-risk .seg button{min-height:44px} .l-risk .seg button[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 18%,transparent);border-color:var(--accent)}
-.l-tick .seg button{min-height:44px}
+.l-tick .seg button{min-height:44px} .l-op .seg button{min-height:44px} .l-op .l-fib-r{grid-template-columns:50px minmax(0,1fr) auto;gap:8px}
 .l-sess .l-sess-now{min-height:44px;width:100%}
 .l-note{display:grid;gap:6px;margin:14px 0 0}
 .l-note label{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
@@ -6075,7 +6075,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
   <section class="view" id="v-novinky">
     <div class="card"><h2>Co je nového</h2><span class="kick">4. 12. 2026</span>
       <ul class="stl ok">
-        <li>V lekcích okénka Vyzkoušej si: svíčka, trend, sweep, nebo průraz, displacement, obchodování FVG, inverzní FVG, order block, premium a discount, seance a killzones ve tvém čase.</li>
+        <li>V lekcích okénka Vyzkoušej si: svíčka, trend, sweep, nebo průraz, displacement, obchodování FVG, inverzní FVG, order block, premium a discount, otevírací ceny, seance a killzones ve tvém čase.</li>
         <li>Psychologie: čtyři nová témata (tilt, jeden obchod nic neznamená, tlak na výsledek, rutina) a denní pravidlo stop po ztrátách v řadě.</li>
         <li>Deník: Vlastní období od a do, řazení obchodů podle data i výsledku a u času vstupu, jestli padl do killzóny.</li>
         <li>Statistiky: běžná série ztrát na 100 obchodů podle tvého winrate, typické držení zisků a ztrát a oblíbené tabulky v Rozpadech.</li>
@@ -7731,6 +7731,38 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
       const cl = dw === 6 || (dw === 5 && T >= 1020) || (dw === 0 && T < 1080);
       out.appendChild(mk(el("p","small muted", dtx + (cl ? (en ? " Futures are closed at that time, they reopen on Sunday at 18:00 New York time." : " V tu dobu jsou futures zavřené, otevírají v neděli v 18:00 newyorského času.") : "") + (en ? " Just a time conversion for practice, not a trade recommendation." : " Jen převod času pro procvičení, ne doporučení k obchodu.")))); }
     w.appendChild(g); w.appendChild(ch); w.appendChild(out); calc(); return mk(w); }
+  // the lesson about opening prices: the reader types the midnight open, the 8:30 open, a price and the expected direction, and sees on which side of both lines the price sits and whether that fits the model
+  function openTry(l){
+    const tm = Array.isArray(l.terms) ? l.terms : []; if (tm[0] !== "midnight-open") return null;
+    const en = cfg.lang === "en", m = openTry.m || (openTry.m = {mo: "21020", o8: "21028", px: "21011", d: "long"});
+    const mk = n => { if (en){ const tw = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let x; while ((x = tw.nextNode())) x.__en = x.nodeValue; } return n; };
+    const num = v => { const t = String(v).replace(/\s/g, "").replace(",", "."); return t === "" ? NaN : Number(t); };
+    const fmt = x => x.toLocaleString(en ? "en-US" : "cs-CZ", {maximumFractionDigits: 2}), pt = x => en ? fmt(x) + (x === 1 ? " point" : " points") : fmt(x) + (x % 1 ? " bodu" : x === 1 ? " bod" : x > 1 && x < 5 ? " body" : " bodů");
+    const w = el("div","box l-fib l-op"), g = el("div","fgrid"), sg = el("div","seg"), out = el("div","l-fib-out");
+    w.setAttribute("role", "group"); w.setAttribute("aria-label", en ? "Try it: cheap or expensive against the opens" : "Vyzkoušej si: levně, nebo draho vůči otevíracím cenám"); out.setAttribute("aria-live", "polite");
+    w.appendChild(el("b", null, en ? "Try it yourself" : "Vyzkoušej si"));
+    w.appendChild(el("span", null, en ? "Type the midnight open, the 8:30 price, your entry and the direction you expect. You will see on which side of both lines the entry sits and whether it fits the model." : "Zadej půlnoční otevírací cenu, cenu z 8:30, svůj vstup a směr, který čekáš. Uvidíš, na které straně obou čar vstup leží a jestli sedí k modelu."));
+    const fld = (cz, e, k) => { const lb = el("label", null, en ? e : cz), i = el("input"); i.setAttribute("inputmode", "decimal"); i.autocomplete = "off"; i.value = m[k]; i.addEventListener("input", () => { m[k] = i.value; calc(); }); lb.appendChild(i); g.appendChild(lb); return i; };
+    fld("Půlnoční otevírací cena", "Midnight open", "mo"); fld("Cena v 8:30", "8:30 open", "o8"); fld("Tvůj vstup", "Your entry", "px");
+    [["long", "Long"], ["short", "Short"]].forEach(v => { const b = el("button", null, v[1]); b.type = "button"; b.dataset.v = v[0]; b.setAttribute("aria-pressed", String(m.d === v[0]));
+      b.addEventListener("click", () => { m.d = v[0]; sg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.v === v[0]))); calc(); }); sg.appendChild(b); });
+    const row = (k, t, v, c) => { const r = el("div","l-fib-r" + (c ? " " + c : "")); r.appendChild(el("span","k", k)); r.appendChild(el("span", null, t)); r.appendChild(el("span","p", v)); out.appendChild(mk(r)); };
+    function calc(){ clear(out); const MO = num(m.mo), O8 = num(m.o8), P = num(m.px), lg = m.d !== "short";
+      if (![MO, O8, P].every(x => isFinite(x) && x > 0)){ out.appendChild(mk(el("p","small muted", en ? "Enter three prices, for example 21020, 21028 and 21011." : "Zadej tři ceny, třeba 21020, 21028 a 21011."))); return; }
+      const sd = o => P < o ? -1 : P > o ? 1 : 0, a = sd(MO), b = sd(O8), want = lg ? -1 : 1;
+      const rel = (o, s) => s === 0 ? (en ? "right on it" : "přesně na ní") : pt(Math.abs(P - o)) + " " + (s < 0 ? (en ? "below" : "pod") : (en ? "above" : "nad"));
+      const rows = [[MO, "0:00", en ? "midnight open, the price at 0:00 New York time" : "půlnoční otevírací cena, cena v 0:00 newyorského času", ""], [O8, "8:30", en ? "the price at 8:30 New York time" : "cena v 8:30 newyorského času", ""],
+        [P, lg ? "long" : "short", en ? "your entry, " + rel(MO, a) + " the midnight open, " + rel(O8, b) + " the 8:30 price" : "tvůj vstup, " + rel(MO, a) + " půlnoční, " + rel(O8, b) + " cenou z 8:30", "ote"]];
+      rows.sort((x, y) => y[0] - x[0] || (x[3] ? -1 : 1)).forEach(x => row(x[1], x[2], fmt(x[0]), x[3]));
+      let tx;
+      if (a === want && b === want) tx = lg ? (en ? "You buy cheap against both of today's opening prices. That is what the model wants for a long." : "Kupuješ levně vůči oběma dnešním otevíracím cenám. Přesně to model u longu chce.") : (en ? "You sell expensive against both of today's opening prices. That is what the model wants for a short." : "Prodáváš draho vůči oběma dnešním otevíracím cenám. Přesně to model u shortu chce.");
+      else if (a === -want && b === -want) tx = lg ? (en ? "You buy expensive: the entry is above both lines. The model looks for longs below them, under " + fmt(Math.min(MO, O8)) + "." : "Kupuješ draho: vstup je nad oběma čarami. Model hledá longy pod nimi, pod " + fmt(Math.min(MO, O8)) + ".") : (en ? "You sell cheap: the entry is below both lines. The model looks for shorts above them, over " + fmt(Math.max(MO, O8)) + "." : "Prodáváš levně: vstup je pod oběma čarami. Model hledá shorty nad nimi, nad " + fmt(Math.max(MO, O8)) + ".");
+      else if (a === 0 || b === 0) tx = en ? "The entry sits right on an opening price, neither cheap nor expensive against it. The filter does not help here, wait for price to pick a side." : "Vstup leží přesně na otevírací ceně, vůči ní ani levně, ani draho. Filtr tady nepomůže, počkej, na kterou stranu se cena vydá.";
+      else tx = en ? "Mixed: the entry is " + (lg ? "cheap" : "expensive") + " against the " + (a === want ? "midnight open" : "8:30 price") + " but " + (lg ? "expensive" : "cheap") + " against the " + (a === want ? "8:30 price" : "midnight open") + ". The filter is only half on your side, an entry " + (lg ? "below " + fmt(Math.min(MO, O8)) : "above " + fmt(Math.max(MO, O8))) + " would fit both lines."
+        : "Napůl: vstup je " + (lg ? "levně" : "draho") + " vůči " + (a === want ? "půlnoční otevírací ceně" : "ceně z 8:30") + ", ale " + (lg ? "draho" : "levně") + " vůči " + (a === want ? "ceně z 8:30" : "půlnoční otevírací ceně") + ". Filtr je na tvé straně jen z poloviny, vstup " + (lg ? "pod " + fmt(Math.min(MO, O8)) : "nad " + fmt(Math.max(MO, O8))) + " by seděl k oběma čarám.";
+      out.appendChild(mk(el("p", null, tx)));
+      out.appendChild(mk(el("p","small muted", en ? "The opening prices are only a filter of the day's direction, not an entry. The entry still comes from a sweep, a structure break and an FVG or a block. Just practice in reading the levels, not a trade recommendation." : "Otevírací ceny jsou jen filtr směru dne, ne vstup. Vstup dál dává sweep, zlom struktury a FVG nebo blok. Jen procvičení čtení úrovní, ne doporučení k obchodu."))); }
+    w.appendChild(g); w.appendChild(sg); w.appendChild(out); calc(); return mk(w); }
   function renderLesson(){
     const box = $("l-body"), pick = $("l-pick");
     box.style.minHeight = box.offsetHeight + "px"; requestAnimationFrame(() => { box.style.minHeight = ""; });
@@ -7786,6 +7818,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     { const ob = obTry(l); if (ob) box.appendChild(ob); }
     { const sw = sweepTry(l); if (sw) box.appendChild(sw); }
     { const dp = displTry(l); if (dp) box.appendChild(dp); }
+    { const op = openTry(l); if (op) box.appendChild(op); }
     const qz = quizOf(l);
     if (!qz.length){
       const b = el("button", lp.read[l.id] ? "" : "primary", lp.read[l.id] ? "Přečteno" : "Mám přečteno");
