@@ -9127,7 +9127,10 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     else P.appendChild(el("p","small muted","Dnešní plán ještě není napsaný."));
     const T = $("rr-trades"); clear(T);
     const tr = jSorted().reverse().slice(0, 6);
-    if (!tr.length) T.appendChild(el("p","small muted","Zatím žádný obchod."));
+    if (!tr.length){ T.appendChild(el("p","small muted","Zatím žádný obchod."));
+      // empty journal: the first trade is one tap away, same as the plan button below
+      const fa = el("a","rr-edit rr-first"), fen = cfg.lang === "en"; fa.href = "#denik"; fa.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'; fa.appendChild(el("span", null, fen ? "Log your first trade" : "Zapsat první obchod")); fa.appendChild(el("i", null, "→")); fa.lastChild.setAttribute("aria-hidden", "true");
+      fa.addEventListener("click", ev => { ev.preventDefault(); try { openTradeForm(); } catch(e){ location.hash = "#denik"; } }); T.appendChild(fa); }
     tr.forEach(t => { const en = cfg.lang === "en", v = Number(t.r) || 0, net = tNet(t), r = el("button","rtrade rt2 " + (v >= 0 ? "w" : "l")), top = el("div","rt-top"), bot = el("div","rt-bot"), nm = el("span","rt-sym"), ar = el("i","rt-dir");
       r.type = "button"; ar.setAttribute("aria-hidden","true"); ar.innerHTML = t.dir === "short" ? '<svg viewBox="0 0 12 12"><path d="M3 3l6 6M9 4.5V9H4.5"/></svg>' : '<svg viewBox="0 0 12 12"><path d="M3 9l6-6M4.5 3H9v4.5"/></svg>';
       nm.appendChild(ar); nm.appendChild(symBadge(t.sym)); nm.appendChild(el("b", null, t.sym || "")); top.appendChild(nm);
