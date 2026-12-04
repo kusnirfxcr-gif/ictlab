@@ -10177,9 +10177,9 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
     row("Obchody se splněným seznamem", pc == null ? null : pc + " %", pc >= cfg.goals.ck, pc == null ? null : full + " z " + own.length + " ručně zapsaných obchodů tento měsíc", "ck");
     const days = {}; tr.forEach(t => { days[tDay(t)] = (days[tDay(t)] || 0) + 1; }); const dk = Object.keys(days), planned = dk.filter(k => jr.plans[k] && jr.plans[k].bias).length, pp = dk.length ? Math.round(100 * planned / dk.length) : null;
     row("Obchodní dny s napsaným plánem", pp == null ? null : pp + " %", pp >= cfg.goals.plan, pp == null ? null : planned + " z " + dk.length + " dní", "plan");
-    const ln = parseInt(jr.limits.n, 10); if (ln > 0){ const over = dk.filter(k => days[k] > ln).length; row("Dny nad limit obchodů", dk.length ? String(over) : null, over === 0, "limit je " + ln + " obchodů za den"); }
+    const ln = parseInt(jr.limits.n, 10); if (ln > 0){ const over = dk.filter(k => days[k] > ln).length; row("Dny nad limit obchodů", dk.length ? String(over) : null, over === 0, LT("limit je " + ln + (ln === 1 ? " obchod" : ln <= 4 ? " obchody" : " obchodů") + " za den", "the limit is " + ln + (ln === 1 ? " trade" : " trades") + " per day")); }
     const losses = tr.filter(t => (Number(t.r) || 0) < 0), al = losses.length ? losses.reduce((s, t) => s + Number(t.r), 0) / losses.length : null;
-    row("Průměrná ztráta nejvýš 1,1 R", al == null ? null : sgn(al) + " R", al >= -1.1, losses.length ? "z " + losses.length + " ztrátových obchodů" : null);
+    row("Průměrná ztráta nejvýš 1,1 R", al == null ? null : sgn(al) + " R", al >= -1.1, losses.length ? LT("z " + losses.length + (losses.length === 1 ? " ztrátového obchodu" : " ztrátových obchodů"), "from " + losses.length + (losses.length === 1 ? " losing trade" : " losing trades")) : null);
   }
   function premOn(){ try { return localStorage.getItem("tape-premium") === "1"; } catch(e){ return false; } }
   function tradeCycle(t){
