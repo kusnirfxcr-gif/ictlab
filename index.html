@@ -6963,7 +6963,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
   const col = (c, d) => COLS.includes(c) ? c : (d || "muted");
   // numbers follow the app language: 2,15 and 1 234 in Czech, 2.15 and 1,234 in English
   const NLOC = () => { let en = false; try { en = cfg.lang === "en"; } catch(e){ en = document.documentElement.lang === "en"; } return en ? "en-US" : "cs-CZ"; };
-  const fnum = v => (Math.round(v * 1000) / 1000).toLocaleString(NLOC());
+  const fnum = v => (Math.round(v * 1000) / 1000 + 0).toLocaleString(NLOC());
   const figIO = ("IntersectionObserver" in window) ? new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting){ e.target.classList.remove("pre"); figIO.unobserve(e.target); }
   }), {threshold: 0.2}) : null;
@@ -8323,7 +8323,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
   // v5: activity streak, journal, daily plan, flashcards, weekly exams, dashboard and rails
   // =====================================================================================
   const dayKey = d => { const x = d || new Date(); return x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0"); };
-  const sgn = v => (v > 0 ? "+" : "") + fnum(Math.round(v * 100) / 100);
+  const sgn = v => { const r = Math.round(v * 100) / 100 + 0; return (r > 0 ? "+" : "") + fnum(r); }; // a value that rounds to zero reads "0", not "+0" or "−0"
   const shuffled = a => { const o = a.slice(); for (let i = o.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)), t = o[i]; o[i] = o[j]; o[j] = t; } return o; };
   let act = {};
   try { act = JSON.parse(localStorage.getItem("knot-activity") || "{}") || {}; } catch(e){ act = {}; }
@@ -8370,7 +8370,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
   const pl = (n, one, few, many) => n + " " + (n === 1 ? one : (n >= 2 && n <= 4 ? few : many));
   const tAcct = t => t.acct || "main";
   const tNet = t => (t.usd == null || !isFinite(Number(t.usd))) ? null : Number(t.usd) - (Number(t.fee) || 0);
-  const usd = v => (v < 0 ? "−" : "+") + "$" + Math.abs(Math.round(v)).toLocaleString(NLOC());
+  const usd = v => { const r = Math.round(v) + 0; return (r < 0 ? "−" : "+") + "$" + Math.abs(r).toLocaleString(NLOC()); };
   const fmtU = (v, unit) => unit === "$" ? usd(v) : sgn(v).replace(/^-/, "−") + " R";
   function jStats(tr, unit){
     const rs = unit === "$" ? tr.map(tNet).filter(v => v != null) : tr.map(t => Number(t.r) || 0);
@@ -8501,7 +8501,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     const hk = Object.keys(hs).map(Number).sort((a, b) => a - b), dk = Object.keys(ds).map(Number).sort((a, b) => a - b);
     if (tr.length < 10 || hk.length < 2 || dk.length < 2) return null;
     const mx = Object.keys(g).reduce((m, k) => Math.max(m, Math.abs(g[k].s)), 0) || 1, tx = n => { if (en && n.firstChild) n.firstChild.__en = n.firstChild.nodeValue; return n; };
-    const short = v => unit === "$" ? (v < 0 ? "−" : "+") + "$" + (Math.abs(v) >= 1000 ? fnum(Math.round(Math.abs(v) / 100) / 10) + "k" : Math.abs(Math.round(v)).toLocaleString(NLOC())) : (v > 0 ? "+" : "") + fnum(Math.round(v * 10) / 10);
+    const short = v => { if (unit === "$"){ const r = Math.round(v) + 0; return (r < 0 ? "−" : r > 0 ? "+" : "") + "$" + (Math.abs(v) >= 1000 ? fnum(Math.round(Math.abs(v) / 100) / 10) + "k" : Math.abs(r).toLocaleString(NLOC())); } const r = Math.round(v * 10) / 10 + 0; return ((r > 0 ? "+" : "") + fnum(r)).replace(/^-/, "−"); };
     const box = el("div","dh-box"), wrap = el("div","tablebox"), tb = el("table","dh-t"), th = el("thead"), hr = el("tr"), bd = el("tbody"), tz = el("div","chips dh-tz");
     [[false, en ? "Local time" : "Místní čas"], [true, "New York"]].forEach(o => { const b = tx(el("button","chip", o[1])); b.type = "button"; b.setAttribute("aria-pressed", String(o[0] === ny));
       b.addEventListener("click", () => { if (dhNy === o[0]) return; dhNy = o[0]; try { localStorage.setItem("tape-dh-ny", dhNy ? "1" : "0"); } catch(e){} renderStats(); }); tz.appendChild(b); });
