@@ -2242,7 +2242,7 @@ html[data-t="bubblegum"] body:not(.sakura) .orb::after,body.sakura.bubble .orb::
 .tk-flag{width:34px;height:34px;flex:none;border-radius:50%;box-shadow:0 2px 8px -2px rgba(0,0,0,.35)}
 /* journal tickets */
 .list:has(>.tk-j){gap:8px}
-.j-sortr{display:flex;justify-content:flex-end;margin:0 0 2px}.j-sortr select{width:auto;max-width:100%;min-height:40px;padding:6px 10px;font-size:13.5px;background:var(--surface)}.j-sortr select.on{border-color:var(--ink)}.j-sortr+.j-dayh{margin-top:0}
+.j-sortr{display:flex;align-items:center;justify-content:flex-end;gap:6px 12px;flex-wrap:wrap;margin:0 0 2px}.j-fsum{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin-right:auto;min-width:0;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}.j-fsum b{font-size:14px;font-weight:700}.j-sortr select{width:auto;max-width:100%;min-height:40px;padding:6px 10px;font-size:13.5px;background:var(--surface)}.j-sortr select.on{border-color:var(--ink)}.j-sortr+.j-dayh{margin-top:0}
 .j-dayh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:8px 4px -2px;font-size:12px;font-weight:600;color:var(--muted)}.j-dayh:first-child{margin-top:0}
 .j-dayh-d{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.j-dayh-s{display:flex;gap:10px;flex:none;font-variant-numeric:tabular-nums}.j-dayh-s b{font-weight:700}
 .tk.tk-j{position:relative;padding:11px 14px;gap:12px;flex-wrap:nowrap}
@@ -10195,6 +10195,11 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
     if (!tr.length){ list.appendChild(jr.trades.length ? emptyState("chart", "Filtru neodpovídá žádný obchod.", "Zkus filtry zrušit nebo změnit období.") : emptyState("journal", "Zatím tu není žádný obchod.", "Zapiš první obchod. Stačí směr, setup a výsledek v R, ostatní můžeš doplnit později.", "Zapsat první obchod", () => openTradeForm())); }
     // a day header above each trading day: date, number of trades and the day's result (counted over all filtered trades of that day)
     if (tr.length > 1){ const en = cfg.lang === "en", sr = el("div","j-sortr"), so = sel([["new", en ? "Newest first" : "Nejnovější"], ["old", en ? "Oldest first" : "Nejstarší"], ["best", en ? "Best result first" : "Nejlepší výsledek"], ["worst", en ? "Worst result first" : "Nejhorší výsledek"]], srt);
+      // with a filter on, the selection's totals sit next to the sort menu: result, win rate and average per trade
+      if (jfActive()){ const fu = cfg.unit === "$" ? "$" : "R", fs = jStats(tr, fu); if (fs.n){ const fx = el("span","j-fsum"), fb = el("b", fs.total > 0 ? "pos" : fs.total < 0 ? "neg" : null, fmtU(fs.total, fu));
+        fx.appendChild(fb); fx.appendChild(el("span", null, (en ? Math.round(fs.winrate) + "% wins" : Math.round(fs.winrate) + " % zisků") + " · " + (en ? "avg " : "průměr ") + fmtU(fs.avg, fu)));
+        fx.title = en ? "Total, win rate and average per trade of the trades that match the filter" : "Celkem, winrate a průměr na obchod u obchodů, které odpovídají filtru";
+        if (en){ const tw = document.createTreeWalker(fx, NodeFilter.SHOW_TEXT); let x; while ((x = tw.nextNode())) x.__en = x.nodeValue; } sr.appendChild(fx); } }
       so.setAttribute("aria-label", en ? "Sort trades" : "Seřadit obchody"); so.title = so.getAttribute("aria-label"); if (srt !== "new") so.classList.add("on");
       so.addEventListener("change", () => { jSort = so.value; try { sessionStorage.setItem("tape-jsort", jSort); } catch(e){} listMax = 40; renderTradeList(); const n = list.querySelector(".j-sortr select"); if (n) n.focus(); }); sr.appendChild(so); list.appendChild(sr); }
     const dSum = {}; tr.forEach(t => { const k = tDay(t), o = dSum[k] = dSum[k] || {n: 0, r: 0, u: 0, hu: false}, v = tNet(t); o.n++; o.r += Number(t.r) || 0; if (v != null){ o.u += v; o.hu = true; } });
