@@ -6384,7 +6384,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
           <div class="row"><label for="j-csv" class="small" style="cursor:pointer"><span class="pill info">Vybrat CSV</span><input id="j-csv" type="file" accept=".csv,text/csv" hidden></label><span class="small muted" id="j-imp-msg"></span></div>
         </details>
       </div>
-      <div class="card"><h2>Záloha</h2><p class="small muted">Deník je uložený jen v tomto prohlížeči. Zálohu včetně obrázků najdeš v <a href="#nastaveni">Nastavení</a>.</p><div class="rp-ctl"><button type="button" id="j-csv-exp">Stáhnout obchody (CSV)</button></div><p class="small muted">Tabulka obchodů pro Excel nebo Tabulky Google. Když máš nahoře zapnutý filtr, stáhnou se jen obchody, které mu odpovídají.</p></div>
+      <div class="card"><h2>Záloha</h2><p class="small muted">Bez přihlášení je deník jen v tomto prohlížeči, s účtem i v účtu. Obrázky zůstávají jen tady, zálohu včetně nich najdeš v <a href="#nastaveni">Nastavení</a>.</p><div class="rp-ctl"><button type="button" id="j-csv-exp">Stáhnout obchody (CSV)</button></div><p class="small muted">Tabulka obchodů pro Excel nebo Tabulky Google. Když máš nahoře zapnutý filtr, stáhnou se jen obchody, které mu odpovídají.</p></div>
     </div>
 
     <div class="jtab" data-tab="statistiky" hidden>
@@ -10888,7 +10888,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
       if (cfg.accounts.length > 1 && !n){ const rm = el("button","danger","Odebrat účet"); rm.type = "button"; rm.addEventListener("click", () => { cfg.accounts.splice(ix, 1); if (cfg.acct === a.id) cfg.acct = "all"; cfgStore(); refreshAll(); }); foot.appendChild(rm); }
       b.appendChild(foot); c.appendChild(b); });
     const addA = el("button", null, "Přidat účet"); addA.type = "button"; addA.addEventListener("click", () => { cfg.accounts.push({id: "a" + Date.now().toString(36), name: "Účet " + (cfg.accounts.length + 1), type: "prop"}); cfgStore(); refreshAll(); }); c.appendChild(addA);
-    c = card("Záloha a data", "Všechno je uložené jen v tomto prohlížeči. Záloha obsahuje deník, obrázky, postup v učení i nastavení. Na jiném zařízení ji stačí načíst. Tam, kde už data jsou, se z deníku doplní jen chybějící obchody.");
+    c = card("Záloha a data", "Bez přihlášení je všechno uložené jen v tomto prohlížeči. S účtem se deník, postup v učení a nastavení ukládají i k účtu, obrázky ale zůstávají jen tady. Záloha obsahuje deník, obrázky, postup v učení i nastavení. Na jiném zařízení ji stačí načíst. Tam, kde už data jsou, se z deníku doplní jen chybějící obchody.");
     const row = el("div","rp-ctl"), ex = el("button","primary","Stáhnout zálohu"), il = el("label","abtn"), ii = inp("file"), im = el("span","small muted"), wp = el("button","danger","Smazat všechna data"); ex.type = wp.type = "button"; ii.accept = "application/json,.json"; ii.hidden = true;
     ex.addEventListener("click", exportAll); ii.addEventListener("change", ev => { const f = ev.target.files && ev.target.files[0]; if (f) importAll(f, im); ev.target.value = ""; }); il.appendChild(document.createTextNode("Načíst zálohu")); il.appendChild(ii);
     twoStep(wp, "Smazat všechna data", wipeAll); row.appendChild(ex); row.appendChild(il); c.appendChild(row); c.appendChild(im);
