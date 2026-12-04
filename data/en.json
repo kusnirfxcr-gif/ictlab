@@ -759,7 +759,7 @@
  "Počkat na close 30s svíčky, ne skákat dovnitř": "Wait for the 30s candle close, don't jump in",
  "Přidat vlastní otázku": "Add your own question",
  "Nová otázka": "New question",
- "například 100": "for example 100",
+ "například 100": "e.g. 100",
  "Postup": "Progress",
  "Co si z tohoto tématu chci zapamatovat": "What I want to remember from this topic",
  "Třeba: Jaký je rozdíl mezi sweepem a průrazem?": "For example: What is the difference between a sweep and a breakout?",
@@ -1144,7 +1144,7 @@
  "dopočítá se z cen": "calculated from prices",
  "Výsledek v R": "Result in R",
  "Výsledek v $": "Result in $",
- "například 50": "for example 50",
+ "například 50": "e.g. 50",
  "Čas výstupu": "Exit time",
  "Název setupu": "Setup name",
  "Vlastní cíl": "Your own target",
@@ -1291,7 +1291,7 @@
  "Karty na přehledu": "Cards on the home page",
  "Vyber, co chceš na úvodní stránce vidět.": "Choose what you want to see on the opening page.",
  "Poplatek se u nového obchodu předvyplní podle počtu kontraktů. Hodnota 1 R v dolarech se použije u importu a tam, kde zadáš jen výsledek v dolarech.": "The fee is pre-filled in a new trade by the number of contracts. The dollar value of 1 R is used in the import and where you enter only the dollar result.",
- "například 4,5": "for example 4.5",
+ "například 4,5": "e.g. 4.5",
  "Poplatek za kontrakt tam i zpět ($)": "Round-trip fee per contract ($)",
  "Kolik dolarů je 1 R": "How many dollars is 1 R",
  "Seznam setupů v deníku a playbooku. Obchody se starým názvem zůstanou beze změny.": "The list of setups in the journal and playbook. Trades with an old name stay unchanged.",
@@ -2518,5 +2518,7 @@
  "Zadej low a high dealing range a zvol směr. Spočítá polovinu, pásmo OTE, stranu stopu a prodloužení jako v lekcích o OTE.": "Type the dealing range low and high and pick a direction. It works out the half, the OTE band, the stop side and the extensions, as in the OTE lessons.",
  "kvíz": "quiz",
  "Stop po ztrátách v řadě": "Stop after losses in a row",
- "2 (0 vypne)": "2 (0 turns it off)"
+ "2 (0 vypne)": "2 (0 = off)",
+ "např. 2 či -1": "e.g. 2 or -1",
+ "dopočte se": "calculated"
 }

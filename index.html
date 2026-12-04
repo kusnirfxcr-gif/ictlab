@@ -9595,7 +9595,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
     const s2 = sec("Provedení"), g2 = el("div","fgrid"); s2.appendChild(g2);
     const fEntry = inp(null, nv(t.entry), "", "decimal"), fStop = inp(null, nv(t.stop), "", "decimal"), fExit = inp(null, nv(t.exit), "", "decimal"), fTp = inp(null, nv(t.tp), "", "decimal"), fQty = inp(null, nv(t.qty), "1", "numeric");
     g2.appendChild(lab("Vstup", fEntry)); g2.appendChild(lab("Výstup", fExit)); g2.appendChild(lab("Stop loss", fStop)); g2.appendChild(lab("Cíl (take profit)", fTp, "adv")); g2.appendChild(lab("Kontrakty", fQty));
-    const fR = inp(null, nv(t.r), "například 2 nebo -1"), fUsd = inp(null, nv(t.usd), "dopočítá se z cen");
+    const fR = inp(null, nv(t.r), "např. 2 či -1"), fUsd = inp(null, nv(t.usd), "dopočte se");
     g2.appendChild(lab("Výsledek v R", fR)); g2.appendChild(lab("Výsledek v $", fUsd));
     const rrLine = el("p","tf-rr wide adv"); g2.appendChild(rrLine);
     const fTsx = dtField(t.tsx || "", fZone, {empty: true, base: () => fTs.dateIn.value, from: () => fTs.value}), fTp1 = inp(null, nv(t.tp1), "", "decimal"), fTp1p = inp(null, nv(t.tp1pct), "například 50", "numeric"), fFee = inp(null, nv(t.fee), "0", "decimal"), fMae = inp(null, nv(t.mae), "", "decimal"), fMfe = inp(null, nv(t.mfe), "", "decimal");
