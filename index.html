@@ -3039,6 +3039,7 @@ html body .empty.es{flex-direction:row;align-items:center;gap:18px;padding:20px 
 .l-fib-r.ote{background:color-mix(in srgb,var(--accent) 14%,transparent)}
 .l-cd-b{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;align-items:center} .l-cd-b svg{width:44px;height:130px;display:block} .l-cd .l-fib-r{grid-template-columns:50px minmax(0,1fr) auto;gap:8px}
 .l-dp-b{grid-template-columns:70px minmax(0,1fr)} .l-dp-b svg{width:70px;height:127px;color:var(--muted)} .l-dp .l-fib-r{grid-template-columns:58px minmax(0,1fr) auto}
+.l-sg .l-fib-r{grid-template-columns:44px minmax(0,1fr) auto;gap:8px}
 .l-tr-b{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;align-items:center} .l-tr-b svg{width:120px;height:110px;display:block;color:var(--ink)} .l-tr .l-fib-r{grid-template-columns:44px minmax(0,1fr) auto;gap:8px}
 @media (max-width:480px){.l-tr-b{grid-template-columns:minmax(0,1fr)} .l-tr-b svg{margin:0 auto}}
 .l-fib-r .k{color:var(--muted);font-weight:700} .l-fib-r .p{font-weight:700;text-align:right;white-space:nowrap}
@@ -7581,6 +7582,44 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
       out.appendChild(mk(el("p", null, tx)));
       out.appendChild(mk(el("p","small muted", en ? "Read the direction on a higher timeframe than the one you enter on. Just practice reading structure, not a trade recommendation." : "Směr čti na vyšším timeframu, než na kterém vstupuješ. Jen procvičení čtení struktury, ne doporučení k obchodu."))); }
     w.appendChild(g); w.appendChild(out); calc(); return mk(w); }
+  // the lesson about swings: the reader types the high and low of three candles in a row and sees them drawn and whether the middle one is a swing high, a swing low, both or neither
+  function swingTry(l){
+    const tm = Array.isArray(l.terms) ? l.terms : []; if (tm[0] !== "swing") return null;
+    const en = cfg.lang === "en", m = swingTry.m || (swingTry.m = {h1: "21040", l1: "21022", h2: "21065", l2: "21041", h3: "21050", l3: "21030"}), ns = "http://www.w3.org/2000/svg";
+    const mk = n => { if (en){ const tw = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let x; while ((x = tw.nextNode())) x.__en = x.nodeValue; } return n; };
+    const w = el("div","box l-fib l-sg"), g = el("div","fgrid"), out = el("div","l-fib-out");
+    w.setAttribute("role", "group"); w.setAttribute("aria-label", en ? "Try it: find the swing" : "Vyzkoušej si: najdi swing"); out.setAttribute("aria-live", "polite");
+    w.appendChild(el("b", null, en ? "Try it yourself" : "Vyzkoušej si"));
+    w.appendChild(el("span", null, en ? "Type the high and low of three candles in a row. You will see them drawn and whether the middle one is a swing high, a swing low, both or neither." : "Zadej high a low tří svíček po sobě. Uvidíš je nakreslené a jestli je prostřední swing high, swing low, obojí, nebo nic."));
+    const num = v => { const t = String(v).replace(/\s/g, "").replace(",", "."); return t === "" ? NaN : Number(t); };
+    const fmt = x => x.toLocaleString(en ? "en-US" : "cs-CZ", {maximumFractionDigits: 2}), pl = x => en ? fmt(x) + (x === 1 ? " point" : " points") : fmt(x) + (x % 1 ? " bodu" : x === 1 ? " bod" : x > 1 && x < 5 ? " body" : " bodů");
+    const fld = (cz, e, k) => { const lb = el("label", null, en ? e : cz), i = el("input"); i.setAttribute("inputmode", "decimal"); i.autocomplete = "off"; i.value = m[k]; i.addEventListener("input", () => { m[k] = i.value; calc(); }); lb.appendChild(i); g.appendChild(lb); return i; };
+    [1, 2, 3].forEach(n => { fld("High " + n + ". svíčky", "Candle " + n + " high", "h" + n); fld("Low " + n + ". svíčky", "Candle " + n + " low", "l" + n); });
+    function calc(){ clear(out); const H = [num(m.h1), num(m.h2), num(m.h3)], L = [num(m.l1), num(m.l2), num(m.l3)];
+      if (!H.concat(L).every(isFinite)){ out.appendChild(mk(el("p","small muted", en ? "Enter all six prices, for example highs 21040, 21065 and 21050." : "Zadej všech šest cen, třeba high 21040, 21065 a 21050."))); return; }
+      if (H.some((h, i) => h < L[i])){ out.appendChild(mk(el("p","small muted", en ? "The high of each candle must be at least as high as its low." : "High každé svíčky musí být aspoň tak vysoko jako její low."))); return; }
+      const nh = Math.max(H[0], H[2]), nl = Math.min(L[0], L[2]), sh = H[1] > nh, sl = L[1] < nl, eh = H[1] === nh, elo = L[1] === nl;
+      const mx = Math.max(...H), mn = Math.min(...L), R = mx - mn || 1, Y = v => 14 + (mx - v) / R * 82, X = i => 22 + i * 30;
+      const box = el("div","l-tr-b"), sv = document.createElementNS(ns, "svg");
+      sv.setAttribute("viewBox", "0 0 120 110"); sv.setAttribute("role", "img"); sv.setAttribute("aria-label", en ? "Your three candles drawn from low to high" : "Tvé tři svíčky nakreslené od low k high");
+      const ln = (y, c) => { const d = document.createElementNS(ns, "line"); [["x1", X(1)], ["x2", 118], ["y1", y], ["y2", y]].forEach(b => d.setAttribute(b[0], b[1])); d.setAttribute("stroke", c); d.setAttribute("stroke-width", "1"); d.setAttribute("stroke-dasharray", "2 3"); sv.appendChild(d); };
+      if (sh) ln(Y(H[1]), "var(--bad)"); if (sl) ln(Y(L[1]), "var(--good)");
+      [0, 1, 2].forEach(i => { const rc = document.createElementNS(ns, "rect"), on = i === 1 && (sh || sl); rc.setAttribute("x", String(X(i) - 6)); rc.setAttribute("width", "12"); rc.setAttribute("y", String(Y(H[i]))); rc.setAttribute("height", String(Math.max(2, Y(L[i]) - Y(H[i])))); rc.setAttribute("rx", "2"); rc.setAttribute("fill", on ? "var(--accent)" : "var(--muted)"); if (!on) rc.setAttribute("opacity", ".55"); sv.appendChild(rc); });
+      [[sh, H[1], "SH", 0], [sl, L[1], "SL", 1]].forEach(a => { if (!a[0]) return; const t = document.createElementNS(ns, "text"); t.setAttribute("x", X(1)); t.setAttribute("y", a[3] ? Y(a[1]) + 12 : Y(a[1]) - 4); t.setAttribute("text-anchor", "middle"); t.setAttribute("font-size", "10"); t.setAttribute("font-weight", "700"); t.setAttribute("fill", "currentColor"); t.textContent = a[2]; sv.appendChild(t); });
+      box.appendChild(sv); const rs = el("div"); box.appendChild(rs);
+      const row = (k, t, v, c) => { const r = el("div","l-fib-r" + (c ? " " + c : "")); r.appendChild(el("span","k", k)); r.appendChild(el("span", null, t)); r.appendChild(el("span","p", v)); rs.appendChild(mk(r)); };
+      row(sh ? "SH" : "H", sh ? (en ? "swing high, " + pl(H[1] - nh) + " above the higher neighbouring high" : "swing high, o " + pl(H[1] - nh) + " nad vyšším sousedním high") : eh ? (en ? "the same high as a neighbouring candle" : "stejné high jako u sousední svíčky") : (en ? "a neighbouring candle has a higher high" : "sousední svíčka má high výš"), fmt(H[1]), sh ? "ote" : "");
+      row(sl ? "SL" : "L", sl ? (en ? "swing low, " + pl(nl - L[1]) + " below the lower neighbouring low" : "swing low, o " + pl(nl - L[1]) + " pod nižším sousedním low") : elo ? (en ? "the same low as a neighbouring candle" : "stejné low jako u sousední svíčky") : (en ? "a neighbouring candle has a lower low" : "sousední svíčka má low níž"), fmt(L[1]), sl ? "ote" : "");
+      out.appendChild(box);
+      let tx;
+      if (sh && sl) tx = en ? "The middle candle is a swing high and a swing low at once: its high is above and its low below both neighbours. Mark both levels, " + pl(H[1] - L[1]) + " apart." : "Prostřední svíčka je swing high i swing low zároveň: high má nad oběma sousedními a low pod nimi. Vyznač si obě úrovně, je mezi nimi " + pl(H[1] - L[1]) + ".";
+      else if (sh) tx = en ? "Swing high at " + fmt(H[1]) + ": both neighbouring candles have a lower high. Buy stops tend to sit above it." : "Swing high na " + fmt(H[1]) + ": obě sousední svíčky mají nižší high. Nad ním se obvykle drží nákupní stopy.";
+      else if (sl) tx = en ? "Swing low at " + fmt(L[1]) + ": both neighbouring candles have a higher low. Sell stops tend to sit below it." : "Swing low na " + fmt(L[1]) + ": obě sousední svíčky mají vyšší low. Pod ním se obvykle drží prodejní stopy.";
+      else tx = en ? "The middle candle is not a swing. A swing high needs a high above both neighbours, a swing low a low below both." : "Prostřední svíčka swing není. Swing high potřebuje high nad oběma sousedními, swing low zase low pod oběma.";
+      if ((!sh && eh) || (!sl && elo)) tx += en ? " A level equal to a neighbour is not a swing by the rule, but equal highs or lows hold liquidity too." : " Úroveň stejná jako u sousední svíčky podle pravidla swing není, ale i stejné vrcholy nebo dna drží likviditu.";
+      out.appendChild(mk(el("p", null, tx)));
+      out.appendChild(mk(el("p","small muted", en ? "A swing only counts once the 3rd candle has closed, until then price can still take out the level. Just practice reading the chart, not a trade recommendation." : "Swing platí až po zavření 3. svíčky, do té doby může cena úroveň ještě překonat. Jen procvičení čtení grafu, ne doporučení k obchodu."))); }
+    w.appendChild(g); w.appendChild(out); calc(); return mk(w); }
   // the lesson about the order block: the reader types the open, high, low and close of the last opposite candle and the close of a return candle, and sees the mean threshold, the risk from both entries and whether the block holds
   function obTry(l){
     const tm = Array.isArray(l.terms) ? l.terms : []; if (tm[0] !== "order-block") return null;
@@ -7815,6 +7854,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     { const iv = ifvgTry(l); if (iv) box.appendChild(iv); }
     { const rk = riskTry(l); if (rk) box.appendChild(rk); }
     { const cd = candleTry(l); if (cd) box.appendChild(cd); }
+    { const sg = swingTry(l); if (sg) box.appendChild(sg); }
     { const tr = trendTry(l); if (tr) box.appendChild(tr); }
     { const ob = obTry(l); if (ob) box.appendChild(ob); }
     { const sw = sweepTry(l); if (sw) box.appendChild(sw); }
