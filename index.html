@@ -3043,6 +3043,7 @@ html body .empty.es{flex-direction:row;align-items:center;gap:18px;padding:20px 
 .l-tr-b{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;align-items:center} .l-tr-b svg{width:120px;height:110px;display:block;color:var(--ink)} .l-tr .l-fib-r{grid-template-columns:44px minmax(0,1fr) auto;gap:8px}
 @media (max-width:480px){.l-tr-b{grid-template-columns:minmax(0,1fr)} .l-tr-b svg{margin:0 auto}}
 .l-im .l-fib-r{grid-template-columns:62px minmax(0,1fr) auto;gap:8px}
+.l-bos .l-fib-r{grid-template-columns:50px minmax(0,1fr) auto;gap:8px} .l-bos .seg{max-width:320px}
 .l-fib-r .k{color:var(--muted);font-weight:700} .l-fib-r .p{font-weight:700;text-align:right;white-space:nowrap}
 .l-sum{margin-top:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 .l-sum>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;padding:10px 14px}
@@ -7632,6 +7633,50 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
       out.appendChild(mk(el("p","small muted", en ? "The numbers do not show speed: if the return is as fast and as big as the impulse, it may be a reversal, not a correction. The stop usually goes a few ticks beyond the start, which adds to the risk. Just practice, not a trade recommendation." : "Čísla neukážou rychlost: když je návrat stejně rychlý a velký jako impuls, může jít o otočení, ne o korekci. Stop se obvykle dává pár ticků za start, což riziko o něco zvětší. Jen procvičení, ne doporučení k obchodu.")));
     }
     w.appendChild(g); w.appendChild(out); calc(); return mk(w); }
+  // the lesson about BOS: the reader picks the trend, types the last swing, how far the candle reached past it and where it closed, and sees whether the body closed beyond the swing (BOS) or only the wick did
+  function bosTry(l){
+    const tm = Array.isArray(l.terms) ? l.terms : []; if (tm[0] !== "bos") return null;
+    const en = cfg.lang === "en", m = bosTry.m || (bosTry.m = {dir: "up", up: {lv: "21080", x: "21090", c: "21072"}, down: {lv: "20920", x: "20910", c: "20928"}}), ns = "http://www.w3.org/2000/svg";
+    const mk = n => { if (en){ const tw = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let x; while ((x = tw.nextNode())) x.__en = x.nodeValue; } return n; };
+    const w = el("div","box l-fib l-tr l-fvg l-bos"), g = el("div","fgrid"), sg = el("div","seg"), out = el("div","l-fib-out");
+    w.setAttribute("role", "group"); w.setAttribute("aria-label", en ? "Try it: is it a BOS?" : "Vyzkoušej si: je to BOS?"); out.setAttribute("aria-live", "polite");
+    w.appendChild(el("b", null, en ? "Try it yourself" : "Vyzkoušej si"));
+    w.appendChild(el("span", null, en ? "Pick the trend and type the last swing, how far the candle reached past it and where it closed. You will see whether it is a BOS or only a wick. For the example from the lesson, with the trend up change the high to 21100 and the close to 21095." : "Vyber trend a zadej poslední swing, kam za něj svíčka došla a kde zavřela. Uvidíš, jestli je to BOS, nebo jen knot. Příklad z lekce: u trendu nahoru změň high na 21100 a close na 21095."));
+    const num = v => { const t = String(v).replace(/\s/g, "").replace(",", "."); return t === "" ? NaN : Number(t); };
+    const fmt = x => x.toLocaleString(en ? "en-US" : "cs-CZ", {maximumFractionDigits: 2}), pl = (x, a, b, c, d) => fmt(x) + " " + (x % 1 ? d : x === 1 ? a : x > 1 && x < 5 ? b : c);
+    const pt = x => en ? fmt(x) + (x === 1 ? " point" : " points") : pl(x, "bod", "body", "bodů", "bodu");
+    const LB = {up: [["Poslední swing high", "Last swing high"], ["High svíčky", "Candle high"], ["Close svíčky", "Candle close"]], down: [["Poslední swing low", "Last swing low"], ["Low svíčky", "Candle low"], ["Close svíčky", "Candle close"]]}, lbs = [], ins = [];
+    ["lv", "x", "c"].forEach(k => { const lb = el("label"), tx = document.createTextNode(""), i = el("input"); i.setAttribute("inputmode", "decimal"); i.autocomplete = "off";
+      i.addEventListener("input", () => { m[m.dir][k] = i.value; calc(); }); lb.appendChild(tx); lb.appendChild(i); g.appendChild(lb); lbs.push(tx); ins.push(i); });
+    const fill = () => { const t = LB[m.dir]; lbs.forEach((tx, j) => { tx.nodeValue = en ? t[j][1] : t[j][0]; if (en) tx.__en = tx.nodeValue; }); ["lv", "x", "c"].forEach((k, j) => { ins[j].value = m[m.dir][k]; }); };
+    [["up", "Trend nahoru", "Trend up"], ["down", "Trend dolů", "Trend down"]].forEach(o => { const b = el("button", null, en ? o[2] : o[1]); b.type = "button"; b.dataset.v = o[0]; b.setAttribute("aria-pressed", String(m.dir === o[0]));
+      b.addEventListener("click", () => { m.dir = o[0]; sg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.v === o[0]))); fill(); calc(); }); sg.appendChild(b); });
+    function calc(){ clear(out); const up = m.dir === "up", d = m[m.dir], LV = num(d.lv), X = num(d.x), C = num(d.c);
+      if (![LV, X, C].every(isFinite) || LV <= 0){ out.appendChild(mk(el("p","small muted", up ? (en ? "Enter all three prices, for example 21080, 21090 and 21072." : "Zadej všechny tři ceny, třeba 21080, 21090 a 21072.") : (en ? "Enter all three prices, for example 20920, 20910 and 20928." : "Zadej všechny tři ceny, třeba 20920, 20910 a 20928.")))); return; }
+      if (up ? C > X : C < X){ out.appendChild(mk(el("p","small muted", up ? (en ? "The close cannot be above the candle high." : "Close nemůže být nad high svíčky.") : (en ? "The close cannot be below the candle low." : "Close nemůže být pod low svíčky.")))); return; }
+      const bos = up ? C > LV : C < LV, wick = !bos && (up ? X > LV : X < LV), ex = Math.abs(X - LV), cb = Math.abs(C - LV);
+      const col = bos ? (up ? "var(--good)" : "var(--bad)") : "var(--muted)", sd = up ? (en ? "above" : "nad") : (en ? "below" : "pod");
+      const mx = Math.max(LV, X, C), mn = Math.min(LV, X, C), R = mx - mn || 1, Y = v => 16 + (mx - v) / R * 78;
+      const box = el("div","l-tr-b"), sv = document.createElementNS(ns, "svg");
+      sv.setAttribute("viewBox", "0 0 120 110"); sv.setAttribute("role", "img"); sv.setAttribute("aria-label", en ? "The swing level and the candle drawn from your prices" : "Úroveň swingu a svíčka nakreslené z tvých cen");
+      const ln = (x1, y1, x2, y2, st, sw, da) => { const a = document.createElementNS(ns, "line"); [["x1", x1], ["y1", y1], ["x2", x2], ["y2", y2]].forEach(b => a.setAttribute(b[0], b[1])); a.setAttribute("stroke", st); a.setAttribute("stroke-width", String(sw)); a.setAttribute("stroke-linecap", "round"); if (da) a.setAttribute("stroke-dasharray", da); sv.appendChild(a); };
+      ln(6, Y(LV), 114, Y(LV), "var(--muted)", 1, "2 3");
+      ln(70, Y(X), 70, Y(C), col, 2); ln(70, Y(C), 84, Y(C), col, 3);
+      const t = document.createElementNS(ns, "text"); t.setAttribute("x", "8"); t.setAttribute("y", up ? Y(LV) - 5 : Y(LV) + 13); t.setAttribute("font-size", "10"); t.setAttribute("font-weight", "700"); t.setAttribute("fill", "currentColor"); t.textContent = bos ? "BOS" : up ? "swing high" : "swing low"; sv.appendChild(t);
+      box.appendChild(sv); const rs = el("div"); box.appendChild(rs);
+      const row = (k, tx, v, c) => { const r = el("div","l-fib-r" + (c ? " " + c : "")); r.appendChild(el("span","k", k)); r.appendChild(el("span", null, tx)); r.appendChild(el("span","p", v)); rs.appendChild(mk(r)); };
+      const rows = [[LV, "swing", up ? (en ? "the last swing high, the level that has to break" : "poslední swing high, úroveň, která se má prorazit") : (en ? "the last swing low, the level that has to break" : "poslední swing low, úroveň, která se má prorazit"), ""],
+        [X, up ? "high" : "low", (up ? X > LV : X < LV) ? (en ? "the candle reached " + pt(ex) + " " + sd + " the swing" : "svíčka došla " + pt(ex) + " " + sd + " swing") : (en ? "the candle did not get " + sd + " the swing" : "svíčka se " + sd + " swing nedostala"), ""],
+        [C, "close", bos ? (en ? "the body closed " + pt(cb) + " " + sd + " the swing" : "tělo zavřelo " + pt(cb) + " " + sd + " swingem") : C === LV ? (en ? "the candle closed right on the swing" : "svíčka zavřela přesně na swingu") : (en ? "the candle closed back " + (up ? "below" : "above") + " the swing" : "svíčka zavřela zpátky " + (up ? "pod" : "nad") + " swingem"), bos ? "ote" : ""]];
+      rows.sort((a, b) => b[0] - a[0]).forEach(x => row(x[1], x[2], fmt(x[0]), x[3]));
+      out.appendChild(box);
+      let tx;
+      if (bos) tx = en ? "BOS. The body closed " + sd + " " + fmt(LV) + ", so the trend " + (up ? "up" : "down") + " is confirmed. Do not chase the break: that is entering at the end of the impulse. Wait for the correction." : "BOS. Tělo zavřelo " + sd + " " + fmt(LV) + ", takže trend " + (up ? "nahoru" : "dolů") + " je potvrzený. Nenaskakuj na průrazu, to je vstup na konci impulsu. Počkej na korekci.";
+      else if (wick) tx = en ? "Not a BOS. Only the wick got " + sd + " the swing, the candle closed " + (C === LV ? "right on it" : "back") + ". The wick may have just taken the stops " + sd + " " + fmt(LV) + ". Wait for a candle that closes its body " + sd + " the level." : "To BOS není. " + (up ? "Nad" : "Pod") + " swing se dostal jen knot, svíčka zavřela " + (C === LV ? "přesně na něm" : "zpátky") + ". Knot možná jen vybral stopy " + sd + " " + fmt(LV) + ". Počkej na svíčku, která zavře tělem " + sd + " úrovní.";
+      else tx = en ? "No break yet: the candle did not get " + sd + " the swing at " + fmt(LV) + ". The trend has not made a new " + (up ? "higher high" : "lower low") + " yet." : "Zatím bez průrazu: svíčka se " + sd + " swing na " + fmt(LV) + " nedostala. Trend ještě neudělal " + (up ? "nový vyšší vrchol." : "nové nižší dno.");
+      out.appendChild(mk(el("p", null, tx)));
+      out.appendChild(mk(el("p","small muted", en ? "Judge the close on the timeframe where you read the structure, a lower timeframe can show a different picture. A BOS confirms the trend, it is not a signal to enter. Just practice reading structure, not a trade recommendation." : "Close posuzuj na timeframu, na kterém strukturu čteš, nižší timeframe může ukázat jiný obrázek. BOS potvrzuje trend, není to signál ke vstupu. Jen procvičení čtení struktury, ne doporučení k obchodu."))); }
+    w.appendChild(sg); w.appendChild(g); w.appendChild(out); fill(); calc(); return mk(w); }
   // the lesson about swings: the reader types the high and low of three candles in a row and sees them drawn and whether the middle one is a swing high, a swing low, both or neither
   function swingTry(l){
     const tm = Array.isArray(l.terms) ? l.terms : []; if (tm[0] !== "swing") return null;
@@ -7907,6 +7952,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     { const sg = swingTry(l); if (sg) box.appendChild(sg); }
     { const tr = trendTry(l); if (tr) box.appendChild(tr); }
     { const im = impTry(l); if (im) box.appendChild(im); }
+    { const bo = bosTry(l); if (bo) box.appendChild(bo); }
     { const ob = obTry(l); if (ob) box.appendChild(ob); }
     { const sw = sweepTry(l); if (sw) box.appendChild(sw); }
     { const dp = displTry(l); if (dp) box.appendChild(dp); }
