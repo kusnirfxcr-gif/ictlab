@@ -3038,6 +3038,7 @@ html body .empty.es{flex-direction:row;align-items:center;gap:18px;padding:20px 
 .l-fib-r{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:5px 8px;border-radius:8px;font-size:13.5px;letter-spacing:0;text-transform:none}
 .l-fib-r.ote{background:color-mix(in srgb,var(--accent) 14%,transparent)}
 .l-cd-b{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;align-items:center} .l-cd-b svg{width:44px;height:130px;display:block} .l-cd .l-fib-r{grid-template-columns:50px minmax(0,1fr) auto;gap:8px}
+.l-dp-b{grid-template-columns:70px minmax(0,1fr)} .l-dp-b svg{width:70px;height:127px;color:var(--muted)} .l-dp .l-fib-r{grid-template-columns:58px minmax(0,1fr) auto}
 .l-tr-b{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;align-items:center} .l-tr-b svg{width:120px;height:110px;display:block;color:var(--ink)} .l-tr .l-fib-r{grid-template-columns:44px minmax(0,1fr) auto;gap:8px}
 @media (max-width:480px){.l-tr-b{grid-template-columns:minmax(0,1fr)} .l-tr-b svg{margin:0 auto}}
 .l-fib-r .k{color:var(--muted);font-weight:700} .l-fib-r .p{font-weight:700;text-align:right;white-space:nowrap}
@@ -6070,7 +6071,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
   <section class="view" id="v-novinky">
     <div class="card"><h2>Co je nového</h2><span class="kick">4. 12. 2026</span>
       <ul class="stl ok">
-        <li>V lekcích okénka Vyzkoušej si: svíčka, trend, sweep, nebo průraz, obchodování FVG, inverzní FVG, order block, premium a discount, seance a killzones ve tvém čase.</li>
+        <li>V lekcích okénka Vyzkoušej si: svíčka, trend, sweep, nebo průraz, displacement, obchodování FVG, inverzní FVG, order block, premium a discount, seance a killzones ve tvém čase.</li>
         <li>Psychologie: čtyři nová témata (tilt, jeden obchod nic neznamená, tlak na výsledek, rutina) a denní pravidlo stop po ztrátách v řadě.</li>
         <li>Deník: Vlastní období od a do, řazení obchodů podle data i výsledku a u času vstupu, jestli padl do killzóny.</li>
         <li>Statistiky: běžná série ztrát na 100 obchodů podle tvého winrate, typické držení zisků a ztrát a oblíbené tabulky v Rozpadech.</li>
@@ -7644,6 +7645,46 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
       rows.sort((a, b) => b[0] - a[0]).forEach(x => row(x[1], x[2], fmt(x[0]), x[3]));
       out.appendChild(mk(el("p","small muted", en ? "The close decides, not the wick. A sweep in a killzone followed by a strong move the other way reads best. Ticks are for NQ and ES (4 per point). Just practice in reading the chart, not a trade recommendation." : "Rozhoduje close, ne knot. Nejčitelnější je sweep v killzoně, po kterém přijde silný pohyb opačným směrem. Ticky platí pro NQ a ES (4 na bod). Jen procvičení čtení grafu, ne doporučení k obchodu."))); }
     w.appendChild(g); w.appendChild(out); calc(); return mk(w); }
+  // the lesson about displacement: the reader types the open, high, low and close of one candle and the usual range of the candles before it, and sees the candle drawn next to a usual one, its body share and size and whether it reads as a displacement candle
+  function displTry(l){
+    const tm = Array.isArray(l.terms) ? l.terms : []; if (tm[0] !== "displacement" || !tm.includes("telo")) return null;
+    const en = cfg.lang === "en", m = displTry.m || (displTry.m = {o: "21012", h: "21049", lo: "21009", c: "21046", t: "12"}), ns = "http://www.w3.org/2000/svg";
+    const mk = n => { if (en){ const tw = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let x; while ((x = tw.nextNode())) x.__en = x.nodeValue; } return n; };
+    const num = v => { const t = String(v).replace(/\s/g, "").replace(",", "."); return t === "" ? NaN : Number(t); };
+    const fmt = x => x.toLocaleString(en ? "en-US" : "cs-CZ", {maximumFractionDigits: 2}), pl = x => en ? fmt(x) + (x === 1 ? " point" : " points") : fmt(x) + (x % 1 ? " bodu" : x === 1 ? " bod" : x > 1 && x < 5 ? " body" : " bodů"), pc = x => en ? Math.round(x) + "%" : Math.round(x) + "\u00a0%", tx1 = x => fmt(x) + "×";
+    const w = el("div","box l-fib l-cd l-dp"), g = el("div","fgrid"), out = el("div","l-fib-out");
+    w.setAttribute("role", "group"); w.setAttribute("aria-label", en ? "Try it: is it a displacement?" : "Vyzkoušej si: je to displacement?"); out.setAttribute("aria-live", "polite");
+    w.appendChild(el("b", null, en ? "Try it yourself" : "Vyzkoušej si"));
+    w.appendChild(el("span", null, en ? "Type the open, high, low and close of one candle and the usual range of the candles before it. You will see it next to a usual candle, how full its body is and whether it reads as a displacement candle." : "Zadej open, high, low a close jedné svíčky a běžné rozpětí svíček před ní. Uvidíš ji vedle běžné svíčky, jak plné má tělo a jestli vypadá jako svíčka displacementu."));
+    const fld = (cz, e, k) => { const lb = el("label", null, en ? e : cz), i = el("input"); i.setAttribute("inputmode", "decimal"); i.autocomplete = "off"; i.value = m[k]; i.addEventListener("input", () => { m[k] = i.value; calc(); }); lb.appendChild(i); g.appendChild(lb); return i; };
+    fld("Open", "Open", "o"); fld("High", "High", "h"); fld("Low", "Low", "lo"); fld("Close", "Close", "c"); fld("Běžné rozpětí svíček předtím (body)", "Usual range of the candles before (points)", "t");
+    function calc(){ clear(out); const O = num(m.o), H = num(m.h), L = num(m.lo), C = num(m.c), T = num(m.t);
+      if (![O, H, L, C].every(isFinite)){ out.appendChild(mk(el("p","small muted", en ? "Enter all four prices, for example 21012, 21049, 21009 and 21046." : "Zadej všechny čtyři ceny, třeba 21012, 21049, 21009 a 21046."))); return; }
+      if (H < Math.max(O, C) || L > Math.min(O, C) || H <= L){ out.appendChild(mk(el("p","small muted", en ? "The high must be the highest of the four prices and the low the lowest, the open and close lie between them." : "High musí být nejvyšší ze čtyř cen a low nejnižší, open a close leží mezi nimi."))); return; }
+      if (!isFinite(T) || T <= 0){ out.appendChild(mk(el("p","small muted", en ? "Enter the usual range of the candles before it in points, for example 12." : "Zadej běžné rozpětí svíček před ní v bodech, třeba 12."))); return; }
+      const R = H - L, top = Math.max(O, C), bot = Math.min(O, C), B = top - bot, sh = B / R, x = R / T, up = C > O, dn = C < O, full = sh >= 0.7, big = x >= 2;
+      const box = el("div","l-cd-b l-dp-b"), sv = document.createElementNS(ns, "svg"), S = Math.max(R, T), Y = v => 6 + v / S * 128, col = up ? "var(--good)" : dn ? "var(--bad)" : "var(--muted)";
+      sv.setAttribute("viewBox", "0 0 84 152"); sv.setAttribute("role", "img"); sv.setAttribute("aria-label", en ? "Your candle next to a candle with the usual range" : "Tvoje svíčka vedle svíčky s běžným rozpětím");
+      const gh = document.createElementNS(ns, "rect"); gh.setAttribute("x", "8"); gh.setAttribute("width", "22"); gh.setAttribute("y", String(134 - T / S * 128)); gh.setAttribute("height", String(Math.max(2, T / S * 128))); gh.setAttribute("rx", "2"); gh.setAttribute("fill", "none"); gh.setAttribute("stroke", "var(--muted)"); gh.setAttribute("stroke-dasharray", "3 3"); sv.appendChild(gh);
+      const ln = document.createElementNS(ns, "line"); [["x1", 60], ["x2", 60], ["y1", 134 - R / S * 128], ["y2", 134]].forEach(a => ln.setAttribute(a[0], a[1])); ln.setAttribute("stroke", col); ln.setAttribute("stroke-width", "2"); sv.appendChild(ln);
+      const rc = document.createElementNS(ns, "rect"); rc.setAttribute("x", "47"); rc.setAttribute("width", "26"); rc.setAttribute("y", String(134 - (top - L) / S * 128)); rc.setAttribute("height", String(Math.max(2, B / S * 128))); rc.setAttribute("rx", "2"); rc.setAttribute("fill", col); sv.appendChild(rc);
+      [[19, en ? "usual" : "běžná"], [60, en ? "yours" : "tvoje"]].forEach(a => { const t = document.createElementNS(ns, "text"); t.setAttribute("x", a[0]); t.setAttribute("y", "149"); t.setAttribute("text-anchor", "middle"); t.setAttribute("font-size", "10"); t.setAttribute("fill", "currentColor"); t.textContent = a[1]; sv.appendChild(t); });
+      box.appendChild(sv); const rs = el("div"); box.appendChild(rs);
+      const row = (k, t, v, c) => { const r = el("div","l-fib-r" + (c ? " " + c : "")); r.appendChild(el("span","k", k)); r.appendChild(el("span", null, t)); r.appendChild(el("span","p", v)); rs.appendChild(mk(r)); };
+      row(en ? "range" : "rozsah", en ? tx1(Math.round(x * 10) / 10) + " the usual range" : tx1(Math.round(x * 10) / 10) + " běžného rozpětí", pl(R), big ? "ote" : "");
+      row(en ? "body" : "tělo", en ? pc(sh * 100) + " of the range" : pc(sh * 100) + " rozsahu", pl(B), full ? "ote" : "");
+      row(en ? "wicks" : "knoty", en ? "upper and lower" : "horní a dolní", pl(R - B));
+      out.appendChild(box);
+      const dir = up ? (en ? "up" : "nahoru") : (en ? "down" : "dolů");
+      let tx;
+      if (!up && !dn) tx = en ? "No body at all: the close equals the open. That is indecision, the opposite of a displacement." : "Svíčka nemá tělo: close se rovná open. To je nerozhodnost, opak displacementu.";
+      else if (full && big) tx = en ? "It reads as a displacement candle " + dir + ": a full body and clearly bigger than the candles before it. One side controlled the whole candle." : "Vypadá jako svíčka displacementu " + dir + ": plné tělo a zřetelně větší než svíčky před ní. Jedna strana ovládla celou svíčku.";
+      else if (big) tx = en ? "Big, but not a displacement: the wicks take up " + pc((1 - sh) * 100) + " of the range, so the other side pushed price a long way back." : "Velká, ale displacement to není: knoty zabírají " + pc((1 - sh) * 100) + " rozsahu, druhá strana cenu kus vrátila.";
+      else if (full) tx = en ? "A full body, but the size is ordinary: only " + tx1(Math.round(x * 10) / 10) + " the usual range. A displacement stands out from the candles around it." : "Plné tělo, ale velikostí běžná svíčka: jen " + tx1(Math.round(x * 10) / 10) + " běžného rozpětí. Displacement z okolních svíček zřetelně vyčnívá.";
+      else tx = en ? "An ordinary candle: neither clearly bigger nor with a full body." : "Běžná svíčka: není zřetelně větší ani nemá plné tělo.";
+      out.appendChild(mk(el("p", null, tx)));
+      out.appendChild(mk(el("p","small muted", en ? "Here we count a body of at least 70% of the range and at least twice the usual range, a rule of thumb for practice. A real displacement is usually several such candles in one direction and leaves a fair value gap. Do not chase it, wait for the return. Just practice reading candles, not a trade recommendation." : "Tady počítáme tělo aspoň 70 % rozsahu a aspoň dvojnásobek běžného rozpětí, orientační pravidlo pro procvičení. Skutečný displacement bývá několik takových svíček jedním směrem a nechá za sebou fair value gap. Nenaskakuj do něj, čekej na návrat. Jen procvičení čtení svíček, ne doporučení k obchodu."))); }
+    w.appendChild(g); w.appendChild(out); calc(); return mk(w); }
   // the lesson about killzones: the reader picks a day and a New York time and sees every killzone in their own time that day, so the weeks around the clock change are visible
   function kzTry(l){
     const tm = Array.isArray(l.terms) ? l.terms : []; if (!tm.includes("killzone")) return null;
@@ -7740,6 +7781,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     { const tr = trendTry(l); if (tr) box.appendChild(tr); }
     { const ob = obTry(l); if (ob) box.appendChild(ob); }
     { const sw = sweepTry(l); if (sw) box.appendChild(sw); }
+    { const dp = displTry(l); if (dp) box.appendChild(dp); }
     const qz = quizOf(l);
     if (!qz.length){
       const b = el("button", lp.read[l.id] ? "" : "primary", lp.read[l.id] ? "Přečteno" : "Mám přečteno");
