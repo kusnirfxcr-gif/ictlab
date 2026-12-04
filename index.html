@@ -3611,6 +3611,7 @@ html body .wel-end .ww{position:relative;z-index:1}
 html body .wel-end h2{font-size:clamp(44px,10vw,96px);text-shadow:0 10px 40px rgba(0,0,0,.55)}
 html body .wel-end .wel-p{margin:18px auto 0;color:#c9c9d1}
 html body .wel-end .wel-cta{justify-content:center}
+html body .wel-end .wel-ok{justify-content:center;margin-top:18px;text-shadow:0 2px 12px rgba(0,0,0,.6)}
 html body .wel-ft{padding:28px 0 calc(40px + env(safe-area-inset-bottom));border-top:1px solid var(--wel);font:400 12.5px/1.6 Inter;color:#64646e}
 html body .wel-ft b{color:#a1a1aa}
 html body .wel-lk{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px}
@@ -15279,7 +15280,9 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
       + T.mp.map(x => '<p class="wel-p rv">' + esc(x[0]) + (x[1] ? "<span>" + esc(x[1]) + "</span>" : "") + esc(x[2]) + '</p>').join("") + '</div></section>'
       + welEarlyHtml(D, esc)
       + welPlansHtml(T, esc, arrow)
-      + '<section class="wel-end"><i aria-hidden="true"></i><div class="ww"><h2 class="rv ws">' + esc(T.e1) + "<br>" + esc(T.e2) + '</h2><p class="wel-p rv">' + esc(T.ep) + '</p><div class="wel-cta rv"><button type="button" class="wel-b pri" data-a="up">' + esc(T.go) + arrow + '</button></div></div></section>'
+      + '<section class="wel-end"><i aria-hidden="true"></i><div class="ww"><h2 class="rv ws">' + esc(T.e1) + "<br>" + esc(T.e2) + '</h2><p class="wel-p rv">' + esc(T.ep) + '</p><div class="wel-cta rv"><button type="button" class="wel-b pri" data-a="up">' + esc(T.go) + arrow + '</button></div>'
+      // the last button gets the same reassurance as the first one: free forever, no card, the journal is yours
+      + '<ul class="wel-ok rv">' + T.ok.map(t => '<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7.5"/></svg>' + esc(t) + '</li>').join("") + '</ul></div></section>'
       + '<footer class="wel-ft"><div class="ww"><b>Tape</b> ' + esc(T.ft) + '<div class="wel-lk"><a href="#plany" data-a="plans">' + esc(T.plans) + '</a>' + T.lk.map(l => '<a href="#" data-legal="' + l[1] + '">' + esc(l[0]) + '</a>').join("") + '<a class="wel-ct" hidden>' + esc(en ? "Contact" : "Kontakt") + '</a></div></div></footer>';
     // headings: every word blurs in on its own, one after another
     w.querySelectorAll(".ws").forEach(h => { let k = 0; const walk = n => { [...n.childNodes].forEach(c => { if (c.nodeType === 3 && c.textContent.trim()){ const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (!t.trim()){ f.appendChild(document.createTextNode(t)); return; } const sp = document.createElement("span"); sp.className = "w"; sp.style.transitionDelay = Math.min(k++ * 80, 1000) + "ms"; sp.textContent = t; f.appendChild(sp); }); c.replaceWith(f); } else if (c.nodeType === 1 && !c.classList.contains("sf") && c.tagName !== "BR") walk(c); }); }; walk(h); });
