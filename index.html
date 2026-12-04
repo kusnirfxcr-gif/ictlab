@@ -2242,6 +2242,7 @@ html[data-t="bubblegum"] body:not(.sakura) .orb::after,body.sakura.bubble .orb::
 .tk-flag{width:34px;height:34px;flex:none;border-radius:50%;box-shadow:0 2px 8px -2px rgba(0,0,0,.35)}
 /* journal tickets */
 .list:has(>.tk-j){gap:8px}
+.j-sortr{display:flex;justify-content:flex-end;margin:0 0 2px}.j-sortr select{width:auto;max-width:100%;min-height:40px;padding:6px 10px;font-size:13.5px;background:var(--surface)}.j-sortr select.on{border-color:var(--ink)}.j-sortr+.j-dayh{margin-top:0}
 .j-dayh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:8px 4px -2px;font-size:12px;font-weight:600;color:var(--muted)}.j-dayh:first-child{margin-top:0}
 .j-dayh-d{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.j-dayh-s{display:flex;gap:10px;flex:none;font-variant-numeric:tabular-nums}.j-dayh-s b{font-weight:700}
 .tk.tk-j{position:relative;padding:11px 14px;gap:12px;flex-wrap:nowrap}
@@ -9924,7 +9925,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
     if (jf.gf){ const d = el("button","chip on dh-f", jf.gf.lab + " ×"); d.type = "button"; d.title = cfg.lang === "en" ? "Remove this filter" : "Zrušit tento filtr"; d.setAttribute("aria-label", d.title + ": " + jf.gf.lab); d.addEventListener("click", () => { jf.gf = null; listMax = 40; refreshAll(); }); box.appendChild(d); }
     if (jfActive()){ const b = el("button","ck-del","Zrušit filtry"); b.type = "button"; b.addEventListener("click", () => { jf.per = "all"; jf.sym = jf.setup = jf.dir = jf.res = jf.tag = jf.q = jf.dh = jf.rb = ""; jf.gf = null; refreshAll(); }); box.appendChild(b); }
   }
-  let listMax = 40;
+  let listMax = 40, jSort = "new"; try { const v = sessionStorage.getItem("tape-jsort"); if (v === "old" || v === "best" || v === "worst") jSort = v; } catch(e){}
   function jDayHead(k, o){
     const en = cfg.lang === "en", p = k.split("-"), d = new Date(+p[0], +p[1] - 1, +p[2]), now = new Date(), yd = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
     let lab = k === dayKey(now) ? (en ? "Today" : "Dnes") : k === dayKey(yd) ? (en ? "Yesterday" : "Včera") : d.toLocaleDateString(LOCD, Object.assign({weekday: "long", day: "numeric", month: en ? "short" : "numeric"}, d.getFullYear() !== now.getFullYear() ? {year: "numeric"} : {}));
@@ -9942,12 +9943,16 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
     m.title = d.toLocaleDateString(LOCD, {weekday: "long", day: "numeric", month: "long"}); m.textContent = d.toLocaleTimeString(LOCD, {hour: "2-digit", minute: "2-digit"});
   }
   function renderTradeList(){
-    const list = $("j-list"), tr = jFiltered().reverse(); clear(list);
+    // sort order of the list: newest or oldest first (grouped by day), or by result in R (best or worst first, without day headers)
+    const list = $("j-list"), srt = jSort, tr0 = jFiltered().reverse(), tr = srt === "old" ? tr0.slice().reverse() : srt === "best" || srt === "worst" ? tr0.slice().sort((a, b) => ((Number(b.r) || 0) - (Number(a.r) || 0)) * (srt === "best" ? 1 : -1)) : tr0, grp = srt !== "best" && srt !== "worst"; clear(list);
     $("j-count").textContent = tr.length ? (jfActive() ? pl(tr.length, "obchod odpovídá", "obchody odpovídají", "obchodů odpovídá") + (cfg.lang === "en" ? " the filter" : " filtru") : pl(tr.length, "obchod", "obchody", "obchodů")) : "";
     if (!tr.length){ list.appendChild(jr.trades.length ? emptyState("chart", "Filtru neodpovídá žádný obchod.", "Zkus filtry zrušit nebo změnit období.") : emptyState("journal", "Zatím tu není žádný obchod.", "Zapiš první obchod. Stačí směr, setup a výsledek v R, ostatní můžeš doplnit později.", "Zapsat první obchod", () => openTradeForm())); }
     // a day header above each trading day: date, number of trades and the day's result (counted over all filtered trades of that day)
+    if (tr.length > 1){ const en = cfg.lang === "en", sr = el("div","j-sortr"), so = sel([["new", en ? "Newest first" : "Nejnovější"], ["old", en ? "Oldest first" : "Nejstarší"], ["best", en ? "Best result first" : "Nejlepší výsledek"], ["worst", en ? "Worst result first" : "Nejhorší výsledek"]], srt);
+      so.setAttribute("aria-label", en ? "Sort trades" : "Seřadit obchody"); so.title = so.getAttribute("aria-label"); if (srt !== "new") so.classList.add("on");
+      so.addEventListener("change", () => { jSort = so.value; try { sessionStorage.setItem("tape-jsort", jSort); } catch(e){} listMax = 40; renderTradeList(); const n = list.querySelector(".j-sortr select"); if (n) n.focus(); }); sr.appendChild(so); list.appendChild(sr); }
     const dSum = {}; tr.forEach(t => { const k = tDay(t), o = dSum[k] = dSum[k] || {n: 0, r: 0, u: 0, hu: false}, v = tNet(t); o.n++; o.r += Number(t.r) || 0; if (v != null){ o.u += v; o.hu = true; } });
-    let lastD = null; tr.slice(0, listMax).forEach(t => { const k = tDay(t); if (tr.length > 1 && k !== lastD && dSum[k]){ lastD = k; list.appendChild(jDayHead(k, dSum[k])); } const row = tradeRow(t); if (tr.length > 1) jRowTime(row, t); list.appendChild(row); });
+    let lastD = null; tr.slice(0, listMax).forEach(t => { const k = tDay(t); if (grp && tr.length > 1 && k !== lastD && dSum[k]){ lastD = k; list.appendChild(jDayHead(k, dSum[k])); } const row = tradeRow(t); if (grp && tr.length > 1) jRowTime(row, t); list.appendChild(row); });
     if (tr.length > listMax){ const b = el("button", null, "Zobrazit další (" + (tr.length - listMax) + ")"); b.type = "button"; b.addEventListener("click", () => { listMax += 40; renderTradeList(); }); list.appendChild(b); }
     const ms = jr.trades.filter(t => t.missed && (cfg.acct === "all" || tAcct(t) === cfg.acct)).sort((a, b) => String(b.ts).localeCompare(String(a.ts))), mb = $("j-missed"), mc = $("j-missed-card"); clear(mb); mc.hidden = !ms.length;
     if (ms.length){ const s = ms.reduce((p, t) => p + (Number(t.r) || 0), 0); mb.appendChild(el("p","small muted", pl(ms.length, "zmeškaný obchod by dal", "zmeškané obchody by dohromady daly", "zmeškaných obchodů by dohromady dalo") + " " + sgn(s) + " R.")); ms.slice(0, 20).forEach(t => mb.appendChild(tradeRow(t))); }
