@@ -3042,6 +3042,7 @@ html body .empty.es{flex-direction:row;align-items:center;gap:18px;padding:20px 
 .l-sg .l-fib-r{grid-template-columns:44px minmax(0,1fr) auto;gap:8px}
 .l-tr-b{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;align-items:center} .l-tr-b svg{width:120px;height:110px;display:block;color:var(--ink)} .l-tr .l-fib-r{grid-template-columns:44px minmax(0,1fr) auto;gap:8px}
 @media (max-width:480px){.l-tr-b{grid-template-columns:minmax(0,1fr)} .l-tr-b svg{margin:0 auto}}
+.l-im .l-fib-r{grid-template-columns:62px minmax(0,1fr) auto;gap:8px}
 .l-fib-r .k{color:var(--muted);font-weight:700} .l-fib-r .p{font-weight:700;text-align:right;white-space:nowrap}
 .l-sum{margin-top:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 .l-sum>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;padding:10px 14px}
@@ -7583,6 +7584,52 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
       out.appendChild(mk(el("p", null, tx)));
       out.appendChild(mk(el("p","small muted", en ? "Read the direction on a higher timeframe than the one you enter on. Just practice reading structure, not a trade recommendation." : "Směr čti na vyšším timeframu, než na kterém vstupuješ. Jen procvičení čtení struktury, ne doporučení k obchodu."))); }
     w.appendChild(g); w.appendChild(out); calc(); return mk(w); }
+  // the lesson about impulse and correction: the reader types where the impulse started, where it ended and where the correction stopped, and sees them drawn, how much of the impulse the correction gave back and how much closer the stop is than when buying at the end of the impulse
+  function impTry(l){
+    const tm = Array.isArray(l.terms) ? l.terms : []; if (tm[0] !== "impuls") return null;
+    const en = cfg.lang === "en", m = impTry.m || (impTry.m = {s: "21000", e: "21060", c: "21035"}), ns = "http://www.w3.org/2000/svg";
+    const mk = n => { if (en){ const tw = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let x; while ((x = tw.nextNode())) x.__en = x.nodeValue; } return n; };
+    const w = el("div","box l-fib l-tr l-im"), g = el("div","fgrid"), out = el("div","l-fib-out");
+    w.setAttribute("role", "group"); w.setAttribute("aria-label", en ? "Try it: impulse and correction" : "Vyzkoušej si: impuls a korekce"); out.setAttribute("aria-live", "polite");
+    w.appendChild(el("b", null, en ? "Try it yourself" : "Vyzkoušej si"));
+    w.appendChild(el("span", null, en ? "Type where the impulse started, where it ended and where the correction stopped. You will see how much of the impulse the correction gave back and how much smaller the risk is than when entering at the end of the impulse." : "Zadej, kde impuls začal, kde skončil a kam se vrátila korekce. Uvidíš, kolik z impulsu korekce vrátila a o kolik menší je riziko než při vstupu na konci impulsu."));
+    const num = v => { const t = String(v).replace(/\s/g, "").replace(",", "."); return t === "" ? NaN : Number(t); };
+    const fmt = x => x.toLocaleString(en ? "en-US" : "cs-CZ", {maximumFractionDigits: 2}), pl = (x, a, b, c, d) => fmt(x) + " " + (x % 1 ? d : x === 1 ? a : x > 1 && x < 5 ? b : c);
+    const pt = x => en ? fmt(x) + (x === 1 ? " point" : " points") : pl(x, "bod", "body", "bodů", "bodu"), usd = x => en ? "$" + fmt(x) : pl(x, "dolar", "dolary", "dolarů", "dolaru"), pc = x => en ? Math.round(x) + "%" : Math.round(x) + " %";
+    const fld = (cz, e, k) => { const lb = el("label", null, en ? e : cz), i = el("input"); i.setAttribute("inputmode", "decimal"); i.autocomplete = "off"; i.value = m[k]; i.addEventListener("input", () => { m[k] = i.value; calc(); }); lb.appendChild(i); g.appendChild(lb); return i; };
+    fld("Start impulsu", "Impulse start", "s"); fld("Konec impulsu", "Impulse end", "e"); fld("Kam se vrátila korekce", "Where the correction stopped", "c");
+    function calc(){ clear(out); const S = num(m.s), E = num(m.e), C = num(m.c);
+      if (![S, E, C].every(isFinite)){ out.appendChild(mk(el("p","small muted", en ? "Enter all three prices, for example 21000, 21060 and 21035." : "Zadej všechny tři ceny, třeba 21000, 21060 a 21035."))); return; }
+      if (S === E){ out.appendChild(mk(el("p","small muted", en ? "The impulse has to move: the end must differ from the start." : "Impuls se musí pohnout: konec musí být jinde než start."))); return; }
+      const up = E > S;
+      if (up ? C >= E : C <= E){ out.appendChild(mk(el("p","small muted", up ? (en ? "A correction goes against the impulse: for an impulse up, enter a price below its end." : "Korekce jde proti impulsu: u impulsu nahoru zadej cenu pod jeho koncem.") : (en ? "A correction goes against the impulse: for an impulse down, enter a price above its end." : "Korekce jde proti impulsu: u impulsu dolů zadej cenu nad jeho koncem.")))); return; }
+      const imp = Math.abs(E - S), cor = Math.abs(E - C), pr = cor / imp * 100, broke = up ? C <= S : C >= S, r2 = Math.abs(C - S);
+      const col = broke ? "var(--muted)" : up ? "var(--good)" : "var(--bad)", lab = broke ? null : up ? "HL" : "LH";
+      const mx = Math.max(S, E, C), mn = Math.min(S, E, C), R = mx - mn || 1, Y = v => 16 + (mx - v) / R * 78, X = [12, 62, 102];
+      const box = el("div","l-tr-b"), sv = document.createElementNS(ns, "svg");
+      sv.setAttribute("viewBox", "0 0 120 110"); sv.setAttribute("role", "img"); sv.setAttribute("aria-label", en ? "Your impulse and correction drawn as two legs" : "Tvůj impuls a korekce nakreslené jako dva kroky");
+      const d = document.createElementNS(ns, "line"); [["x1", X[0]], ["x2", 118], ["y1", Y(S)], ["y2", Y(S)]].forEach(b => d.setAttribute(b[0], b[1])); d.setAttribute("stroke", "var(--muted)"); d.setAttribute("stroke-width", "1"); d.setAttribute("stroke-dasharray", "2 3"); sv.appendChild(d);
+      [[0, 1, 3], [1, 2, 1.5]].forEach(a => { const ln = document.createElementNS(ns, "line"); [["x1", X[a[0]]], ["x2", X[a[1]]], ["y1", Y([S, E, C][a[0]])], ["y2", Y([S, E, C][a[1]])]].forEach(b => ln.setAttribute(b[0], b[1])); ln.setAttribute("stroke", a[0] ? "var(--muted)" : col); ln.setAttribute("stroke-width", String(a[2])); ln.setAttribute("stroke-linecap", "round"); sv.appendChild(ln); });
+      [S, E, C].forEach((v, i) => { const c = document.createElementNS(ns, "circle"); c.setAttribute("cx", X[i]); c.setAttribute("cy", Y(v)); c.setAttribute("r", "3"); c.setAttribute("fill", i === 1 ? col : "var(--muted)"); sv.appendChild(c); });
+      if (lab){ const t = document.createElementNS(ns, "text"); t.setAttribute("x", X[2]); t.setAttribute("y", up ? Y(C) + 13 : Y(C) - 6); t.setAttribute("text-anchor", "middle"); t.setAttribute("font-size", "10"); t.setAttribute("font-weight", "700"); t.setAttribute("fill", "currentColor"); t.textContent = lab; sv.appendChild(t); }
+      box.appendChild(sv); const rs = el("div"); box.appendChild(rs);
+      const row = (k, t, v, c) => { const r = el("div","l-fib-r" + (c ? " " + c : "")); r.appendChild(el("span","k", k)); r.appendChild(el("span", null, t)); r.appendChild(el("span","p", v)); rs.appendChild(mk(r)); };
+      row(en ? "impulse" : "impuls", en ? pt(imp) + (up ? " up" : " down") : pt(imp) + (up ? " nahoru" : " dolů"), fmt(E));
+      row(en ? "retrace" : "korekce", en ? "gave back " + pt(cor) + ", " + pc(pr) + " of the impulse" : "vrátila " + pt(cor) + ", " + pc(pr) + " impulsu", fmt(C), broke ? "" : "ote");
+      if (!broke){
+        row(en ? "risk 1" : "riziko 1", en ? "entry at the end of the impulse, stop at its start: " + pt(imp) + " (" + usd(imp * 2) + " on one MNQ)" : "vstup na konci impulsu, stop na jeho startu: " + pt(imp) + " (" + usd(imp * 2) + " u jednoho MNQ)", fmt(E));
+        row(en ? "risk 2" : "riziko 2", en ? "entry in the correction, the same stop: " + pt(r2) + " (" + usd(r2 * 2) + " on one MNQ)" : "vstup v korekci, stejný stop: " + pt(r2) + " (" + usd(r2 * 2) + " u jednoho MNQ)", fmt(C), "ote");
+      }
+      out.appendChild(box);
+      let tx;
+      if (broke) tx = up ? (en ? "This is no longer a correction: price came back to " + fmt(C) + ", " + (C === S ? "right to" : "below") + " the start of the impulse at " + fmt(S) + ", so there is no higher low. The trend up has a crack, it is better to wait." : "To už není korekce: cena se vrátila na " + fmt(C) + ", " + (C === S ? "až na" : "pod") + " start impulsu na " + fmt(S) + ", takže nevzniklo vyšší dno. Trend nahoru dostal trhlinu, je lepší počkat.")
+        : (en ? "This is no longer a correction: price came back to " + fmt(C) + ", " + (C === S ? "right to" : "above") + " the start of the impulse at " + fmt(S) + ", so there is no lower high. The trend down has a crack, it is better to wait." : "To už není korekce: cena se vrátila na " + fmt(C) + ", " + (C === S ? "až na" : "nad") + " start impulsu na " + fmt(S) + ", takže nevznikl nižší vrchol. Trend dolů dostal trhlinu, je lepší počkat.");
+      else tx = en ? "The correction gave back " + pc(pr) + " of the impulse and " + (up ? "its low at " + fmt(C) + " is a higher low" : "its high at " + fmt(C) + " is a lower high") + ". An entry here has the stop " + pt(imp - r2) + " closer than an entry at " + fmt(E) + ": the same trade with a risk of " + pt(r2) + " instead of " + pt(imp) + "."
+        : "Korekce vrátila " + pc(pr) + " impulsu a " + (up ? "její dno na " + fmt(C) + " je vyšší dno" : "její vrchol na " + fmt(C) + " je nižší vrchol") + ". Vstup tady má stop o " + pt(imp - r2) + " blíž než vstup na " + fmt(E) + ": stejný obchod, riziko " + pt(r2) + " místo " + pt(imp) + ".";
+      out.appendChild(mk(el("p", null, tx)));
+      out.appendChild(mk(el("p","small muted", en ? "The numbers do not show speed: if the return is as fast and as big as the impulse, it may be a reversal, not a correction. The stop usually goes a few ticks beyond the start, which adds to the risk. Just practice, not a trade recommendation." : "Čísla neukážou rychlost: když je návrat stejně rychlý a velký jako impuls, může jít o otočení, ne o korekci. Stop se obvykle dává pár ticků za start, což riziko o něco zvětší. Jen procvičení, ne doporučení k obchodu.")));
+    }
+    w.appendChild(g); w.appendChild(out); calc(); return mk(w); }
   // the lesson about swings: the reader types the high and low of three candles in a row and sees them drawn and whether the middle one is a swing high, a swing low, both or neither
   function swingTry(l){
     const tm = Array.isArray(l.terms) ? l.terms : []; if (tm[0] !== "swing") return null;
@@ -7857,6 +7904,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     { const cd = candleTry(l); if (cd) box.appendChild(cd); }
     { const sg = swingTry(l); if (sg) box.appendChild(sg); }
     { const tr = trendTry(l); if (tr) box.appendChild(tr); }
+    { const im = impTry(l); if (im) box.appendChild(im); }
     { const ob = obTry(l); if (ob) box.appendChild(ob); }
     { const sw = sweepTry(l); if (sw) box.appendChild(sw); }
     { const dp = displTry(l); if (dp) box.appendChild(dp); }
