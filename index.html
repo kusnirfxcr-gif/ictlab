@@ -5012,6 +5012,7 @@ html[data-tk="l"] .hl-steps .hl-q button.primary{background:linear-gradient(135d
 .rp-ctl:has(.td-del){display:flex;align-items:center;justify-content:space-between}
 .rp-ctl .td-del{background:transparent!important;border:0!important;box-shadow:none!important;color:var(--muted)!important;font-weight:600;padding:0 6px!important}
 .rp-ctl .td-del:hover,.rp-ctl .td-del.arm{color:var(--bad)!important}
+.rp-ctl:has(.td-dup){justify-content:flex-start}.rp-ctl:has(.td-dup) .td-del{margin-left:auto}
 .td-skel{position:relative;height:200px;border-radius:16px;border:1px solid var(--line);background:var(--surface2);display:grid;place-items:center;overflow:hidden;color:var(--muted);font-size:13px}
 .td-skel i{position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,color-mix(in srgb,var(--ink) 6%,transparent) 50%,transparent 70%) -100% 0/200% 100% no-repeat;animation:tdSk 1.3s linear infinite}
 @keyframes tdSk{to{background-position:100% 0}}
@@ -9971,6 +9972,11 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
     if (t.note){ const b = el("div","box"); b.appendChild(el("b", null, "Poznámka")); b.appendChild(el("span", null, t.note)); card.appendChild(b); }
     const act = el("div","rp-ctl"), mk = (txt, fn, cls) => { const b = el("button", cls || null, txt); b.type = "button"; if (fn) b.addEventListener("click", fn); act.appendChild(b); return b; };
     mk("Upravit", () => { o.close(); openTradeForm(t); }, "primary");
+    // log a similar trade: a new form with this trade's market, direction, setup, account, size and its picked context, but no time, prices, result or notes
+    if (!t.missed){ const en = cfg.lang === "en", pr = {sym: t.sym, dir: t.dir === "short" ? "short" : "long", setup: t.setup, qty: t.qty};
+      if (cfg.accounts.some(a => a.id === tAcct(t))) pr.acct = tAcct(t); ["dol", "conf", "cfm"].forEach(k => { if (Array.isArray(t[k]) && t[k].length) pr[k] = t[k].slice(); }); Object.keys(pr).forEach(k => { if (pr[k] == null || pr[k] === "") delete pr[k]; });
+      const db = mk(en ? "Log a similar one" : "Zapsat podobný", () => { o.close(); openTradeForm(null, pr); }, "td-dup"); db.title = en ? "A new trade with the same market, direction, setup and size. Time, prices and result you fill in." : "Nový obchod se stejným trhem, směrem, setupem a velikostí. Čas, ceny a výsledek doplníš.";
+      if (en && db.firstChild) db.firstChild.__en = db.firstChild.nodeValue; }
     { const db = mk("Smazat", null, "td-del"); twoStep(db, "Smazat", () => { o.close(); deleteTrade(t); }); }
     // opened from the Trades list: step to the previous or next trade of that list (same filter and order), with buttons or the left and right arrow keys
     if (Array.isArray(seq) && seq.length > 1){ const live = new Set(jr.trades), sq = seq.filter(x => live.has(x)), ix = sq.indexOf(t);
