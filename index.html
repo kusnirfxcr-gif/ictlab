@@ -9975,7 +9975,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
   const jf = {per: "all", sym: "", setup: "", dir: "", res: "", tag: "", q: "", dh: "", rb: "", gf: null};
   // jf.gf: {t: table title, k: row key, fn: the table's key function, lab: label shown on the filter chip}
   const gfOk = t => { const k = jf.gf.fn(t); return Array.isArray(k) ? k.map(String).indexOf(jf.gf.k) >= 0 : k != null && String(k) === jf.gf.k; };
-  const PERIODS = [["all","Celé období"],["today","Dnes"],["7","Posledních 7 dní"],["30","Posledních 30 dní"],["month","Tento měsíc"],["prev","Minulý měsíc"],["year","Letos"],["range","Vlastní období"]];
+  const PERIODS = [["all","Celé období"],["today","Dnes"],["week","Tento týden"],["prevweek","Minulý týden"],["7","Posledních 7 dní"],["30","Posledních 30 dní"],["month","Tento měsíc"],["prev","Minulý měsíc"],["year","Letos"],["range","Vlastní období"]];
   function inPeriod(t, per){
     const d = new Date(t.ts), n = new Date();
     if (per === "today") return dayKey(d) === dayKey(n);
