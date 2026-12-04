@@ -1,5 +1,63 @@
 [
   {
+    "id": "20261204-L25",
+    "ts": "2026-12-04T05:58:00Z",
+    "date": "2026-12-04",
+    "n": 25,
+    "week": 7,
+    "title": "Otevírací ceny: půlnoc a 8:30 jako dělicí čára dne",
+    "body": [
+      "Včera jsme k ceně přidali čas a řekli si, kdy má setup největší váhu. Dnes z času uděláme úroveň. Otevírací cena je cena, za kterou se obchodovalo v přesně danou chvíli, a ICT dvě takové ceny používá jako dělicí čáru dne.",
+      "První je půlnoční otevírací cena, midnight open. Je to cena v 0:00 newyorského času, u nás v 6:00 ráno. Druhá je cena v 8:30 newyorského času, u nás ve 14:30, kdy vycházejí hlavní americká data a začíná dopolední killzone. Kolem změny času platí stejný posun jako u killzones: pár týdnů v roce je to u nás o hodinu dřív.",
+      "Obě ceny si nakresli jako vodorovné čáry přes celý den. Čtou se stejně jako polovina rozsahu z lekce o premium a discountu: nad otevírací cenou je draho, pod ní levně. Rozdíl je v tom, že tady nepotřebuješ swing high a swing low. Stačí jedna cena a čas.",
+      "K čemu to je: jako kontrola směru dne. Když čekáš růst, model chce, aby low dne vzniklo pod otevírací cenou a cena se pak držela nad ní. Longy tedy hledáš pod čárou, kde je levně. Když čekáš pokles, je to zrcadlově: high dne nad čárou a shorty nad ní.",
+      "Když cena dlouho drží na opačné straně, než čekáš, neznamená to hned obrat. Znamená to, že tvůj názor na směr dne potřebuje znovu prověřit. A kolem zpráv v 8:30 se vyplatí počkat, na které straně ceny z 8:30 se trh po první reakci usadí.",
+      "Otevírací cena není sama o sobě vstup. Je to filtr, stejně jako killzone. Vstup dál dává sweep, zlom struktury a FVG nebo blok. Otevírací cena jen říká, jestli to celé kupuješ levně, nebo draho vůči dnešnímu dni."
+    ],
+    "example": "Vezmi obchod z minulých lekcí na NQ: rozsah 20 990 až 21 060, vstup z FVG na 21 011 v 9:50 newyorského času. Řekněme, že půlnoční otevírací cena byla 21 020 a cena v 8:30 byla 21 028. Low 20 990 vzniklo pod oběma čarami a vstup 21 011 je taky pod nimi. Kupuješ tedy levně vůči rozsahu i vůči dnešním otevíracím cenám, v dopolední killzone. Kdyby stejný FVG ležel na 21 045, byl by nad oběma čarami a long by byl nákup draho. Je to modelová ukázka, ne doporučení k obchodu.",
+    "remember": "Půlnoční otevírací cena je v 6:00 našeho času, cena z 8:30 ve 14:30. Nad nimi je draho, pod nimi levně. V býčí den má low vzniknout pod čárou a longy se hledají pod ní. Je to filtr směru, ne vstup.",
+    "terms": [
+      "midnight-open",
+      "open-830",
+      "premium",
+      "discount",
+      "bias",
+      "killzone"
+    ],
+    "quiz": [
+      {
+        "q": "V kolik našeho času je půlnoční otevírací cena (mimo týdny kolem změny času)?",
+        "options": [
+          "V 0:00",
+          "V 6:00",
+          "Ve 14:30"
+        ],
+        "correct": 1,
+        "why": "Půlnoc newyorského času je u nás 6:00 ráno. Ve 14:30 je druhá otevírací cena, z 8:30 newyorského času."
+      },
+      {
+        "q": "Čekáš růst. Kde podle modelu hledáš long vůči půlnoční otevírací ceně?",
+        "options": [
+          "Pod ní, kde je levně",
+          "Nad ní, kde je síla",
+          "Na poloze nezáleží"
+        ],
+        "correct": 0,
+        "why": "V býčí den model čeká low dne pod otevírací cenou. Pod čárou kupuješ levně vůči dnešnímu dni."
+      },
+      {
+        "q": "Je otevírací cena sama o sobě důvod ke vstupu?",
+        "options": [
+          "Ano, stačí dotyk čáry",
+          "Ne, je to filtr směru",
+          "Ano, ale jen v 8:30"
+        ],
+        "correct": 1,
+        "why": "Otevírací cena říká, jestli je draho, nebo levně. Vstup dál dává sweep, zlom struktury a FVG nebo blok."
+      }
+    ]
+  },
+  {
     "id": "20261203-L24",
     "ts": "2026-12-03T05:58:00Z",
     "date": "2026-12-03",

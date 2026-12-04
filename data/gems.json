@@ -342,6 +342,24 @@
 ]
 },
 "lesson": {
+"20261204-L25": [
+{
+"t": "půlnoční otevírací cena",
+"te": "midnight open",
+"cs": "V den, který má být býčí, model čeká low seance pod půlnoční otevírací cenou nebo cenou z 8:30, často jako Judas swing, a zbytek dne nad ní.",
+"en": "On a day that should be bullish, the model expects the session low below the midnight or 8:30 opening price, often as a Judas swing, and the rest of the day above it.",
+"src": "LuxAlgo Library · ICT Time Anchors",
+"url": "https://www.luxalgo.com/library/concept/ict-time-anchors/"
+},
+{
+"t": "cena v 8:30",
+"te": "8:30 open",
+"cs": "Cenu z 8:30 bere ICT jako kotvu newyorské seance: první výpad od ní po datech se často čte jako manipulace a návrat přes ni jako pravdivější směr.",
+"en": "ICT treats the 8:30 price as an anchor of the New York session: the first data-driven push away from it is often read as manipulation, and the move back through it as the truer direction.",
+"src": "LuxAlgo Library · ICT Time Anchors",
+"url": "https://www.luxalgo.com/library/concept/ict-time-anchors/"
+}
+],
 "20261203-L24": [
 {
 "t": "killzone",

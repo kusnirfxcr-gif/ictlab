@@ -1,9 +1,9 @@
 {
   "state": {
-    "lastRun": "2026-12-03T05:58:00Z",
+    "lastRun": "2026-12-04T05:58:00Z",
     "modelVersion": "1.0",
-    "runCount": 24,
-    "lastReport": "Skaut přidal poznatek o rolích jednotlivých killzones. O Zeussym dnes nic nového a doloženého nenašel. Učitel napsal lekci 24 o killzones včetně českých časů a posunu kolem změny času a přidal k ní dva poznatky. Vizionář navrhl štítek killzone u obchodů v deníku. Zpravodaj ověřil kalendář; Oracle datum prosincových výsledků zatím nepotvrdil."
+    "runCount": 25,
+    "lastReport": "Skaut přidal poznatek o otevíracích cenách jako kontrole směru dne. O Zeussym dnes nic nového a doloženého nenašel. Učitel napsal lekci 25 o půlnoční otevírací ceně a ceně z 8:30 a přidal k ní dva poznatky. Vizionář navrhl zápis polohy vstupu vůči půlnoční otevírací ceně v deníku. Zpravodaj odstranil proběhlé události; Oracle datum prosincových výsledků formálně nepotvrdil."
   },
   "model": {
     "version": "1.0",
@@ -86,16 +86,16 @@
       "order": 1,
       "name": "Skaut",
       "role": "hledá nový ICT obsah",
-      "lastRun": "2026-12-03T05:58:00Z",
-      "lastReport": "Nový poznatek: role jednotlivých killzones."
+      "lastRun": "2026-12-04T05:58:00Z",
+      "lastReport": "Nový poznatek: otevírací ceny jako kontrola směru dne."
     },
     {
       "id": "gems",
       "order": 2,
       "name": "Gems",
       "role": "studuje kanál ICT Gems",
-      "lastRun": "2026-12-03T05:58:00Z",
-      "lastReport": "Dva poznatky k lekci 24 o killzones."
+      "lastRun": "2026-12-04T05:58:00Z",
+      "lastReport": "Dva poznatky k lekci 25 o otevíracích cenách."
     },
     {
       "id": "architekt",
@@ -110,16 +110,16 @@
       "order": 4,
       "name": "Učitel",
       "role": "připravuje denní lekce pro Lauru",
-      "lastRun": "2026-12-03T05:58:00Z",
-      "lastReport": "Lekce 24: Killzones."
+      "lastRun": "2026-12-04T05:58:00Z",
+      "lastReport": "Lekce 25: Otevírací ceny."
     },
     {
       "id": "vizionar",
       "order": 5,
       "name": "Vizionář",
       "role": "navrhuje vylepšení aplikace",
-      "lastRun": "2026-12-03T05:58:00Z",
-      "lastReport": "Nápad: štítek killzone u obchodů v deníku."
+      "lastRun": "2026-12-04T05:58:00Z",
+      "lastReport": "Nápad: poloha vstupu vůči půlnoční otevírací ceně v deníku."
     }
   ],
   "versions": [

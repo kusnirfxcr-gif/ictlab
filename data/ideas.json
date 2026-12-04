@@ -1,5 +1,17 @@
 [
   {
+    "id": "denik-open-poloha",
+    "ts": "2026-12-04T05:58:00Z",
+    "date": "2026-12-04",
+    "title": "Deník: poloha vstupu vůči půlnoční otevírací ceně",
+    "area": "denik",
+    "value": 2,
+    "effort": 2,
+    "status": "new",
+    "what": "U obchodu půjde zapsat půlnoční otevírací cenu dne a deník sám doplní, jestli byl vstup pod ní, nebo nad ní. V Rozpadech přibude srovnání longů pod čárou a nad čárou, stejně tak shortů.",
+    "why": "Trader si na vlastních obchodech ověří, jestli se mu vyplácí kupovat pod otevírací cenou a prodávat nad ní, jak učí lekce 25."
+  },
+  {
     "id": "denik-killzone-stitek",
     "ts": "2026-12-03T05:58:00Z",
     "date": "2026-12-03",

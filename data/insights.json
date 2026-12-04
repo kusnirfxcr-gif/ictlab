@@ -1,5 +1,18 @@
 [
   {
+    "id": "20261204-01",
+    "ts": "2026-12-04T05:58:00Z",
+    "date": "2026-12-04",
+    "bot": "skaut",
+    "concept": "cas",
+    "title": "Otevírací ceny jako kontrola směru dne: low býčího dne má vzniknout pod nimi",
+    "source": "LuxAlgo Library, heslo ICT Time Anchors (veřejný přehled ICT konceptu)",
+    "url": "https://www.luxalgo.com/library/concept/ict-time-anchors/",
+    "simple": "Přehled popisuje půlnoční otevírací cenu a cenu v 8:30 newyorského času jako kotvy dne. V den, který má být býčí, model čeká, že low dne vznikne pod jednou z nich a cena pak zůstane nad ní. V medvědí den je to zrcadlově. Když cena dlouho drží na opačné straně, je to důvod směr dne přehodnotit. Kolem zpráv v 8:30 mnoho traderů počká, na které straně ceny z 8:30 se trh usadí.",
+    "takeaway": "Otevírací ceny použij jako kontrolu svého názoru na směr, ne jako signál ke vstupu. Je to očekávání modelu, ne pravidlo, které platí každý den.",
+    "effect": "Model beze změny. Doplňuje dnešní lekci o otevíracích cenách a navazuje na premium a discount."
+  },
+  {
     "id": "20261203-01",
     "ts": "2026-12-03T05:58:00Z",
     "date": "2026-12-03",
