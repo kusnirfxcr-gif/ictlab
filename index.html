@@ -3141,6 +3141,10 @@ html[data-tk="d"] body:not(.sakura)[data-group="uceni"] .subnav a[aria-current="
 html[data-tk="d"] body:not(.sakura) #lr .lr-go{color:color-mix(in srgb,var(--th-glow) 60%,#000)}
 /* trade detail */
 .td-hb{display:flex;align-items:center;gap:8px}
+.td-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 4px;padding-top:12px;border-top:1px solid var(--line)}
+.td-nav button{min-height:44px!important;padding:8px 14px;white-space:nowrap}
+.td-nav button:disabled{opacity:.35;cursor:default}
+.td-navc{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 @media (max-width:520px){.card .row:has(>.td-hb){flex-wrap:nowrap!important;gap:10px}.row:has(>.td-hb)>.tdh{min-width:0;flex:1 1 auto}.row:has(>.td-hb)>.tdh h2{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.td-share span{display:none}.td-share{padding:0!important;width:40px;justify-content:center}}
 button.td-share{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;flex:none;min-height:0;padding:9px 15px 9px 12px!important;border-radius:99px!important;font-size:13.5px;font-weight:700;background:var(--accent)!important;color:var(--bg)!important;border:0!important;box-shadow:0 8px 22px -10px var(--accent)}
 button.td-share:active{transform:scale(.96)}
@@ -9848,7 +9852,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
     let lastTap = 0; box.addEventListener("touchend", e => { if (e.touches.length) return; const now = Date.now(); if (now - lastTap < 300){ view = clamp(base(tf)); paint(); lastTap = 0; } else lastTap = now; }, {passive: true});
     view = clamp(view); clear(ch); ch.classList.add("td-cv"); ch.appendChild(bar); ch.appendChild(box); ch.appendChild(note); await paint();
   }
-  function openTrade(t){
+  function openTrade(t, seq){
     const o = overlay("tdetail"), card = o.card, r = Number(t.r) || 0, net = tNet(t);
     const head = el("div","row"), ttl = el("div","tdh"), xb = el("button","td-x"), hb = el("div","td-hb"); xb.type = "button"; xb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'; xb.setAttribute("aria-label", LT("Zavřít", "Close")); xb.title = LT("Zavřít", "Close"); xb.addEventListener("click", o.close);
     if (!t.missed){ const sb = el("button","td-share"); sb.type = "button"; sb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="18.5" r="2.6"/><path d="M8.3 10.8l7.4-4M8.3 13.2l7.4 4"/></svg>'; sb.appendChild(el("span", null, "Sdílet")); sb.setAttribute("aria-label", LT("Sdílet obchod jako kartu", "Share the trade as a card")); sb.setAttribute("aria-haspopup", "menu"); sb.addEventListener("click", ev => { ev.stopPropagation(); let m = hb.querySelector(".td-shm"); if (m){ m.remove(); return; } m = el("div","td-shm"); m.setAttribute("role","menu");
@@ -9894,6 +9898,15 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
     const act = el("div","rp-ctl"), mk = (txt, fn, cls) => { const b = el("button", cls || null, txt); b.type = "button"; if (fn) b.addEventListener("click", fn); act.appendChild(b); return b; };
     mk("Upravit", () => { o.close(); openTradeForm(t); }, "primary");
     { const db = mk("Smazat", null, "td-del"); twoStep(db, "Smazat", () => { o.close(); deleteTrade(t); }); }
+    // opened from the Trades list: step to the previous or next trade of that list (same filter and order), with buttons or the left and right arrow keys
+    if (Array.isArray(seq) && seq.length > 1){ const live = new Set(jr.trades), sq = seq.filter(x => live.has(x)), ix = sq.indexOf(t);
+      if (ix >= 0 && sq.length > 1){ const en = cfg.lang === "en", nav = el("div","td-nav"), go = (j, fc) => { if (j < 0 || j >= sq.length) return; o.close(); openTrade(sq[j], sq); if (fc){ const obs = document.querySelectorAll(".ob"), nb = obs.length ? obs[obs.length - 1].querySelector(".td-nav ." + fc) : null; if (nb && !nb.disabled) try { nb.focus({preventScroll: true}); } catch(e){} } };
+        const nbt = (cls, txt, lbl, j) => { const b = el("button", cls, txt); b.type = "button"; b.setAttribute("aria-label", lbl); b.title = lbl; if (j < 0 || j >= sq.length) b.disabled = true; else b.addEventListener("click", () => go(j, cls)); if (en && b.firstChild) b.firstChild.__en = b.firstChild.nodeValue; return b; };
+        const cnt = el("span","td-navc", en ? (ix + 1) + " of " + sq.length : (ix + 1) + " z " + sq.length); if (en && cnt.firstChild) cnt.firstChild.__en = cnt.firstChild.nodeValue;
+        nav.appendChild(nbt("td-prev", en ? "‹ Previous" : "‹ Předchozí", en ? "Previous trade in the list" : "Předchozí obchod v seznamu", ix - 1)); nav.appendChild(cnt); nav.appendChild(nbt("td-next", en ? "Next ›" : "Další ›", en ? "Next trade in the list" : "Další obchod v seznamu", ix + 1));
+        nav.setAttribute("aria-label", en ? "Trades in the list" : "Obchody v seznamu"); nav.setAttribute("role", "group"); card.appendChild(nav);
+        const key = ev => { if (ev.defaultPrevented || ev.altKey || ev.ctrlKey || ev.metaKey || (ev.key !== "ArrowLeft" && ev.key !== "ArrowRight")) return; const obs = document.querySelectorAll(".ob"); if (obs[obs.length - 1] !== o.ov) return; const a = document.activeElement; if (a && (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.isContentEditable)) return; ev.preventDefault(); go(ix + (ev.key === "ArrowLeft" ? -1 : 1)); };
+        document.addEventListener("keydown", key); const oc = o.ov.onclose; o.ov.onclose = () => { document.removeEventListener("keydown", key); if (oc) oc(); }; } }
     card.appendChild(act);
   }
 
@@ -10005,7 +10018,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
       so.setAttribute("aria-label", en ? "Sort trades" : "Seřadit obchody"); so.title = so.getAttribute("aria-label"); if (srt !== "new") so.classList.add("on");
       so.addEventListener("change", () => { jSort = so.value; try { sessionStorage.setItem("tape-jsort", jSort); } catch(e){} listMax = 40; renderTradeList(); const n = list.querySelector(".j-sortr select"); if (n) n.focus(); }); sr.appendChild(so); list.appendChild(sr); }
     const dSum = {}; tr.forEach(t => { const k = tDay(t), o = dSum[k] = dSum[k] || {n: 0, r: 0, u: 0, hu: false}, v = tNet(t); o.n++; o.r += Number(t.r) || 0; if (v != null){ o.u += v; o.hu = true; } });
-    let lastD = null; tr.slice(0, listMax).forEach(t => { const k = tDay(t); if (grp && tr.length > 1 && k !== lastD && dSum[k]){ lastD = k; list.appendChild(jDayHead(k, dSum[k])); } const row = tradeRow(t); if (grp && tr.length > 1) jRowTime(row, t); list.appendChild(row); });
+    let lastD = null; tr.slice(0, listMax).forEach(t => { const k = tDay(t); if (grp && tr.length > 1 && k !== lastD && dSum[k]){ lastD = k; list.appendChild(jDayHead(k, dSum[k])); } const row = tradeRow(t); row.addEventListener("click", ev => { ev.stopImmediatePropagation(); openTrade(t, tr); }, true); if (grp && tr.length > 1) jRowTime(row, t); list.appendChild(row); });
     if (tr.length > listMax){ const b = el("button", null, "Zobrazit další (" + (tr.length - listMax) + ")"); b.type = "button"; b.addEventListener("click", () => { listMax += 40; renderTradeList(); }); list.appendChild(b); }
     const ms = jr.trades.filter(t => t.missed && (cfg.acct === "all" || tAcct(t) === cfg.acct)).sort((a, b) => String(b.ts).localeCompare(String(a.ts))), mb = $("j-missed"), mc = $("j-missed-card"); clear(mb); mc.hidden = !ms.length;
     if (ms.length){ const s = ms.reduce((p, t) => p + (Number(t.r) || 0), 0); mb.appendChild(el("p","small muted", pl(ms.length, "zmeškaný obchod by dal", "zmeškané obchody by dohromady daly", "zmeškaných obchodů by dohromady dalo") + " " + sgn(s) + " R.")); ms.slice(0, 20).forEach(t => mb.appendChild(tradeRow(t))); }
