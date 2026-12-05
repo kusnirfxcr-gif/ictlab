@@ -9592,7 +9592,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     });
     const go = el("button","primary","Začít"); go.type = "button";
     go.addEventListener("click", () => { profile = ans; try { localStorage.setItem("knot-profile", JSON.stringify(profile)); } catch(e){} if (pathGrp(ans.path) === "inv") ans.level = "start"; setMode(ans.level === "start" ? "student" : "trader"); ov.remove(); touchDay(); refreshAll(); navUceni(); if (pathGrp(ans.path) === "inv"){ location.hash = ans.path === "crypto" ? "#krypto" : "#akcie"; } else if (ans.level === "trade") location.hash = "#denik"; });
-    { const gw = el("div","ob-go"); gw.appendChild(go); card.appendChild(gw); } card.appendChild(el("span","small muted","Odpovědi zůstávají jen v tomto prohlížeči."));
+    { const gw = el("div","ob-go"); gw.appendChild(go); card.appendChild(gw); } card.appendChild(el("span","small muted","S účtem se odpovědi uloží i k účtu, bez něj zůstanou jen v tomto prohlížeči."));
     ov.appendChild(card); document.body.appendChild(ov);
   })();
 

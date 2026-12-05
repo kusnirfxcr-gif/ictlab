@@ -1052,7 +1052,6 @@
  "Kde teď jsi?": "Where are you now?",
  "Které trhy obchoduješ? Můžeš vybrat víc.": "Which markets do you trade? You can pick more than one.",
  "Kolik času denně na učení?": "How much time a day for learning?",
- "Odpovědi zůstávají jen v tomto prohlížeči.": "The answers stay only in this browser.",
  "Zatím málo dat": "Not much data yet",
  "Ve vybraném období je": "The selected period has",
  "obchodů. Rozbor začne dávat smysl od pěti, spolehlivější je od třiceti.": "trades. The review starts to make sense from five, it is more reliable from thirty.",
@@ -2528,5 +2527,6 @@
  "Playbook: křivka výsledku u každého setupu a běžná série ztrát u setupu.": "Playbook: a result curve for every setup and its usual losing streak.",
  "Nástroje: kalkulačka úrovní Fibonacciho a OTE.": "Tools: a Fibonacci and OTE levels calculator.",
  "Ceník: tabulka Porovnat plány ukazuje cenu a na telefonu se do ní vejdou všechny plány vedle sebe.": "Plans: the Compare plans table shows the price, and on a phone all plans fit side by side.",
- "Anglická verze: data jako „4 Dec“ místo „04/12“, i v kalendáři zpráv, v Plánu dne a v Backtestu.": "English version: dates such as “4 Dec” instead of “04/12”, also in the news calendar, the daily plan and Backtest."
+ "Anglická verze: data jako „4 Dec“ místo „04/12“, i v kalendáři zpráv, v Plánu dne a v Backtestu.": "English version: dates such as “4 Dec” instead of “04/12”, also in the news calendar, the daily plan and Backtest.",
+ "S účtem se odpovědi uloží i k účtu, bez něj zůstanou jen v tomto prohlížeči.": "With an account your answers are saved to it too; without one they stay only in this browser."
 }
