@@ -3731,7 +3731,7 @@ html body .wel.wl2 .wd-toast .tags span.a{background:rgba(167,139,250,.16);color
   html body .wel.wl2 .wd-toast.on{opacity:1;transform:none;animation:none}
   html body .wel.wl2 .wd-app.done .wd-foot{padding-right:262px}html body .wel.wl2 .wd-app.done .wd-prog{display:none}
 }
-@media (max-width:699px){html body .wel.wl2 .wd-chart text{font-size:17px}html body .wel.wl2 .wd-sym em{display:none}html body .wel.wl2 .wd-prog{display:none}}
+@media (max-width:699px){html body .wel.wl2 .wd-chart text{font-size:17px}html body .wel.wl2 .wd-chart text.wd-ay{font-size:16px}html body .wel.wl2 .wd-chart text.wd-ax{font-size:14px}html body .wel.wl2 .wd-sym em{display:none}html body .wel.wl2 .wd-prog{display:none}}
 /* bento of demos */
 html body .wel.wl2 .wd-bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:38px}
 html body .wel.wl2 .wd-card{position:relative;grid-column:span 6;padding:24px;border-radius:22px;border:1px solid var(--wel);background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));overflow:hidden;isolation:isolate}
@@ -15204,8 +15204,8 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
     const STEPS = D.steps;
     if (svg){
       const gr = E("g", {}, svg);
-      for (let p = 21360; p <= 21440; p += 20){ E("line", {x1: CH.l, x2: CH.w - CH.r + 4, y1: cy(p), y2: cy(p), stroke: LN}, gr); E("text", {x: CH.w - CH.r + 10, y: cy(p) + 4, "font-size": 11, fill: MUT}, gr, fmt(p)); }
-      for (let i = 0; i < C.length; i += 6) E("text", {x: cx(i), y: CH.h - 9, "font-size": 11, fill: MUT, "text-anchor": "middle"}, gr, wdHm(545 + i * 5 + off));
+      for (let p = 21360; p <= 21440; p += 20){ E("line", {x1: CH.l, x2: CH.w - CH.r + 4, y1: cy(p), y2: cy(p), stroke: LN}, gr); E("text", {x: CH.w - 3, y: cy(p) + 4, "font-size": 11, fill: MUT, "text-anchor": "end", class: "wd-ay"}, gr, fmt(p)); }
+      for (let i = 0; i < C.length; i += 6) E("text", {x: cx(i), y: CH.h - 9, "font-size": 11, fill: MUT, "text-anchor": "middle", class: "wd-ax"}, gr, wdHm(545 + i * 5 + off));
       const pdl = E("g", {}, svg); E("line", {x1: CH.l, x2: CH.w - CH.r, y1: cy(WD_TARGET), y2: cy(WD_TARGET), stroke: GR, "stroke-opacity": .55, "stroke-dasharray": "4 4"}, pdl);
       E("text", {x: CH.l + 2, y: cy(WD_TARGET) + 15, "font-size": 11.5, fill: GR, "font-weight": 600}, pdl, D.pdl);
       G.fvg = E("g", {class: "wd-ann"}, svg);
@@ -15232,7 +15232,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
       E("text", {x: (cx(7) + cx(14)) / 2, y: cy(21397.5) + 16, "font-size": 11.5, "font-weight": 700, fill: INK, "text-anchor": "middle"}, G.mss, "MSS");
       G.x = E("g", {class: "wd-x"}, svg); G.xv = E("line", {y1: CH.t - 10, y2: CH.h - CH.b, stroke: "rgba(255,255,255,.35)", "stroke-dasharray": "3 3"}, G.x);
       G.xh = E("line", {x1: CH.l, x2: CH.w - CH.r, stroke: "rgba(255,255,255,.35)", "stroke-dasharray": "3 3"}, G.x);
-      G.xr = E("rect", {x: CH.w - CH.r + 3, width: CH.r - 5, height: 20, rx: 4, fill: INK}, G.x); G.xt = E("text", {x: CH.w - CH.r + 8, "font-size": 11, "font-weight": 700, fill: "#0a0a0d"}, G.x);
+      G.xr = E("rect", {x: CH.w - CH.r + 3, width: CH.r - 5, height: 20, rx: 4, fill: INK}, G.x); G.xt = E("text", {x: CH.w - 7, "font-size": 11, "font-weight": 700, fill: "#0a0a0d", "text-anchor": "end", class: "wd-ay"}, G.x);
       q(".wd-toast .r").textContent = "+" + fmt(2.1, 1) + " R"; q(".wd-toast .e").textContent = fmt(WD_ENTRY);
       const app = q(".wd-app"), px = q(".wd-px"), cap = q(".wd-cap"), pg = q(".wd-prog i"), toast = q(".wd-toast"); let last = 21402;
       const set = (n, anim) => {
@@ -15253,7 +15253,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
         if (p.x < CH.l || p.x > CH.w - CH.r || p.y < CH.t || p.y > CH.h - CH.b){ G.x.classList.remove("on"); return; }
         const i = Math.max(0, Math.min(C.length - 1, Math.round((p.x - CH.l) / st - .5))), pr = CH.hi - (p.y - CH.t) / (CH.h - CH.t - CH.b) * (CH.hi - CH.lo);
         G.x.classList.add("on"); G.xv.setAttribute("x1", cx(i)); G.xv.setAttribute("x2", cx(i)); G.xh.setAttribute("y1", p.y); G.xh.setAttribute("y2", p.y);
-        G.xr.setAttribute("y", p.y - 10); G.xt.setAttribute("y", p.y + 4); G.xt.textContent = fmt(Math.round(pr * 4) / 4, 2); });
+        G.xr.setAttribute("y", p.y - 10); G.xt.setAttribute("y", p.y + 4); G.xt.textContent = fmt(Math.round(pr * 4) / 4, 2); try { const bw = Math.max(CH.r - 5, G.xt.getBBox().width + 10); G.xr.setAttribute("x", CH.w - 2 - bw); G.xr.setAttribute("width", bw); } catch(e){} });
       svg.addEventListener("pointerleave", () => G.x.classList.remove("on"));
       // the window leans a little toward the cursor
       const stg = q(".wd-stage");
