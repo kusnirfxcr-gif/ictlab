@@ -1,5 +1,18 @@
 [
   {
+    "id": "20261205-01",
+    "ts": "2026-12-05T05:58:00Z",
+    "date": "2026-12-05",
+    "bot": "skaut",
+    "concept": "cas",
+    "title": "Power of three je šablona kolem otevírací ceny, Judas swing je jen její prostřední část",
+    "source": "LuxAlgo Library, heslo Accumulation-manipulation-distribution (veřejný přehled ICT konceptu)",
+    "url": "https://www.luxalgo.com/library/concept/accumulation-manipulation-distribution/",
+    "simple": "Přehled popisuje power of three jako šablonu, jak se obchodní období odvíjí kolem své otevírací ceny. Nejdřív cena přešlapuje u otevírací ceny a staví se pozice. Pak přijde falešný výpad na špatnou stranu od otevírací ceny. Nakonec se cena rozjede skutečným směrem. Judas swing je podle přehledu jen ta prostřední fáze, power of three je celý příběh se třemi částmi.",
+    "takeaway": "Když vidíš výpad proti svému směru hned po otevření, nejdřív se zeptej, jestli to není manipulace před skutečným pohybem. Je to šablona, ne jistota: ne každý den se podle ní odehraje.",
+    "effect": "Model beze změny. Potvrzuje, že sweep před vstupem bereme jako manipulaci a že otevírací cena je kotva, od které se fáze dne čtou."
+  },
+  {
     "id": "20261204-01",
     "ts": "2026-12-04T05:58:00Z",
     "date": "2026-12-04",

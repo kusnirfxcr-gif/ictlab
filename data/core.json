@@ -1,9 +1,9 @@
 {
   "state": {
-    "lastRun": "2026-12-04T05:58:00Z",
+    "lastRun": "2026-12-05T05:58:00Z",
     "modelVersion": "1.0",
-    "runCount": 25,
-    "lastReport": "Skaut přidal poznatek o otevíracích cenách jako kontrole směru dne. O Zeussym dnes nic nového a doloženého nenašel. Učitel napsal lekci 25 o půlnoční otevírací ceně a ceně z 8:30 a přidal k ní dva poznatky. Vizionář navrhl zápis polohy vstupu vůči půlnoční otevírací ceně v deníku. Zpravodaj odstranil proběhlé události; Oracle datum prosincových výsledků formálně nepotvrdil."
+    "runCount": 26,
+    "lastReport": "Skaut přidal poznatek o power of three jako šabloně kolem otevírací ceny. O Zeussym dnes nic nového a doloženého nenašel. Učitel napsal lekci 26 o třech fázích dne a přidal k ní dva poznatky. Vizionář navrhl štítek fáze dne u obchodů v deníku. Zpravodaj odstranil proběhlé události; Oracle datum prosincových výsledků formálně nepotvrdil."
   },
   "model": {
     "version": "1.0",
@@ -86,16 +86,16 @@
       "order": 1,
       "name": "Skaut",
       "role": "hledá nový ICT obsah",
-      "lastRun": "2026-12-04T05:58:00Z",
-      "lastReport": "Nový poznatek: otevírací ceny jako kontrola směru dne."
+      "lastRun": "2026-12-05T05:58:00Z",
+      "lastReport": "Nový poznatek: power of three jako šablona kolem otevírací ceny."
     },
     {
       "id": "gems",
       "order": 2,
       "name": "Gems",
       "role": "studuje kanál ICT Gems",
-      "lastRun": "2026-12-04T05:58:00Z",
-      "lastReport": "Dva poznatky k lekci 25 o otevíracích cenách."
+      "lastRun": "2026-12-05T05:58:00Z",
+      "lastReport": "Dva poznatky k lekci 26 o power of three."
     },
     {
       "id": "architekt",
@@ -110,16 +110,16 @@
       "order": 4,
       "name": "Učitel",
       "role": "připravuje denní lekce pro Lauru",
-      "lastRun": "2026-12-04T05:58:00Z",
-      "lastReport": "Lekce 25: Otevírací ceny."
+      "lastRun": "2026-12-05T05:58:00Z",
+      "lastReport": "Lekce 26: Power of three."
     },
     {
       "id": "vizionar",
       "order": 5,
       "name": "Vizionář",
       "role": "navrhuje vylepšení aplikace",
-      "lastRun": "2026-12-04T05:58:00Z",
-      "lastReport": "Nápad: poloha vstupu vůči půlnoční otevírací ceně v deníku."
+      "lastRun": "2026-12-05T05:58:00Z",
+      "lastReport": "Nápad: štítek fáze dne u obchodů v deníku."
     }
   ],
   "versions": [

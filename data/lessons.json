@@ -1,5 +1,63 @@
 [
   {
+    "id": "20261205-L26",
+    "ts": "2026-12-05T05:58:00Z",
+    "date": "2026-12-05",
+    "n": 26,
+    "week": 7,
+    "title": "Power of three: tři fáze dne",
+    "body": [
+      "Včera jsme si nakreslili otevírací ceny a řekli si, že v den, kdy čekáš růst, má low vzniknout pod nimi. Dnes tomu dáme jméno a pořadí. Podle ICT má den tři fáze: akumulaci, manipulaci a distribuci. Dohromady se jim říká power of three, zkráceně PO3 nebo AMD.",
+      "Akumulace je klidný pohyb do strany kolem otevírací ceny. Trh přešlapuje v úzkém pásmu a nad ním i pod ním se hromadí stopy. U indexů tuhle roli často hraje asijská seance.",
+      "Manipulace je falešný výpad jedním směrem, který ty stopy vybere. Říká se mu Judas swing, protože ukazuje na opačnou stranu, než kam den nakonec půjde. V den, který má růst, je to výpad dolů pod otevírací cenu. Je to stejný sweep, jaký znáš ze čtvrtého týdne, jen zasazený do příběhu dne.",
+      "Distribuce je skutečný pohyb opačným směrem. Začíná displacementem a zlomem struktury, tedy přesně tím, na co čekáš před vstupem. Pro NQ a ES se odehrává nejčastěji v newyorské dopolední killzone.",
+      "Na denní svíčce jsou všechny tři fáze vidět najednou. Býčí den má otevírací cenu dole, krátký knot pod ní a dlouhé tělo nad ní. Knot je manipulace, tělo je distribuce. Ty nechceš kupovat v těle, kde už je draho. Chceš kupovat v knotu, pod otevírací cenou.",
+      "Je to šablona, ne pravidlo. Některé dny manipulace nepřijde, jindy přijdou dvě po sobě a někdy se trh celý den jen převaluje. Power of three ti neříká, co se stane. Říká ti, co máš čekat, a podle čeho poznáš, že se to právě děje."
+    ],
+    "example": "Vezmi obchod z minulých lekcí na NQ. Půlnoční otevírací cena je 21 020. Do rána cena přešlapuje mezi 21 010 a 21 035, to je akumulace. Po datech v 8:30 newyorského času spadne na 20 990, pod otevírací cenu i pod ranní pásmo, a vybere stopy pod ním. To je manipulace, Judas swing. Pak přijde displacement nahoru, zlom struktury a návrat do FVG na 21 011, kde je vstup v 9:50. Zbytek dopoledne cena roste k 21 060 a dál, to je distribuce. Na denní svíčce z toho zbude open 21 020, knot dolů na 20 990 a tělo nahoru. Je to modelová ukázka, ne doporučení k obchodu.",
+    "remember": "Den má tři fáze: akumulace (pásmo u otevírací ceny), manipulace (falešný výpad, Judas swing) a distribuce (skutečný pohyb). V býčí den kupuješ v knotu pod otevírací cenou, ne v těle. Je to šablona, ne jistota.",
+    "terms": [
+      "po3",
+      "judas-swing",
+      "midnight-open",
+      "sweep",
+      "displacement",
+      "killzone"
+    ],
+    "quiz": [
+      {
+        "q": "Která fáze je Judas swing?",
+        "options": [
+          "Akumulace",
+          "Manipulace",
+          "Distribuce"
+        ],
+        "correct": 1,
+        "why": "Judas swing je falešný výpad, který vybere stopy a ukazuje na opačnou stranu, než kam den půjde. To je manipulace."
+      },
+      {
+        "q": "Jak vypadá denní svíčka býčího dne podle power of three?",
+        "options": [
+          "Open nahoře, dlouhý knot nahoru, tělo dolů",
+          "Open dole, krátký knot pod ním, tělo nahoru",
+          "Open uprostřed, stejné knoty na obě strany"
+        ],
+        "correct": 1,
+        "why": "Knot pod otevírací cenou je manipulace, tělo nad ní je distribuce."
+      },
+      {
+        "q": "Čekáš růst a cena po otevření spadne pod otevírací cenu a vybere stopy pod ranním pásmem. Co to podle šablony může být?",
+        "options": [
+          "Důkaz, že den bude medvědí",
+          "Manipulace před skutečným pohybem nahoru",
+          "Akumulace"
+        ],
+        "correct": 1,
+        "why": "Výpad pod otevírací cenu v den, kdy čekáš růst, odpovídá manipulaci. Potvrdí ji až displacement a zlom struktury nahoru."
+      }
+    ]
+  },
+  {
     "id": "20261204-L25",
     "ts": "2026-12-04T05:58:00Z",
     "date": "2026-12-04",

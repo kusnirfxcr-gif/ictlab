@@ -342,6 +342,24 @@
 ]
 },
 "lesson": {
+"20261205-L26": [
+{
+"t": "power of three",
+"te": "power of three",
+"cs": "Power of three je šablona, jak se obchodní období odvíjí kolem své otevírací ceny: pásmo u ní, falešný výpad na špatnou stranu a pak skutečný pohyb.",
+"en": "Power of three is a template for how a trading period unfolds around its opening price: a band near it, a false move to the wrong side, and then the real move.",
+"src": "LuxAlgo Library · Accumulation-manipulation-distribution",
+"url": "https://www.luxalgo.com/library/concept/accumulation-manipulation-distribution/"
+},
+{
+"t": "Judas swing",
+"te": "Judas swing",
+"cs": "Judas swing je samotná manipulace, tedy falešný časný výpad za otevírací cenu. Power of three ho zasazuje mezi akumulaci a distribuci.",
+"en": "The Judas swing is the manipulation on its own: the false early run beyond the opening price. Power of three places it between accumulation and distribution.",
+"src": "LuxAlgo Library · Accumulation-manipulation-distribution",
+"url": "https://www.luxalgo.com/library/concept/accumulation-manipulation-distribution/"
+}
+],
 "20261204-L25": [
 {
 "t": "půlnoční otevírací cena",

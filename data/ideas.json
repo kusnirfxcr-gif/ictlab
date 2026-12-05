@@ -1,5 +1,17 @@
 [
   {
+    "id": "denik-faze-dne",
+    "ts": "2026-12-05T05:58:00Z",
+    "date": "2026-12-05",
+    "title": "Deník: ve které fázi dne jsi vstoupil",
+    "area": "denik",
+    "value": 2,
+    "effort": 1,
+    "status": "new",
+    "what": "U obchodu přibude volba fáze dne: akumulace, manipulace, nebo distribuce. V Rozpadech pak bude vidět výsledek podle fáze, hlavně kolik stojí vstupy v akumulaci a pozdní vstupy v těle dne.",
+    "why": "Lekce 26 učí kupovat v knotu, ne v těle. Štítek fáze ukáže traderovi na jeho vlastních obchodech, jestli to opravdu dělá."
+  },
+  {
     "id": "denik-open-poloha",
     "ts": "2026-12-04T05:58:00Z",
     "date": "2026-12-04",
