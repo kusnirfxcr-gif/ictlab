@@ -7706,6 +7706,51 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
       out.appendChild(mk(el("p", null, tx)));
       out.appendChild(mk(el("p","small muted", en ? "Judge the close on the timeframe where you read the structure, a lower timeframe can show a different picture. A BOS confirms the trend, it is not a signal to enter. Just practice reading structure, not a trade recommendation." : "Close posuzuj na timeframu, na kterém strukturu čteš, nižší timeframe může ukázat jiný obrázek. BOS potvrzuje trend, není to signál ke vstupu. Jen procvičení čtení struktury, ne doporučení k obchodu."))); }
     w.appendChild(sg); w.appendChild(g); w.appendChild(out); fill(); calc(); return mk(w); }
+  // the lesson about MSS: the reader types the last higher low (or lower high), the candle wick and close and sees whether the body broke it (MSS) or only the wick (sweep)
+  function mssTry(l){
+    const tm = Array.isArray(l.terms) ? l.terms : []; if (tm[0] !== "mss") return null;
+    const en = cfg.lang === "en", m = mssTry.m || (mssTry.m = {dir: "up", up: {lv: "21040", x: "21035", c: "21046"}, down: {lv: "21160", x: "21165", c: "21154"}}), ns = "http://www.w3.org/2000/svg";
+    const mk = n => { if (en){ const tw = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let x; while ((x = tw.nextNode())) x.__en = x.nodeValue; } return n; };
+    const w = el("div","box l-fib l-tr l-fvg l-bos l-mss"), g = el("div","fgrid"), sg = el("div","seg"), out = el("div","l-fib-out");
+    w.setAttribute("role", "group"); w.setAttribute("aria-label", en ? "Try it: is it an MSS?" : "Vyzkoušej si: je to MSS?"); out.setAttribute("aria-live", "polite");
+    w.appendChild(el("b", null, en ? "Try it yourself" : "Vyzkoušej si"));
+    w.appendChild(el("span", null, en ? "Pick the trend and type the last swing against it, how far the candle reached past it and where it closed. You will see whether it is an MSS or only a wick. The first candle from the lesson is filled in. For the second one, with the trend up change the low to 21015 and the close to 21022." : "Vyber trend a zadej poslední swing proti trendu, kam za něj svíčka došla a kde zavřela. Uvidíš, jestli je to MSS, nebo jen knot. Vyplněná je první svíčka z příkladu v lekci. Pro druhou u trendu nahoru změň low na 21015 a close na 21022."));
+    const num = v => { const t = String(v).replace(/\s/g, "").replace(",", "."); return t === "" ? NaN : Number(t); };
+    const fmt = x => x.toLocaleString(en ? "en-US" : "cs-CZ", {maximumFractionDigits: 2}), pl = (x, a, b, c, d) => fmt(x) + " " + (x % 1 ? d : x === 1 ? a : x > 1 && x < 5 ? b : c);
+    const pt = x => en ? fmt(x) + (x === 1 ? " point" : " points") : pl(x, "bod", "body", "bodů", "bodu");
+    const LB = {up: [["Poslední vyšší dno", "Last higher low"], ["Low svíčky", "Candle low"], ["Close svíčky", "Candle close"]], down: [["Poslední nižší vrchol", "Last lower high"], ["High svíčky", "Candle high"], ["Close svíčky", "Candle close"]]}, lbs = [], ins = [];
+    ["lv", "x", "c"].forEach(k => { const lb = el("label"), tx = document.createTextNode(""), i = el("input"); i.setAttribute("inputmode", "decimal"); i.autocomplete = "off";
+      i.addEventListener("input", () => { m[m.dir][k] = i.value; calc(); }); lb.appendChild(tx); lb.appendChild(i); g.appendChild(lb); lbs.push(tx); ins.push(i); });
+    const fill = () => { const t = LB[m.dir]; lbs.forEach((tx, j) => { tx.nodeValue = en ? t[j][1] : t[j][0]; if (en) tx.__en = tx.nodeValue; }); ["lv", "x", "c"].forEach((k, j) => { ins[j].value = m[m.dir][k]; }); };
+    [["up", "Trend nahoru", "Trend up"], ["down", "Trend dolů", "Trend down"]].forEach(o => { const b = el("button", null, en ? o[2] : o[1]); b.type = "button"; b.dataset.v = o[0]; b.setAttribute("aria-pressed", String(m.dir === o[0]));
+      b.addEventListener("click", () => { m.dir = o[0]; sg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.v === o[0]))); fill(); calc(); }); sg.appendChild(b); });
+    function calc(){ clear(out); const up = m.dir === "up", d = m[m.dir], LV = num(d.lv), X = num(d.x), C = num(d.c);
+      if (![LV, X, C].every(isFinite) || LV <= 0){ out.appendChild(mk(el("p","small muted", up ? (en ? "Enter all three prices, for example 21040, 21035 and 21046." : "Zadej všechny tři ceny, třeba 21040, 21035 a 21046.") : (en ? "Enter all three prices, for example 21160, 21165 and 21154." : "Zadej všechny tři ceny, třeba 21160, 21165 a 21154.")))); return; }
+      if (up ? C < X : C > X){ out.appendChild(mk(el("p","small muted", up ? (en ? "The close cannot be below the candle low." : "Close nemůže být pod low svíčky.") : (en ? "The close cannot be above the candle high." : "Close nemůže být nad high svíčky.")))); return; }
+      const mss = up ? C < LV : C > LV, wick = !mss && (up ? X < LV : X > LV), ex = Math.abs(X - LV), cb = Math.abs(C - LV);
+      const col = mss ? (up ? "var(--bad)" : "var(--good)") : "var(--muted)", sd = up ? (en ? "below" : "pod") : (en ? "above" : "nad");
+      const lvN = up ? (en ? "the higher low" : "vyšší dno") : (en ? "the lower high" : "nižší vrchol"), lv7 = up ? (en ? "the higher low" : "vyšším dnem") : (en ? "the lower high" : "nižším vrcholem");
+      const mx = Math.max(LV, X, C), mn = Math.min(LV, X, C), R = mx - mn || 1, Y = v => 16 + (mx - v) / R * 78;
+      const box = el("div","l-tr-b"), sv = document.createElementNS(ns, "svg");
+      sv.setAttribute("viewBox", "0 0 120 110"); sv.setAttribute("role", "img"); sv.setAttribute("aria-label", en ? "The swing level and the candle drawn from your prices" : "Úroveň swingu a svíčka nakreslené z tvých cen");
+      const ln = (x1, y1, x2, y2, st, sw, da) => { const a = document.createElementNS(ns, "line"); [["x1", x1], ["y1", y1], ["x2", x2], ["y2", y2]].forEach(b => a.setAttribute(b[0], b[1])); a.setAttribute("stroke", st); a.setAttribute("stroke-width", String(sw)); a.setAttribute("stroke-linecap", "round"); if (da) a.setAttribute("stroke-dasharray", da); sv.appendChild(a); };
+      ln(6, Y(LV), 114, Y(LV), "var(--muted)", 1, "2 3");
+      ln(70, Y(X), 70, Y(C), col, 2); ln(70, Y(C), 84, Y(C), col, 3);
+      const t = document.createElementNS(ns, "text"); t.setAttribute("x", "8"); t.setAttribute("y", up ? Y(LV) + 13 : Y(LV) - 5); t.setAttribute("font-size", "10"); t.setAttribute("font-weight", "700"); t.setAttribute("fill", "currentColor"); t.textContent = mss ? "MSS" : up ? "HL" : "LH"; sv.appendChild(t);
+      box.appendChild(sv); const rs = el("div"); box.appendChild(rs);
+      const row = (k, tx, v, c) => { const r = el("div","l-fib-r" + (c ? " " + c : "")); r.appendChild(el("span","k", k)); r.appendChild(el("span", null, tx)); r.appendChild(el("span","p", v)); rs.appendChild(mk(r)); };
+      const rows = [[LV, up ? "HL" : "LH", up ? (en ? "the last higher low, the trend up stands on it" : "poslední vyšší dno, na něm stojí trend nahoru") : (en ? "the last lower high, the trend down stands on it" : "poslední nižší vrchol, na něm stojí trend dolů"), ""],
+        [X, up ? "low" : "high", (up ? X < LV : X > LV) ? (en ? "the candle reached " + pt(ex) + " " + sd + " " + lvN : "svíčka došla " + pt(ex) + " " + sd + " " + lvN) : (en ? "the candle did not get " + sd + " " + lvN : "svíčka se " + sd + " " + lvN + " nedostala"), ""],
+        [C, "close", mss ? (en ? "the body closed " + pt(cb) + " " + sd + " " + lvN : "tělo zavřelo " + pt(cb) + " " + sd + " " + lv7) : C === LV ? (en ? "the candle closed right on " + lvN : "svíčka zavřela přesně na úrovni") : (en ? "the candle closed back " + (up ? "above" : "below") + " " + lvN : "svíčka zavřela zpátky " + (up ? "nad" : "pod") + " " + lv7), mss ? "ote" : ""]];
+      rows.sort((a, b) => b[0] - a[0]).forEach(x => row(x[1], x[2], fmt(x[0]), x[3]));
+      out.appendChild(box);
+      let tx;
+      if (mss) tx = en ? "MSS. The body closed " + sd + " " + fmt(LV) + ", so the last " + (up ? "higher low" : "lower high") + " fell and the trend " + (up ? "up" : "down") + " got its first crack. It is a warning, not a certainty: it carries more weight when it came fast with big candles and after a sweep of liquidity on the other side." : "MSS. Tělo zavřelo " + sd + " " + fmt(LV) + ", takže poslední " + lvN + " padl" + (up ? "o" : "") + " a trend " + (up ? "nahoru" : "dolů") + " dostal první trhlinu. Je to varování, ne jistota: větší váhu má, když přišel rychle velkými svíčkami a po sweepu likvidity na druhé straně.";
+      else if (wick) tx = en ? "Not an MSS. Only the wick got " + sd + " " + fmt(LV) + ", the candle closed " + (C === LV ? "right on it" : "back") + ". That is a sweep of the stops " + sd + " " + lvN + ", the trend " + (up ? "up" : "down") + " still stands. Wait for a candle that closes its body " + sd + " the level." : "To MSS není. " + (up ? "Pod" : "Nad") + " " + fmt(LV) + " se dostal jen knot, svíčka zavřela " + (C === LV ? "přesně na úrovni" : "zpátky") + ". To je sweep stopů " + sd + " " + lv7 + ", trend " + (up ? "nahoru" : "dolů") + " zatím stojí. Počkej na svíčku, která zavře tělem " + sd + " úrovní.";
+      else tx = en ? "No break: the candle did not get " + sd + " " + lvN + " at " + fmt(LV) + ". The trend " + (up ? "up" : "down") + " stands, this is still just a correction." : "Bez zlomu: svíčka se " + sd + " " + lvN + " na " + fmt(LV) + " nedostala. Trend " + (up ? "nahoru" : "dolů") + " stojí, zatím je to jen korekce.";
+      out.appendChild(mk(el("p", null, tx)));
+      out.appendChild(mk(el("p","small muted", en ? "Judge the close on the timeframe where you read the structure. An MSS is a warning that the trend may be turning, not a signal to enter. Just practice reading structure, not a trade recommendation." : "Close posuzuj na timeframu, na kterém strukturu čteš. MSS je varování, že se trend může lámat, ne signál ke vstupu. Jen procvičení čtení struktury, ne doporučení k obchodu."))); }
+    w.appendChild(sg); w.appendChild(g); w.appendChild(out); fill(); calc(); return mk(w); }
   // the lesson about swings: the reader types the high and low of three candles in a row and sees them drawn and whether the middle one is a swing high, a swing low, both or neither
   function swingTry(l){
     const tm = Array.isArray(l.terms) ? l.terms : []; if (tm[0] !== "swing") return null;
@@ -7983,6 +8028,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     { const tr = trendTry(l); if (tr) box.appendChild(tr); }
     { const im = impTry(l); if (im) box.appendChild(im); }
     { const bo = bosTry(l); if (bo) box.appendChild(bo); }
+    { const ms = mssTry(l); if (ms) box.appendChild(ms); }
     { const ob = obTry(l); if (ob) box.appendChild(ob); }
     { const sw = sweepTry(l); if (sw) box.appendChild(sw); }
     { const dp = displTry(l); if (dp) box.appendChild(dp); }
