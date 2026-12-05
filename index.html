@@ -4715,6 +4715,8 @@ body[data-view="akcie"] #subnav,body[data-view="krypto"] #subnav,body[data-view=
 /* count-up numbers and small rings */
 .hero2 .h2-stats div{position:relative}.hero2 .h2-stats div:has(.cu-ring){display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:8px;align-items:center}
 .hero2 .h2-stats div:has(.cu-ring)>span{grid-column:1/-1}.hero2 .h2-stats div:has(.cu-ring)>b{grid-column:2}
+/* a label that wraps to two lines (e.g. "Learning (min)" on a phone) keeps the labels at the top and all three values on one line at the bottom */
+.hero2 .h2-stats div{justify-content:space-between}.hero2 .h2-stats div:has(.cu-ring){align-content:space-between}
 .cu-ring{display:block;width:22px;height:22px;flex:none}.cu-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .cu-ring .bg{fill:none;stroke:var(--line);stroke-width:3}.cu-ring .fg{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round}
 @keyframes cuDash{from{stroke-dashoffset:var(--o0)}to{stroke-dashoffset:var(--o1)}}@keyframes cuW{from{width:var(--w0)}to{width:var(--w1)}}
