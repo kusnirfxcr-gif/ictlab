@@ -3431,6 +3431,7 @@ html body .wel-lg button[aria-pressed="true"]{background:#f4f4f6;color:#0a0a0d}
 html body .wel-nl{display:none;font:500 14px/36px Inter;color:#c9c9d1;text-decoration:none;padding:0 10px;border-radius:999px;transition:color .2s}
 html body .wel-nl:hover{color:#fff}
 @media (min-width:430px) and (max-width:699px){html body .wel-nl[data-a="plans"]{display:inline-block}}
+@media (max-width:819px){html body .wel-nl.wel-nq{display:none!important}}
 html body .wel-b{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;min-height:0;padding:0 20px;border-radius:999px;border:1px solid var(--wel);background:rgba(255,255,255,.04);color:#f4f4f6;font:600 15px/1 Inter;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform .2s cubic-bezier(.2,.8,.2,1),background .2s,border-color .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent}
 html body .wel-b:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18)}
 html body .wel-b:active{transform:scale(.97)}
@@ -15081,7 +15082,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
     n.textContent = planLock ? LT("Placený plán zrušíš kdykoli a první platbu ti do 14 dnů na požádání vrátíme.", "You can cancel a paid plan at any time and we refund the first payment within 14 days on request.") : LT("Placené plány spouštíme postupně. Do té doby máš s účtem odemčené všechno.", "We are launching the paid plans step by step. Until then your account has everything unlocked."); if (n.firstChild) n.firstChild.__en = n.textContent; }
   // ---------- welcome page: what a visitor sees first, before the sign-in; CZ or EN right at the top ----------
   const WEL_TX = {cs: {
-      eb: "Česky · NQ a ES futures · základ zdarma napořád", login: "Přihlásit", start: "Začít", how: "Jak to funguje", plans: "Plány", pl2: "Plány a ceny", go: "Začít zdarma",
+      eb: "Česky · NQ a ES futures · základ zdarma napořád", login: "Přihlásit", start: "Začít", how: "Jak to funguje", plans: "Plány", pl2: "Plány a ceny", nq: "Otázky", nq2: "Časté otázky", go: "Začít zdarma",
       h1a: "Přestaň", h1b: "být likviditou.", tag: "ty", sub: "Nauč se číst cenu. Zapisuj, co děláš. Uvidíš, proč vyhráváš a proč prohráváš.",
       lead1: "Deník obchodů a škola ICT price action", lead2: " v jedné aplikaci. Kurz na 12 týdnů, deník, který si všimne tvých chyb, a replay na trénink bez rizika.",
       f: [["týdnů kurzu"], ["témat price action"], ["pojmů ve slovníčku"]], fine: "Vzdělávací nástroj. Žádné signály ani investiční doporučení.", ok: ["Beginner zdarma napořád", "Bez platební karty", "Deník si kdykoli stáhneš"],
@@ -15101,7 +15102,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
       ft: "je vzdělávací nástroj, ne investiční doporučení ani signální služba. Obchodování futures je rizikové, můžeš přijít o víc, než jsi vložil, a žádný model nezaručuje zisk. Čísla na kartách nahoře jsou ukázka, ne výsledky skutečných uživatelů.",
       lk: [["Rizika", "rizika"], ["Podmínky", "podminky"], ["Soukromí", "gdpr"]], lang: "Jazyk"},
     en: {
-      eb: "NQ and ES futures · free plan forever", login: "Sign in", start: "Start", how: "How it works", plans: "Plans", pl2: "Plans and prices", go: "Start for free",
+      eb: "NQ and ES futures · free plan forever", login: "Sign in", start: "Start", how: "How it works", plans: "Plans", pl2: "Plans and prices", nq: "FAQ", nq2: "Common questions", go: "Start for free",
       h1a: "Stop", h1b: "being the liquidity.", tag: "you", sub: "Learn to read price. Log what you do. See why you win and why you lose.",
       lead1: "A trading journal and an ICT price action school", lead2: " in one app. A 12-week course, a journal that notices your mistakes, and replay to practise without risk.",
       f: [["course weeks"], ["price action topics"], ["glossary terms"]], fine: "An educational tool. No signals and no investment advice.", ok: ["Beginner free forever", "No payment card", "Download your journal any time"],
@@ -15441,7 +15442,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
     const w = el("div", "wel wl2"); w.setAttribute("role", "dialog"); w.setAttribute("aria-modal", "true"); w.setAttribute("aria-label", "Tape"); w.lang = en ? "en" : "cs";
     w.innerHTML =
       '<header class="wel-nav"><a class="wel-br" href="#" data-a="top" aria-label="Tape"><i aria-hidden="true"></i>tape</a>'
-      + '<a class="wel-nl" href="#" data-a="how">' + esc(T.how) + '</a><a class="wel-nl" href="#plany" data-a="plans">' + esc(T.plans) + '</a>'
+      + '<a class="wel-nl" href="#" data-a="how">' + esc(T.how) + '</a><a class="wel-nl" href="#plany" data-a="plans">' + esc(T.plans) + '</a><a class="wel-nl wel-nq" href="#otazky" data-a="faq">' + esc(T.nq) + '</a>'
       + '<span class="wd-live" role="status"><i aria-hidden="true"></i><span></span></span>'
       + '<div class="wel-lg" role="group" aria-label="' + esc(T.lang) + '"><button type="button" data-l="cs" lang="cs" aria-pressed="' + !en + '">CZ</button><button type="button" data-l="en" lang="en" aria-pressed="' + en + '">EN</button></div>'
       + '<button type="button" class="wel-b" data-a="in">' + esc(T.login) + '</button><button type="button" class="wel-b pri" data-a="up">' + esc(T.start) + '</button></header>'
@@ -15466,7 +15467,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
       + '<section class="wel-end"><i aria-hidden="true"></i><div class="ww"><h2 class="rv ws">' + esc(T.e1) + "<br>" + esc(T.e2) + '</h2><p class="wel-p rv">' + esc(T.ep) + '</p><div class="wel-cta rv"><button type="button" class="wel-b pri" data-a="up">' + esc(T.go) + arrow + '</button></div>'
       // the last button gets the same reassurance as the first one: free forever, no card, the journal is yours
       + '<ul class="wel-ok rv">' + T.ok.map(t => '<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7.5"/></svg>' + esc(t) + '</li>').join("") + '</ul></div></section>'
-      + '<footer class="wel-ft"><div class="ww"><b>Tape</b> ' + esc(T.ft) + '<div class="wel-lk"><a href="#plany" data-a="plans">' + esc(T.plans) + '</a>' + T.lk.map(l => '<a href="#" data-legal="' + l[1] + '">' + esc(l[0]) + '</a>').join("") + '<a class="wel-ct" hidden>' + esc(en ? "Contact" : "Kontakt") + '</a></div></div></footer>';
+      + '<footer class="wel-ft"><div class="ww"><b>Tape</b> ' + esc(T.ft) + '<div class="wel-lk"><a href="#plany" data-a="plans">' + esc(T.plans) + '</a><a href="#otazky" data-a="faq">' + esc(T.nq2) + '</a>' + T.lk.map(l => '<a href="#" data-legal="' + l[1] + '">' + esc(l[0]) + '</a>').join("") + '<a class="wel-ct" hidden>' + esc(en ? "Contact" : "Kontakt") + '</a></div></div></footer>';
     // headings: every word blurs in on its own, one after another
     w.querySelectorAll(".ws").forEach(h => { let k = 0; const walk = n => { [...n.childNodes].forEach(c => { if (c.nodeType === 3 && c.textContent.trim()){ const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (!t.trim()){ f.appendChild(document.createTextNode(t)); return; } const sp = document.createElement("span"); sp.className = "w"; sp.style.transitionDelay = Math.min(k++ * 80, 1000) + "ms"; sp.textContent = t; f.appendChild(sp); }); c.replaceWith(f); } else if (c.nodeType === 1 && !c.classList.contains("sf") && c.tagName !== "BR") walk(c); }); }; walk(h); });
     return w;
@@ -15496,6 +15497,8 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
       else if (k === "how"){ const s = w.querySelector('[data-k="how"]'); if (s) w.scrollTo({top: s.offsetTop - 64, behavior: rm ? "auto" : "smooth"}); }
       // the prices on the welcome page itself
       else if (k === "plans"){ const s = w.querySelector('[data-k="plans"]'); if (s) w.scrollTo({top: s.offsetTop - 64, behavior: rm ? "auto" : "smooth"}); }
+      // the common questions, one tap from the top bar and the footer
+      else if (k === "faq"){ const s = w.querySelector('[data-k="faq"]'); if (s) w.scrollTo({top: s.offsetTop - 64, behavior: rm ? "auto" : "smooth"}); }
       // a plan picked on the welcome page: remembered, then the sign-up opens with it, and payment follows the moment the account exists
       else if (k === "buy"){ planIntentSet(a.dataset.plan, !!w._yr); go("up"); try { gateBuyPaint(); } catch(e){} } });
     welPlanPaint(w);
