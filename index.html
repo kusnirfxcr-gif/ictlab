@@ -439,6 +439,8 @@ body[data-view="prehled"] .rail{display:flex}
 .tile{border:1px solid var(--line);border-radius:16px;background:var(--surface2);padding:12px 14px;display:flex;flex-direction:column;gap:4px;min-width:0}
 .tile span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 @media (max-width:480px){.tile span{font-size:10px;letter-spacing:.05em}}
+/* phone: two tiles per row, so an odd last tile (e.g. Win rate in the weekly summary) takes the whole row instead of leaving an empty hole beside it */
+@media (max-width:559px){.tiles>.tile:nth-child(odd):last-child{grid-column:1/-1}}
 .tile b{font-size:21px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .pos{color:var(--good)} .neg{color:var(--bad)}
 .jr{font-variant-numeric:tabular-nums;white-space:nowrap}
