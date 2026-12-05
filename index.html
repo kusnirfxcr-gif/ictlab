@@ -13747,6 +13747,8 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
       if (out === t) out = rules(out);
       if (EN_CZ.test(out)){ let p = enPieces(out); if (EN_CZ.test(p)){ for (let i = 0; i < EN_RULES2.length; i++) p = p.replace(EN_RULES2[i][0], EN_RULES2[i][1]); if (EN_CZ.test(p)) p = enPieces(p); } if (!EN_CZ.test(p)) out = p.replace(/ {2,}/g, " "); }
       if (card) out = out.replace(/(\d),(\d)/g, "$1.$2").replace(/(\d)[\u00a0\u202f ](\d{3})\b/g, "$1,$2"); }
+    // a Czech quote „…“ turns into “…“ once the opening half is translated; English closes it with ”
+    if (out !== t && out.indexOf("“") >= 0) out = out.replace(/“([^“”„\n]{1,80})“/g, "“$1”");
     if (enMemo.size > 6000) enMemo.clear(); enMemo.set(mk, out);
     return out === t ? raw : raw.replace(t, () => out);
   }
