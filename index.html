@@ -4663,7 +4663,7 @@ body.sync-wait .ob-first{visibility:hidden}
 .mc-bdg.on::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 210deg,var(--mc2),var(--mc1) 28%,#fff 44%,var(--mc1) 58%,var(--mc2) 82%,var(--mc1));z-index:0}
 .mc-bdg.on::after{content:"";position:absolute;inset:calc(var(--sz)*.075);border-radius:50%;background:radial-gradient(circle at 32% 24%,color-mix(in srgb,var(--mc1) 80%,#fff),var(--mc2) 72%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),inset 0 -6px 10px rgba(0,0,0,.25)}
 .mc-bdg.on svg{position:relative;z-index:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
-.mc-invest{--mc1:#36c98f;--mc2:#12664b}.mc-crypto{--mc1:#f0b24a;--mc2:#8a5713}
+.mc-invest{--mc1:#36c98f;--mc2:#12664b}.mc-crypto{--mc1:#f0b24a;--mc2:#8a5713}.mc-gold{--mc1:#f3cf5a;--mc2:#8c6a12}
 .mc-bdgs{display:flex;gap:8px;margin-left:auto}.mc-bb{all:unset;cursor:pointer;border-radius:50%;display:grid;transition:transform .2s}.mc-bb:hover{transform:translateY(-1px) scale(1.05)}.mc-bb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .mcx-card{flex-direction:row!important;align-items:center;gap:16px!important}.mcx-card.on{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
 .mcx-tx{display:grid;gap:6px;min-width:0;flex:1}.mcx-tx h3{margin:0}.mcx-tx p{margin:0}.mcx-tx button{justify-self:start;width:auto;margin-top:4px}
@@ -5939,8 +5939,8 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
   </section>
 
   <section class="view" id="v-studium">
-    <div class="card"><h2>Studium ICT</h2><p class="muted">Model 2022 krok za krokem s kvízem, shrnutí dvanácti měsíců core contentu ze soukromého mentorshipu, jeden obchodní den od přípravy po večerní kontrolu a časté omyly.</p>
-      <div class="chips" id="st-tabs"><button class="chip" type="button" data-t="start" aria-pressed="false">Než začneš</button><button class="chip" type="button" data-t="model2022" aria-pressed="true">Model 2022</button><button class="chip" type="button" data-t="core" aria-pressed="false">Core content</button><button class="chip" type="button" data-t="adv" aria-pressed="false">Pokročilé</button><button class="chip" type="button" data-t="day" aria-pressed="false">Den obchodníka</button><button class="chip" type="button" data-t="myths" aria-pressed="false">Časté omyly</button></div></div>
+    <div class="card"><h2>Studium ICT</h2><p class="muted">Model 2022 krok za krokem s kvízem, shrnutí dvanácti měsíců core contentu ze soukromého mentorshipu, jeden obchodní den od přípravy po večerní kontrolu a časté omyly Nově i masterclass o zlatě (GC, MGC a XAUUSD).</p>
+      <div class="chips" id="st-tabs"><button class="chip" type="button" data-t="start" aria-pressed="false">Než začneš</button><button class="chip" type="button" data-t="model2022" aria-pressed="true">Model 2022</button><button class="chip" type="button" data-t="core" aria-pressed="false">Core content</button><button class="chip" type="button" data-t="adv" aria-pressed="false">Pokročilé</button><button class="chip" type="button" data-t="day" aria-pressed="false">Den obchodníka</button><button class="chip" type="button" data-t="myths" aria-pressed="false">Časté omyly</button><button class="chip" type="button" data-t="gold" aria-pressed="false">Zlato</button></div></div>
     <div class="list" id="st-body"></div>
   </section>
 
@@ -12651,7 +12651,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
         q.appendChild(qb); body.appendChild(q); d.appendChild(body); box.appendChild(d); });
       if (m.exam && m.exam.length) try { box.appendChild(mcExamCard(K, m)); } catch(e){ if (window.console) console.error(e); }
       box.appendChild(stSources(m.sources)); }
-  { const _renderStudyAdv = renderStudy; renderStudy = function(){ if ((stTab !== "adv" && stTab !== "start") || !study || !study[stTab]) return _renderStudyAdv();
+  { const _renderStudyAdv = renderStudy; renderStudy = function(){ if ((stTab !== "adv" && stTab !== "start" && stTab !== "gold") || !study || !study[stTab]) return _renderStudyAdv();
       Array.prototype.forEach.call($("st-tabs").children, b => b.setAttribute("aria-pressed", String(b.dataset.t === stTab))); mcRenderInto(stTab, $("st-body")); }; }
   { const _rsMc = renderStudy; renderStudy = function(){ _rsMc(); try { mcViews(); } catch(e){ if (window.console) console.error(e); } }; }
   // interactive figures for the Fibonacci lessons
@@ -16056,11 +16056,11 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
   function mcViews(){ if (!study) return; [["invest", "ak-body", trackTl("Investování · Akcie a indexy", "Investing · Stocks and indices")], ["crypto", "kr-body", trackTl("Investování · Krypto", "Investing · Crypto")]].forEach(x => { const box = $(x[1]); if (!box || !study[x[0]]) return; mcRenderInto(x[0], box, x[2]); const h = box.firstChild; if (h) box.insertBefore(mcTools(x[0]), h.nextSibling); }); }
   window.addEventListener("hashchange", () => { const v = document.body.dataset.view; if (v === "akcie" || v === "krypto") try { mcViews(); } catch(e){} });
   // ---------- masterclass exams and badges ----------
-  function mcDef(){ return {invest: {cz: "Investing masterclass", en: "Investing masterclass", ic: '<path d="M4.5 15c2.4 0 2.8-3 4.8-3s2 1.5 3.6 1.5 2.4-5.4 4.4-7.4c1-1 1.8-1.2 2.4-1.2"/><path d="M4.5 18h15"/>'}, crypto: {cz: "Crypto masterclass", en: "Crypto masterclass", ic: '<path d="M12 5.5l5.6 3.2v6.6L12 18.5l-5.6-3.2V8.7z"/><path d="M12 5.5v13M6.4 8.7L12 12l5.6-3.3"/>'}}; }
+  function mcDef(){ return {invest: {cz: "Investing masterclass", en: "Investing masterclass", ic: '<path d="M4.5 15c2.4 0 2.8-3 4.8-3s2 1.5 3.6 1.5 2.4-5.4 4.4-7.4c1-1 1.8-1.2 2.4-1.2"/><path d="M4.5 18h15"/>'}, crypto: {cz: "Crypto masterclass", en: "Crypto masterclass", ic: '<path d="M12 5.5l5.6 3.2v6.6L12 18.5l-5.6-3.2V8.7z"/><path d="M12 5.5v13M6.4 8.7L12 12l5.6-3.3"/>'}, gold: {cz: "Gold masterclass", en: "Gold masterclass", ic: '<path d="M3.5 18.5l2.2-5h5.6l2.2 5z"/><path d="M10.7 18.5l2.2-5h5.6l2.2 5z"/><path d="M7.1 13.5l2.2-5h5.4l2.2 5"/>'}}; }
   function mcOk(k){ const b = (lp.mc || {})[k]; return !!(b && b.of && b.best / b.of >= 0.8); }
   function mcBadge(k, sz){ const i = el("i","mc-bdg mc-" + k + (mcOk(k) ? " on" : "")); i.style.setProperty("--sz", (sz || 40) + "px"); i.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + mcDef()[k].ic + '</svg>'; i.title = LT(mcDef()[k].cz, mcDef()[k].en) + (mcOk(k) ? LT(": zkouška složena", ": exam passed") : LT(": zatím nesloženo", ": not passed yet")); return i; }
   function mcBadgeRow(){ const r = el("div","pf-path pf-bdg"), w = el("div","mc-bdgs"); r.appendChild(el("span", null, LT("Odznaky", "Badges")));
-    Object.keys(mcDef()).forEach(k => { const b = el("button","mc-bb"); b.type = "button"; b.setAttribute("aria-label", LT(mcDef()[k].cz, mcDef()[k].en)); b.appendChild(mcBadge(k, 34)); b.addEventListener("click", () => { location.hash = k === "crypto" ? "#krypto" : "#akcie"; }); w.appendChild(b); });
+    Object.keys(mcDef()).forEach(k => { const b = el("button","mc-bb"); b.type = "button"; b.setAttribute("aria-label", LT(mcDef()[k].cz, mcDef()[k].en)); b.appendChild(mcBadge(k, 34)); b.addEventListener("click", () => { if (k === "gold"){ stTab = "gold"; location.hash = "#studium"; try { renderStudy(); } catch(e){} return; } location.hash = k === "crypto" ? "#krypto" : "#akcie"; }); w.appendChild(b); });
     r.appendChild(w); return r; }
   function mcExamCard(tab, m){ const c = el("div","card mcx-card" + (mcOk(tab) ? " on" : "")), tx = el("div","mcx-tx"), b = el("button","primary"), okN = m.lessons.filter(x => (lp.sq || {})["a-" + x.id]).length, open = okN >= m.lessons.length, best = (lp.mc || {})[tab];
       c.appendChild(mcBadge(tab, 56)); tx.appendChild(el("span","kick", LT("Závěrečná zkouška", "Final exam"))); tx.appendChild(el("h3", null, mcOk(tab) ? LT("Složeno. Odznak máš v profilu.", "Passed. The badge is in your profile.") : LT("Deset otázek z celé masterclass", "Ten questions from the whole masterclass")));

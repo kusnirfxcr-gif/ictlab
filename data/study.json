@@ -1813,5 +1813,399 @@
     "https://www.financemagnates.com/forex/analysis/prop-firm-crypto-payouts-doubled-to-115-million-in-q1-2026-but-growth-has-stalled-since-december/"
    ]
   ]
+ },
+ "gold": {
+  "title": "Gold masterclass",
+  "intro": "Osm lekcí o zlatě pro intradenní obchodníky: co je GC, MGC a XAUUSD a proč ukazují jinou cenu, co zlatem hýbe, jak reaguje na zprávy, jak vypadá jeho den, jak na něm použít model z kurzu se SMT na stříbro a dolar a jak počítat pozici, když se denně hýbe o stovku dolarů. Zlato je velmi volatilní a obchodování s pákou může skončit ztrátou celého účtu. Není to doporučení k obchodu.",
+  "lessons": [
+   {
+    "id": "gld-kontrakty",
+    "group": "Základy",
+    "title": "GC, MGC a XAUUSD: co vlastně obchoduješ",
+    "text": [
+     "GC je hlavní futures kontrakt na zlato na burze COMEX, která patří pod CME. Jeden kontrakt odpovídá 100 trojským uncím a cena se uvádí v dolarech za unci. Nejmenší pohyb je 0,10 $, což u GC dělá 10 $ na kontrakt.",
+     "MGC je mikro verze, desetina GC: 10 uncí, stejný krok 0,10 $, ale jen 1 $ na kontrakt. Existuje ještě 1OZ na jednu unci, který se vyrovnává jen v penězích. Pro účty do pár desítek tisíc dolarů je MGC rozumnější start než GC.",
+     "Obchoduje se od neděle do pátku skoro nepřetržitě, každý den s hodinovou pauzou. Ta začíná v 17:00 newyorského času, u nás ve 23:00. Kontrakty se obchodují hlavně na sudé měsíce: únor, duben, červen, srpen, říjen a prosinec.",
+     "XAUUSD je spotová cena zlata vůči dolaru, kterou ukazují forexové a CFD platformy. Nekupuješ tam kontrakt na burze, ale smlouvu s brokerem, a cenu ti staví broker. Jeden standardní lot XAUUSD bývá 100 uncí, tedy stejná velikost jako GC."
+    ],
+    "use": [
+     "Než vstoupíš, přepočítej si stop na dolary: dolary ve stopu krát počet uncí v kontraktu.",
+     "Začni na MGC. Stejný pohyb tě stojí desetinu toho, co na GC.",
+     "Na CFD si ověř, kolik uncí má u tvého brokera jeden lot. Každý to může mít jinak."
+    ],
+    "trap": "Stop 10 $ na GC není ztráta 10 $, ale 1 000 $. Kdo si splete unce s kontrakty, vezme desetkrát nebo stokrát větší riziko, než chtěl.",
+    "quiz": {
+     "q": "Cena zlata se pohne o 5 $. Kolik to dělá na jednom kontraktu MGC?",
+     "opts": [
+      "5 $",
+      "50 $",
+      "500 $"
+     ],
+     "ok": "50 $",
+     "why": "MGC má 10 uncí, takže 5 $ na unci krát 10 uncí je 50 $. Na GC by to bylo 500 $."
+    }
+   },
+   {
+    "id": "gld-spot",
+    "group": "Základy",
+    "title": "Proč GC a XAUUSD ukazují jinou cenu",
+    "text": [
+     "Na GC a na XAUUSD uvidíš ve stejnou chvíli jiné číslo. Spot znamená zlato s vypořádáním za pár dní, futures je dohoda o dodání v určitý měsíc dopředu. Prodávající do té doby platí financování a skladování a to se promítne do ceny futures.",
+     "Rozdílu se říká basis. U zlata bývá futures obvykle nad spotem a tomu se říká contango. V srpnu 2026 byl například spot zhruba o 22 $ pod nejbližším futures kontraktem.",
+     "Basis není pevné číslo. Mění se s úroky a s počtem dní do vypršení a skočí, když se obchodování přesune na další kontrakt. Vzdálenější měsíce bývají výš než ten nejbližší.",
+     "Sleduj, který měsíc je aktivní. Když se objem přesune na další kontrakt, takzvaný roll, graf starého měsíce slábne a tvoje úrovně je potřeba přenést na nový."
+    ],
+    "use": [
+     "Úrovně z XAUUSD nepřenášej na GC jedna k jedné. Přenášej strukturu (high, low, FVG), ne přesné ceny.",
+     "Graf a obchod měj na stejném instrumentu. Kdo kreslí na spotu a obchoduje futures, má stop jinde, než si myslí.",
+     "Kolem rollu zkontroluj, že máš otevřený aktivní měsíc, ne ten, co dobíhá."
+    ],
+    "trap": "Úroveň z XAUUSD od cizího tradera může na GC sedět o desítky dolarů jinde. Rozdíl se mění a nedá se naučit nazpaměť.",
+    "quiz": {
+     "q": "Proč bývá cena futures na zlato nad spotem?",
+     "opts": [
+      "Protože burza účtuje poplatek navíc",
+      "Protože v ceně je financování a skladování do dodání",
+      "Protože futures obchodují jen profesionálové"
+     ],
+     "ok": "Protože v ceně je financování a skladování do dodání",
+     "why": "Contango odráží náklady na držení zlata do dodání, hlavně úroky. Proto se basis mění s časem do vypršení."
+    }
+   },
+   {
+    "id": "gld-hybatele",
+    "group": "Co hýbe zlatem",
+    "title": "Co hýbe zlatem: výnosy, dolar a velcí kupci",
+    "text": [
+     "Zlato nenese úrok ani dividendu. Když dluhopisy po odečtení inflace, tedy reálně, vynášejí víc, držet zlato je relativně dražší a investorů ubývá. Proto rostoucí reálné výnosy zlato obvykle tlačí dolů a klesající ho podporují.",
+     "Zlato se po celém světě oceňuje v dolarech. Silnější dolar ho zdražuje pro kupce s jinou měnou a poptávka slábne. V září 2026 byla desetidenní korelace zlata s dolarovým indexem DXY kolem −0,88, tedy silně opačná.",
+     "Velcí kupci mění obraz na měsíce dopředu. Centrální banky nakupují zlato do rezerv ve velkém, ve 2. čtvrtletí 2026 to bylo 289 tun, a přílivy a odlivy z fondů ETF ukazují náladu investorů. Tyhle nákupy dokážou zlato držet, i když výnosy rostou.",
+     "Geopolitika, války a strach o finanční systém přidávají poptávku po bezpečném přístavu. I bezpečný přístav se ale umí prudce propadnout, když se do jednoho obchodu nahrne moc lidí najednou."
+    ],
+    "use": [
+     "Před seancí se podívej na DXY a desetiletý výnos. Když oba rostou, longy na zlatě mají proti sobě vítr.",
+     "Fundamenty ber jako vítr v zádech nebo do obličeje, ne jako vstup. Vstup dál dává struktura.",
+     "Když jde zlato nahoru a dolar taky, něco nesedí. Zpozorni a zmenši pozici."
+    ],
+    "trap": "Příběh o centrálních bankách ti neřekne, kam půjde cena dnes odpoledne. Na intradenní obchod má větší vliv dolar a zprávy.",
+    "quiz": {
+     "q": "Reálné výnosy v USA rostou a dolar posiluje. Co to obvykle znamená pro zlato?",
+     "opts": [
+      "Tlak dolů",
+      "Tlak nahoru",
+      "Nic, zlato na to nereaguje"
+     ],
+     "ok": "Tlak dolů",
+     "why": "Vyšší reálné výnosy zdražují držení zlata a silnější dolar ho zdražuje pro zahraniční kupce. Obojí obvykle tlačí cenu dolů."
+    }
+   },
+   {
+    "id": "gld-zpravy",
+    "group": "Co hýbe zlatem",
+    "title": "Zlato a zprávy: CPI, NFP a Fed",
+    "text": [
+     "Zlato reaguje na americká data hlavně přes očekávání Fedu. Inflace CPI a zaměstnanost NFP vycházejí v 8:30 newyorského času, u nás ve 14:30. Rozhodnutí Fedu přichází ve 14:00 newyorského času, u nás ve 20:00, a po něm tisková konference.",
+     "Častý průběh: první prudký výpad jedním směrem, který vybere stopy, a pak otočení. Je to stejná manipulace, jakou znáš z power of three, jen rychlejší. Spread se roztáhne a stopy se plní hůř, než čekáš.",
+     "Silnější data, než se čekalo, většinou zvednou dolar a výnosy a zlato spadne. Slabší data mají obvykle opačný efekt. Trh reaguje na rozdíl proti očekávání, ne na samotné číslo.",
+     "Při velké volatilitě burza zvedá marže, jako to CME udělalo na drahých kovech na začátku roku 2026. Účet s malou rezervou pak může dostat výzvu k doplnění peněz v nejhorší chvíli."
+    ],
+    "use": [
+     "Na zprávu nevstupuj. Počkej aspoň na první uzavřenou pětiminutovou svíčku a sleduj, jestli první výpad vybral likviditu.",
+     "Den s CPI, NFP nebo Fedem si dej do plánu předem a zmenši pozici, nebo ho vynech.",
+     "Otevřený obchod před zprávou zajisti: posuň stop, vyber část, nebo zavři."
+    ],
+    "trap": "Stop těsně nad high nebo pod low před zprávou je první, co výpad vybere. Na zlatě se to při datech děje velmi často.",
+    "quiz": {
+     "q": "V 8:30 vyjde CPI, zlato vystřelí o 20 $ nahoru a hned se vrací. Co podle modelu dělat?",
+     "opts": [
+      "Hned koupit, než uteče",
+      "Počkat, jestli to nebyl výpad pro likviditu, a co ukáže struktura",
+      "Otevřít obchod oběma směry"
+     ],
+     "ok": "Počkat, jestli to nebyl výpad pro likviditu, a co ukáže struktura",
+     "why": "První reakce na data bývá manipulace. Směr potvrdí až zlom struktury po ní."
+    }
+   },
+   {
+    "id": "gld-den",
+    "group": "Den na zlatě",
+    "title": "Den na zlatě: Asie, Londýn a COMEX",
+    "text": [
+     "Zlato se obchoduje skoro nepřetržitě, ale každá část dne má jinou roli. Asie dělá přes třetinu objemu GC, hlavně kvůli Číně. Asijská seance proto často postaví rozpětí, jehož high a low jsou cíle pro zbytek dne.",
+     "Londýn je centrum fyzického obchodu se zlatem. Dvakrát denně, v 10:30 a v 15:00 londýnského času, tedy u nás v 11:30 a v 16:00, probíhá aukce LBMA Gold Price, podle které se oceňují velké obchody.",
+     "New York přidává COMEX. Hlavní seance futures začíná v 8:20 newyorského času, u nás ve 14:20, a v 8:30 vycházejí americká data. Překryv Londýna a New Yorku je nejrušnější část dne.",
+     "Vypořádací cena GC vzniká ve 13:30 newyorského času, u nás v 19:30. Potom bývá trh klidnější a spread na CFD širší. Kolem změny času platí stejný posun jako u indexů: pár týdnů v roce je to u nás o hodinu dřív."
+    ],
+    "use": [
+     "Před Londýnem si označ high a low Asie. Před 14:20 high a low Londýna.",
+     "Hlavní okno pro intradenní obchod na zlatě je u nás zhruba 14:20 až 17:00.",
+     "Po 19:30 nové obchody spíš neotevírej, likvidita slábne."
+    ],
+    "trap": "Zlato se dá obchodovat skoro celý den, ale to neznamená, že se celý den vyplatí. Většina čistých pohybů přichází v Londýně a v New Yorku.",
+    "quiz": {
+     "q": "Kdy u nás začíná hlavní seance COMEX na zlatě (mimo týdny kolem změny času)?",
+     "opts": [
+      "V 8:20",
+      "Ve 14:20",
+      "Ve 20:00"
+     ],
+     "ok": "Ve 14:20",
+     "why": "COMEX otevírá v 8:20 newyorského času. U nás je o šest hodin víc, tedy 14:20."
+    }
+   },
+   {
+    "id": "gld-ict",
+    "group": "Den na zlatě",
+    "title": "ICT na zlatě: SMT se stříbrem a dolarem",
+    "text": [
+     "Model z kurzu funguje na zlatě stejně jako na NQ: likvidita, sweep, zlom struktury s displacementem a vstup do FVG. Liší se hlavně rychlost a rozsah. Zlato se v roce 2026 denně hýbalo v průměru o 120 $, takže stopy i cíle jsou v dolarech větší.",
+     "Místo ES a NQ srovnávej zlato se stříbrem. Když zlato udělá nové high a stříbro ne, je to medvědí SMT. Když stříbro udělá nové low a zlato ne, je to býčí SMT. Futures na stříbro mají zkratku SI.",
+     "Druhý srovnávací trh je dolar, který se hýbe většinou opačně. Když dolar udělá nové low a zlato nedokáže udělat nové high, je to varování, že síla zlata slábne.",
+     "SMT samotné není vstup. Má váhu, když vznikne u likvidity, v killzone a následuje ho displacement. Divergence uprostřed rozpětí nic neznamená."
+    ],
+    "use": [
+     "Měj vedle sebe GC, SI a DXY na stejném časovém rámci.",
+     "SMT hledej jen u jasné úrovně: high nebo low Asie, Londýna nebo předchozího dne.",
+     "Velikost FVG a stopu poměřuj s denním rozsahem zlata, ne s tím, na co jsi zvyklý z NQ."
+    ],
+    "trap": "Stříbro je mnohem divočejší než zlato a občas jede vlastní cestou kvůli průmyslové poptávce. Ne každá divergence je signál.",
+    "quiz": {
+     "q": "Zlato vybere high Asie, ale stříbro svoje high Asie nepřekoná. Co to je?",
+     "opts": [
+      "Býčí SMT",
+      "Medvědí SMT",
+      "Akumulace"
+     ],
+     "ok": "Medvědí SMT",
+     "why": "Zlato udělalo nové high a korelovaný trh ne. To je medvědí SMT, která má váhu, když po ní přijde displacement dolů."
+    }
+   },
+   {
+    "id": "gld-pozice",
+    "group": "Riziko",
+    "title": "Volatilita a velikost pozice na zlatě",
+    "text": [
+     "Zlato se v roce 2026 hýbalo výrazně víc než v předchozích letech. Průměrný denní rozsah XAUUSD byl do 22. října 120,50 $, v roce 2024 jen 33 $. Podle World Gold Council se volatilita dostala do horních 5 % od roku 1971.",
+     "Proto se pozice počítá od stopu, ne od chuti. Vzorec: riziko v dolarech děleno stopem v dolarech na unci krát počet uncí v kontraktu. Na MGC je to stop krát 10, na GC stop krát 100.",
+     "Příklad: účet 50 000 $ a riziko 0,5 %, tedy 250 $. Stop 12,50 $ na MGC stojí 125 $ na kontrakt, takže vezmeš 2 kontrakty. Na GC by jeden kontrakt se stejným stopem stál 1 250 $, pětkrát víc, než chceš riskovat.",
+     "Když je stop podle struktury na tvůj účet moc velký, obchod nevezmeš, nebo zmenšíš počet kontraktů. Stop nezužuj jen proto, aby se ti vešel. Na zlatě takový stop vybere i obyčejný šum."
+    ],
+    "use": [
+     "Riziko na obchod drž nízko, 0,25 až 0,5 % účtu, dokud zlato neznáš.",
+     "Spočítej si stop v dolarech dřív, než klikneš.",
+     "Na zlatě začni s menší velikostí, než máš na NQ, i když je účet stejný."
+    ],
+    "trap": "Kdo přijde z NQ a dá na zlato stejný počet kontraktů, často riskuje úplně jinou částku. Zlato a NQ mají jinou hodnotu ticku i jiný denní rozsah.",
+    "quiz": {
+     "q": "Účet 50 000 $, riziko 0,5 %, stop 25 $ na MGC. Kolik kontraktů?",
+     "opts": [
+      "1",
+      "2",
+      "5"
+     ],
+     "ok": "1",
+     "why": "Riziko je 250 $. Stop 25 $ na MGC stojí 25 krát 10, tedy 250 $, takže jeden kontrakt."
+    }
+   },
+   {
+    "id": "gld-pasti",
+    "group": "Riziko",
+    "title": "Pasti: krach v lednu 2026, marže a víkendy",
+    "text": [
+     "Na konci ledna 2026 vystoupalo zlato na rekord kolem 5 600 $ za unci a pak za jediný den spadlo zhruba o 10 %. Rozsah toho dne byl kolem 500 $. Spouštěčem byly zprávy o možné nominaci Kevina Warshe do čela Fedu a přepočet výhledu dolaru, hlavně ale vyprodávání přeplněných pozic.",
+     "V takové chvíli tvůrci trhu ustupují, likvidita mizí a stopy se plní daleko od zadané ceny. Kdo měl velkou pozici a malou rezervu, dostal výzvu k doplnění marže a broker ho zavřel v nejhorší ceně.",
+     "Podle World Gold Council bylo rozšiřování spreadů nárazové, krátké a dělo se hlavně mimo běžné obchodní hodiny. Na CFD to znamená, že večer, v noci a před víkendem platíš víc, a mezeru přes víkend stop nezastaví.",
+     "Na CFD navíc platíš swap za každou noc, kdy pozici držíš. Na futures se náklady držení schovávají v basis a projeví se při rollu. Ani jedno není zadarmo."
+    ],
+    "use": [
+     "Před víkendem a před velkou zprávou zvaž zavření nebo zmenšení pozice.",
+     "Po extrémním pohybu den nebo dva počkej, než se rozsahy uklidní.",
+     "Zjisti si u brokera nebo prop firmy pravidla pro zlato: hodiny, marže, swap a omezení kolem zpráv."
+    ],
+    "trap": "Bezpečný přístav neznamená bezpečný obchod. Zlato umí za den udělat pohyb, jaký indexy dělají za týden.",
+    "quiz": {
+     "q": "Proč může na zlatě stop proklouznout daleko od zadané ceny?",
+     "opts": [
+      "Protože stopy na zlatě nefungují",
+      "Protože při prudkém pohybu chybí protistrana a likvidita",
+      "Protože burza stopy zakazuje"
+     ],
+     "ok": "Protože při prudkém pohybu chybí protistrana a likvidita",
+     "why": "Při panice tvůrci trhu ustupují a příkaz se vyplní až tam, kde je někdo ochotný obchodovat."
+    }
+   }
+  ],
+  "exam": [
+   {
+    "q": "Kolik trojských uncí má kontrakt GC?",
+    "opts": [
+     "100",
+     "10",
+     "1 000"
+    ],
+    "ok": "100",
+    "why": "GC má 100 uncí, MGC 10."
+   },
+   {
+    "q": "Kolik dolarů je jeden tick 0,10 $ na MGC?",
+    "opts": [
+     "1 $",
+     "10 $",
+     "0,10 $"
+    ],
+    "ok": "1 $",
+    "why": "0,10 $ krát 10 uncí je 1 $."
+   },
+   {
+    "q": "Jak se jmenuje rozdíl mezi cenou futures a spotu?",
+    "opts": [
+     "Basis",
+     "Swap",
+     "Spread"
+    ],
+    "ok": "Basis",
+    "why": "Basis je futures minus spot. U zlata bývá kladný, tomu se říká contango."
+   },
+   {
+    "q": "Co obvykle dělá se zlatem silnější dolar?",
+    "opts": [
+     "Tlačí ho dolů",
+     "Tlačí ho nahoru",
+     "Nemá vliv"
+    ],
+    "ok": "Tlačí ho dolů",
+    "why": "Zlato se oceňuje v dolarech, silnější dolar ho zdražuje pro kupce s jinou měnou."
+   },
+   {
+    "q": "Proč rostoucí reálné výnosy zlatu obvykle škodí?",
+    "opts": [
+     "Zlato nenese úrok, takže jeho držení je relativně dražší",
+     "Zlato se pak hůř těží",
+     "Burza zvedne poplatky"
+    ],
+    "ok": "Zlato nenese úrok, takže jeho držení je relativně dražší",
+    "why": "Čím víc vynáší dluhopis po inflaci, tím víc tě stojí držet místo něj zlato."
+   },
+   {
+    "q": "V kolik našeho času probíhají aukce LBMA Gold Price?",
+    "opts": [
+     "V 11:30 a v 16:00",
+     "V 10:30 a v 15:00",
+     "V 9:00 a ve 14:00"
+    ],
+    "ok": "V 11:30 a v 16:00",
+    "why": "Aukce jsou v 10:30 a v 15:00 londýnského času, u nás je o hodinu víc."
+   },
+   {
+    "q": "Zlato udělá nové high, stříbro ne. Co to je?",
+    "opts": [
+     "Medvědí SMT",
+     "Býčí SMT",
+     "Displacement"
+    ],
+    "ok": "Medvědí SMT",
+    "why": "Korelovaný trh nepotvrdil nové high, to je medvědí SMT."
+   },
+   {
+    "q": "Kdy na zprávu typu CPI podle modelu vstupuješ?",
+    "opts": [
+     "Až po první reakci a zlomu struktury",
+     "Hned v 8:30",
+     "Pár minut před zprávou"
+    ],
+    "ok": "Až po první reakci a zlomu struktury",
+    "why": "První reakce bývá manipulace, směr potvrdí až struktura."
+   },
+   {
+    "q": "Účet 50 000 $, riziko 0,5 %, stop 12,50 $ na MGC. Kolik kontraktů?",
+    "opts": [
+     "2",
+     "1",
+     "4"
+    ],
+    "ok": "2",
+    "why": "250 $ děleno 12,50 krát 10, tedy 125 $, jsou 2 kontrakty."
+   },
+   {
+    "q": "Co se stalo se zlatem na konci ledna 2026?",
+    "opts": [
+     "Po rekordu kolem 5 600 $ spadlo za den zhruba o 10 %",
+     "Celý měsíc stálo na místě",
+     "Burza ho přestala obchodovat"
+    ],
+    "ok": "Po rekordu kolem 5 600 $ spadlo za den zhruba o 10 %",
+    "why": "Rekord a hned po něm jeden z největších denních propadů za desetiletí."
+   }
+  ],
+  "sources": [
+   [
+    "CME Group: Gold Product Overview (GC 100 oz, MGC 10 oz, hodnota ticku)",
+    "https://www.cmegroup.com/education/lessons/product-gold.html"
+   ],
+   [
+    "CME Group: Gold futures and options fact card (hodiny, kontraktní měsíce)",
+    "https://www.cmegroup.com/content/dam/cmegroup/market-regulation/files/gold-futures-and-options-fact-card.pdf"
+   ],
+   [
+    "CME Group: 1-Ounce Gold, Micro Gold a Gold, srovnání kontraktů",
+    "https://cmegroup.com/markets/metals/files/1-oz-futures-comparison.pdf"
+   ],
+   [
+    "CME Group: Trading COMEX Gold and Silver (podíl Asie na objemu GC)",
+    "https://www.cmegroup.com/education/articles-and-reports/trading-comex-gold-and-silver"
+   ],
+   [
+    "CME Group: The Role of Basis (case study)",
+    "https://www.cmegroup.com/articles/case-study/case-study-hedging-risk-with-gold-futures-and-options.html"
+   ],
+   [
+    "Barchart: GC contract specifications (vypořádání 12:30 CT)",
+    "https://www.barchart.com/futures/quotes/GC*1/profile"
+   ],
+   [
+    "LBMA: LBMA Precious Metal Prices (aukce 10:30 a 15:00)",
+    "https://www.lbma.org.uk/lbma-prices-summary"
+   ],
+   [
+    "Money Metals (4. 8. 2026): Gold Spot Price vs Futures",
+    "https://www.moneymetals.com/price/gold-spot-price-vs-futures"
+   ],
+   [
+    "World Gold Council (duben 2026): Has gold's performance structurally changed?",
+    "https://www.gold.org/goldhub/gold-focus/2026/04/you-asked-we-answered-has-golds-performance-structurally-changed"
+   ],
+   [
+    "MQL5 (28. 10. 2026): Average Daily Range of XAUUSD in 2026",
+    "https://www.mql5.com/en/blogs/post/778649"
+   ],
+   [
+    "FOREX.com (září 2026): Gold, silver track dollar moves at historical extremes",
+    "https://www.forex.com/en/news-and-analysis/gold-silver-track-dollar-moves-at-historical-extremes/"
+   ],
+   [
+    "Fintrix Markets: What moves the gold price? (nákupy centrálních bank 2026)",
+    "https://fintrixmarkets.com/en/trading-academy/markets/what-moves-the-gold-price/"
+   ],
+   [
+    "FXStreet (6. 2. 2026): CME raised margins on precious metals",
+    "https://www.fxstreet.com/analysis/gold-weekly-forecast-volatility-persists-in-commodity-space-202602061442"
+   ],
+   [
+    "Al Jazeera (3. 2. 2026): Gold and silver prices soared, then plummeted",
+    "https://aljazeera.com/economy/2026/2/3/gold-and-silver-prices-soared-then-plummeted-whats-going-on"
+   ],
+   [
+    "Business Standard: Gold and silver's wild ride (Warsh a přepočet dolaru)",
+    "https://www.business-standard.com/finance/personal-finance/gold-and-silver-s-wild-ride-from-record-highs-to-sudden-shock-explainedg-126020300872_1.html"
+   ],
+   [
+    "BabyPips: Why did gold fall on 30. 1. 2026 (denní rozsah kolem 500 $)",
+    "https://www.babypips.com/news/explainer-why-did-gold-fall-2026-01-30"
+   ],
+   [
+    "MQL5: SMT divergences, gold against silver",
+    "https://www.mql5.com/en/blogs/post/773694"
+   ]
+  ]
  }
 }
