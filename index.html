@@ -3045,7 +3045,7 @@ html body .empty.es{flex-direction:row;align-items:center;gap:18px;padding:20px 
 .l-tr-b{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;align-items:center} .l-tr-b svg{width:120px;height:110px;display:block;color:var(--ink)} .l-tr .l-fib-r{grid-template-columns:44px minmax(0,1fr) auto;gap:8px}
 @media (max-width:480px){.l-tr-b{grid-template-columns:minmax(0,1fr)} .l-tr-b svg{margin:0 auto}}
 .l-im .l-fib-r{grid-template-columns:62px minmax(0,1fr) auto;gap:8px}
-.l-bos .l-fib-r{grid-template-columns:50px minmax(0,1fr) auto;gap:8px} .l-bos .seg{max-width:320px} .l-brk .l-fib-r{grid-template-columns:58px minmax(0,1fr) auto} .l-brk .seg button{min-height:44px} .l-brk .seg button[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 18%,transparent);border-color:var(--accent)}
+.l-bos .l-fib-r{grid-template-columns:50px minmax(0,1fr) auto;gap:8px} .l-bos .seg{max-width:320px} .l-brk .l-fib-r{grid-template-columns:58px minmax(0,1fr) auto} .l-brk .seg button{min-height:44px} .l-brk .seg button[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 18%,transparent);border-color:var(--accent)} .l-po3 .l-fib-r{grid-template-columns:52px minmax(0,1fr) auto;gap:8px} .l-po3 .seg button{min-height:44px} .l-po3 .seg button[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 18%,transparent);border-color:var(--accent)}
 .l-fib-r .k{color:var(--muted);font-weight:700} .l-fib-r .p{font-weight:700;text-align:right;white-space:nowrap}
 .l-sum{margin-top:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 .l-sum>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;padding:10px 14px}
@@ -7871,6 +7871,64 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
       out.appendChild(mk(el("p", null, tx)));
       note("Když cena zavře tělem zpátky " + (up ? "pod" : "nad") + " celý blok, setup neplatí. Definice breakeru se mezi autory liší, drž si jednu. Jen výpočet pro procvičení, ne doporučení k obchodu.", "If price closes its body back " + (up ? "below" : "above") + " the whole block, the setup is off. Authors define the breaker differently, stick to one. Just the arithmetic for practice, not a trade recommendation."); }
     w.appendChild(sg); w.appendChild(g); w.appendChild(out); fill(); calc(); return mk(w); }
+  // the lesson about power of three: the reader picks a bullish or bearish day, types the opening price, the accumulation range, the extreme of the day, their entry and the close, and sees the three phases drawn on a daily candle and whether the entry sits in the wick or in the body
+  function po3Try(l){
+    const tm = Array.isArray(l.terms) ? l.terms : []; if (tm[0] !== "po3") return null;
+    const en = cfg.lang === "en", ns = "http://www.w3.org/2000/svg", m = po3Try.m || (po3Try.m = {dir: "up", up: {o: "21020", n: "21010", f: "21035", x: "20990", e: "21011", c: "21060"}, down: {o: "21080", n: "21090", f: "21065", x: "21110", e: "21089", c: "21040"}});
+    const mk = n => { if (en){ const tw = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let x; while ((x = tw.nextNode())) x.__en = x.nodeValue; } return n; };
+    const w = el("div","box l-fib l-tr l-po3"), g = el("div","fgrid"), sg = el("div","seg"), out = el("div","l-fib-out");
+    w.setAttribute("role", "group"); w.setAttribute("aria-label", en ? "Try it: the three phases of the day" : "Vyzkoušej si: tři fáze dne"); out.setAttribute("aria-live", "polite");
+    w.appendChild(el("b", null, en ? "Try it yourself" : "Vyzkoušej si"));
+    w.appendChild(el("span", null, en ? "Pick the kind of day and type the opening price, the accumulation range, how far the false move went, your entry and the close. You will see the day drawn as one candle, which phases happened and whether your entry sits in the wick or in the body. The example from the lesson is filled in." : "Vyber, jaký den čekáš, a zadej otevírací cenu, pásmo akumulace, kam došel falešný výpad, svůj vstup a close. Uvidíš den nakreslený jako jednu svíčku, které fáze proběhly a jestli je tvůj vstup v knotu, nebo v těle. Vyplněný je příklad z lekce."));
+    const num = v => { const t = String(v).replace(/\s/g, "").replace(",", "."); return t === "" ? NaN : Number(t); };
+    const fmt = x => x.toLocaleString(en ? "en-US" : "cs-CZ", {maximumFractionDigits: 2}), pl = (x, a, b, c, d) => fmt(x) + " " + (x % 1 ? d : x === 1 ? a : x > 1 && x < 5 ? b : c);
+    const pt = x => en ? fmt(x) + (x === 1 ? " point" : " points") : pl(x, "bod", "body", "bodů", "bodu"), usd = x => en ? "$" + fmt(x) : pl(x, "dolar", "dolary", "dolarů", "dolaru");
+    const K = ["o", "n", "f", "x", "e", "c"], LB = {up: [["Otevírací cena (půlnoc)", "Opening price (midnight)"], ["Pásmo akumulace: low", "Accumulation range: low"], ["Pásmo akumulace: high", "Accumulation range: high"], ["Low dne (výpad dolů)", "Low of the day (drop)"], ["Tvůj vstup (nákup)", "Your entry (buy)"], ["Close dne", "Close of the day"]],
+      down: [["Otevírací cena (půlnoc)", "Opening price (midnight)"], ["Pásmo akumulace: high", "Accumulation range: high"], ["Pásmo akumulace: low", "Accumulation range: low"], ["High dne (výpad nahoru)", "High of the day (spike)"], ["Tvůj vstup (prodej)", "Your entry (sell)"], ["Close dne", "Close of the day"]]}, lbs = [], ins = [];
+    K.forEach(k => { const lb = el("label"), tx = document.createTextNode(""), i = el("input"); i.setAttribute("inputmode", "decimal"); i.autocomplete = "off";
+      i.addEventListener("input", () => { m[m.dir][k] = i.value; calc(); }); lb.appendChild(tx); lb.appendChild(i); g.appendChild(lb); lbs.push(tx); ins.push(i); });
+    const fill = () => { const t = LB[m.dir]; lbs.forEach((tx, j) => { tx.nodeValue = en ? t[j][1] : t[j][0]; if (en) tx.__en = tx.nodeValue; }); K.forEach((k, j) => { ins[j].value = m[m.dir][k]; }); };
+    [["up", "Býčí den", "Bullish day"], ["down", "Medvědí den", "Bearish day"]].forEach(o => { const b = el("button", null, en ? o[2] : o[1]); b.type = "button"; b.dataset.v = o[0]; b.setAttribute("aria-pressed", String(m.dir === o[0]));
+      b.addEventListener("click", () => { m.dir = o[0]; sg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.v === o[0]))); fill(); calc(); }); sg.appendChild(b); });
+    const note = (cz, e) => out.appendChild(mk(el("p","small muted", en ? e : cz)));
+    const sv = (t, a) => { const n = document.createElementNS(ns, t); Object.keys(a).forEach(k => n.setAttribute(k, a[k])); return n; };
+    function calc(){ clear(out); const up = m.dir === "up", d = m[m.dir], v = K.map(k => num(d[k])), f = x => up ? x : -x, [O, N, F, X, E, C] = v.map(f);
+      if (!v.every(isFinite) || v.some(x => x <= 0)) return up ? note("Zadej všech šest cen, třeba 21020, 21010, 21035, 20990, 21011 a 21060.", "Enter all six prices, for example 21020, 21010, 21035, 20990, 21011 and 21060.") : note("Zadej všech šest cen, třeba 21080, 21090, 21065, 21110, 21089 a 21040.", "Enter all six prices, for example 21080, 21090, 21065, 21110, 21089 and 21040.");
+      if (F <= N) return note("High pásma akumulace musí být nad jeho low.", "The high of the accumulation range must be above its low.");
+      if (O < Math.min(N, F) || O > Math.max(N, F)) return note("Akumulace je pásmo kolem otevírací ceny, takže otevírací cena musí ležet mezi low a high pásma.", "Accumulation is a range around the opening price, so the opening price has to sit between the low and the high of the range.");
+      if (X > N) return up ? note("Low dne nemůže být nad low pásma, pásmo je součást dne.", "The low of the day cannot be above the low of the range, the range is part of the day.") : note("High dne nemůže být pod high pásma, pásmo je součást dne.", "The high of the day cannot be below the high of the range, the range is part of the day.");
+      if (E < X) return up ? note("Vstup nemůže být pod low dne, tam se cena nedostala.", "The entry cannot be below the low of the day, price never got there.") : note("Vstup nemůže být nad high dne, tam se cena nedostala.", "The entry cannot be above the high of the day, price never got there.");
+      if (C < X) return up ? note("Close nemůže být pod low dne.", "The close cannot be below the low of the day.") : note("Close nemůže být nad high dne.", "The close cannot be above the high of the day.");
+      const sw = X < N, dist = C > F, risk = E - X, wick = E < O, lowN = up ? "low" : "high", hiN = up ? "high" : "low", bel = up ? (en ? "below" : "pod") : (en ? "above" : "nad"), abv = up ? (en ? "above" : "nad") : (en ? "below" : "pod");
+      const real = [O, N, F, X, E, C].map(f), mx = Math.max(...real), mn = Math.min(...real), R = mx - mn || 1, Y = q => 10 + (mx - q) / R * 90;
+      const box = el("div","l-tr-b"), s = sv("svg", {viewBox: "0 0 120 110", role: "img", "aria-label": en ? "Your day drawn as one candle with the accumulation range and the opening price" : "Tvůj den nakreslený jako jedna svíčka s pásmem akumulace a otevírací cenou"});
+      s.appendChild(sv("rect", {x: 6, y: Math.min(Y(f(N)), Y(f(F))), width: 108, height: Math.max(1, Math.abs(Y(f(N)) - Y(f(F)))), fill: "var(--accent)", opacity: ".14", rx: 2}));
+      s.appendChild(sv("line", {x1: 6, x2: 114, y1: Y(f(O)), y2: Y(f(O)), stroke: "var(--muted)", "stroke-width": 1, "stroke-dasharray": "3 3"}));
+      const hi = Math.max(f(F), f(C), f(E), f(O)), lo = Math.min(f(F), f(C), f(E), f(O), f(X)), hi2 = Math.max(hi, f(X)), col = f(C) > f(O) ? "var(--good)" : f(C) < f(O) ? "var(--bad)" : "var(--muted)";
+      s.appendChild(sv("line", {x1: 60, x2: 60, y1: Y(hi2), y2: Y(lo), stroke: "currentColor", "stroke-width": 1.5}));
+      s.appendChild(sv("rect", {x: 50, y: Math.min(Y(f(O)), Y(f(C))), width: 20, height: Math.max(1.5, Math.abs(Y(f(O)) - Y(f(C)))), fill: col, rx: 1.5}));
+      s.appendChild(sv("circle", {cx: 86, cy: Y(f(E)), r: 3.5, fill: wick ? "var(--accent)" : "var(--bad)"}));
+      s.appendChild(sv("line", {x1: 72, x2: 82, y1: Y(f(E)), y2: Y(f(E)), stroke: wick ? "var(--accent)" : "var(--bad)", "stroke-width": 1.5}));
+      box.appendChild(s); const rs = el("div"); box.appendChild(rs);
+      const row = (k, t, q, c) => { const r = el("div","l-fib-r" + (c ? " " + c : "")); r.appendChild(el("span","k", k)); r.appendChild(el("span", null, t)); r.appendChild(el("span","p", fmt(q))); rs.appendChild(mk(r)); };
+      const rows = [[F, hiN, en ? (up ? "top" : "bottom") + " of the accumulation range" : (up ? "horní" : "dolní") + " hrana pásma akumulace", ""], [N, lowN, en ? "edge of the range, stops wait " + bel + " it" : "hrana pásma, " + bel + " ní čekají stopy", ""],
+        [O, "open", en ? "opening price, the dividing line of the day" : "otevírací cena, dělicí čára dne", ""],
+        [X, sw ? "Judas" : lowN, sw ? (en ? "false move, " + pt(N - X) + " " + bel + " the range and " + pt(O - X) + " " + bel + " the open" : "falešný výpad, " + pt(N - X) + " " + bel + " pásmem a " + pt(O - X) + " " + bel + " open") : (en ? lowN + " of the day, it did not get " + bel + " the range" : lowN + " dne, " + bel + " pásmo nevyšlo"), sw ? "ote" : ""],
+        [E, en ? "entry" : "vstup", (wick ? (en ? "in the wick, " + pt(O - E) + " " + bel + " the open" : "v knotu, " + pt(O - E) + " " + bel + " open") : (en ? "in the body, " + pt(E - O) + " " + abv + " the open" : "v těle, " + pt(E - O) + " " + abv + " open")) + (en ? ", risk to the " + lowN + " " + pt(risk) + " (" + usd(risk * 2) + " on one MNQ)" : ", riziko k " + lowN + " " + pt(risk) + " (" + usd(risk * 2) + " u jednoho MNQ)"), wick ? "ote" : ""],
+        [C, "close", dist ? (en ? "distribution, " + pt(C - O) + " " + abv + " the open and out of the range" : "distribuce, " + pt(C - O) + " " + abv + " open a mimo pásmo") : C > O ? (en ? abv + " the open, but still in the range" : abv + " open, ale pořád v pásmu") : (en ? "not " + abv + " the open, the day did not go " + (up ? "up" : "down") : "ne " + abv + " open, den " + (up ? "nahoru" : "dolů") + " nešel"), dist ? "ote" : ""]];
+      rows.sort((a, b) => f(b[0]) - f(a[0])).forEach(x => row(x[1], x[2], f(x[0]), x[3]));
+      out.appendChild(box);
+      const day = up ? (en ? "bullish" : "Býčí") : (en ? "bearish" : "Medvědí");
+      let tx;
+      if (sw && dist) tx = en ? "A textbook " + day + " power of three: accumulation around " + fmt(f(O)) + ", a Judas swing " + pt(N - X) + " " + bel + " the range that took the stops, then distribution, the close " + pt(C - O) + " " + abv + " the open." : day + " power of three jako z učebnice: akumulace kolem " + fmt(f(O)) + ", Judas swing " + pt(N - X) + " " + bel + " pásmo, který vybral stopy, a pak distribuce, close " + pt(C - O) + " " + abv + " open.";
+      else if (sw && C > O) tx = en ? "The manipulation happened, the distribution is weak so far: the close is only " + pt(C - O) + " " + abv + " the open and still inside the range." : "Manipulace proběhla, distribuce je zatím slabá: close je jen " + pt(C - O) + " " + abv + " open a pořád v pásmu.";
+      else if (sw) tx = en ? "The move " + bel + " the range was not a Judas swing, it was the real move: the day closed " + (C === O ? "at" : bel) + " the open. That is why you wait for a displacement and a break of structure before you enter." : "Výpad " + bel + " pásmo nebyl Judas swing, ale skutečný pohyb: den zavřel " + (C === O ? "na" : bel) + " open. Proto se před vstupem čeká na displacement a zlom struktury.";
+      else if (dist) tx = en ? "The day went " + (up ? "up" : "down") + " without a manipulation: the " + lowN + " stayed at the edge of the range. That happens too, the template does not fit every day." : "Den šel " + (up ? "nahoru" : "dolů") + " bez manipulace: " + lowN + " zůstalo na hraně pásma. I to se stává, šablona neplatí každý den.";
+      else tx = en ? "Only accumulation so far: no false move " + bel + " the range and no move " + abv + " it." : "Zatím jen akumulace: ani falešný výpad " + bel + " pásmo, ani pohyb " + abv + " něj.";
+      out.appendChild(mk(el("p", null, tx)));
+      out.appendChild(mk(el("p", null, wick ? (en ? "Your entry at " + fmt(f(E)) + " is in the wick, " + bel + " the opening price: you " + (up ? "buy cheap" : "sell high") + ", where the lesson says to." : "Tvůj vstup na " + fmt(f(E)) + " je v knotu, " + bel + " otevírací cenou: " + (up ? "kupuješ levně" : "prodáváš vysoko") + ", tam, kde to lekce chce.") : (en ? "Your entry at " + fmt(f(E)) + " is in the body, " + abv + " the opening price: on a " + day + " day that is already " + (up ? "expensive" : "cheap") + ". Look for it " + bel + " " + fmt(f(O)) + "." : "Tvůj vstup na " + fmt(f(E)) + " je v těle, " + abv + " otevírací cenou: v " + (up ? "býčí" : "medvědí") + " den je tam už " + (up ? "draho" : "levně") + ". Hledej ho " + bel + " " + fmt(f(O)) + "."))));
+      note("Šablona, ne jistota: některé dny manipulace nepřijde, jindy přijdou dvě. Vstup hledej až po displacementu a zlomu struktury, stop o pár ticků za " + lowN + " dne. Jen výpočet pro procvičení, ne doporučení k obchodu.", "A template, not a certainty: some days there is no manipulation, other days there are two. Look for the entry only after a displacement and a break of structure, with the stop a few ticks beyond the " + lowN + " of the day. Just the arithmetic for practice, not a trade recommendation."); }
+    w.appendChild(sg); w.appendChild(g); w.appendChild(out); fill(); calc(); return mk(w); }
   // the lesson about sweep or break: the reader types the level, how far price ran past it, the close of that candle and of the next one, and sees whether it reads as a sweep or a break
   function sweepTry(l){
     const tm = Array.isArray(l.terms) ? l.terms : []; if (tm[0] !== "sweep") return null;
@@ -8086,6 +8144,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     { const sw = sweepTry(l); if (sw) box.appendChild(sw); }
     { const dp = displTry(l); if (dp) box.appendChild(dp); }
     { const op = openTry(l); if (op) box.appendChild(op); }
+    { const p3 = po3Try(l); if (p3) box.appendChild(p3); }
     const qz = quizOf(l);
     if (!qz.length){
       const b = el("button", lp.read[l.id] ? "" : "primary", lp.read[l.id] ? "Přečteno" : "Mám přečteno");
