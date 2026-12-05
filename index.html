@@ -3045,7 +3045,8 @@ html body .empty.es{flex-direction:row;align-items:center;gap:18px;padding:20px 
 .l-tr-b{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;align-items:center} .l-tr-b svg{width:120px;height:110px;display:block;color:var(--ink)} .l-tr .l-fib-r{grid-template-columns:44px minmax(0,1fr) auto;gap:8px}
 @media (max-width:480px){.l-tr-b{grid-template-columns:minmax(0,1fr)} .l-tr-b svg{margin:0 auto}}
 .l-im .l-fib-r{grid-template-columns:62px minmax(0,1fr) auto;gap:8px}
-.l-bos .l-fib-r{grid-template-columns:50px minmax(0,1fr) auto;gap:8px} .l-bos .seg{max-width:320px} .l-brk .l-fib-r{grid-template-columns:58px minmax(0,1fr) auto} .l-brk .seg button{min-height:44px} .l-brk .seg button[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 18%,transparent);border-color:var(--accent)} .l-po3 .l-fib-r{grid-template-columns:52px minmax(0,1fr) auto;gap:8px} .l-po3 .seg button{min-height:44px} .l-po3 .seg button[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 18%,transparent);border-color:var(--accent)}
+.l-bos .l-fib-r{grid-template-columns:50px minmax(0,1fr) auto;gap:8px} .l-bos .seg{max-width:320px} .l-brk .l-fib-r{grid-template-columns:58px minmax(0,1fr) auto} .l-brk .seg button{min-height:44px} .l-brk .seg button[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 18%,transparent);border-color:var(--accent)} .l-po3 .l-fib-r{grid-template-columns:52px minmax(0,1fr) auto;gap:8px} .l-po3 .seg button{min-height:44px} .l-po3 .l-tr-b{grid-template-columns:150px minmax(0,1fr)} .l-po3-c{display:grid;gap:6px;justify-items:center;text-align:center} .l-po3-ph{min-height:2.6em;line-height:1.3} .l-po3-play{min-height:44px;width:100%;max-width:200px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:transparent;color:inherit;font:inherit;font-size:13px;font-weight:700;cursor:pointer} .l-po3-play:hover{border-color:var(--accent)} .l-po3 .seg button[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 18%,transparent);border-color:var(--accent)}
+@media (max-width:480px){.l-po3 .l-tr-b{grid-template-columns:minmax(0,1fr)}}
 .l-fib-r .k{color:var(--muted);font-weight:700} .l-fib-r .p{font-weight:700;text-align:right;white-space:nowrap}
 .l-sum{margin-top:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 .l-sum>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;padding:10px 14px}
@@ -7892,7 +7893,8 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
       b.addEventListener("click", () => { m.dir = o[0]; sg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.v === o[0]))); fill(); calc(); }); sg.appendChild(b); });
     const note = (cz, e) => out.appendChild(mk(el("p","small muted", en ? e : cz)));
     const sv = (t, a) => { const n = document.createElementNS(ns, t); Object.keys(a).forEach(k => n.setAttribute(k, a[k])); return n; };
-    function calc(){ clear(out); const up = m.dir === "up", d = m[m.dir], v = K.map(k => num(d[k])), f = x => up ? x : -x, [O, N, F, X, E, C] = v.map(f);
+    const rm = matchMedia("(prefers-reduced-motion: reduce)").matches; let anim = 0, play = null, io = null, sEl = null; const stop = () => { if (anim) cancelAnimationFrame(anim); anim = 0; };
+    function calc(){ stop(); play = null; clear(out); const up = m.dir === "up", d = m[m.dir], v = K.map(k => num(d[k])), f = x => up ? x : -x, [O, N, F, X, E, C] = v.map(f);
       if (!v.every(isFinite) || v.some(x => x <= 0)) return up ? note("Zadej všech šest cen, třeba 21020, 21010, 21035, 20990, 21011 a 21060.", "Enter all six prices, for example 21020, 21010, 21035, 20990, 21011 and 21060.") : note("Zadej všech šest cen, třeba 21080, 21090, 21065, 21110, 21089 a 21040.", "Enter all six prices, for example 21080, 21090, 21065, 21110, 21089 and 21040.");
       if (F <= N) return note("High pásma akumulace musí být nad jeho low.", "The high of the accumulation range must be above its low.");
       if (O < Math.min(N, F) || O > Math.max(N, F)) return note("Akumulace je pásmo kolem otevírací ceny, takže otevírací cena musí ležet mezi low a high pásma.", "Accumulation is a range around the opening price, so the opening price has to sit between the low and the high of the range.");
@@ -7904,12 +7906,22 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
       const box = el("div","l-tr-b"), s = sv("svg", {viewBox: "0 0 120 110", role: "img", "aria-label": en ? "Your day drawn as one candle with the accumulation range and the opening price" : "Tvůj den nakreslený jako jedna svíčka s pásmem akumulace a otevírací cenou"});
       s.appendChild(sv("rect", {x: 6, y: Math.min(Y(f(N)), Y(f(F))), width: 108, height: Math.max(1, Math.abs(Y(f(N)) - Y(f(F)))), fill: "var(--accent)", opacity: ".14", rx: 2}));
       s.appendChild(sv("line", {x1: 6, x2: 114, y1: Y(f(O)), y2: Y(f(O)), stroke: "var(--muted)", "stroke-width": 1, "stroke-dasharray": "3 3"}));
-      const hi = Math.max(f(F), f(C), f(E), f(O)), lo = Math.min(f(F), f(C), f(E), f(O), f(X)), hi2 = Math.max(hi, f(X)), col = f(C) > f(O) ? "var(--good)" : f(C) < f(O) ? "var(--bad)" : "var(--muted)";
-      s.appendChild(sv("line", {x1: 60, x2: 60, y1: Y(hi2), y2: Y(lo), stroke: "currentColor", "stroke-width": 1.5}));
-      s.appendChild(sv("rect", {x: 50, y: Math.min(Y(f(O)), Y(f(C))), width: 20, height: Math.max(1.5, Math.abs(Y(f(O)) - Y(f(C)))), fill: col, rx: 1.5}));
-      s.appendChild(sv("circle", {cx: 86, cy: Y(f(E)), r: 3.5, fill: wick ? "var(--accent)" : "var(--bad)"}));
-      s.appendChild(sv("line", {x1: 72, x2: 82, y1: Y(f(E)), y2: Y(f(E)), stroke: wick ? "var(--accent)" : "var(--bad)", "stroke-width": 1.5}));
-      box.appendChild(s); const rs = el("div"); box.appendChild(rs);
+      const wk = sv("line", {x1: 60, x2: 60, stroke: "currentColor", "stroke-width": 1.5}), bd = sv("rect", {x: 50, width: 20, rx: 1.5}), ec = sv("circle", {cx: 86, cy: Y(f(E)), r: 3.5, fill: wick ? "var(--accent)" : "var(--bad)"}), eln = sv("line", {x1: 72, x2: 82, y1: Y(f(E)), y2: Y(f(E)), stroke: wick ? "var(--accent)" : "var(--bad)", "stroke-width": 1.5});
+      [wk, bd, ec, eln].forEach(n => s.appendChild(n));
+      const draw = (cur, a, b, se) => { wk.setAttribute("y1", Y(b)); wk.setAttribute("y2", Y(a)); bd.setAttribute("y", Math.min(Y(f(O)), Y(cur))); bd.setAttribute("height", Math.max(1.5, Math.abs(Y(f(O)) - Y(cur)))); bd.setAttribute("fill", cur > f(O) ? "var(--good)" : cur < f(O) ? "var(--bad)" : "var(--muted)"); ec.style.opacity = eln.style.opacity = se ? "" : "0"; };
+      const sc = el("div","l-po3-c"), lab = el("div","small muted l-po3-ph"), pb = el("button","l-po3-play", en ? "\u25B6 Play the day" : "\u25B6 Přehrát den"); lab.setAttribute("aria-hidden", "true"); pb.type = "button"; pb.hidden = rm;
+      const PH = [["1. Akumulace: pásmo kolem open", "1. Accumulation: a range around the open"], [sw ? "2. Manipulace: Judas swing" : "2. Manipulace: výpad " + (up ? "dolů" : "nahoru"), sw ? "2. Manipulation: Judas swing" : "2. Manipulation: a move " + (up ? "down" : "up")], ["3. Distribuce: skutečný pohyb", "3. Distribution: the real move"], ["Knot je manipulace, tělo distribuce", "The wick is the manipulation, the body the distribution"]];
+      const ph = k => { lab.textContent = en ? PH[k][1] : PH[k][0]; if (en && lab.firstChild) lab.firstChild.__en = lab.textContent; };
+      draw(f(C), mn, mx, true); ph(3);
+      const P = [[f(O), 0], [f(F), 0], [f(N), 0], [(f(O) + f(F)) / 2, 0], [f(X), 1], [f(C), 2]], D = [500, 600, 500, 900, 1400];
+      play = () => { stop(); const t0 = performance.now();
+        const step = now => { let t = now - t0, i = 0; while (i < D.length && t > D[i]){ t -= D[i]; i++; }
+          if (i >= D.length || !s.isConnected){ anim = 0; draw(f(C), mn, mx, true); ph(3); return; }
+          const k = t / D[i], e = k < .5 ? 2 * k * k : 1 - Math.pow(2 - 2 * k, 2) / 2, cur = P[i][0] + (P[i + 1][0] - P[i][0]) * e, seen = P.slice(0, i + 1).map(q => q[0]).concat(cur);
+          draw(cur, Math.min(...seen), Math.max(...seen), P[i + 1][1] === 2); ph(P[i + 1][1]); anim = requestAnimationFrame(step); };
+        anim = requestAnimationFrame(step); };
+      pb.addEventListener("click", () => { if (play) play(); });
+      sc.appendChild(s); sc.appendChild(lab); sc.appendChild(pb); box.appendChild(sc); sEl = s; if (io){ io.disconnect(); io.observe(s); } const rs = el("div"); box.appendChild(rs);
       const row = (k, t, q, c) => { const r = el("div","l-fib-r" + (c ? " " + c : "")); r.appendChild(el("span","k", k)); r.appendChild(el("span", null, t)); r.appendChild(el("span","p", fmt(q))); rs.appendChild(mk(r)); };
       const rows = [[F, hiN, en ? (up ? "top" : "bottom") + " of the accumulation range" : (up ? "horní" : "dolní") + " hrana pásma akumulace", ""], [N, lowN, en ? "edge of the range, stops wait " + bel + " it" : "hrana pásma, " + bel + " ní čekají stopy", ""],
         [O, "open", en ? "opening price, the dividing line of the day" : "otevírací cena, dělicí čára dne", ""],
@@ -7928,7 +7940,9 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
       out.appendChild(mk(el("p", null, tx)));
       out.appendChild(mk(el("p", null, wick ? (en ? "Your entry at " + fmt(f(E)) + " is in the wick, " + bel + " the opening price: you " + (up ? "buy cheap" : "sell high") + ", where the lesson says to." : "Tvůj vstup na " + fmt(f(E)) + " je v knotu, " + bel + " otevírací cenou: " + (up ? "kupuješ levně" : "prodáváš vysoko") + ", tam, kde to lekce chce.") : (en ? "Your entry at " + fmt(f(E)) + " is in the body, " + abv + " the opening price: on a " + day + " day that is already " + (up ? "expensive" : "cheap") + ". Look for it " + bel + " " + fmt(f(O)) + "." : "Tvůj vstup na " + fmt(f(E)) + " je v těle, " + abv + " otevírací cenou: v " + (up ? "býčí" : "medvědí") + " den je tam už " + (up ? "draho" : "levně") + ". Hledej ho " + bel + " " + fmt(f(O)) + "."))));
       note("Šablona, ne jistota: některé dny manipulace nepřijde, jindy přijdou dvě. Vstup hledej až po displacementu a zlomu struktury, stop o pár ticků za " + lowN + " dne. Jen výpočet pro procvičení, ne doporučení k obchodu.", "A template, not a certainty: some days there is no manipulation, other days there are two. Look for the entry only after a displacement and a break of structure, with the stop a few ticks beyond the " + lowN + " of the day. Just the arithmetic for practice, not a trade recommendation."); }
-    w.appendChild(sg); w.appendChild(g); w.appendChild(out); fill(); calc(); return mk(w); }
+    w.appendChild(sg); w.appendChild(g); w.appendChild(out); fill(); calc();
+    if (!rm && !po3Try.seen && "IntersectionObserver" in window){ io = new IntersectionObserver(es => { if (!es.some(x => x.isIntersecting) || po3Try.seen) return; po3Try.seen = true; io.disconnect(); io = null; if (play) play(); }, {threshold: .8}); if (sEl) io.observe(sEl); }
+    return mk(w); }
   // the lesson about sweep or break: the reader types the level, how far price ran past it, the close of that candle and of the next one, and sees whether it reads as a sweep or a break
   function sweepTry(l){
     const tm = Array.isArray(l.terms) ? l.terms : []; if (tm[0] !== "sweep") return null;
