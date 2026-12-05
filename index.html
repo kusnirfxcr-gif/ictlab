@@ -10311,7 +10311,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
       add(LT("Riziko", "Risk"), fnum(pts) + (en ? " pts" : " b.") + (pv ? " · " + (en ? tk + (tk === 1 ? " tick" : " ticks") : pl(tk, "tick", "ticky", "ticků")) : "") + (pv && q ? " · $" + Math.round(rk * pv * q).toLocaleString(NLOC()) : ""));
       if (t.tp != null && t.entry != null){ const pr = Math.round(Math.abs(t.tp - t.entry) / rk * 100) / 100; if (pr > 0) add(LT("Plánovaný cíl", "Planned target"), fnum(pr) + " R" + (r > 0 ? " · " + LT("výsledek ", "result ") + sgn(r) + " R" : "")); } }
     if (t.tp1 != null && t.tp1pct != null) add("Částečný výstup", fnum(t.tp1) + " · " + t.tp1pct + " %");
-    if (t.fee) add("Poplatky", "$" + fnum(t.fee));
+    if (t.fee) add("Poplatky", "$" + Number(t.fee).toLocaleString(NLOC(), {minimumFractionDigits: 2, maximumFractionDigits: 2}));
     if (t.tsx){ const m = Math.round((new Date(t.tsx) - new Date(t.ts)) / 60000); add("Doba držení", (m >= 0 ? (m < 60 ? m + " min" : Math.floor(m / 60) + " h " + (m % 60) + " min") : "–") + " · " + tmLoc(t.ts) + " → " + tmLoc(t.tsx)); }
     if (premOn()) add("Cyklus obchodu", tradeCycle(t));  if (t.ck) add("Seznam před vstupem", t.ck.k + " z " + t.ck.n); if (t.emo) add("Před vstupem", t.emo);
     if (t.rev != null) add("Po ztrátě", t.rev ? "Revenge trade" : "Čistý vstup");
