@@ -7511,6 +7511,34 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
       out.appendChild(mk(el("p", null, tx)));
       out.appendChild(mk(el("p","small muted", en ? "Range " + fmt(R) + " points. Just the arithmetic for practice, not a trade recommendation." : "Rozsah " + fmt(R) + " bodů. Jen výpočet pro procvičení, ne doporučení k obchodu."))); }
     w.appendChild(g); w.appendChild(out); calc(); return mk(w); }
+  // the lesson about the range: the reader types the range high, low and a price and sees whether the price is at an edge, in the middle or outside, and how far each edge is
+  function rangeTry(l){
+    const tm = Array.isArray(l.terms) ? l.terms : []; if (tm[0] !== "range") return null;
+    const en = cfg.lang === "en", m = rangeTry.m || (rangeTry.m = {lo: "21040", hi: "21080", px: "21060"});
+    const mk = n => { if (en){ const tw = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let x; while ((x = tw.nextNode())) x.__en = x.nodeValue; } return n; };
+    const w = el("div","box l-fib l-rng"), g = el("div","fgrid"), out = el("div","l-fib-out");
+    w.setAttribute("role", "group"); w.setAttribute("aria-label", en ? "Try it: edge or middle of the range" : "Vyzkoušej si: hrana, nebo střed range"); out.setAttribute("aria-live", "polite");
+    w.appendChild(el("b", null, en ? "Try it yourself" : "Vyzkoušej si"));
+    w.appendChild(el("span", null, en ? "Type the bottom and top edge of the range and a price. You will see whether the price is at an edge, in the middle or outside, and how far it is to each edge." : "Zadej dolní a horní hranu range a cenu. Uvidíš, jestli je cena u hrany, uprostřed, nebo venku, a kolik bodů má ke každé hraně."));
+    const num = v => { const t = String(v).replace(/\s/g, "").replace(",", "."); return t === "" ? NaN : Number(t); };
+    const fmt = x => x.toLocaleString(en ? "en-US" : "cs-CZ", {maximumFractionDigits: 2}), pc = x => en ? Math.round(x) + "%" : Math.round(x) + " %";
+    const pts = d => fmt(d) + (en ? (d === 1 ? " point" : " points") : d % 1 ? " bodu" : d === 1 ? " bod" : d > 1 && d < 5 ? " body" : " bodů");
+    const fld = (cz, e, k) => { const lb = el("label", null, en ? e : cz), i = el("input"); i.setAttribute("inputmode", "decimal"); i.autocomplete = "off"; i.value = m[k]; i.addEventListener("input", () => { m[k] = i.value; calc(); }); lb.appendChild(i); g.appendChild(lb); return i; };
+    fld("Dolní hrana", "Bottom edge", "lo"); fld("Horní hrana", "Top edge", "hi"); fld("Cena", "Price", "px");
+    const row = (k, t, v, c) => { const r = el("div","l-fib-r" + (c ? " " + c : "")); r.appendChild(el("span","k", k)); r.appendChild(el("span", null, t)); r.appendChild(el("span","p", v)); out.appendChild(mk(r)); };
+    function calc(){ clear(out); const L = num(m.lo), H = num(m.hi), P = num(m.px);
+      if (!isFinite(L) || !isFinite(H) || !isFinite(P) || H <= L){ out.appendChild(mk(el("p","small muted", en ? "Enter three numbers, the top edge above the bottom one." : "Zadej tři čísla, horní hranu nad dolní."))); return; }
+      const R = H - L, q = (P - L) / R * 100, x = [[H, pc(100), en ? "top edge" : "horní hrana"], [L + R / 2, pc(50), en ? "middle of the range" : "střed range"], [L, pc(0), en ? "bottom edge" : "dolní hrana"], [P, pc(q), en ? "your price" : "tvoje cena", "ote"]];
+      x.sort((a, b) => b[0] - a[0] || (a[3] ? -1 : 1)).forEach(r => row(r[1], r[2], fmt(r[0]), r[3]));
+      const up = Math.abs(H - P), dn = Math.abs(P - L); let tx;
+      if (q > 100) tx = en ? "The price is " + pts(P - H) + " above the top edge. It is taking the liquidity above the range, the stop-losses resting there. Whether it is a breakout or just a sweep is decided by where the body closes and what the next candle does." : "Cena je " + pts(P - H) + " nad horní hranou. Bere likviditu nad range, tedy stop-lossy, které tam čekají. Jestli jde o průraz, nebo jen sweep, rozhodne, kde zavře tělo a co udělá další svíčka.";
+      else if (q < 0) tx = en ? "The price is " + pts(L - P) + " below the bottom edge. It is taking the liquidity below the range, the stop-losses resting there. Whether it is a breakout or just a sweep is decided by where the body closes and what the next candle does." : "Cena je " + pts(L - P) + " pod dolní hranou. Bere likviditu pod range, tedy stop-lossy, které tam čekají. Jestli jde o průraz, nebo jen sweep, rozhodne, kde zavře tělo a co udělá další svíčka.";
+      else if (q >= 75) tx = en ? "The price is at the top edge (" + pc(q) + " of the range), in the zone where it has turned before. Above the edge sits liquidity. Do not treat a move over it as a done breakout, wait for the close." : "Cena je u horní hrany (" + pc(q) + " range), v pásmu, kde se už otáčela. Nad hranou leží likvidita. Výjezd nad ni neber jako hotový průraz, počkej na zavření svíčky.";
+      else if (q <= 25) tx = en ? "The price is at the bottom edge (" + pc(q) + " of the range), in the zone where it has turned before. Below the edge sits liquidity. Do not treat a move under it as a done breakout, wait for the close." : "Cena je u dolní hrany (" + pc(q) + " range), v pásmu, kde se už otáčela. Pod hranou leží likvidita. Výjezd pod ni neber jako hotový průraz, počkej na zavření svíčky.";
+      else tx = en ? "The price is in the middle of the range (" + pc(q) + "). It has only " + pts(up) + " to the top and " + pts(dn) + " to the bottom, and a stop has no logical place. This is the worst spot to enter: mark both edges and wait." : "Cena je uprostřed range (" + pc(q) + "). Nahoru má jen " + pts(up) + " a dolů " + pts(dn) + " a stop nemá logické místo. Tohle je nejhorší místo pro vstup: vyznač obě hrany a čekej.";
+      out.appendChild(mk(el("p", null, tx)));
+      out.appendChild(mk(el("p","small muted", en ? "Range " + pts(R) + " wide, the outer quarter at each side counts as the edge zone. Just the arithmetic for practice, not a trade recommendation." : "Range široký " + pts(R) + ", krajní čtvrtina na každé straně se počítá jako pásmo hrany. Jen výpočet pro procvičení, ne doporučení k obchodu."))); }
+    w.appendChild(g); w.appendChild(out); calc(); return mk(w); }
   // the lesson about the candle: the reader types open, high, low and close and sees the candle drawn, its body and wicks in points and whether it rose or fell
   function candleTry(l){
     const tm = Array.isArray(l.terms) ? l.terms : []; if (!tm.includes("ohlc")) return null;
@@ -7946,6 +7974,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     { const fv = fvgTry(l); if (fv) box.appendChild(fv); }
     { const kz = kzTry(l); if (kz) box.appendChild(kz); }
     { const pd = pdTry(l); if (pd) box.appendChild(pd); }
+    { const rg = rangeTry(l); if (rg) box.appendChild(rg); }
     { const iv = ifvgTry(l); if (iv) box.appendChild(iv); }
     { const rk = riskTry(l); if (rk) box.appendChild(rk); }
     { const cd = candleTry(l); if (cd) box.appendChild(cd); }
