@@ -1,5 +1,17 @@
 [
   {
+    "id": "hlidac-sb-okno",
+    "ts": "2026-12-06T05:58:00Z",
+    "date": "2026-12-06",
+    "title": "Hlídač: odpočet do okna Silver Bullet a značka u alertu",
+    "area": "hlidac",
+    "value": 2,
+    "effort": 1,
+    "status": "new",
+    "what": "Hlídač ukáže, za jak dlouho začíná nejbližší okno Silver Bullet v českém čase (včetně posunu kolem změny času). Alert, který přijde uvnitř okna, dostane značku SB, alert po konci okna upozornění, že okno už skončilo.",
+    "why": "Lekce 27 učí, že po konci okna se setup nedobírá. Značka přímo u alertu tu chybu zachytí v momentě, kdy hrozí."
+  },
+  {
     "id": "denik-faze-dne",
     "ts": "2026-12-05T05:58:00Z",
     "date": "2026-12-05",

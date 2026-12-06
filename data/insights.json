@@ -1,5 +1,18 @@
 [
   {
+    "id": "20261206-01",
+    "ts": "2026-12-06T05:58:00Z",
+    "date": "2026-12-06",
+    "bot": "skaut",
+    "concept": "cas",
+    "title": "Silver Bullet bez mezery v okně znamená žádný obchod, ne obchod jindy",
+    "source": "LuxAlgo Library, heslo Silver Bullet (veřejný přehled ICT konceptu)",
+    "url": "https://www.luxalgo.com/library/concept/silver-bullet/",
+    "simple": "Přehled popisuje Silver Bullet jako jedno hodinové okno, ve kterém se hledá jediný obchod. Cíl v likviditě si označíš ještě před oknem. V okně čekáš na výběr jednoho pásma likvidity a displacement opačným směrem, který nechá mezeru; vstup je v mezeře, stop za swingem manipulace. Když do konce okna platná mezera nevznikne, je odpověď té seance žádný obchod. Sweep nebo zlom struktury uvnitř okna bere přehled jako kvalitnější kontext než stejnou událost v náhodnou denní dobu.",
+    "takeaway": "Okno je filtr, ne důvod ke vstupu. Když setup do konce okna nepřijde, nedobírej ho po 11:00 jen proto, že jsi na něj čekal.",
+    "effect": "Model beze změny. Potvrzuje pořadí sweep, displacement, FVG a pravidlo, že bez setupu se neobchoduje."
+  },
+  {
     "id": "20261205-01",
     "ts": "2026-12-05T05:58:00Z",
     "date": "2026-12-05",

@@ -1,9 +1,9 @@
 {
   "state": {
-    "lastRun": "2026-12-05T05:58:00Z",
+    "lastRun": "2026-12-06T05:58:00Z",
     "modelVersion": "1.0",
-    "runCount": 26,
-    "lastReport": "Skaut přidal poznatek o power of three jako šabloně kolem otevírací ceny. O Zeussym dnes nic nového a doloženého nenašel. Učitel napsal lekci 26 o třech fázích dne a přidal k ní dva poznatky. Vizionář navrhl štítek fáze dne u obchodů v deníku. Zpravodaj odstranil proběhlé události; Oracle datum prosincových výsledků formálně nepotvrdil."
+    "runCount": 27,
+    "lastReport": "Skaut přidal poznatek, že Silver Bullet bez mezery v okně znamená žádný obchod. O Zeussym dnes nic nového a doloženého nenašel. Učitel napsal lekci 27 o Silver Bullet a přidal k ní dva poznatky. Vizionář navrhl odpočet do okna Silver Bullet v Hlídači. Zpravodaj kalendář zkontroloval, proběhlé události nebyly; Oracle datum prosincových výsledků formálně stále nepotvrdil."
   },
   "model": {
     "version": "1.0",
@@ -86,16 +86,16 @@
       "order": 1,
       "name": "Skaut",
       "role": "hledá nový ICT obsah",
-      "lastRun": "2026-12-05T05:58:00Z",
-      "lastReport": "Nový poznatek: power of three jako šablona kolem otevírací ceny."
+      "lastRun": "2026-12-06T05:58:00Z",
+      "lastReport": "Nový poznatek: Silver Bullet bez mezery v okně znamená žádný obchod."
     },
     {
       "id": "gems",
       "order": 2,
       "name": "Gems",
       "role": "studuje kanál ICT Gems",
-      "lastRun": "2026-12-05T05:58:00Z",
-      "lastReport": "Dva poznatky k lekci 26 o power of three."
+      "lastRun": "2026-12-06T05:58:00Z",
+      "lastReport": "Dva poznatky k lekci 27 o Silver Bullet."
     },
     {
       "id": "architekt",
@@ -110,16 +110,16 @@
       "order": 4,
       "name": "Učitel",
       "role": "připravuje denní lekce pro Lauru",
-      "lastRun": "2026-12-05T05:58:00Z",
-      "lastReport": "Lekce 26: Power of three."
+      "lastRun": "2026-12-06T05:58:00Z",
+      "lastReport": "Lekce 27: Silver Bullet."
     },
     {
       "id": "vizionar",
       "order": 5,
       "name": "Vizionář",
       "role": "navrhuje vylepšení aplikace",
-      "lastRun": "2026-12-05T05:58:00Z",
-      "lastReport": "Nápad: štítek fáze dne u obchodů v deníku."
+      "lastRun": "2026-12-06T05:58:00Z",
+      "lastReport": "Nápad: odpočet do okna Silver Bullet a značka u alertu v Hlídači."
     }
   ],
   "versions": [

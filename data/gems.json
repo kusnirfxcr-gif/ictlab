@@ -342,6 +342,24 @@
 ]
 },
 "lesson": {
+"20261206-L27": [
+{
+"t": "Silver Bullet",
+"te": "Silver Bullet",
+"cs": "Před oknem si označíš cíl v likviditě. V okně čekáš na výběr jednoho pásma likvidity a displacement opačným směrem; vstupuješ v mezeře, kterou po sobě nechal, ne v honičce za pohybem, a stop dáváš za swing manipulace.",
+"en": "Before the window you mark a liquidity target. Inside the window you wait for one liquidity pool to be swept and for displacement the other way; you enter within the gap it left rather than chasing the move, and the stop goes beyond the manipulation swing.",
+"src": "LuxAlgo Library · Silver Bullet",
+"url": "https://www.luxalgo.com/library/concept/silver-bullet/"
+},
+{
+"t": "žádný obchod",
+"te": "no trade",
+"cs": "Když do konce okna nevznikne platná mezera, odpověď té seance je žádný obchod. Zůstat stranou je součást modelu, ne jeho selhání.",
+"en": "If no valid gap forms before the window closes, that session's answer is no trade. Standing aside is part of the model, not a failure of it.",
+"src": "LuxAlgo Library · Silver Bullet",
+"url": "https://www.luxalgo.com/library/concept/silver-bullet/"
+}
+],
 "20261205-L26": [
 {
 "t": "power of three",

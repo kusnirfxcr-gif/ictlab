@@ -1,5 +1,64 @@
 [
   {
+    "id": "20261206-L27",
+    "ts": "2026-12-06T05:58:00Z",
+    "date": "2026-12-06",
+    "n": 27,
+    "week": 7,
+    "title": "Silver Bullet: tři hodinová okna",
+    "body": [
+      "Včera jsme den rozdělili na akumulaci, manipulaci a distribuci a předtím jsme si ukázali killzones. Silver Bullet jde ještě o krok dál: zúží celou killzone na jednu hodinu, ve které hledáš jediný obchod.",
+      "Okna jsou tři, v newyorském čase 3:00 až 4:00, 10:00 až 11:00 a 14:00 až 15:00. U nás to je 9:00 až 10:00, 16:00 až 17:00 a 20:00 až 21:00. Pár týdnů v roce kolem změny času, kdy se Evropa a Amerika neposouvají současně, je to u nás o hodinu dřív. Pro NQ a ES je nejdůležitější okno 16:00 až 17:00.",
+      "Postup je stejný jako u modelu, jen svázaný s časem. Před oknem si označíš, kam cena míří, tedy cíl v likviditě. V okně čekáš na výběr likvidity na druhé straně, pak na displacement a zlom struktury, který po sobě nechá FVG. Vstupuješ v mezeře, ne v honičce za svíčkou, která ji vytvořila. Stop je za swingem, který vybral likviditu.",
+      "Pozor na nejčastější omyl: samotný čas výhodu nedává. Okno je jen filtr. Když v něm nepřijde sweep, změna struktury a FVG, obchod nebereš. A když do 11:00 nic nevznikne, nedobíráš to v 11:20 jen proto, že jsi čekal hodinu. Odpověď té seance je žádný obchod.",
+      "S power of three to dobře sedí. Silver Bullet v okně 10 až 11 často chytá pokračování distribuce: manipulace už proběhla po datech, trh se rozjel správným směrem a v okně udělá krátký výběr likvidity a další displacement. Okno ti neřekne směr, ten máš z biasu a z toho, jakou stranu manipulace vybrala."
+    ],
+    "example": "Zůstaňme u NQ z minulých lekcí. Půlnoční open 21 020, ranní pásmo 21 010 až 21 035, výpad na 20 990 po datech v 8:30 a vstup z FVG na 21 011 v 9:50 newyorského času. Ten vstup byl ještě před oknem Silver Bullet. Po 10:00 cena roste, v 10:05 se krátce vrátí a vybere low pětiminutové svíčky na 21 024. Pak přijde displacement nahoru přes 21 040 a nechá FVG mezi 21 030 a 21 036. V 10:20, uvnitř okna, se cena do mezery vrátí: vstup na 21 033, stop pod výběrem na 21 022, cíl 21 060, kde leží likvidita nad ranními vrcholy. U nás bylo 16:20. Kdyby po výběru na 21 024 žádný displacement nepřišel, obchod by v tomhle okně nebyl. Je to modelová ukázka, ne doporučení k obchodu.",
+    "remember": "Silver Bullet jsou tři hodinová okna: 3–4, 10–11 a 14–15 newyorského času, u nás 9–10, 16–17 a 20–21 (kolem změny času o hodinu dřív). V okně potřebuješ sweep, displacement se zlomem struktury a FVG. Čas sám výhodu nedává; bez setupu v okně se neobchoduje.",
+    "terms": [
+      "silver-bullet",
+      "killzone",
+      "sweep",
+      "displacement",
+      "mss",
+      "fvg",
+      "po3",
+      "dol"
+    ],
+    "quiz": [
+      {
+        "q": "Ve kterém našem čase je okno Silver Bullet 10:00 až 11:00 newyorského času (mimo týdny kolem změny času)?",
+        "options": [
+          "Od 10:00 do 11:00",
+          "Od 16:00 do 17:00",
+          "Od 20:00 do 21:00"
+        ],
+        "correct": 1,
+        "why": "Praha je o šest hodin napřed, takže 10:00 v New Yorku je u nás 16:00."
+      },
+      {
+        "q": "Je 10:30 newyorského času, okno běží, ale cena jen přešlapuje bez výběru likvidity. Co uděláš?",
+        "options": [
+          "Vstoupím, okno je přece výhoda",
+          "Čekám na sweep, displacement a FVG, jinak nic",
+          "Vstoupím s menší pozicí"
+        ],
+        "correct": 1,
+        "why": "Čas je jen filtr. Bez sweepu, zlomu struktury a FVG setup není."
+      },
+      {
+        "q": "Okno skončilo v 11:00 a setup nepřišel. V 11:20 se objeví hezký FVG. Co podle modelu?",
+        "options": [
+          "Vezmu ho, čekal jsem celou hodinu",
+          "Odpověď té seance je žádný obchod",
+          "Vezmu ho s dvojnásobnou pozicí"
+        ],
+        "correct": 1,
+        "why": "Když do konce okna nevznikne platná mezera, je to den bez obchodu v tomhle okně. Dobírání po okně je přesně ta honička, které se model vyhýbá."
+      }
+    ]
+  },
+  {
     "id": "20261205-L26",
     "ts": "2026-12-05T05:58:00Z",
     "date": "2026-12-05",
