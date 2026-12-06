@@ -9444,7 +9444,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     $("d-sub").textContent = tr.length ? Math.round(st.winrate) + " % winrate · " + st.wins + " zisků / " + st.losses + " ztrát · za 7 dní " + sgn(ws.total) + " R" : "Čti graf. Veď deník. Zlepšuj se každý den.";
     const box = $("d-perf"); clear(box);
     if (tr.length){
-      const g = el("div","tiles"); g.appendChild(tile("Obchodů", String(st.n))); g.appendChild(tile("Průměr", sgn(st.avg) + " R")); g.appendChild(tile("Profit factor", st.pf == null ? "–" : fnum(Math.round(st.pf * 100) / 100))); g.appendChild(tile("Max. drawdown", fnum(Math.round(st.dd * 10) / 10) + " R"));
+      const g = el("div","tiles"); g.appendChild(tile("Obchodů", String(st.n))); g.appendChild(tile("Průměr", sgn(st.avg) + " R")); g.appendChild(tile("Profit factor", st.pf == null ? "–" : fnum(Math.round(st.pf * 100) / 100))); g.appendChild(tile("Max. drawdown", fnum(Math.round(st.dd * 100) / 100) + " R"));
       box.appendChild(g); const eq = equityFig(tr); if (eq) box.appendChild(eq);
     }
     const due = glossary.length ? fcDue().length : 0, nextT = pa.find(t => !(lp.seen || {})[t.id]);
@@ -9871,7 +9871,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     const tr = jSorted(), st = jStats(tr), p = planToday();
     const rows = tr.slice(-50).map(t => [String(t.ts).slice(0, 16), t.sym || "", t.dir, t.setup || "", "R=" + t.r, t.ck ? "seznam " + t.ck.k + "/" + t.ck.n : "bez seznamu", (t.tags || []).join("+"), t.note || ""].join(" | "));
     const pb = Object.keys(jr.playbook || {}).filter(k => jr.playbook[k]).map(k => k + ": " + jr.playbook[k]);
-    return "DATA Z DENÍKU\nCelkem: " + st.n + " obchodů, " + sgn(st.total) + " R, winrate " + Math.round(st.winrate) + " %, průměr " + sgn(st.avg) + " R, max. drawdown " + fnum(Math.round(st.dd * 10) / 10) + " R.\n"
+    return "DATA Z DENÍKU\nCelkem: " + st.n + " obchodů, " + sgn(st.total) + " R, winrate " + Math.round(st.winrate) + " %, průměr " + sgn(st.avg) + " R, max. drawdown " + fnum(Math.round(st.dd * 100) / 100) + " R.\n"
       + "Automatický rozbor:\n" + coachFindings().map(f => "- " + f.t + ": " + f.d).join("\n") + "\n"
       + "Dnešní plán: bias " + (p.bias || "nevyplněn") + ", úrovně " + (p.levels || "–") + ", podmínky " + (p.note || "–") + ".\n"
       + "Denní limity: obchodů " + (jr.limits.n || "–") + ", ztráta " + (jr.limits.loss || "–") + " R.\n"
@@ -10613,7 +10613,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
     box.appendChild(ch);
     let alt = tr.filter(t => !(wiOn.tag && t.tags && t.tags.length) && !(wiOn.rev && t.rev) && !(wiOn.lim && rank.get(t) > lim) && !(wiOn.set && (t.setup || "Jiný") === wk));
     if (wiOn.cap) alt = alt.map(t => R(t) < -1 ? Object.assign({}, t, {r: -1}) : t);
-    const sa = jStats(tr, "R"), sb = jStats(alt, "R"), any = Object.keys(wiOn).length > 0, pct = v => Math.round(v) + (en ? "%" : " %"), dd = v => fnum(Math.round(v * 10) / 10) + " R", pf = x => x.pf != null ? fnum(Math.round(x.pf * 100) / 100) : x.wins && !x.losses ? L("bez ztrát", "no losses") : "–";
+    const sa = jStats(tr, "R"), sb = jStats(alt, "R"), any = Object.keys(wiOn).length > 0, pct = v => Math.round(v) + (en ? "%" : " %"), dd = v => fnum(Math.round(v * 100) / 100) + " R", pf = x => x.pf != null ? fnum(Math.round(x.pf * 100) / 100) : x.wins && !x.losses ? L("bez ztrát", "no losses") : "–";
     if (!any){ box.appendChild(P("small muted", L("Zapni nahoře, co chceš z výsledku odebrat.", "Switch on above what you want to take out of the result."))); return; }
     const wrap = el("div","tablebox"), tb = el("table"), th = el("thead"), hr = el("tr"), bd = el("tbody");
     ["", L("Skutečnost", "Actual"), L("Co kdyby", "What if")].forEach(h => { const c = el("th"); c.appendChild(tx(h)); hr.appendChild(c); }); th.appendChild(hr); tb.appendChild(th);
@@ -10635,7 +10635,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
     else {
       const g = el("div","tiles"), n2 = v => fnum(Math.round(v * 100) / 100);
       g.appendChild(tile("Celkem", fmtU(st.total, unit), st.total >= 0 ? "pos" : "neg")); g.appendChild(tile("Winrate", Math.round(st.winrate) + " %")); g.appendChild(tile("Průměr na obchod", fmtU(st.avg, unit)));
-      g.appendChild(tile("Profit factor", st.pf == null ? "–" : n2(st.pf))); g.appendChild(tile("Max. drawdown", unit === "$" ? "$" + Math.round(st.dd).toLocaleString(NLOC()) : fnum(Math.round(st.dd * 10) / 10) + " R")); { const beN = st.n - st.wins - st.losses, beT = tile("Zisk / ztráta", st.wins + " / " + st.losses + (beN > 0 ? " · " + beN + " BE" : "")); if (beN > 0) beT.title = cfg.lang === "en" ? beN + (beN === 1 ? " trade ended" : " trades ended") + " at breakeven (BE). Win rate counts them as trades that did not win." : (beN === 1 ? "1 obchod skončil" : beN < 5 ? beN + " obchody skončily" : beN + " obchodů skončilo") + " na nule (BE). Winrate je počítá mezi obchody, které nevyhrály."; g.appendChild(beT); }
+      g.appendChild(tile("Profit factor", st.pf == null ? "–" : n2(st.pf))); g.appendChild(tile("Max. drawdown", unit === "$" ? "$" + Math.round(st.dd).toLocaleString(NLOC()) : fnum(Math.round(st.dd * 100) / 100) + " R")); { const beN = st.n - st.wins - st.losses, beT = tile("Zisk / ztráta", st.wins + " / " + st.losses + (beN > 0 ? " · " + beN + " BE" : "")); if (beN > 0) beT.title = cfg.lang === "en" ? beN + (beN === 1 ? " trade ended" : " trades ended") + " at breakeven (BE). Win rate counts them as trades that did not win." : (beN === 1 ? "1 obchod skončil" : beN < 5 ? beN + " obchody skončily" : beN + " obchodů skončilo") + " na nule (BE). Winrate je počítá mezi obchody, které nevyhrály."; g.appendChild(beT); }
       g.appendChild(tile("Průměrný zisk", st.wins ? fmtU(st.avgWin, unit) : "–")); g.appendChild(tile("Průměrná ztráta", st.losses ? fmtU(st.avgLoss, unit) : "–")); g.appendChild(tile("Nejdelší série ztrát", String(st.streak)));
       const xEn = cfg.lang === "en", xRs = unit === "$" ? tr.map(tNet).filter(v => v != null) : tr.map(t => Number(t.r) || 0), xT = (a, b, c) => { const x = tile(a, b, c); x.querySelectorAll("span,b").forEach(n => { if (xEn && n.firstChild) n.firstChild.__en = n.firstChild.nodeValue; }); return x; };
       let xRun = 0, xWs = 0; xRs.forEach(v => { xRun = v > 0 ? xRun + 1 : 0; xWs = Math.max(xWs, xRun); }); const xBest = xRs.length ? Math.max.apply(null, xRs) : 0, xWorst = xRs.length ? Math.min.apply(null, xRs) : 0;
@@ -10779,7 +10779,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
     const cWk = cfg.cmpPer === "week", cmp = $("j-cmp"), a = jSorted().filter(t => inPeriod(t, cWk ? "week" : "month")), b = jSorted().filter(t => inPeriod(t, cWk ? "prevweek" : "prev")), sa = jStats(a, unit), sb = jStats(b, unit); clear(cmp);
     $("j-cmp-h").textContent = cWk ? "Tento týden proti minulému" : "Tento měsíc proti minulému"; Array.prototype.forEach.call($("j-cmp-per").children, x => x.setAttribute("aria-pressed", String(x.dataset.p === (cWk ? "week" : "month"))));
     if (!a.length && !b.length) cmp.appendChild(el("p","small muted", cWk ? "Porovnání se ukáže, až budou obchody v tomto nebo minulém týdnu." : "Porovnání se ukáže, až budou obchody v tomto nebo minulém měsíci."));
-    else { const cEn2 = cfg.lang === "en", cDd = v => unit === "$" ? "$" + Math.round(v).toLocaleString(NLOC()) : fnum(Math.round(v * 10) / 10) + " R", cDays = list => { const m = {}; list.forEach(t => { const v = unit === "$" ? tNet(t) : Number(t.r) || 0, k = tDay(t); if (v == null || !k) return; m[k] = (m[k] || 0) + v; }); const ks = Object.keys(m); return {t: ks.length, w: ks.filter(k => m[k] > 0).length}; };
+    else { const cEn2 = cfg.lang === "en", cDd = v => unit === "$" ? "$" + Math.round(v).toLocaleString(NLOC()) : fnum(Math.round(v * 100) / 100) + " R", cDays = list => { const m = {}; list.forEach(t => { const v = unit === "$" ? tNet(t) : Number(t.r) || 0, k = tDay(t); if (v == null || !k) return; m[k] = (m[k] || 0) + v; }); const ks = Object.keys(m); return {t: ks.length, w: ks.filter(k => m[k] > 0).length}; };
       // profit factor has no number without a losing trade: say so instead of a dash, and compare only two real numbers (a missing one used to count as 0 and showed a red arrow)
       // in the first week of a month the totals (result, drawdown) are a few days against a whole month, so they get no arrow; averages and rates still do
       const cEarly = !cWk && new Date().getDate() <= 7 && b.length > 0;
