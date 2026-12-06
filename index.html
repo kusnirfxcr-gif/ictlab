@@ -10391,7 +10391,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
       fTsKz.textContent = z ? LT("Killzóna " + z[2], z[2] + " killzone") : LT("Mimo killzóny", "Outside the killzones") + (mn >= 660 && mn < 810 ? LT(", oběd v New Yorku", ", New York lunch") : "");
       if (!z) fTsKz.className += " off"; fTsKz.title = LT("London 2:00–5:00, NY AM 8:30–11:00, NY PM 13:30–16:00 newyorského času", "London 2:00–5:00, NY AM 8:30–11:00, NY PM 13:30–16:00 New York time"); if (fTsKz.firstChild) fTsKz.firstChild.__en = fTsKz.textContent; };
 tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEventListener("change", ev => { if (ev.target === fZone){ cfg.tradeTz = fZone.value; cfgStore(); } paintAlt(); paintKz(); }); setTimeout(() => { paintAlt(); paintKz(); }, 0);
-    const mine = ((profile && profile.syms) || []).filter(k => PV[k]), syms = mine.concat(Object.keys(PV).filter(k => mine.indexOf(k) < 0)); if (t.sym && syms.indexOf(t.sym) < 0) syms.push(t.sym);
+    const mine = ((profile && profile.syms) || []).filter(k => PV[k]), syms = mine.concat(Object.keys(PV).concat(["GC","MGC"]).filter(k => mine.indexOf(k) < 0)); if (t.sym && syms.indexOf(t.sym) < 0) syms.push(t.sym);
     const fSym = sel(syms, t.sym), fAcct = sel(cfg.accounts.map(a => [a.id, a.name]), cfg.accounts.some(a => a.id === t.acct) ? t.acct : cfg.accounts[0].id);
     const seg = el("div","seg"), segWrap = el("div","flab wide");
     [["long","Long"],["short","Short"]].forEach(x => { const b = el("button", null, x[1]); b.type = "button"; b.dataset.v = x[0]; b.insertAdjacentHTML("afterbegin", '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="' + (x[0] === "long" ? "M8 13V3M4 7l4-4 4 4" : "M8 3v10M4 9l4 4 4-4") + '"/></svg>'); b.addEventListener("click", () => { dir = x[0]; paintSeg(); calc(); warn(); }); seg.appendChild(b); });
@@ -10600,7 +10600,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
     const g = el("dl","td-dl"), add = (l, x) => { if (x == null || x === "") return; g.appendChild(el("dt", null, l)); g.appendChild(el("dd", null, String(x))); };
     add("Kontrakty", t.qty);
     // risk of the trade (entry to stop) in points, ticks and dollars, and the planned target in R
-    if (rk > 0){ const en = cfg.lang === "en", pv = pvOf(t.sym), q = Number(t.qty) > 0 ? Number(t.qty) : 0, pts = Math.round(rk * 100) / 100, tk = Math.round(rk / .25);
+    if (rk > 0){ const en = cfg.lang === "en", pv = pvOf(t.sym), q = Number(t.qty) > 0 ? Number(t.qty) : 0, pts = Math.round(rk * 100) / 100, tk = Math.round(rk / (/^M?GC/i.test(String(t.sym || "")) ? .1 : .25));
       add(LT("Riziko", "Risk"), fnum(pts) + (en ? " pts" : " b.") + (pv ? " · " + (en ? tk + (tk === 1 ? " tick" : " ticks") : pl(tk, "tick", "ticky", "ticků")) : "") + (pv && q ? " · $" + Math.round(rk * pv * q).toLocaleString(NLOC()) : ""));
       if (t.tp != null && t.entry != null){ const pr = Math.round(Math.abs(t.tp - t.entry) / rk * 100) / 100; if (pr > 0) add(LT("Plánovaný cíl", "Planned target"), fnum(pr) + " R" + (r > 0 ? " · " + LT("výsledek ", "result ") + sgn(r) + " R" : "")); } }
     if (t.tp1 != null && t.tp1pct != null) add("Částečný výstup", fnum(t.tp1) + " · " + t.tp1pct + " %");
