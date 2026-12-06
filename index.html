@@ -9791,12 +9791,12 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     box.appendChild(chips);
     if (!tr.length) box.appendChild(el("p","small muted","V tomto týdnu není žádný obchod."));
     else {
-      const g = el("div","tiles"); g.appendChild(tile("Výsledek", sgn(st.total) + " R", st.total >= 0 ? "pos" : "neg")); g.appendChild(tile("Obchodů", String(st.n))); g.appendChild(tile("Winrate", Math.round(st.winrate) + " %")); box.appendChild(g);
+      const g = el("div","tiles"); g.appendChild(tile("Výsledek", fmtU(st.total, "R"), st.total >= 0 ? "pos" : "neg")); g.appendChild(tile("Obchodů", String(st.n))); g.appendChild(tile("Winrate", Math.round(st.winrate) + " %")); box.appendChild(g);
       const by = {}; tr.forEach(t => { const k = t.setup || "Jiný"; by[k] = (by[k] || 0) + (Number(t.r) || 0); });
       const ks = Object.keys(by).sort((x, y) => by[y] - by[x]), tags = {}; tr.forEach(t => (t.tags || []).forEach(x => { tags[x] = (tags[x] || 0) + 1; }));
       const tk = Object.keys(tags).sort((x, y) => tags[y] - tags[x]), withCk = tr.filter(t => t.ck), full = withCk.filter(t => t.ck.k === t.ck.n).length;
-      const rows = el("div"); railRow(rows, "Nejlepší setup", ks[0] + " (" + sgn(by[ks[0]]) + " R)");
-      if (ks.length > 1) railRow(rows, "Nejslabší setup", ks[ks.length - 1] + " (" + sgn(by[ks[ks.length - 1]]) + " R)");
+      const rows = el("div"); railRow(rows, "Nejlepší setup", ks[0] + " (" + fmtU(by[ks[0]], "R") + ")");
+      if (ks.length > 1) railRow(rows, "Nejslabší setup", ks[ks.length - 1] + " (" + fmtU(by[ks[ks.length - 1]], "R") + ")");
       railRow(rows, "Nejčastější chyba", tk.length ? tk[0] + " (" + tags[tk[0]] + "×)" : "žádná zapsaná");
       { const wM = tr.filter(t => t.tags && t.tags.length); if (wM.length){ const wS = wM.reduce((x, t) => x + (Number(t.r) || 0), 0), wEn = cfg.lang === "en", r = el("div","rrow"), l = el("span", null, wEn ? "Trades with a mistake" : "Obchody s chybou"), v = el("b", wS < 0 ? "neg" : wS > 0 ? "pos" : null, (wEn ? wM.length + (wM.length === 1 ? " trade" : " trades") : pl(wM.length, "obchod", "obchody", "obchodů")) + " · " + sgn(wS).replace(/^-/, "−") + " R");
         [l, v].forEach(x => { if (wEn && x.firstChild) x.firstChild.__en = x.firstChild.nodeValue; r.appendChild(x); }); rows.appendChild(r); } }
@@ -13783,7 +13783,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
     else if (ckBad.length >= 2 && ckBadR < 0) task = "Obchody s nesplněným seznamem daly " + sgn(Math.round(ckBadR * 100) / 100) + " R. Tento týden neber obchod, dokud není seznam celý zaškrtnutý.";
     else if (pl2.length >= 2 && plR < 0) task = "Obchody proti plánu dne daly " + sgn(Math.round(plR * 100) / 100) + " R. Tento týden obchoduj jen ve směru, který si ráno napíšeš.";
     else if (!tr.length && actD < 3) task = "Minulý týden bylo málo času na Tape. Cíl na tento týden: aspoň 4 dny po 10 minutách a každý den výzva dne.";
-    else if (tr.length && ks.length > 1 && ks[ks.length - 1][1] < 0) task = "Nejhůř vyšel setup „" + ks[ks.length - 1][0] + "“ (" + sgn(Math.round(ks[ks.length - 1][1] * 100) / 100) + " R). Tento týden ho buď neber, nebo si v Playbooku přepiš pravidla.";
+    else if (tr.length && ks.length > 1 && ks[ks.length - 1][1] < 0) task = "Nejhůř vyšel setup „" + ks[ks.length - 1][0] + "“ (" + fmtU(ks[ks.length - 1][1], "R") + "). Tento týden ho buď neber, nebo si v Playbooku přepiš pravidla.";
     else if (tr.length) task = "Drž to, co funguje. U každého obchodu zapiš setup a jednu větu, proč jsi vstoupil, ať se za měsíc dá poznat, co ti vydělává.";
     else task = "Pokračuj v učení a zkus si aspoň jeden obchod na demu zapsat do deníku, ať se ti začnou plnit statistiky.";
     return {a: a, b: b, tr: tr, st: st, actD: actD, minW: minW, ch: ch, ks: ks, tg: tg, tags: tags, task: task};
@@ -13793,13 +13793,13 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
     row.appendChild(el("h2", null, "Zpráva od kouče")); row.appendChild(el("span","small muted", d1 + " – " + e.toLocaleDateString(LOCD, {day: "numeric", month: LOCD === "en-GB" ? "short" : "numeric"}))); c.appendChild(row);
     const n = nickOf(); { const tx = cfg.lang === "en" ? (n ? n + ", here" : "Here") + " is your last week." : (n ? n + ", tady" : "Tady") + " je tvůj minulý týden.", pe = el("p", null, tx); if (pe.firstChild) pe.firstChild.__en = tx; c.appendChild(pe); }
     const g = el("div","tiles");
-    g.appendChild(tile("Výsledek", w.tr.length ? sgn(Math.round(w.st.total * 100) / 100) + " R" : (cfg.lang === "en" ? "no trades" : "žádné obchody"), w.tr.length ? (w.st.total >= 0 ? "pos" : "neg") : null));
+    g.appendChild(tile("Výsledek", w.tr.length ? fmtU(w.st.total, "R") : (cfg.lang === "en" ? "no trades" : "žádné obchody"), w.tr.length ? (w.st.total >= 0 ? "pos" : "neg") : null));
     if (w.tr.length) g.appendChild(tile("Úspěšnost", cfg.lang === "en" ? Math.round(w.st.winrate) + "% of " + w.tr.length : Math.round(w.st.winrate) + " % z " + w.tr.length));
     g.appendChild(tile("Dny v Tape", w.actD + " ze 7")); g.appendChild(tile("Učení", w.minW + " min"));
     if (w.ch.length) g.appendChild(tile("Výzvy dne", w.ch.length + "× · ø " + fnum(Math.round(w.ch.reduce((x, y) => x + y.ok, 0) / w.ch.length * 10) / 10) + "/8"));
     c.appendChild(g);
     const ul = el("ul","stl");
-    if (w.ks.length){ ul.appendChild(el("li", null, "Nejlépe: " + w.ks[0][0] + " (" + sgn(Math.round(w.ks[0][1] * 100) / 100) + " R, " + w.ks[0][2] + "×).")); if (w.ks.length > 1){ const z = w.ks[w.ks.length - 1]; ul.appendChild(el("li", null, (z[1] < 0 ? "Nejhůř: " : "Nejslabší: ") + z[0] + " (" + sgn(Math.round(z[1] * 100) / 100) + " R, " + z[2] + "×).")); } }
+    if (w.ks.length){ ul.appendChild(el("li", null, "Nejlépe: " + w.ks[0][0] + " (" + fmtU(w.ks[0][1], "R") + ", " + w.ks[0][2] + "×).")); if (w.ks.length > 1){ const z = w.ks[w.ks.length - 1]; ul.appendChild(el("li", null, (z[1] < 0 ? "Nejhůř: " : "Nejslabší: ") + z[0] + " (" + fmtU(z[1], "R") + ", " + z[2] + "×).")); } }
     if (w.tg.length) ul.appendChild(el("li", null, (cfg.lang === "en" ? "Mistakes: " : "Chyby: ") + w.tg.slice(0, 3).map(t => t + " " + w.tags[t] + "×").join(", ") + "."));
     if (ul.children.length) c.appendChild(ul);
     const tk = el("div","tv-verdict good"); tk.appendChild(el("b", null, "Úkol na tento týden")); tk.appendChild(el("span","small", w.task)); c.appendChild(tk);
