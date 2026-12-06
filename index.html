@@ -2252,6 +2252,8 @@ html[data-t="bubblegum"] body:not(.sakura) .orb::after,body.sakura.bubble .orb::
 .tk.tk-j{position:relative;padding:11px 14px;gap:12px;flex-wrap:nowrap}
 .tk.tk-j .tk-l{flex:1 1 auto}
 .tk.tk-j .tk-m{flex-wrap:nowrap;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* a long setup name gives way first, so a mistake tag stays readable instead of being cut mid-word */
+.tk.tk-j .tk-m span{flex-shrink:0}.tk.tk-j .tk-m span:nth-child(3):not(.tk-tag){flex-shrink:1;min-width:2.5em;overflow:hidden;text-overflow:ellipsis}
 .tk-j::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(90deg,transparent 55%,var(--tkg,transparent))}
 .tk-j.w{--tkg:rgba(61,220,151,.06)}.tk-j.l{--tkg:rgba(255,107,107,.06)}
 .tk-j.miss{opacity:.72;border-style:dashed}
