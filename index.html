@@ -9833,6 +9833,15 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
       const tk = Object.keys(tags).sort((x, y) => tags[y] - tags[x]), withCk = tr.filter(t => t.ck), full = withCk.filter(t => t.ck.k === t.ck.n).length;
       const rows = el("div"); railRow(rows, "Nejlepší setup", ks[0] + " (" + fmtU(by[ks[0]], "R") + ")");
       if (ks.length > 1) railRow(rows, "Nejslabší setup", ks[ks.length - 1] + " (" + fmtU(by[ks[ks.length - 1]], "R") + ")");
+      // the week by days: how many trading days ended green, and the best and the worst one
+      { const dR = {}; tr.forEach(t => { const k = dayKey(new Date(t.ts)); dR[k] = (dR[k] || 0) + (Number(t.r) || 0); }); const dk = Object.keys(dR).sort((x, y) => dR[y] - dR[x]);
+        if (dk.length > 1){ const dEn = cfg.lang === "en", dGreen = dk.filter(k => Math.round(dR[k] * 100) > 0).length,
+          dLab = k => { const d = new Date(k + "T12:00:00"); return dEn ? d.toLocaleDateString("en-GB", {weekday: "long", day: "numeric", month: "short"}) : d.toLocaleDateString("cs-CZ", {weekday: "long"}) + " " + d.getDate() + ". " + (d.getMonth() + 1) + ".";},
+          dRow = (lab, val, cls) => { const r = el("div","rrow"), l = el("span", null, lab), v = el("b", cls, val); [l, v].forEach(x => { if (dEn && x.firstChild) x.firstChild.__en = x.firstChild.nodeValue; r.appendChild(x); }); rows.appendChild(r); },
+          dCls = v => Math.round(v * 100) > 0 ? "pos" : Math.round(v * 100) < 0 ? "neg" : null;
+          dRow(dEn ? "Winning days" : "Ziskové dny", dGreen + (dEn ? "\u00a0of\u00a0" : "\u00a0z\u00a0") + dk.length, null);
+          dRow(dEn ? "Best day" : "Nejlepší den", dLab(dk[0]) + " (" + fmtU(dR[dk[0]], "R") + ")", dCls(dR[dk[0]]));
+          dRow(dEn ? "Worst day" : "Nejhorší den", dLab(dk[dk.length - 1]) + " (" + fmtU(dR[dk[dk.length - 1]], "R") + ")", dCls(dR[dk[dk.length - 1]])); } }
       railRow(rows, "Nejčastější chyba", tk.length ? tk[0] + " (" + tags[tk[0]] + "×)" : "žádná zapsaná");
       { const wM = tr.filter(t => t.tags && t.tags.length); if (wM.length){ const wS = wM.reduce((x, t) => x + (Number(t.r) || 0), 0), wEn = cfg.lang === "en", r = el("div","rrow"), l = el("span", null, wEn ? "Trades with a mistake" : "Obchody s chybou"), v = el("b", wS < 0 ? "neg" : wS > 0 ? "pos" : null, (wEn ? wM.length + (wM.length === 1 ? " trade" : " trades") : pl(wM.length, "obchod", "obchody", "obchodů")) + " · " + sgn(wS).replace(/^-/, "−") + " R");
         [l, v].forEach(x => { if (wEn && x.firstChild) x.firstChild.__en = x.firstChild.nodeValue; r.appendChild(x); }); rows.appendChild(r); } }
