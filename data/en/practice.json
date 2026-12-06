@@ -37,5 +37,14 @@
 "V celém setupu najdi svíčku, která vybrala likviditu.": "In the whole setup find the candle that took the liquidity.",
 "Knot nad posledním vrcholem vybral stopy a svíčka zavřela zpátky. Tím setup začíná.": "The wick above the last high took the stops and the candle closed back. That is where the setup starts.",
 "A která svíčka potvrdila změnu struktury (MSS)?": "And which candle confirmed the structure shift (MSS)?",
-"Velká svíčka zavřela pod posledním dnem. Po sweepu je to druhý krok setupu.": "A large candle closed below the last low. After the sweep it is the second step of the setup."
+"Velká svíčka zavřela pod posledním dnem. Po sweepu je to druhý krok setupu.": "A large candle closed below the last low. After the sweep it is the second step of the setup.",
+"Která svíčka udělala sweep pod equal lows, tedy vybrala stopy pod dny a vrátila se?": "Which candle made the sweep below the equal lows, that is took the stops under the lows and came back?",
+"Knot propíchl equal lows a vybral sell stopy pod nimi, ale svíčka zavřela zpátky nad úrovní. To je sweep, ne průraz dolů.": "The wick pierced the equal lows and took the sell stops below them, but the candle closed back above the level. That is a sweep, not a breakdown.",
+"equal lows": "equal lows",
+"Trend jde dolů. Která svíčka udělala BOS, tedy zavřela pod posledním dnem?": "The trend is down. Which candle made the BOS, that is closed below the last low?",
+"V trendu dolů je BOS zavření těla pod posledním dnem. Svíčky před ní zůstaly nad čarou.": "In a downtrend a BOS is a body close below the last low. The candles before it stayed above the line.",
+"poslední dno": "last low",
+"Trend jde dolů. Která svíčka udělala MSS, tedy první zavření nad posledním nižším vrcholem?": "The trend is down. Which candle made the MSS, that is the first close above the last lower high?",
+"MSS je tady zavření nad posledním nižším vrcholem. Je to první varování, že se trend dolů láme.": "Here the MSS is a close above the last lower high. It is the first warning that the downtrend is breaking.",
+"nižší vrchol": "lower high"
 }
