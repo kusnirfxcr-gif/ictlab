@@ -9001,7 +9001,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
   // v5: activity streak, journal, daily plan, flashcards, weekly exams, dashboard and rails
   // =====================================================================================
   const dayKey = d => { const x = d || new Date(); return x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0"); };
-  const sgn = v => { const r = Math.round(v * 100) / 100 + 0; return (r > 0 ? "+" : "") + fnum(r); }; // a value that rounds to zero reads "0", not "+0" or "−0"
+  const sgn = v => { const r = Math.round(v * 100) / 100 + 0; return (r > 0 ? "+" : r < 0 ? "−" : "") + fnum(Math.abs(r)); }; // a value that rounds to zero reads "0", not "+0" or "−0"; a loss gets the typographic minus like the rest of the app
   const shuffled = a => { const o = a.slice(); for (let i = o.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)), t = o[i]; o[i] = o[j]; o[j] = t; } return o; };
   let act = {};
   try { act = JSON.parse(localStorage.getItem("knot-activity") || "{}") || {}; } catch(e){ act = {}; }
