@@ -5852,6 +5852,41 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
 /* conversation rows keep the name readable */
 .dm .soc-conv .soc-nm{max-width:100%}.dm .soc-conv .soc-n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:3ch}
 .dm .soc-conv .soc-nm>:not(.soc-n):not(svg):not(.soc-vf){display:none}
+
+/* install as an app */
+#v-prehled>#pwa-cta{order:1!important;position:relative;z-index:2;display:grid!important;grid-template-columns:44px 1fr auto;grid-template-rows:auto auto;align-items:center;gap:6px 14px!important;padding:14px 14px 14px 16px!important;text-align:left}
+#v-prehled>#pwa-cta[hidden]{display:none!important}
+#pwa-cta>.pwa-ic{grid-row:1/3;grid-column:1;margin:0!important;position:static!important}
+#pwa-cta>.pwa-tx{grid-column:2;grid-row:1/3;margin:0!important}
+#pwa-cta>.primary{grid-column:3;grid-row:2;margin:0!important;width:auto!important;padding:9px 16px!important;white-space:nowrap}
+#pwa-cta>.pwa-x{grid-column:3;grid-row:1;justify-self:end;position:static!important;margin:-6px -4px 0 0!important}
+@media (max-width:520px){#v-prehled>#pwa-cta{grid-template-columns:44px 1fr 32px}#pwa-cta>.pwa-tx{grid-row:1}#pwa-cta>.primary{grid-column:1/4;grid-row:2;width:100%!important}}
+.pwa-cta{display:flex;align-items:center;gap:14px;padding:14px 16px}
+.pwa-cta .pwa-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pwa-cta .pwa-tx b{font-weight:700}
+.pwa-cta .pwa-tx span{font-size:.88em;color:var(--muted,#9a97a8)}
+.pwa-cta .primary{flex:none}
+.pwa-ic{flex:none;width:44px;height:44px;border-radius:12px;background:url(icon-192.png) center/cover;box-shadow:0 6px 18px -6px rgba(139,92,246,.6)}
+.pwa-x{flex:none;width:32px;height:32px;border-radius:50%;border:0;background:transparent;color:inherit;opacity:.6;font-size:22px;line-height:1;cursor:pointer}
+.pwa-x:hover{opacity:1}
+.pwa-sheet{position:fixed;inset:0;z-index:9999;display:flex;align-items:flex-end;justify-content:center;background:rgba(5,4,10,.6);backdrop-filter:blur(4px);animation:pwaIn .2s ease-out}
+.pwa-box{position:relative;width:min(460px,100%);max-height:90vh;overflow:auto;background:var(--card,#15131d);color:inherit;border-radius:22px 22px 0 0;padding:22px 20px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -20px 60px -20px rgba(0,0,0,.6)}
+@media (min-width:600px){.pwa-sheet{align-items:center}.pwa-box{border-radius:22px}}
+.pwa-box>.pwa-x{position:absolute;right:10px;top:10px}
+.pwa-hd{display:flex;align-items:center;gap:14px;margin:0 30px 14px 0}
+.pwa-hd div{display:flex;flex-direction:column;gap:2px}.pwa-hd b{font-size:1.15em}.pwa-hd span{font-size:.88em;opacity:.7}
+.pwa-steps{margin:0 0 12px;padding-left:22px;display:grid;gap:10px;line-height:1.45}
+.pwa-box .primary{width:100%;margin-top:6px}
+@keyframes pwaIn{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.pwa-sheet{animation:none}}
+
+/* watcher: gold */
+.hl-gold{margin:14px 0;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,rgba(243,207,90,.10),rgba(140,106,18,.06));box-shadow:inset 0 0 0 1px rgba(243,207,90,.28)}
+.hl-goldh{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.hl-goldic{width:26px;height:26px;border-radius:8px;flex:none;background:linear-gradient(160deg,#f7dc7a,#b98a1c);box-shadow:0 4px 12px -4px rgba(243,207,90,.6)}
+.hl-gold .hl-how{margin:6px 0 8px}
+.hl-goldmc{display:inline-block;margin-top:4px;font-weight:600;color:#f3cf5a;text-decoration:none}
+.hl-goldmc:hover{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -5901,6 +5936,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
   <div id="lr" hidden></div>
 
   <section class="view" id="v-prehled">
+    <div class="card pwa-cta" id="pwa-cta" hidden><i class="pwa-ic" aria-hidden="true"></i><div class="pwa-tx"><b>Tape jako aplikace</b><span>Přidej si Tape na plochu. Otevře se jedním klepnutím, na celou obrazovku.</span></div><button class="primary" type="button" id="pwa-go">Nainstalovat</button><button class="pwa-x" type="button" id="pwa-x" aria-label="Zavřít">×</button></div>
     <div class="card herocard">
       <span class="kick" id="d-date"></span>
       <div class="hero" id="d-hero" hidden></div>
@@ -6063,7 +6099,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     <div class="card"><h2>Deník</h2>
       <ul class="stl">
         <li>R je násobek rizika. Obchod se stopem 20 bodů a ziskem 40 bodů je +2 R.</li>
-        <li>Dolary se počítají pro NQ, MNQ, ES a MES z cen a počtu kontraktů. Poplatek za kontrakt nastavíš v Nastavení.</li>
+        <li>Dolary se počítají pro NQ, MNQ, ES, MES a zlato GC a MGC z cen a počtu kontraktů. Poplatek za kontrakt nastavíš v Nastavení.</li>
         <li>K obchodu jdou přidat až tři obrázky grafu, i vložením ze schránky. V detailu obchodu do nich můžeš kreslit.</li>
         <li>Karta ke sdílení se dělá z detailu obchodu, karta týdne a měsíce ze Statistik.</li>
         <li>Zmeškaný obchod se do výsledků nepočítá, ale ukáže, kolik stojí váhání.</li>
@@ -6192,8 +6228,8 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
       <h2>Nauč se číst graf. Pak si veď deník, který ti řekne pravdu.</h2>
       <p class="lead">Škola price action v animovaných obrázcích a obchodní deník pro futures v jedné aplikaci. Bez slibů zisku.</p>
       <div class="cta"><a class="abtn primary" href="#prehled">Otevřít aplikaci</a><a class="abtn" href="#napoveda">Jak začít</a></div>
-      <button class="primary" type="button" id="pwa" hidden>Nainstalovat na plochu</button>
-      <p class="small muted">Na iPhonu: Sdílet a pak Přidat na plochu. Po prvním otevření funguje i bez připojení.</p>
+      <button class="primary pwa-btn" type="button" id="pwa" hidden>Nainstalovat aplikaci</button>
+      <p class="small muted" id="pwa-note">Tape si přidáš na plochu telefonu nebo počítače jako aplikaci. Po prvním otevření funguje i bez připojení.</p>
     </div>
     <div class="card"><span class="kick">Deník</span><h3>Každý obchod pod lupou</h3>
       <ul class="stl ok">
@@ -9036,7 +9072,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
   let J_SETUPS = cfg.setups, J_TAGS = cfg.tags;
   let cardLangHold = null; // the app language while a share card is drawn in its own language
   function cfgStore(){ J_SETUPS = cfg.setups; J_TAGS = cfg.tags; try { localStorage.setItem(CFG_KEY, JSON.stringify(cardLangHold ? Object.assign({}, cfg, {lang: cardLangHold}) : cfg)); } catch(e){} }
-  const pvOf = s => { s = String(s || "").toUpperCase(); return s.indexOf("MNQ") === 0 ? 2 : s.indexOf("MES") === 0 ? 5 : s.indexOf("NQ") === 0 ? 20 : s.indexOf("ES") === 0 ? 50 : 0; };
+  const pvOf = s => { s = String(s || "").toUpperCase(); return s.indexOf("MNQ") === 0 ? 2 : s.indexOf("MES") === 0 ? 5 : s.indexOf("NQ") === 0 ? 20 : s.indexOf("ES") === 0 ? 50 : s.indexOf("MGC") === 0 ? 10 : s.indexOf("GC") === 0 ? 100 : 0; };
 
   let jr = {trades: [], plans: {}};
   try { const v = JSON.parse(localStorage.getItem(J_KEY) || "null"); if (v && Array.isArray(v.trades)) jr = Object.assign({}, v, {trades: v.trades, plans: v.plans || {}}); } catch(e){}
@@ -9990,9 +10026,40 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     if ("serviceWorker" in navigator){ const had = !!navigator.serviceWorker.controller; let done = false; navigator.serviceWorker.addEventListener("controllerchange", () => { if (!had || done) return; done = true;
       // never reload under the user's hands: the new version is picked up the next time Tape goes to the background (switching apps, locking the phone), when nobody sees the reload
       const go = () => { if (document.hidden && !document.querySelector(".ob")) location.reload(); }; document.addEventListener("visibilitychange", go); }); }
+  // ---------- install as an app: the browser's own prompt where there is one (Chrome, Edge, Android), step-by-step help everywhere else (iPhone, iPad, Safari, Firefox) ----------
   let deferred = null;
-  window.addEventListener("beforeinstallprompt", ev => { ev.preventDefault(); deferred = ev; $("pwa").hidden = false; });
-  $("pwa").addEventListener("click", () => { if (deferred){ deferred.prompt(); deferred = null; $("pwa").hidden = true; } });
+  function pwaStandalone(){ try { return matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: fullscreen)").matches || navigator.standalone === true; } catch(e){ return false; } }
+  const pwaIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const pwaAndroid = /android/i.test(navigator.userAgent), pwaTouch = (() => { try { return matchMedia("(pointer: coarse)").matches; } catch(e){ return false; } })();
+  const pwaLT = (cz, en) => { try { return (cfg && cfg.lang === "en") ? en : cz; } catch(e){ return cz; } };
+  function pwaHelp(){
+    const old = document.querySelector(".pwa-sheet"); if (old) old.remove();
+    const ov = el("div","pwa-sheet"), bx = el("div","pwa-box"), en = pwaLT(0, 1);
+    ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true");
+    const x = el("button","pwa-x", "×"); x.type = "button"; x.setAttribute("aria-label", pwaLT("Zavřít", "Close")); bx.appendChild(x);
+    const hd = el("div","pwa-hd"); hd.appendChild(el("i","pwa-ic")); const ht = el("div"); ht.appendChild(el("b", null, pwaLT("Nainstalovat Tape", "Install Tape"))); ht.appendChild(el("span", null, pwaLT("Ikona na ploše, otevře se na celou obrazovku", "An icon on your home screen, opens full screen"))); hd.appendChild(ht); bx.appendChild(hd);
+    const steps = pwaIOS ? [pwaLT("Otevři gettapelab.com v Safari (nebo v Chromu na iPhonu).", "Open gettapelab.com in Safari (or Chrome on iPhone)."), pwaLT("Klepni na Sdílet: čtvereček se šipkou nahoru. V Safari je dole, v Chromu nahoře vedle adresy.", "Tap Share: the square with an arrow pointing up. In Safari it is at the bottom, in Chrome at the top next to the address."), pwaLT("Sjeď níž a vyber Přidat na plochu.", "Scroll down and choose Add to Home Screen."), pwaLT("Vpravo nahoře klepni na Přidat. Tape najdeš na ploše.", "Tap Add at the top right. Tape is now on your home screen.")]
+      : pwaAndroid ? [pwaLT("Otevři gettapelab.com v Chromu.", "Open gettapelab.com in Chrome."), pwaLT("Vpravo nahoře klepni na tři tečky ⋮.", "Tap the three dots ⋮ at the top right."), pwaLT("Vyber Nainstalovat aplikaci (nebo Přidat na plochu).", "Choose Install app (or Add to Home screen)."), pwaLT("Potvrď Nainstalovat. Tape najdeš na ploše a mezi aplikacemi.", "Confirm Install. Tape is now on your home screen and in your apps.")]
+      : [pwaLT("Otevři gettapelab.com v Chromu nebo Edgi.", "Open gettapelab.com in Chrome or Edge."), pwaLT("V adresním řádku vpravo klepni na ikonu instalace (monitor se šipkou). V Safari na Macu: Soubor → Přidat do Docku.", "In the address bar on the right, click the install icon (a monitor with an arrow). In Safari on a Mac: File → Add to Dock."), pwaLT("Potvrď Nainstalovat. Tape se otevře ve vlastním okně.", "Confirm Install. Tape opens in its own window.")];
+    const ol = el("ol","pwa-steps"); steps.forEach(t => ol.appendChild(el("li", null, t))); bx.appendChild(ol);
+    bx.appendChild(el("p","small muted", pwaLT("Je to stejný Tape jako na webu, se stejným účtem a daty. Nic se nestahuje z obchodu s aplikacemi.", "It is the same Tape as on the web, with the same account and data. Nothing is downloaded from an app store.")));
+    const ok = el("button","primary", pwaLT("Rozumím", "Got it")); ok.type = "button"; bx.appendChild(ok);
+    const close = () => { ov.remove(); document.removeEventListener("keydown", esc); }, esc = e => { if (e.key === "Escape") close(); };
+    x.addEventListener("click", close); ok.addEventListener("click", close); ov.addEventListener("click", e => { if (e.target === ov) close(); }); document.addEventListener("keydown", esc);
+    ov.appendChild(bx); document.body.appendChild(ov); ok.focus(); }
+  async function pwaInstall(){ if (pwaStandalone()){ toast(pwaLT("Tape už běží jako aplikace.", "Tape is already running as an app.")); return; }
+    if (deferred){ const d = deferred; deferred = null; try { d.prompt(); const r = await d.userChoice; if (r && r.outcome === "accepted"){ pwaSync(true); return; } } catch(e){} pwaSync(); return; }
+    pwaHelp(); }
+  window.tapeInstall = pwaInstall;
+  function pwaSync(done){ const inst = done || pwaStandalone(); let hid = false; try { hid = localStorage.getItem("tape-pwa-x") === "1"; } catch(e){}
+    const b = $("pwa"); if (b) b.hidden = inst; const nt = $("pwa-note"); if (nt) nt.hidden = inst;
+    const c = $("pwa-cta"); if (c) c.hidden = inst || hid || !(pwaTouch || deferred);
+    document.querySelectorAll("[data-pwa-row]").forEach(r => { r.hidden = false; r.dataset.inst = inst ? "1" : ""; }); }
+  window.addEventListener("beforeinstallprompt", ev => { ev.preventDefault(); deferred = ev; pwaSync(); });
+  window.addEventListener("appinstalled", () => { deferred = null; pwaSync(true); try { toast(pwaLT("Tape je nainstalovaný. Najdeš ho na ploše.", "Tape is installed. You will find it on your home screen.")); } catch(e){} });
+  $("pwa").addEventListener("click", pwaInstall); $("pwa-go").addEventListener("click", pwaInstall);
+  $("pwa-x").addEventListener("click", () => { try { localStorage.setItem("tape-pwa-x", "1"); } catch(e){} pwaSync(); });
+  pwaSync();
 
   const _refreshAll = refreshAll;
   refreshAll = function(){ _refreshAll(); try { renderLimits(); renderCal(); renderPlaybook(); renderWeek(); renderPath(); renderGoal(); } catch(e){ if (window.console) console.error(e); } };
@@ -11509,6 +11576,8 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
     const box = $("set"); if (softLock) return; clear(box);
     const card = (title, hint) => { const c = el("div","card"); c.appendChild(el("h2", null, title)); if (hint) c.appendChild(el("p","small muted", hint)); box.appendChild(c); return c; };
     const chipRow = (opts, cur, fn) => { const r = el("div","chips"); opts.forEach(o => { const b = el("button","chip", o[1]); b.type = "button"; b.setAttribute("aria-pressed", String(o[0] === cur)); b.addEventListener("click", () => fn(o[0])); r.appendChild(b); }); return r; };
+    { const ac = card("Aplikace", pwaStandalone() ? "Tape teď běží jako aplikace z plochy." : "Přidej si Tape na plochu telefonu nebo počítače. Otevře se jedním klepnutím, na celou obrazovku a funguje i bez připojení."); ac.dataset.pwaRow = "1";
+      if (!pwaStandalone()){ const ib = el("button","primary", "Nainstalovat aplikaci"); ib.type = "button"; ib.addEventListener("click", pwaInstall); ac.appendChild(ib); } else ac.appendChild(el("p","small pos", "✓ Nainstalováno")); }
     let c = card("Režim", "Obchodník má na přehledu výkon, kalendář a zprávy. Student má nahoře cestu učením a úlohu dne. Změna režimu znovu nastaví, které karty jsou na přehledu vidět.");
     c.appendChild(chipRow([["trader","Obchodník"],["student","Student"]], cfg.mode, setMode));
     const ul = el("label","chk"), ui2 = inp("checkbox"); ui2.checked = !!cfg.unlock; ui2.addEventListener("change", () => { cfg.unlock = ui2.checked; cfgStore(); softRefresh(); }); ul.appendChild(ui2); ul.appendChild(el("span", null, "Odemknout všechna témata v obrázcích (ve studentském režimu se jinak odemykají postupně)")); c.appendChild(ul);
@@ -16572,6 +16641,10 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
         f.appendChild(go); det.appendChild(f); c.appendChild(det); }
       c.appendChild(el("p","small muted", LT("Simulace bez skutečných peněz. Výsledky nanečisto neznamenají, že by obchod na účtu dopadl stejně.", "A simulation with no real money. Paper results do not mean a real trade would end the same way.")));
       return c; }
+    // gold (GC, MGC) works the same way as NQ and ES: only the SMT market and the dollar value of a point differ
+    const hlMk = s => { s = String(s || "").toUpperCase(); return /^(MGC|GC|XAU|1OZ|GOLD)/.test(s) ? "gold" : /^(MES|ES)/.test(s) ? "es" : /^(MNQ|NQ)/.test(s) ? "nq" : ""; };
+    const hlPair = s => ({gold: LT("se stříbrem (SI)", "with silver (SI)"), es: LT("s NQ", "with NQ"), nq: LT("s ES", "with ES")})[hlMk(s)] || LT("s druhým trhem", "with the second market");
+    const hlPV = s => { s = String(s || "").toUpperCase(); return s.indexOf("MGC") === 0 ? 10 : s.indexOf("GC") === 0 ? 100 : s.indexOf("MNQ") === 0 ? 2 : s.indexOf("MES") === 0 ? 5 : s.indexOf("NQ") === 0 ? 20 : s.indexOf("ES") === 0 ? 50 : 0; };
     const hlKey = () => { if (!/^[a-f0-9]{32}$/.test(hl.k || "")){ const a = new Uint8Array(16); crypto.getRandomValues(a); hl.k = [...a].map(x => x.toString(16).padStart(2, "0")).join(""); hlSave(); } return hl.k; };
     const hlUrl = () => location.origin + "/api/hook?k=" + hlKey(), hlNum = v => v == null || !isFinite(v) ? "–" : Number(v).toLocaleString(LT("cs-CZ", "en-GB"), {maximumFractionDigits: 2});
     const HL_WARN = () => LT("Není to investiční doporučení ani signál. Hlídač jen kontroluje pravidla, která sis nastavil sám. Obchodování futures je rizikové a můžeš přijít o peníze.", "This is not investment advice or a signal. The watcher only checks the rules you set yourself. Trading futures is risky and you can lose money.");
@@ -16638,7 +16711,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
       const s0 = r && r.stage >= 1 ? r : null;
       step(0, LT("Dotek levelu", "Level tap"), s0 ? (s0.sym ? s0.sym + " · " : "") + (long ? "Long" : "Short") + (s0.lvl ? " · level " + s0.lvl : "") + (isFinite(s0.px) ? " · " + hlNum(s0.px) : "") : LT("Čeká se na zprávu z TradingView.", "Waiting for a message from TradingView."));
       step(1, "CISD", r && r.stage === 1 ? LT("Podle tvých pravidel teď čekáš na CISD.", "By your rules you now wait for a CISD.") : r && r.stage >= 2 ? LT("Zavření ", "Close ") + hlNum(r.entry) : "");
-      const s3 = step(2, LT("SMT s ES", "SMT with ES"), r && r.stage === 2 ? LT("Podívej se do grafu, jestli tam SMT je.", "Look at your chart to see whether the SMT is there.") + (r.smt === true ? " " + LT("Indikátor ho vidí.", "The indicator sees one.") : r.smt === false ? " " + LT("Indikátor ho nevidí.", "The indicator does not see one.") : "") : "");
+      const s3 = step(2, "SMT " + hlPair(r ? r.sym : (profile && profile.sym) || "NQ"), r && r.stage === 2 ? LT("Podívej se do grafu, jestli tam SMT je.", "Look at your chart to see whether the SMT is there.") + (r.smt === true ? " " + LT("Indikátor ho vidí.", "The indicator sees one.") : r.smt === false ? " " + LT("Indikátor ho nevidí.", "The indicator does not see one.") : "") : "");
       if (r && r.stage === 2){ const q = el("div","hl-q"), y = el("button","primary", LT("SMT tam je", "The SMT is there")), n = el("button", null, LT("Není", "It is not")); y.type = n.type = "button";
         y.addEventListener("click", () => { hl.run.stage = 3; hlSave(); try { simTake(hl.run); } catch(e){} hlRender(); }); n.addEventListener("click", () => { hl.run = {stage: 0, why: LT("SMT nebylo", "no SMT"), ts: Date.now()}; hlSave(); hlRender(); }); q.appendChild(y); q.appendChild(n); s3.appendChild(q); }
       live.appendChild(steps);
@@ -16648,7 +16721,8 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
         if (ok){ const tpv = rm > 0 ? (v => r.tick ? Math.round(v / r.tick) * r.tick : v)(e + (long ? 1 : -1) * rm * risk) : null, bars = el("div","hl-bars"), bar = (cls, k, w, v) => { const d = el("div","hl-bar " + cls); d.appendChild(el("span", null, k)); const t = el("i"); t.appendChild(el("u")); t.firstChild.style.width = w + "%"; d.appendChild(t); d.appendChild(el("b", null, v)); bars.appendChild(d); };
           const tot = (rm > 0 ? rm : 0) + 1; if (tpv != null) bar("tp", LT("Cíl ", "Target ") + hlNum(rm) + " R", 100, hlNum(tpv)); bar("en", LT("Vstup", "Entry"), Math.round(1 / tot * 100) + 0, hlNum(e)); bar("sl", "Stop", Math.max(12, Math.round(1 / tot * 60)), hlNum(st)); res.appendChild(bars); }
         const g = el("div","hl-nums"), cell = (k, v, c) => { const d = el("div", c || ""); d.appendChild(el("span", null, k)); d.appendChild(el("b", null, v)); g.appendChild(d); };
-        g.className = "hl-nums hl-perf"; cell(LT("Riziko", "Risk"), ok ? hlNum(risk) + " b." : "–", "neg"); cell(LT("Cíl", "Target"), ok && rm > 0 ? "+" + hlNum(Math.round(rm * risk * 100) / 100) + " b." : LT("nastav si R níž", "set your R below"), "pos"); res.appendChild(g);
+        g.className = "hl-nums hl-perf"; cell(LT("Riziko", "Risk"), ok ? hlNum(risk) + " b." : "–", "neg"); cell(LT("Cíl", "Target"), ok && rm > 0 ? "+" + hlNum(Math.round(rm * risk * 100) / 100) + " b." : LT("nastav si R níž", "set your R below"), "pos");
+        { const pv = hlPV(r.sym); if (ok && pv) cell(LT("Riziko na 1 kontrakt", "Risk per contract"), "$" + hlNum(Math.round(risk * pv * 100) / 100) + (hlMk(r.sym) === "gold" ? " (" + (pv === 10 ? "MGC" : "GC") + ")" : ""), "neg"); } res.appendChild(g);
         res.appendChild(el("p","hl-warn", LT("Jestli a jak obchodovat, rozhoduješ jen ty. Splněná pravidla neznamenají zisk. Není to investiční doporučení a hrozí ztráta peněz.", "Whether and how to trade is only your decision. Met rules do not mean profit. This is not investment advice and you can lose money.")));
         const cl = el("button", null, LT("Hotovo, vyčistit", "Done, clear")); cl.type = "button"; cl.addEventListener("click", () => { hl.run = null; hlSave(); hlRender(); }); res.appendChild(el("p","small hl-simnote", LT("Setup běží v simulovaném účtu níž. Až skončí, řekni, jestli vyšel.", "The setup is running in the simulated account below. When it ends, say whether it worked.")));
         res.appendChild(cl); }
@@ -16666,14 +16740,24 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
         const ul = el("ul"); [LT("Placený tarif TradingView, který umí webhooky. Na tarifu zdarma upozornění na Webhook URL poslat nejde.", "A paid TradingView plan with webhooks. The free plan cannot send alerts to a Webhook URL."), LT("Zapnuté dvoufázové ověření (2FA) v TradingView. Bez něj TradingView webhooky neodešle.", "Two-factor authentication (2FA) turned on in TradingView. Without it TradingView will not send webhooks."), LT("U nižších tarifů upozornění po čase vyprší. Když zprávy přestanou chodit, zkontroluj v TradingView, jestli upozornění pořád běží.", "On lower plans alerts expire after a while. If messages stop coming, check in TradingView that the alert is still active.")].forEach(t => ul.appendChild(el("li", null, t))); rq.appendChild(ul); con.appendChild(rq); }
       const ol = el("ol","hl-how"); [[LT("Do grafu v TradingView si přidej indikátor Tape Watcher. Otevři ho tlačítkem níž, dej Přidat k oblíbeným a pak ho najdeš v Indikátorech. Graf 30 s nebo 1 min, režim ETH.", "Add the Tape Watcher indicator to your TradingView chart. Open it with the button below, add it to favourites and you will find it under Indicators. Chart 30 s or 1 min, ETH session.")], [LT("V jeho nastavení si vyplň vlastní pravidla.", "Fill in your own rules in its settings.")], [LT("Vytvoř upozornění: podmínka je indikátor a volba „Any alert() function call“. Do pole Webhook URL vlož adresu níž.", "Create an alert: the condition is the indicator with “Any alert() function call”. Paste the address below into the Webhook URL field.")], [LT("Nech Tape otevřený. Zprávy sem chodí samy, obvykle do pár vteřin.", "Keep Tape open. Messages arrive by themselves, usually within seconds.")]].forEach(x => ol.appendChild(el("li", null, x[0]))); con.appendChild(ol);
       { const tv = el("a","hl-tv"); tv.href = "https://www.tradingview.com/script/OH6gwuxI-Tape-Watcher-beta/"; tv.target = "_blank"; tv.rel = "noopener";
-        tv.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-6 4 4 5-7 4 5"/><path d="M14 3h7v7"/></svg>'; tv.appendChild(el("span", null, LT("Otevřít indikátor v TradingView", "Open the indicator in TradingView"))); con.insertBefore(tv, ol.nextSibling); }
+        tv.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-6 4 4 5-7 4 5"/><path d="M14 3h7v7"/></svg>'; tv.appendChild(el("span", null, LT("Otevřít indikátor v TradingView", "Open the indicator in TradingView"))); con.insertBefore(tv, ol.nextSibling);
+        const au = el("div","hl-gold"), ah = el("div","hl-goldh"); ah.appendChild(el("i","hl-goldic")); ah.appendChild(el("b", null, LT("Hlídání zlata (GC, MGC)", "Watching gold (GC, MGC)"))); au.appendChild(ah);
+        const gl = el("ol","hl-how"); [LT("Otevři v TradingView graf zlata GC1! nebo MGC1! (COMEX), 30 s nebo 1 min, režim ETH.", "In TradingView open a gold chart, GC1! or MGC1! (COMEX), 30 s or 1 min, ETH session."),
+          LT("Přidej do něj Tape Watcher. V nastavení v části „4 · SMT“ změň Second market na stříbro: COMEX:SI1! (nebo COMEX:SIL1!).", "Add Tape Watcher to it. In the settings under “4 · SMT” change Second market to silver: COMEX:SI1! (or COMEX:SIL1!)."),
+          LT("Založ druhé upozornění se stejnou Webhook URL jako u NQ. Tape pak hlídá oba trhy najednou a u každé zprávy ukáže, ze kterého trhu přišla.", "Create a second alert with the same Webhook URL as for NQ. Tape then watches both markets at once and shows which market each message came from.")].forEach(t => gl.appendChild(el("li", null, t))); au.appendChild(gl);
+        au.appendChild(el("p","small muted", LT("Na zlatě je nejvíc pohybu od otevření COMEX v 8:20 do 11:00 newyorského času, u nás 14:20 až 17:00. Riziko na kontrakt: MGC 10 $ za bod, GC 100 $ za bod. Zlato se denně hýbe o desítky až stovky dolarů, velikost pozice počítej od stopu.", "Gold moves most from the COMEX open at 8:20 to 11:00 New York time. Risk per contract: MGC $10 per point, GC $100 per point. Gold moves tens to hundreds of dollars a day, size your position from the stop.")));
+        const gm = el("a","hl-goldmc", LT("Gold masterclass v Učení →", "Gold masterclass in Learning →")); gm.href = "#studium"; gm.addEventListener("click", () => { try { stTab = "gold"; setTimeout(() => { try { renderStudy(); } catch(e){} }, 50); } catch(e){} }); au.appendChild(gm);
+        con.insertBefore(au, tv.nextSibling); }
       const ur = el("div","hl-url"), code = el("code", null, hlUrl()), cp = el("button", null, LT("Kopírovat", "Copy")); cp.type = "button"; cp.addEventListener("click", async () => { try { await navigator.clipboard.writeText(hlUrl()); cp.textContent = LT("Zkopírováno", "Copied"); } catch(e){} }); ur.appendChild(code); ur.appendChild(cp); con.appendChild(ur);
       con.appendChild(el("p","small muted", LT("Adresa je tvůj tajný klíč, nikomu ji neposílej. Webhooky vyžadují placený tarif TradingView a zapnuté dvoufázové ověření. Bez živých dat CME jsou ceny o 10 minut zpožděné.", "The address is your secret key, do not send it to anyone. Webhooks need a paid TradingView plan and two-factor authentication. Without live CME data prices are 10 minutes delayed.")));
       const tb = el("button", null, LT("Poslat zkušební zprávu", "Send a test message")), nk = el("button","ck-del", LT("Nový klíč", "New key")); tb.type = nk.type = "button";
       tb.addEventListener("click", async () => { tb.disabled = true; const ok = await hlSend({s: "tap", dir: "long", lvl: "-1", px: 21000, sym: "TEST", demo: true}); if (!ok){ toast(hlErr || LT("Zkouška se nepovedla.", "The test failed.")); tb.disabled = false; return; } hl.on = true; hlSave(); hlLoop();
         setTimeout(async () => { await hlSend({s: "cisd", dir: "long", lvl: "-1", sym: "TEST", entry: 21012.5, stop: 20994.25, smt: true, tick: 0.25, demo: true}); tb.disabled = false; }, 6000); toast(LT("Zkouška odeslaná. Za chvíli přijde dotek a po něm CISD.", "Test sent. A tap arrives shortly, then a CISD.")); });
       nk.addEventListener("click", () => { if (!window.confirm(LT("Vytvořit nový klíč? Stará adresa přestane fungovat a v TradingView ji budeš muset vyměnit.", "Create a new key? The old address stops working and you will have to replace it in TradingView."))) return; hl.k = ""; hl.last = 0; hl.run = null; hlOpened = false; hlKey(); hlLoop(); hlRender(); });
-      const br = el("div","hl-btns"); br.appendChild(tb); br.appendChild(nk); con.appendChild(br); box.appendChild(con);
+      const tg = el("button", null, LT("Zkouška na zlatě", "Gold test")); tg.type = "button";
+      tg.addEventListener("click", async () => { tg.disabled = true; const ok = await hlSend({s: "tap", dir: "short", lvl: "+1", px: 4212.4, sym: "MGC", demo: true}); if (!ok){ toast(hlErr || LT("Zkouška se nepovedla.", "The test failed.")); tg.disabled = false; return; } hl.on = true; hlSave(); hlLoop();
+        setTimeout(async () => { await hlSend({s: "cisd", dir: "short", lvl: "+1", sym: "MGC", entry: 4208.6, stop: 4215.1, smt: true, tick: 0.1, demo: true}); tg.disabled = false; }, 6000); toast(LT("Zkouška na MGC odeslaná. Za chvíli přijde dotek a po něm CISD.", "MGC test sent. A tap arrives shortly, then a CISD.")); });
+      const br = el("div","hl-btns"); br.appendChild(tb); br.appendChild(tg); br.appendChild(nk); con.appendChild(br); box.appendChild(con);
       if (false && hlLog.length){ const lg = el("div","card"); lg.appendChild(el("h2", null, LT("Poslední zprávy", "Latest messages"))); hlLog.forEach(x => { const pz = el("p","small hl-lg"); pz.appendChild(el("span", null, new Date(x.ts).toLocaleTimeString(LOCD, {hour: "2-digit", minute: "2-digit", second: "2-digit"}))); pz.appendChild(document.createTextNode(" " + x.t)); lg.appendChild(pz); }); box.appendChild(lg); }
     }
     window.addEventListener("hashchange", () => { if (document.body.dataset.view === "hlidac") setTimeout(hlRender, 0); });

@@ -2529,5 +2529,15 @@
  "Ceník: tabulka Porovnat plány ukazuje cenu a na telefonu se do ní vejdou všechny plány vedle sebe.": "Plans: the Compare plans table shows the price, and on a phone all plans fit side by side.",
  "Anglická verze: data jako „4 Dec“ místo „04/12“, i v kalendáři zpráv, v Plánu dne a v Backtestu.": "English version: dates such as “4 Dec” instead of “04/12”, also in the news calendar, the daily plan and Backtest.",
  "S účtem se odpovědi uloží i k účtu, bez něj zůstanou jen v tomto prohlížeči.": "With an account your answers are saved to it too; without one they stay only in this browser.",
- "Model 2022 krok za krokem s kvízem, shrnutí dvanácti měsíců core contentu ze soukromého mentorshipu, jeden obchodní den od přípravy po večerní kontrolu a časté omyly Nově i masterclass o zlatě (GC, MGC a XAUUSD).": "Model 2022 step by step with a quiz, a summary of the twelve months of core content from the private mentorship, one trading day from preparation to the evening review, and common mistakes Now also a gold masterclass (GC, MGC and XAUUSD)."
+ "Model 2022 krok za krokem s kvízem, shrnutí dvanácti měsíců core contentu ze soukromého mentorshipu, jeden obchodní den od přípravy po večerní kontrolu a časté omyly Nově i masterclass o zlatě (GC, MGC a XAUUSD).": "Model 2022 step by step with a quiz, a summary of the twelve months of core content from the private mentorship, one trading day from preparation to the evening review, and common mistakes Now also a gold masterclass (GC, MGC and XAUUSD).",
+ "Nainstalovat aplikaci": "Install the app",
+ "Tape si přidáš na plochu telefonu nebo počítače jako aplikaci. Po prvním otevření funguje i bez připojení.": "Add Tape to your phone or computer as an app. After the first launch it works offline too.",
+ "Tape jako aplikace": "Tape as an app",
+ "Přidej si Tape na plochu. Otevře se jedním klepnutím, na celou obrazovku.": "Add Tape to your home screen. It opens with one tap, full screen.",
+ "Nainstalovat": "Install",
+ "Aplikace": "App",
+ "Tape teď běží jako aplikace z plochy.": "Tape is running as an app from your home screen.",
+ "Přidej si Tape na plochu telefonu nebo počítače. Otevře se jedním klepnutím, na celou obrazovku a funguje i bez připojení.": "Add Tape to your phone or computer home screen. It opens with one tap, full screen, and works offline too.",
+ "✓ Nainstalováno": "✓ Installed",
+ "Dolary se počítají pro NQ, MNQ, ES, MES a zlato GC a MGC z cen a počtu kontraktů. Poplatek za kontrakt nastavíš v Nastavení.": "Dollars are calculated for NQ, MNQ, ES, MES and gold GC and MGC from prices and the number of contracts. You set the fee per contract in Settings."
 }
