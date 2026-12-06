@@ -3027,7 +3027,7 @@ html body .empty.es{flex-direction:row;align-items:center;gap:18px;padding:20px 
 .l-nav-d{font-size:11.5px;color:var(--muted)}
 .l-gap{display:grid;gap:8px;margin:0 0 14px;padding:0 0 14px;border-bottom:1px solid var(--line)} .l-gap p{margin:0}
 .l-fib .fgrid{margin:6px 0 0} .l-fib .seg{margin-top:8px;max-width:260px}
-.l-kz .chips{margin-top:8px} .l-kz .chip{min-height:44px} .l-kz .l-fib-r{grid-template-columns:58px minmax(0,1fr) auto} .l-kz .l-fib-r>span:nth-child(2){white-space:nowrap} .l-kz-day{margin:0 0 4px;font-weight:700} .l-kz-d{display:block;color:var(--muted);font-size:12px;white-space:normal}
+.l-sb .chips{margin-top:8px} .l-sb .chip{min-height:44px} .l-sb .l-fib-r{grid-template-columns:50px minmax(0,1fr) auto;gap:8px} .l-kz .chips{margin-top:8px} .l-kz .chip{min-height:44px} .l-kz .l-fib-r{grid-template-columns:58px minmax(0,1fr) auto} .l-kz .l-fib-r>span:nth-child(2){white-space:nowrap} .l-kz-day{margin:0 0 4px;font-weight:700} .l-kz-d{display:block;color:var(--muted);font-size:12px;white-space:normal}
 .l-tick .seg{grid-template-columns:repeat(4,minmax(0,1fr));max-width:360px}
 .l-risk .seg{grid-template-columns:repeat(4,minmax(0,1fr));max-width:360px} .l-risk .seg button{min-height:44px} .l-risk .seg button[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 18%,transparent);border-color:var(--accent)}
 .l-tick .seg button{min-height:44px} .l-op .seg button{min-height:44px} .l-op .l-fib-r{grid-template-columns:50px minmax(0,1fr) auto;gap:8px}
@@ -8314,7 +8314,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     w.appendChild(g); w.appendChild(out); calc(); return mk(w); }
   // the lesson about killzones: the reader picks a day and a New York time and sees every killzone in their own time that day, so the weeks around the clock change are visible
   function kzTry(l){
-    const tm = Array.isArray(l.terms) ? l.terms : []; if (!tm.includes("killzone")) return null;
+    const tm = Array.isArray(l.terms) ? l.terms : []; if (!tm.includes("killzone") || tm[0] === "silver-bullet") return null;
     const en = cfg.lang === "en", NY = "America/New_York", KZ = [["Asie", "Asia", 1200, 1320], ["Londýn", "London", 120, 300], ["NY AM", "NY AM", 510, 660], ["NY PM", "NY PM", 810, 960]];
     const mk = n => { if (en){ const tw = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let x; while ((x = tw.nextNode())) x.__en = x.nodeValue; } return n; };
     const parts = (t, tz) => { const p = {}; new Intl.DateTimeFormat("en-US", {timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23"}).formatToParts(new Date(t)).forEach(x => { p[x.type] = x.value; }); return p; };
@@ -8353,6 +8353,48 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
       const dtx = dh === 0 ? (en ? "Your device is set to New York time." : "Tvoje zařízení je v newyorském čase.") : (en ? "Your time is " + (dh > 0 ? "+" : "−") + hm(Math.abs(dh)).replace(":00", "") + " h against New York that day" : "Tvůj čas je ten den proti New Yorku " + (dh > 0 ? "+" : "−") + hm(Math.abs(dh)).replace(":00", "") + " h") + (loc === "Europe/Prague" && dh === 300 ? (en ? ", only five hours: the US and Europe change the clocks on different days, so every window is an hour earlier here." : ", jen pět hodin: USA a Evropa mění čas v jiné dny, takže jsou všechna okna u nás o hodinu dřív.") : ".");
       const cl = dw === 6 || (dw === 5 && T >= 1020) || (dw === 0 && T < 1080);
       out.appendChild(mk(el("p","small muted", dtx + (cl ? (en ? " Futures are closed at that time, they reopen on Sunday at 18:00 New York time." : " V tu dobu jsou futures zavřené, otevírají v neděli v 18:00 newyorského času.") : "") + (en ? " Just a time conversion for practice, not a trade recommendation." : " Jen převod času pro procvičení, ne doporučení k obchodu.")))); }
+    w.appendChild(g); w.appendChild(ch); w.appendChild(out); calc(); return mk(w); }
+  // the lesson about Silver Bullet: the reader types when the sweep, the gap and the entry came (New York time) and sees which window it was, the window in their own time and whether the whole setup fits inside it
+  function sbTry(l){
+    const tm = Array.isArray(l.terms) ? l.terms : []; if (tm[0] !== "silver-bullet") return null;
+    const en = cfg.lang === "en", NY = "America/New_York", W = [["Londýnské okno", "London window", 180, 240], ["Dopolední okno", "Morning window", 600, 660], ["Odpolední okno", "Afternoon window", 840, 900]];
+    const m = sbTry.m || (sbTry.m = {s: "10:05", f: "10:12", e: "10:20"});
+    const mk = n => { if (en){ const tw = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let x; while ((x = tw.nextNode())) x.__en = x.nodeValue; } return n; };
+    const parts = (t, tz) => { const p = {}; new Intl.DateTimeFormat("en-US", {timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23"}).formatToParts(new Date(t)).forEach(x => { p[x.type] = x.value; }); return p; };
+    const off = (t, tz) => { const p = parts(t, tz); return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute) - Math.floor(t / 60000) * 60000; };
+    const loc = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch(e){ return ""; } })();
+    const hm = x => { x = ((x % 1440) + 1440) % 1440; return Math.floor(x / 60) + ":" + String(x % 60).padStart(2, "0"); };
+    const pt = v => { const r = /^(\d{1,2})[:.]?(\d{2})$/.exec(String(v || "").trim()); return r && +r[1] < 24 && +r[2] < 60 ? +r[1] * 60 + +r[2] : NaN; };
+    // the window in the reader's time on today's New York date, empty when the browser cannot convert or the device is on New York time
+    const mine = (a, b) => { try { if (!loc || loc === NY) return ""; const p = parts(Date.now(), NY), d = [+p.year, +p.month - 1, +p.day];
+      const lt = mins => { const b0 = Date.UTC(d[0], d[1], d[2], 0, mins); let t = b0; for (let i = 0; i < 3; i++) t = b0 - off(t, NY); const q = parts(t, loc); return hm((+q.hour % 24) * 60 + +q.minute); };
+      return lt(a) + "–" + lt(b); } catch(e){ return ""; } };
+    const w = el("div","box l-fib l-sb"), g = el("div","fgrid"), ch = el("div","chips"), out = el("div","l-fib-out");
+    w.setAttribute("role", "group"); w.setAttribute("aria-label", en ? "Try it: is it a Silver Bullet?" : "Vyzkoušej si: je to Silver Bullet?"); out.setAttribute("aria-live", "polite");
+    w.appendChild(el("b", null, en ? "Try it yourself" : "Vyzkoušej si"));
+    w.appendChild(el("span", null, en ? "Type when the sweep came, when the displacement left the fair value gap and when price came back into it for the entry, all in New York time. You will see which window it was and whether the whole setup fits inside it." : "Zadej, kdy přišel sweep, kdy displacement nechal fair value gap a kdy se cena do mezery vrátila ke vstupu, vše v newyorském čase. Uvidíš, které okno to bylo a jestli se do něj vešel celý setup."));
+    const ins = {};
+    const fld = (cz, e, k) => { const lb = el("label", null, en ? e : cz), i = el("input"); i.type = "text"; i.setAttribute("inputmode", "numeric"); i.maxLength = 5; i.placeholder = "10:05"; i.autocomplete = "off"; i.value = m[k]; i.addEventListener("input", () => { m[k] = i.value; calc(); }); lb.appendChild(i); g.appendChild(lb); ins[k] = i; };
+    fld("Sweep", "Sweep", "s"); fld("FVG vznikl", "FVG formed", "f"); fld("Vstup v mezeře", "Entry in the gap", "e");
+    [["Příklad z lekce", "Lesson example", "10:05", "10:12", "10:20"], ["Mezera až po 11:00", "Gap after 11:00", "10:40", "11:20", "11:25"], ["Sweep před oknem", "Sweep before the window", "9:50", "10:08", "10:15"]].forEach(o => { const b = el("button","chip", en ? o[1] : o[0]); b.type = "button";
+      b.addEventListener("click", () => { m.s = o[2]; m.f = o[3]; m.e = o[4]; ["s", "f", "e"].forEach(k => { ins[k].value = m[k]; }); calc(); }); ch.appendChild(b); });
+    const row = (k, t, v, c) => { const r = el("div","l-fib-r" + (c ? " " + c : "")); r.appendChild(el("span","k", k)); r.appendChild(el("span", null, t)); r.appendChild(el("span","p", v)); out.appendChild(mk(r)); };
+    function calc(){ clear(out); const S = pt(m.s), F = pt(m.f), E = pt(m.e);
+      if (![S, F, E].every(isFinite)){ out.appendChild(mk(el("p","small muted", en ? "Type three New York times, for example 10:05, 10:12 and 10:20." : "Zadej tři časy v New Yorku, třeba 10:05, 10:12 a 10:20."))); return; }
+      const inn = (z, x) => x >= z[2] && x < z[3], z = W.find(q => inn(q, E)) || W.find(q => inn(q, F)) || W.find(q => inn(q, S));
+      const at = x => !z ? "" : inn(z, x) ? (en ? "in the window" : "v okně") : x < z[2] ? (en ? "before the window" : "před oknem") : (en ? "after the window" : "po okně");
+      if (z){ const lc = mine(z[2], z[3]); out.appendChild(mk(el("p","l-kz-day", (en ? z[1] : z[0]) + ": NY " + hm(z[2]) + "–" + hm(z[3]) + (lc ? (en ? ", today " + lc + " your time" : ", dnes u tebe " + lc) : "")))); }
+      [[en ? "sweep" : "sweep", en ? "liquidity taken" : "výběr likvidity", S], ["FVG", en ? "displacement leaves the gap" : "displacement nechá mezeru", F], [en ? "entry" : "vstup", en ? "price back in the gap" : "návrat ceny do mezery", E]]
+        .forEach(r => { const a = at(r[2]); row(r[0], r[1] + (a ? " · " + a : ""), hm(r[2]), z && inn(z, r[2]) ? "ote" : ""); });
+      let tx;
+      if (!(S <= F && F <= E)) tx = en ? "The order does not fit. First the sweep, then the displacement that leaves the gap, and only then the return into the gap for the entry." : "Pořadí nesedí. Nejdřív sweep, pak displacement, který nechá mezeru, a teprve potom návrat do mezery ke vstupu.";
+      else if (!z) tx = en ? "None of the times falls into a Silver Bullet window (3–4, 10–11 and 14–15 New York time). It may be a trade by another model, but not a Silver Bullet." : "Žádný z časů nepadl do okna Silver Bullet (3–4, 10–11 a 14–15 newyorského času). Může to být obchod podle jiného modelu, ale Silver Bullet to není.";
+      else if ([S, F, E].every(x => inn(z, x))) tx = en ? "The whole setup is inside the window: sweep, displacement with the gap and the entry. By the model this counts as a Silver Bullet. The direction still comes from your bias and the stop goes behind the swing that took the liquidity." : "Celý setup je v okně: sweep, displacement s mezerou i vstup. Podle modelu to Silver Bullet je. Směr ti dál dává bias a stop patří za swing, který vybral likviditu.";
+      else if (F >= z[3] || E >= z[3]) tx = en ? "The " + (F >= z[3] ? "gap" : "entry") + " came only after the window closed at " + hm(z[3]) + ". The answer of that session is no trade, do not chase it just because you waited an hour." : (F >= z[3] ? "Mezera vznikla" : "Vstup přišel") + " až po konci okna v " + hm(z[3]) + ". Odpověď té seance je žádný obchod, nedobírej to jen proto, že jsi hodinu čekal.";
+      else if (S < z[2]) tx = en ? "The gap and the entry are in the window, but the sweep came before it, at " + hm(S) + ". In the window you wait for a fresh sweep, so do not count this as a Silver Bullet." : "Mezera i vstup jsou v okně, ale sweep přišel už před ním, v " + hm(S) + ". V okně čekáš na nový výběr likvidity, za Silver Bullet to nepočítej.";
+      else tx = en ? "The entry is in the window, but the gap formed before it, at " + hm(F) + ". Silver Bullet looks for a gap that forms inside the window." : "Vstup je v okně, ale mezera vznikla už před ním, v " + hm(F) + ". Silver Bullet hledá mezeru, která vznikne v okně.";
+      out.appendChild(mk(el("p", null, tx)));
+      out.appendChild(mk(el("p","small muted", en ? "The time only filters, it gives no edge by itself. Just practice in reading the model, not a trade recommendation." : "Čas je jen filtr, sám výhodu nedává. Jen procvičení modelu, ne doporučení k obchodu."))); }
     w.appendChild(g); w.appendChild(ch); w.appendChild(out); calc(); return mk(w); }
   // the lesson about opening prices: the reader types the midnight open, the 8:30 open, a price and the expected direction, and sees on which side of both lines the price sits and whether that fits the model
   function openTry(l){
@@ -8433,6 +8475,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     { const st = sessTry(l); if (st) box.appendChild(st); }
     { const fv = fvgTry(l); if (fv) box.appendChild(fv); }
     { const kz = kzTry(l); if (kz) box.appendChild(kz); }
+    { const sb = sbTry(l); if (sb) box.appendChild(sb); }
     { const pd = pdTry(l); if (pd) box.appendChild(pd); }
     { const rg = rangeTry(l); if (rg) box.appendChild(rg); }
     { const iv = ifvgTry(l); if (iv) box.appendChild(iv); }
