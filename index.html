@@ -16307,6 +16307,9 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
       gs.forEach(g => { const b = el("button", "glt l-tc", g.term || g.id); b.type = "button"; b.dataset.g = g.id; b.setAttribute("aria-haspopup", "dialog"); b.setAttribute("aria-expanded", "false"); b.title = LT("Co to znamená?", "What does it mean?"); w.appendChild(b); });
       meta.parentNode.insertBefore(w, meta.nextSibling); } catch(e){ if (window.console) console.error(e); } }
   { const _rlT = renderLesson; renderLesson = function(){ _rlT(); lTerms(); }; }
+  // daily lessons: glossary terms in the paragraphs, the example and the takeaway open their meaning in place, each term once per lesson, like the course lessons and topics
+  { const _rlG = renderLesson; renderLesson = function(){ _rlG(); try { const box = $("l-body"); if (!box || !glossary.length || box.querySelector(".pl-veil, .plan-veil")) return; const ns = [];
+      box.querySelectorAll(':scope > p.l-p, :scope > div[class="box"] > span').forEach(n => ns.push(n)); if (ns.length) glLink(ns, {}); } catch(e){ if (window.console) console.error(e); } }; }
   // daily lessons: read the lesson aloud (title, paragraphs, example, remember) with the browser's own voice, like the course lessons; answering the quiz does not stop it
   { const SS = window.speechSynthesis;
     if (SS && window.SpeechSynthesisUtterance){
