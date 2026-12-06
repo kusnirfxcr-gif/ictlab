@@ -9049,7 +9049,8 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
   const tAcct = t => t.acct || "main";
   const tNet = t => (t.usd == null || !isFinite(Number(t.usd))) ? null : Number(t.usd) - (Number(t.fee) || 0);
   const usd = v => { const r = Math.round(v) + 0; return (r < 0 ? "−" : r > 0 ? "+" : "") + "$" + Math.abs(r).toLocaleString(NLOC()); };
-  const fmtU = (v, unit) => unit === "$" ? usd(v) : sgn(v).replace(/^-/, "−") + " R";
+  const r2f = v => (Math.round(v * 100) / 100 + 0).toLocaleString(NLOC(), {minimumFractionDigits: 2, maximumFractionDigits: 2}); // always two decimals: 2,00 · 0,63
+  const fmtU = (v, unit) => unit === "$" ? usd(v) : (Math.round(v * 100) ? (v > 0 ? "+" : "−") + r2f(Math.abs(v)) : "0") + " R";
   function jStats(tr, unit){
     const rs = unit === "$" ? tr.map(tNet).filter(v => v != null) : tr.map(t => Number(t.r) || 0);
     const n = rs.length, wins = rs.filter(r => r > 0), losses = rs.filter(r => r < 0);
@@ -9613,7 +9614,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     $("d-sub").textContent = tr.length ? Math.round(st.winrate) + " % winrate · " + st.wins + " zisků / " + st.losses + " ztrát · za 7 dní " + sgn(ws.total) + " R" : "Čti graf. Veď deník. Zlepšuj se každý den.";
     const box = $("d-perf"); clear(box);
     if (tr.length){
-      const g = el("div","tiles"); g.appendChild(tile("Obchodů", String(st.n))); g.appendChild(tile("Průměr", sgn(st.avg) + " R")); g.appendChild(tile("Profit factor", st.pf == null ? "–" : fnum(Math.round(st.pf * 100) / 100))); g.appendChild(tile("Max. drawdown", fnum(Math.round(st.dd * 100) / 100) + " R"));
+      const g = el("div","tiles"); g.appendChild(tile("Obchodů", String(st.n))); g.appendChild(tile("Průměr", fmtU(st.avg, "R"))); g.appendChild(tile("Profit factor", st.pf == null ? "–" : r2f(st.pf))); g.appendChild(tile("Max. drawdown", r2f(st.dd) + " R"));
       box.appendChild(g); const eq = equityFig(tr); if (eq) box.appendChild(eq);
     }
     const due = glossary.length ? fcDue().length : 0, nextT = pa.find(t => !(lp.seen || {})[t.id]);
@@ -10802,9 +10803,9 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
     Array.prototype.forEach.call($("j-unit").children, b => b.setAttribute("aria-pressed", String(b.dataset.u === unit)));
     if (!tr.length){ const e = el("div","empty"); e.appendChild(el("b", null, jr.trades.length ? "Filtru neodpovídá žádný obchod." : "Statistiky se objeví po prvním obchodu.")); e.appendChild(el("span", null, "Od pěti obchodů začínají dávat smysl, od třiceti se na ně dá spolehnout víc.")); box.appendChild(e); }
     else {
-      const g = el("div","tiles"), n2 = v => fnum(Math.round(v * 100) / 100);
+      const g = el("div","tiles"), n2 = r2f;
       g.appendChild(tile("Celkem", fmtU(st.total, unit), st.total >= 0 ? "pos" : "neg")); g.appendChild(tile("Winrate", Math.round(st.winrate) + " %")); g.appendChild(tile("Průměr na obchod", fmtU(st.avg, unit)));
-      g.appendChild(tile("Profit factor", st.pf == null ? "–" : n2(st.pf))); g.appendChild(tile("Max. drawdown", unit === "$" ? "$" + Math.round(st.dd).toLocaleString(NLOC()) : fnum(Math.round(st.dd * 100) / 100) + " R")); { const beN = st.n - st.wins - st.losses, beT = tile("Zisk / ztráta", st.wins + " / " + st.losses + (beN > 0 ? " · " + beN + " BE" : "")); if (beN > 0) beT.title = cfg.lang === "en" ? beN + (beN === 1 ? " trade ended" : " trades ended") + " at breakeven (BE). Win rate counts them as trades that did not win." : (beN === 1 ? "1 obchod skončil" : beN < 5 ? beN + " obchody skončily" : beN + " obchodů skončilo") + " na nule (BE). Winrate je počítá mezi obchody, které nevyhrály."; g.appendChild(beT); }
+      g.appendChild(tile("Profit factor", st.pf == null ? "–" : n2(st.pf))); g.appendChild(tile("Max. drawdown", unit === "$" ? "$" + Math.round(st.dd).toLocaleString(NLOC()) : r2f(st.dd) + " R")); { const beN = st.n - st.wins - st.losses, beT = tile("Zisk / ztráta", st.wins + " / " + st.losses + (beN > 0 ? " · " + beN + " BE" : "")); if (beN > 0) beT.title = cfg.lang === "en" ? beN + (beN === 1 ? " trade ended" : " trades ended") + " at breakeven (BE). Win rate counts them as trades that did not win." : (beN === 1 ? "1 obchod skončil" : beN < 5 ? beN + " obchody skončily" : beN + " obchodů skončilo") + " na nule (BE). Winrate je počítá mezi obchody, které nevyhrály."; g.appendChild(beT); }
       g.appendChild(tile("Průměrný zisk", st.wins ? fmtU(st.avgWin, unit) : "–")); g.appendChild(tile("Průměrná ztráta", st.losses ? fmtU(st.avgLoss, unit) : "–")); g.appendChild(tile("Nejdelší série ztrát", String(st.streak)));
       const xEn = cfg.lang === "en", xRs = unit === "$" ? tr.map(tNet).filter(v => v != null) : tr.map(t => Number(t.r) || 0), xT = (a, b, c) => { const x = tile(a, b, c); x.querySelectorAll("span,b").forEach(n => { if (xEn && n.firstChild) n.firstChild.__en = n.firstChild.nodeValue; }); return x; };
       let xRun = 0, xWs = 0; xRs.forEach(v => { xRun = v > 0 ? xRun + 1 : 0; xWs = Math.max(xWs, xRun); }); const xBest = xRs.length ? Math.max.apply(null, xRs) : 0, xWorst = xRs.length ? Math.min.apply(null, xRs) : 0;
