@@ -15534,7 +15534,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
     const pts = el("ul", "gate-pts");
     [["learn", "Škola krok za krokem", "School, step by step", "Lekce na vlastních grafech, od základů po Model 2022.", "Lessons on our own charts, from the basics to Model 2022."],
      ["chart", "Čtení grafu každý den", "Daily chart read", "Jedna cvičná scéna denně a tři otázky. Pět minut tréninku.", "One practice scene a day and three questions. Five minutes of training."],
-     ["journal", "Deník a Zrcadlo chyb", "Journal and Mirror of mistakes", "Obchody, statistiky a opakující se chyby. Import z Tradovate.", "Trades, statistics and recurring mistakes. Tradovate import."],
+     ["journal", "Deník a Zrcadlo chyb", "Journal and Mirror of mistakes", "Obchody, statistiky a opakující se chyby. Import z Tradovate i z CSV jiných platforem.", "Trades, statistics and recurring mistakes. Import from Tradovate or a CSV from other platforms."],
      ["replay", "Replay a zkouška", "Replay and exam", "Projdi si den svíčku po svíčce a otestuj svoji disciplínu.", "Walk through a day candle by candle and test your discipline."]
     ].forEach(p => { const li = el("li"), ic = el("span", "gi"), tx = el("div"); ic.innerHTML = '<svg class="ia" viewBox="0 0 24 24" aria-hidden="true">' + (TICO[p[0]] || "") + "</svg>"; tx.appendChild(gT("b", null, p[1], p[2])); tx.appendChild(gT("span", null, p[3], p[4])); li.appendChild(ic); li.appendChild(tx); pts.appendChild(li); });
     more.appendChild(pts);
