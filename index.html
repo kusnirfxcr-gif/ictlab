@@ -3538,6 +3538,12 @@ html body .wel-cmp tbody th{text-align:left;font:500 13px/1.4 Inter;color:#e4e4e
 @media (max-width:699px){html body .wel-cmp table{min-width:520px;font-size:12.5px}html body .wel-cmp tbody th{width:auto;min-width:118px;max-width:130px;font-size:12.5px}html body .wel-cmp th,html body .wel-cmp td{padding:10px 7px}}
 html body .wel-cmp tbody th,html body .wel-cmp thead th:first-child{position:sticky;left:0;z-index:1;background:#0c0c0f}
 html body .wel-cmp tfoot th{font:650 13.5px/1.25 Inter;color:#f4f4f6}html body .wel-cmp tfoot th.best{color:#c4b5fd}html body .wel-cmp tfoot small{display:block;margin-top:3px;font:500 11px/1.2 Inter;color:var(--wem)}html body .wel-cmp tfoot th:first-child{position:sticky;left:0;z-index:1;background:#0c0c0f}
+/* a way to pick the plan right under the comparison, so nobody has to scroll back up to the cards */
+html body .wel-cmp tr.cmp-go td{border-top:0;padding-top:2px;padding-bottom:12px}html body .wel-cmp tr.cmp-go th{border-top:0;position:sticky;left:0;z-index:1;background:#0c0c0f}
+html body .wel-cmp .cmp-gb{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--wel);background:rgba(255,255,255,.05);color:#f4f4f6;font:600 12.5px/1.15 Inter;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;transition:background .2s,border-color .2s;-webkit-tap-highlight-color:transparent}
+html body .wel-cmp .cmp-gb:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22)}html body .wel-cmp .cmp-gb:focus-visible{outline:2px solid #c4b5fd;outline-offset:2px}
+html body .wel-cmp .cmp-gb.pri{background:#f4f4f6;color:#0a0a0d;border-color:transparent}html body .wel-cmp .cmp-gb.pri:hover{background:#fff}
+@media (max-width:559px){html body .wel-cmp tr.cmp-go td{padding:2px 3px 10px}html body .wel-cmp .cmp-gb{width:100%;padding:4px 4px;font-size:11px;white-space:normal;text-align:center}}
 html body .wel-cmp td.y svg{width:16px;height:16px;fill:none;stroke:var(--weg);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
 html body .wel-cmp td.n i{font-style:normal;color:#55555e}
 html body .wel-cmp .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -16098,7 +16104,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
       return '<div class="wel-pc rv' + (p.best ? " best" : "") + (p.soon ? " soon" : "") + '"><div class="t"><h3>' + nm + "</h3>" + bd + '</div><p class="tg">' + tg + '</p><div class="pr">' + pr + "</div><ul>" + items + "</ul>" + (p.note ? '<p class="nt">' + esc(p.note[en ? 1 : 0]) + "</p>" : "") + btn + "</div>"; }).join("");
     return '<section class="wel-sec wel-pls" data-k="plans"><div class="ww"><p class="wel-k rv">' + esc(T.k5) + '</p><h2 class="rv ws">' + esc(T.h5a) + '<span class="m">' + esc(T.h5b) + '</span></h2><p class="wel-p rv">' + esc(T.p5) + "</p>"
       + '<div class="wel-per rv" role="group" aria-label="' + esc(T.k5) + '"><button type="button" data-per="m" aria-pressed="true">' + esc(T.pm) + '</button><button type="button" data-per="y" aria-pressed="false">' + esc(T.py) + "<em>" + esc(T.pyx) + "</em></button></div>"
-      + '<div class="wel-plg">' + cards + '</div><p class="wel-pn rv"></p>' + welCmpHtml(en, esc, ck) + '</div></section>'
+      + '<div class="wel-plg">' + cards + '</div><p class="wel-pn rv"></p>' + welCmpHtml(en, esc, ck, true) + '</div></section>'
       + '<section class="wel-sec" data-k="faq"><div class="ww"><p class="wel-k rv">' + esc(T.k6) + '</p><h2 class="rv ws">' + esc(T.h6) + '</h2><div class="wel-fq rv">'
       + T.fq.map(q => "<details" + (q[2] ? ' data-k="' + q[2] + '"' : "") + "><summary>" + esc(q[0]) + "</summary><p>" + esc(q[1]) + (q[3] ? " " + esc(q[3][1]) + '<a href="#" ' + (q[3][0] === "cmp" ? 'data-a="cmp"' : 'data-legal="' + q[3][0] + '"') + '>' + esc(q[3][2]) + "</a>" + esc(q[3][3]) : "") + "</p></details>").join("") + "</div></div></section>"; }
   // on a phone the plan comparison scrolls sideways: the right edge fades until the last column is in view, and the swipe hint goes once the table was moved
@@ -16108,7 +16114,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
   document.addEventListener("scroll", e => { const t = e.target; if (!t || !t.classList || !t.classList.contains("wel-cmpw")) return;
     try { t.classList.toggle("at-end", t.scrollLeft + t.clientWidth >= t.scrollWidth - 4); if (t.scrollLeft > 24 && t.parentNode) t.parentNode.classList.add("cmp-moved"); } catch(err){} }, true);
   // the plans side by side, feature by feature, folded under the cards so the difference is clear at a glance
-  function welCmpHtml(en, esc, ck){
+  function welCmpHtml(en, esc, ck, go){
     const Y = 1, N = 0, rows = [
       [["Kurz", "Course"], [["První 4 týdny", "First 4 weeks"], ["Celý", "Whole"], ["Celý", "Whole"], ["Celý", "Whole"]]],
       [["Obrázková témata", "Picture topics"], [["Prvních 6", "First 6"], ["Všechna", "All"], ["Všechna", "All"], ["Všechna", "All"]]],
@@ -16133,7 +16139,10 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
         return p.price ? '<td><b data-m="' + kc(p.price) + '" data-y="' + kc(p.year || p.price * 12) + '">' + kc(p.price) + '</b><small data-m="' + L("měsíčně", "a month") + '" data-y="' + L("ročně", "a year") + '">' + L("měsíčně", "a month") + "</small></td>" : "<td><b>" + L("Zdarma", "Free") + "</b><small>" + L("napořád", "forever") + "</small></td>"; }).join("") + "</tr>"
       + rows.map(r => '<tr><th scope="row">' + L(r[0][0], r[0][1]) + "</th>" + r[1].map(cell).join("") + "</tr>").join("") + "</tbody>"
       // the plan names again under the last row: on a phone the header has scrolled away by the time you reach the bottom of the table
-      + '<tfoot aria-hidden="true"><tr><th></th>' + PLANS.map(p => "<th" + (p.best ? ' class="best"' : "") + ">" + esc(p.name) + (p.soon ? "<small>" + L("Připravujeme", "Coming soon") + "</small>" : "") + "</th>").join("") + "</tr></tfoot></table></div></details>"; }
+      + '<tfoot><tr aria-hidden="true"><th></th>' + PLANS.map(p => "<th" + (p.best ? ' class="best"' : "") + ">" + esc(p.name) + (p.soon ? "<small>" + L("Připravujeme", "Coming soon") + "</small>" : "") + "</th>").join("") + "</tr>"
+      // on the welcome page a button under each plan: picked straight from the table, the same way as from its card
+      + (go ? '<tr class="cmp-go"><th><span class="sr">' + L("Vybrat plán", "Pick a plan") + "</span></th>" + PLANS.map(p => "<td>" + (p.price ? '<button type="button" class="cmp-gb' + (p.best ? " pri" : "") + '" data-a="buy" data-plan="' + p.id + '" aria-label="' + L("Vybrat ", "Choose ") + esc(p.name) + '">' + L("Vybrat", "Choose") + "</button>" : '<button type="button" class="cmp-gb" data-a="up" aria-label="' + L("Začít zdarma s plánem ", "Start for free with ") + esc(p.name) + '">' + L("Začít zdarma", "Start free") + "</button>") + "</td>").join("") + "</tr>" : "")
+      + "</tfoot></table></div></details>"; }
   function welPer(w, yr){ w._yr = yr; w.querySelectorAll("[data-per]").forEach(b => b.setAttribute("aria-pressed", String((b.dataset.per === "y") === yr))); w.querySelectorAll(".wel-pc [data-m], .wel-cmp [data-m]").forEach(n => { n.textContent = yr ? n.dataset.y : n.dataset.m; }); welPlanPaint(w); }
   // button labels follow the selling switch: Buy when the payment link exists, otherwise Choose (or I'm interested for a plan still being prepared)
   // a new product without reviews: show that it keeps improving, with the latest entry of What's new (the list in #novinky)
@@ -16151,6 +16160,9 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
     try { const ct = w.querySelector(".wel-ct"), em = st && st.op && st.op.email; if (ct){ const good = typeof em === "string" && /^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(em); ct.hidden = !good; if (good) ct.href = "mailto:" + em; } } catch(e){}
     w.querySelectorAll('.wel-pc [data-a="buy"]').forEach(b => { const p = planOf(b.dataset.plan), lb = b.querySelector(".lb"); if (!p || !lb) return; const link = on && (ok(pay[p.id + (w._yr ? "_year" : "")]) || ok(pay[p.id]));
       lb.textContent = p.soon && !link ? T.wantB : (link ? T.buyB : T.pickB) + " " + p.name; });
+    // the same plan buttons under the comparison table: a short word, the plan's name stays in the column head and in the label read aloud
+    w.querySelectorAll('.wel-cmp [data-a="buy"]').forEach(b => { const p = planOf(b.dataset.plan); if (!p) return; const link = on && (ok(pay[p.id + (w._yr ? "_year" : "")]) || ok(pay[p.id]));
+      b.textContent = p.soon && !link ? T.wantB : link ? T.buyB : T.pickB; b.setAttribute("aria-label", (p.soon && !link ? T.wantB : (link ? T.buyB : T.pickB) + " " + p.name) + (p.soon && !link ? ": " + p.name : "")); });
     const sell = on && PLANS.some(p => ok(pay[p.id])), n = w.querySelector(".wel-pn"); if (n) n.textContent = sell ? T.pnOn : T.pnOff;
     // the heading and intro promise payment only while paid plans can really be bought
     try { const hm = w.querySelector(".wel-pls h2 .m"), hp = w.querySelector(".wel-pls .ww > .wel-p"); if (hm) hm.textContent = sell ? T.h5b : T.h5bOff; if (hp) hp.textContent = sell ? T.p5 : T.p5Off; } catch(e){}
