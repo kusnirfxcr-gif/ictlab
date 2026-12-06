@@ -10932,9 +10932,10 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
       const ebx = edgeBox(tr.map(t => Number(t.r) || 0), "obchodu"); if (ebx) box.appendChild(ebx);
       if (unit === "$" && st.n < tr.length) box.appendChild(el("p","small muted", pl(tr.length - st.n, "obchod nemá", "obchody nemají", "obchodů nemá") + " částku v dolarech a v tomto pohledu chybí."));
       const eq = equityFig(tr, unit); if (eq) box.appendChild(eq); const ddf = ddFig(tr, unit); if (ddf) box.appendChild(ddf); const rlf = rollFig(tr, unit); if (rlf) box.appendChild(rlf); const dbf = dayBarsFig(tr, unit); if (dbf) box.appendChild(dbf);
+      // MAE and MFE are distances in points: a value typed with a minus counts the same as without it, like in the trade detail
       const mm = tr.filter(t => t.mfe != null && t.entry != null && t.stop != null && t.entry !== t.stop);
-      if (mm.length >= 5){ const rk = t => Math.abs(t.entry - t.stop), mfe = mm.reduce((s, t) => s + t.mfe / rk(t), 0) / mm.length, got = mm.reduce((s, t) => s + (Number(t.r) || 0), 0) / mm.length, ma = mm.filter(t => t.mae != null), g2 = el("div","tiles");
-        g2.appendChild(tile("Průměrné MFE", n2(mfe) + " R")); g2.appendChild(tile("Z toho získáno", sgn(got) + " R")); if (ma.length) g2.appendChild(tile("Průměrné MAE", n2(ma.reduce((s, t) => s + t.mae / rk(t), 0) / ma.length) + " R"));
+      if (mm.length >= 5){ const rk = t => Math.abs(t.entry - t.stop), mfe = mm.reduce((s, t) => s + Math.abs(Number(t.mfe)) / rk(t), 0) / mm.length, got = mm.reduce((s, t) => s + (Number(t.r) || 0), 0) / mm.length, ma = mm.filter(t => t.mae != null), g2 = el("div","tiles");
+        g2.appendChild(tile("Průměrné MFE", n2(mfe) + " R")); g2.appendChild(tile("Z toho získáno", sgn(got) + " R")); if (ma.length) g2.appendChild(tile("Průměrné MAE", n2(ma.reduce((s, t) => s + Math.abs(Number(t.mae)) / rk(t), 0) / ma.length) + " R"));
         box.appendChild(g2); box.appendChild(el("p","small muted","MFE je největší pohyb ve tvůj prospěch. Velký rozdíl mezi MFE a získaným výsledkem znamená, že cíle nebo řízení obchodu nechávají zisk na stole.")); }
       // how deep the winning trades went against you before they paid (MAE in R)
       { const wM = tr.filter(t => t.mae != null && t.entry != null && t.stop != null && t.entry !== t.stop && (Number(t.r) || 0) > 0).map(t => Math.abs(Number(t.mae)) / Math.abs(t.entry - t.stop)).filter(v => isFinite(v)).sort((a, b) => a - b);
