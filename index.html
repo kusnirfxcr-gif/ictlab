@@ -10500,6 +10500,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
     const fEntry = inp(null, nv(t.entry), "", "decimal"), fStop = inp(null, nv(t.stop), "", "decimal"), fExit = inp(null, nv(t.exit), "", "decimal"), fTp = inp(null, nv(t.tp), "", "decimal"), fQty = inp(null, nv(t.qty), "1", "numeric");
     g2.appendChild(lab("Vstup", fEntry)); g2.appendChild(lab("Výstup", fExit)); g2.appendChild(lab("Stop loss", fStop)); g2.appendChild(lab("Cíl (take profit)", fTp, "adv")); g2.appendChild(lab("Kontrakty", fQty));
     const fR = inp(null, nv(t.r), "např. 2 či -1"), fUsd = inp(null, nv(t.usd), "dopočte se");
+    let autoR = "", autoUsd = "", handR = fR.value, handUsd = fUsd.value;
     g2.appendChild(lab("Výsledek v R", fR)); g2.appendChild(lab("Výsledek v $", fUsd));
     const rrLine = el("p","tf-rr wide adv"); g2.appendChild(rrLine);
     const fTsx = dtField(t.tsx || "", fZone, {empty: true, base: () => fTs.dateIn.value, from: () => fTs.value}), fTp1 = inp(null, nv(t.tp1), "", "decimal"), fTp1p = inp(null, nv(t.tp1pct), "například 50", "numeric"), fFee = inp(null, nv(t.fee), "0", "decimal"), fMae = inp(null, nv(t.mae), "", "decimal"), fMfe = inp(null, nv(t.mfe), "", "decimal");
@@ -10548,9 +10549,11 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
     const read = () => ({dir: dir, sym: fSym.value, entry: num(fEntry.value), stop: num(fStop.value), exit: num(fExit.value), qty: num(fQty.value), tp1: num(fTp1.value), tp1pct: num(fTp1p.value)});
     const paintLive = () => { const r = num(fR.value); live.textContent = isFinite(r) ? sgn(r) + " R" : ""; live.className = "tf-live" + (isFinite(r) ? (r >= 0 ? " pos" : " neg") : "");
       const e = num(fEntry.value), sp = num(fStop.value), tp = num(fTp.value); rrLine.textContent = isFinite(e) && isFinite(sp) && isFinite(tp) && e !== sp ? "Plánované RR 1 : " + fnum(Math.round(Math.abs(tp - e) / Math.abs(e - sp) * 100) / 100) : ""; rrLine.hidden = !rrLine.textContent; };
-    const calc = () => { const c = calcTrade(read()); if (isFinite(c.r)) fR.value = nv(c.r); if (isFinite(c.usd)) fUsd.value = nv(c.usd);
+    const calc = () => { const c = calcTrade(read()); // a value the form filled in itself goes back to what was typed by hand when the prices no longer give a result (an exit deleted or still half typed)
+      if (isFinite(c.r)){ fR.value = autoR = nv(c.r); } else if (autoR !== "" && fR.value === autoR){ fR.value = handR; autoR = ""; }
+      if (isFinite(c.usd)){ fUsd.value = autoUsd = nv(c.usd); } else if (autoUsd !== "" && fUsd.value === autoUsd){ fUsd.value = handUsd; autoUsd = ""; }
       const q = num(fQty.value), pc = num(cfg.fee); if (isFinite(pc) && pc > 0 && isFinite(q) && q > 0 && (fFee.value === "" || fFee.value === autoFee)){ autoFee = nv(Math.round(pc * q * 100) / 100); fFee.value = autoFee; } paintLive(); };
-    [fEntry, fStop, fExit, fQty, fTp1, fTp1p].forEach(i => i.addEventListener("input", calc)); fSym.addEventListener("change", calc); [fR, fTp].forEach(i => i.addEventListener("input", paintLive));
+    [fEntry, fStop, fExit, fQty, fTp1, fTp1p].forEach(i => i.addEventListener("input", calc)); fSym.addEventListener("change", calc); [fR, fTp].forEach(i => i.addEventListener("input", paintLive)); fR.addEventListener("input", () => { handR = fR.value; autoR = ""; }); fUsd.addEventListener("input", () => { handUsd = fUsd.value; autoUsd = ""; });
     const wb = el("div","ptw"), warn = () => { clear(wb); if (editing || missed.checked) return; preTrade(dir, setupNow()).forEach(x => wb.appendChild(el("p","small ptl " + x[0], x[1]))); };
     missed.addEventListener("change", warn); body.appendChild(wb);
     bar.appendChild(saveB);
