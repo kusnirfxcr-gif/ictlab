@@ -451,6 +451,8 @@ body[data-view="prehled"] .rail{display:flex}
 /* phone: two tiles per row, so an odd last tile (e.g. Win rate in the weekly summary) takes the whole row instead of leaving an empty hole beside it */
 @media (max-width:559px){.tiles>.tile:nth-child(odd):last-child{grid-column:1/-1}}
 .tile b{font-size:21px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tile-sub{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tile-go{cursor:pointer}
 .pos{color:var(--good)} .neg{color:var(--bad)}
 .jr{font-variant-numeric:tabular-nums;white-space:nowrap}
 .rrow{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:7px 0;border-bottom:1px solid var(--line)}
@@ -11040,7 +11042,14 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
       g.appendChild(tile("Průměrný zisk", st.wins ? fmtU(st.avgWin, unit) : "–")); g.appendChild(tile("Průměrná ztráta", st.losses ? fmtU(st.avgLoss, unit) : "–")); g.appendChild(tile("Nejdelší série ztrát", String(st.streak)));
       const xEn = cfg.lang === "en", xRs = unit === "$" ? tr.map(tNet).filter(v => v != null) : tr.map(t => Number(t.r) || 0), xT = (a, b, c) => { const x = tile(a, b, c); x.querySelectorAll("span,b").forEach(n => { if (xEn && n.firstChild) n.firstChild.__en = n.firstChild.nodeValue; }); return x; };
       let xRun = 0, xWs = 0; xRs.forEach(v => { xRun = v > 0 ? xRun + 1 : 0; xWs = Math.max(xWs, xRun); }); const xBest = xRs.length ? Math.max.apply(null, xRs) : 0, xWorst = xRs.length ? Math.min.apply(null, xRs) : 0;
-      g.appendChild(xT(xEn ? "Largest win" : "Největší zisk", xBest > 0 ? fmtU(xBest, unit) : "–", xBest > 0 ? "pos" : null)); g.appendChild(xT(xEn ? "Largest loss" : "Největší ztráta", xWorst < 0 ? fmtU(xWorst, unit) : "–", xWorst < 0 ? "neg" : null)); g.appendChild(xT(xEn ? "Longest winning streak" : "Nejdelší série zisků", String(xWs)));
+      // the largest win and loss name their trade (date and symbol) and open it on a tap
+      const xGo = (x, v) => { let t = null; for (let i = tr.length - 1; i >= 0 && !t; i--){ const tv = unit === "$" ? tNet(tr[i]) : Number(tr[i].r) || 0; if (tv === v) t = tr[i]; } if (!t) return x;
+        const d = new Date(t.ts), w = (isNaN(d) ? "" : d.toLocaleDateString(LOCD, {day: "numeric", month: xEn ? "short" : "numeric"})) + (t.sym ? (isNaN(d) ? "" : " · ") + t.sym : ""), go = () => { try { openTrade(t); } catch(e){} };
+        if (w){ const sb = el("small","tile-sub", w); if (xEn && sb.firstChild) sb.firstChild.__en = w; x.appendChild(sb); }
+        x.classList.add("tile-go"); x.tabIndex = 0; x.setAttribute("role","button"); x.title = xEn ? "Open the trade" : "Otevřít obchod";
+        { const sr = el("span","sr-only", xEn ? ", open the trade" : ", otevřít obchod"); if (xEn && sr.firstChild) sr.firstChild.__en = sr.firstChild.nodeValue; x.appendChild(sr); }
+        x.addEventListener("click", go); x.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); go(); } }); return x; };
+      g.appendChild(xBest > 0 ? xGo(xT(xEn ? "Largest win" : "Největší zisk", fmtU(xBest, unit), "pos"), xBest) : xT(xEn ? "Largest win" : "Největší zisk", "–", null)); g.appendChild(xWorst < 0 ? xGo(xT(xEn ? "Largest loss" : "Největší ztráta", fmtU(xWorst, unit), "neg"), xWorst) : xT(xEn ? "Largest loss" : "Největší ztráta", "–", null)); g.appendChild(xT(xEn ? "Longest winning streak" : "Nejdelší série zisků", String(xWs)));
       box.appendChild(g);
       if (xRs.length >= 10 && st.total > 0 && xBest >= st.total * .5){ const xp = el("p","small muted", xEn ? "Your largest win makes up " + Math.round(100 * xBest / st.total) + "% of the total result. Without it the result would be " + fmtU(st.total - xBest, unit) + ", so check whether the result rests on a single trade." : "Největší zisk tvoří " + Math.round(100 * xBest / st.total) + " % celkového výsledku. Bez něj by výsledek byl " + fmtU(st.total - xBest, unit) + ", takže zkontroluj, jestli celý výsledek nestojí na jediném obchodu."); if (xEn && xp.firstChild) xp.firstChild.__en = xp.firstChild.nodeValue; box.appendChild(xp); }
       // current streak, payoff ratio and recovery factor
