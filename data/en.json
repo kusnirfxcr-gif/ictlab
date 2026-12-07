@@ -2542,5 +2542,18 @@
  "Dolary se počítají pro NQ, MNQ, ES, MES a zlato GC a MGC z cen a počtu kontraktů. Poplatek za kontrakt nastavíš v Nastavení.": "Dollars are calculated for NQ, MNQ, ES, MES and gold GC and MGC from prices and the number of contracts. You set the fee per contract in Settings.",
  "Long proti shortu": "Long versus short",
  "Obchod: podrobný zápis": "Trade: detailed entry",
- "Jen na nule": "Breakeven only"
+ "Jen na nule": "Breakeven only",
+ "Tape je určený jen lidem starším 18 let. Založením účtu potvrzuješ, že ti 18 let už je.": "Tape is only for people aged 18 and over. By creating an account you confirm that you are at least 18.",
+ "Účet i se všemi daty na serveru můžeš kdykoli smazat v Nastavení, v části Záloha a data.": "You can delete your account, including all data on the server, at any time in Settings under Backup and data.",
+ "Plán Beginner je zdarma. Placené jsou plány Pro, Smart Money a Ultra. Aktuální ceny, délku období a obsah každého plánu najdeš v ceníku v aplikaci před zaplacením. Ceny jsou konečné.": "The Beginner plan is free. The Pro, Smart Money and Ultra plans are paid. You will find current prices, the length of the period and the content of each plan in the price list in the app before you pay. Prices are final.",
+ "Supabase (databáze a přihlášení), Cloudflare (hosting stránky a Hlídač, přes který chodí zprávy z TradingView), Google (přihlášení přes Google a písma u volitelných motivů vzhledu), Spotify a YouTube (jen když si pustíš hudbu), Anthropic (jen když si v AI kouči nastavíš vlastní klíč) a Stripe (platby).": "Supabase (database and sign-in), Cloudflare (hosting of the site and of Hlídač, which receives the messages from TradingView), Google (Google sign-in and the fonts of optional appearance themes), Spotify and YouTube (only when you play music), Anthropic (only if you set your own key in the AI coach) and Stripe (payments).",
+ "Tape není určený osobám mladším 18 let a jejich údaje vědomě nezpracováváme. Kdybychom zjistili, že účet patří nezletilému, smažeme ho.": "Tape is not intended for people under 18 and we do not knowingly process their data. If we learn that an account belongs to a minor, we delete it.",
+ "Hlavní písma Tape jsou uložená přímo na našem serveru. Jen volitelné motivy vzhledu si písmo stahují z Google Fonts; ty cookies nenastavují, ale Google přitom vidí IP adresu prohlížeče.": "The main Tape fonts are stored on our own server. Only optional appearance themes download their font from Google Fonts; they set no cookies, but Google sees the browser IP address.",
+ "Máš právo na přístup ke svým údajům, jejich opravu, výmaz, omezení zpracování, přenositelnost a právo vznést námitku. Data si můžeš kdykoli stáhnout v Nastavení a tamtéž smazat celý účet i se všemi daty na serveru (Záloha a data → Smazat účet).": "You have the right to access your data, have it corrected or erased, restrict its processing, take it with you and object. You can download your data at any time in Settings and delete the whole account there, including all data on the server (Backup and data → Delete account).",
+ "Smazat účet": "Delete account",
+ "Smaže účet a všechno, co je k němu uložené na serveru: deník, profil, příspěvky, zprávy a postup v učení. Placené předplatné nejdřív zruš v profilu. Doklady o platbách zůstávají u Stripe, jak vyžaduje zákon.": "Deletes the account and everything stored with it on the server: journal, profile, posts, messages and learning progress. Cancel a paid subscription in your profile first. Payment records stay with Stripe, as the law requires.",
+ "Založením účtu potvrzuješ, že ti je aspoň 18 let, a souhlasíš s ": "By creating an account you confirm that you are at least 18 and agree to the ",
+ "podmínkami": "terms",
+ ". Jak nakládáme s údaji: ": ". How we handle data: ",
+ "ochrana osobních údajů": "privacy policy"
 }

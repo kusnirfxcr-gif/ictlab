@@ -41,3 +41,22 @@ order by 1;
 select tablename as tabulka, policyname as pravidlo, cmd as akce, roles as kdo, qual as cteni, with_check as zapis
 from pg_policies where schemaname = 'public' and tablename like 'tape_%'
 order by tablename, cmd;
+
+-- 6) Delete my account (right to erasure). Called from Settings -> Backup and data -> Delete account.
+--    Deletes every row of the signed-in user in all tape_ tables (columns user_id, from_id, to_id) and then the
+--    sign-in account itself. Payment records stay at Stripe, where the law requires them to be kept.
+create or replace function public.tape_delete_me()
+returns void language plpgsql security definer set search_path = public, auth as $$
+declare me uuid := auth.uid(); r record;
+begin
+  if me is null then raise exception 'not signed in'; end if;
+  for r in select c.table_name, c.column_name from information_schema.columns c
+           join information_schema.tables t on t.table_schema = c.table_schema and t.table_name = c.table_name and t.table_type = 'BASE TABLE'
+           where c.table_schema = 'public' and c.table_name like 'tape\_%' and c.column_name in ('user_id','from_id','to_id') and c.data_type = 'uuid'
+  loop
+    execute format('delete from public.%I where %I = $1', r.table_name, r.column_name) using me;
+  end loop;
+  delete from auth.users where id = me;
+end $$;
+revoke all on function public.tape_delete_me() from public, anon;
+grant execute on function public.tape_delete_me() to authenticated;
