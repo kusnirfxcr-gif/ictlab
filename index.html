@@ -5895,6 +5895,14 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
 .hl-gold .hl-how{margin:6px 0 8px}
 .hl-goldmc{display:inline-block;margin-top:4px;font-weight:600;color:#f3cf5a;text-decoration:none}
 .hl-goldmc:hover{text-decoration:underline}
+
+/* contrast: small labels and calendar results readable on dark backgrounds (WCAG AA) */
+.tk-tx small,.tk-opt .tk-tx small,a .tk-tx small{color:#a3a3ad!important;opacity:1!important}
+.pf-f span i{color:#9a9aa3!important;opacity:1!important}
+.cal .dc.w b{color:#55e6a8}
+.cal .dc.l b{color:#ff8a8a}
+
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 </style>
 </head>
 <body>
@@ -14607,7 +14615,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
   }
   // ---------- top bar: one trade pill (detailed entry + quick entry) and a burning streak ----------
   { const tn = $("tb-new"), tq = $("tb-quick"); if (tn){ const w = el("span","tb-trade"); tn.parentNode.insertBefore(w, tn); w.appendChild(tn);
-      tn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Obchod</span>'; tn.title = "Podrobný zápis obchodu"; tn.setAttribute("aria-label","Podrobný zápis obchodu");
+      tn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Obchod</span>'; tn.title = "Podrobný zápis obchodu"; tn.setAttribute("aria-label","Obchod: podrobný zápis");
       if (tq){ w.appendChild(tq); tq.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 2.5 5 13.4h5.6l-1 8.1L18 10.4h-5.7z"/></svg>'; tq.title = "Rychlý zápis"; tq.setAttribute("aria-label","Rychlý zápis"); } } }
   const FIRE = '<span class="fire" aria-hidden="true"><svg viewBox="0 0 104 60" preserveAspectRatio="none"><defs><linearGradient id="fireG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff2a00"/><stop offset=".35" stop-color="#ff6a00"/><stop offset=".7" stop-color="#ffb21a"/><stop offset="1" stop-color="#fff1a8" stop-opacity="0"/></linearGradient><linearGradient id="fireB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#1d4ed8"/><stop offset=".4" stop-color="#3b82f6"/><stop offset=".75" stop-color="#93c5fd"/><stop offset="1" stop-color="#e0f2fe" stop-opacity="0"/></linearGradient></defs><g class="back"><path class="tg" style="--d:0.0s;--h:0.9" d="M-4 60 C-5 46 0 38 3 28 C5 21 4 12 7 3 C9 13 14 22 15 32 C17 44 17 52 16 60Z"/><path class="tg" style="--d:0.25s;--h:1.15" d="M8 60 C7 46 12 38 15 28 C17 21 16 12 19 3 C21 13 26 22 27 32 C29 44 29 52 28 60Z"/><path class="tg" style="--d:0.5s;--h:0.8" d="M21 60 C20 46 25 38 28 28 C30 21 29 12 32 3 C34 13 39 22 40 32 C42 44 42 52 41 60Z"/><path class="tg" style="--d:0.1s;--h:1.3" d="M34 60 C33 46 38 38 41 28 C43 21 42 12 45 3 C47 13 52 22 53 32 C55 44 55 52 54 60Z"/><path class="tg" style="--d:0.4s;--h:0.95" d="M47 60 C46 46 51 38 54 28 C56 21 55 12 58 3 C60 13 65 22 66 32 C68 44 68 52 67 60Z"/><path class="tg" style="--d:0.2s;--h:1.2" d="M60 60 C59 46 64 38 67 28 C69 21 68 12 71 3 C73 13 78 22 79 32 C81 44 81 52 80 60Z"/><path class="tg" style="--d:0.55s;--h:0.85" d="M73 60 C72 46 77 38 80 28 C82 21 81 12 84 3 C86 13 91 22 92 32 C94 44 94 52 93 60Z"/><path class="tg" style="--d:0.35s;--h:1.05" d="M85 60 C84 46 89 38 92 28 C94 21 93 12 96 3 C98 13 103 22 104 32 C106 44 106 52 105 60Z"/></g><g class="front"><path class="tg" style="--d:0.0s;--h:0.9" d="M-4 60 C-5 46 0 38 3 28 C5 21 4 12 7 3 C9 13 14 22 15 32 C17 44 17 52 16 60Z"/><path class="tg" style="--d:0.25s;--h:1.15" d="M8 60 C7 46 12 38 15 28 C17 21 16 12 19 3 C21 13 26 22 27 32 C29 44 29 52 28 60Z"/><path class="tg" style="--d:0.5s;--h:0.8" d="M21 60 C20 46 25 38 28 28 C30 21 29 12 32 3 C34 13 39 22 40 32 C42 44 42 52 41 60Z"/><path class="tg" style="--d:0.1s;--h:1.3" d="M34 60 C33 46 38 38 41 28 C43 21 42 12 45 3 C47 13 52 22 53 32 C55 44 55 52 54 60Z"/><path class="tg" style="--d:0.4s;--h:0.95" d="M47 60 C46 46 51 38 54 28 C56 21 55 12 58 3 C60 13 65 22 66 32 C68 44 68 52 67 60Z"/><path class="tg" style="--d:0.2s;--h:1.2" d="M60 60 C59 46 64 38 67 28 C69 21 68 12 71 3 C73 13 78 22 79 32 C81 44 81 52 80 60Z"/><path class="tg" style="--d:0.55s;--h:0.85" d="M73 60 C72 46 77 38 80 28 C82 21 81 12 84 3 C86 13 91 22 92 32 C94 44 94 52 93 60Z"/><path class="tg" style="--d:0.35s;--h:1.05" d="M85 60 C84 46 89 38 92 28 C94 21 93 12 96 3 C98 13 103 22 104 32 C106 44 106 52 105 60Z"/></g></svg><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>';
   const FLAME = '<span class="fl"><svg viewBox="0 0 24 28" aria-hidden="true"><path class="f0" d="M12 0c1.300 4.800 8 8 8 15.800A8 8 0 0 1 12 24a8 8 0 0 1-8-8.200c0-3.500 1.800-5.700 3.300-7.300.5 2 1.400 3.100 2.500 3.600C9.300 8.200 10.400 3.700 12 0z"/><path class="f1" d="M12 1.5c1 4.2 6.8 7.3 6.8 14.2A6.8 6.8 0 0 1 12 22.5a6.800 6.800 0 0 1-6.800-6.800c0-3 1.500-4.900 2.800-6.300.4 1.700 1.200 2.700 2.200 3.100C9.700 8.700 10.600 4.700 12 1.500z"/><path class="f2" d="M12 11.500c.6 2.200 3.200 3.500 3.200 6.400A3.200 3.200 0 0 1 12 21a3.200 3.200 0 0 1-3.200-3.100c0-1.500.8-2.500 1.500-3.200.2.800.6 1.300 1.100 1.500-.3-1.700.1-3.300.6-4.700z"/></svg><i></i><i></i><i></i><i></i><i></i></span>';
@@ -17015,6 +17023,26 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
     applyTheme(); }
   // V2-END ============================================================================
   start();
+  // ---------- accessibility pass: names for icon buttons and charts, visible text always part of the spoken name, no clickable box around another button ----------
+  (function(){
+    const en = () => { try { return cfg && cfg.lang === "en"; } catch(e){ return false; } };
+    const vis = n => { let t = ""; n.childNodes.forEach(c => { if (c.nodeType === 3) t += c.textContent; else if (c.nodeType === 1 && c.getAttribute("aria-hidden") !== "true" && !(c.classList && c.classList.contains("sr-only"))){ const cs = getComputedStyle(c); if (cs.display !== "none" && cs.visibility !== "hidden") t += " " + vis(c) + " "; } }); return t; };
+    const norm = t => String(t || "").replace(/\s+/g, " ").trim();
+    function fix(root){
+      root.querySelectorAll("svg[role='img']:not([aria-label]):not([aria-labelledby])").forEach(sv => { if (sv.querySelector("title")) return; const fc = sv.closest("figure"), cap = fc && fc.querySelector("figcaption"); sv.setAttribute("aria-label", norm(cap && cap.textContent).slice(0, 120) || (en() ? "Chart" : "Graf")); });
+      root.querySelectorAll("button, a[href], [role='button']").forEach(b => {
+        const lab = b.getAttribute("aria-label"), t = norm(vis(b));
+        if (!lab && !t && !b.getAttribute("aria-labelledby")){
+          const nm = b.classList.contains("lk") && b.classList.contains("soc-ab") ? (en() ? "Like" : "Líbí se") : b.classList.contains("soc-ab") ? (en() ? "Reply" : "Odpovědět") : b.classList.contains("lr-go") ? (en() ? "Start" : "Začít") : norm(b.title);
+          if (nm) b.setAttribute("aria-label", nm); return; }
+        if (lab && t && t.length <= 60){ const L = norm(lab).toLowerCase(), T = t.toLowerCase(), T2 = norm(b.textContent).toLowerCase(); if (L.indexOf(T) < 0 || (T2 && L.indexOf(T2) < 0)){ b.removeAttribute("aria-label"); let sr = b.querySelector(":scope > .sr-only.a11y-x"); if (!sr){ sr = document.createElement("span"); sr.className = "sr-only a11y-x"; b.appendChild(sr); } sr.textContent = " – " + norm(lab); } }
+        if (b.getAttribute("role") === "button" && b.querySelector("button, a[href], input, select, textarea")){ b.removeAttribute("role"); if (b.tabIndex === 0) b.removeAttribute("tabindex"); }
+      });
+    }
+    let q = 0; const run = () => { q = 0; try { fix(document.body); } catch(e){} };
+    const later = () => { if (!q) q = (window.requestIdleCallback || setTimeout)(run, {timeout: 600}); };
+    new MutationObserver(later).observe(document.body, {childList: true, subtree: true}); later();
+  })();
 })();
 </script>
 <script src="replay.js"></script>
