@@ -4045,10 +4045,11 @@ a.brand:hover .cd{height:.8em;margin-top:.04em;transform:rotate(-6deg) scale(1.0
 .pw-wrap>.pw-eye:hover,.pw-wrap>.pw-eye:active,.pw-wrap>.pw-eye:focus,.pw-wrap>.pw-eye[aria-pressed="true"]{color:var(--ink);background:none!important;box-shadow:none!important}.pw-wrap>.pw-eye:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .gate-slot>.card{margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;display:flex;flex-direction:column;gap:12px}
 .gate-slot>.card::before,.gate-slot>.card::after{display:none!important}
-.gate-slot>.card>h2,.gate-slot>.card>p.small.muted,.gate-slot .pf-th{display:none!important}
+.gate-slot>.card>h2,.gate-slot>.card>p.small.muted:not(.acc-legal),.gate-slot .pf-th{display:none!important}
 .gate-slot form{display:flex!important;flex-direction:column;gap:10px;margin:0}.gate-slot form button{width:100%}
 .gate-slot .rp-ctl{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0}
 .gate-slot>.card>p.small{margin:0;padding:10px 12px;border-radius:12px;background:var(--accent-soft);color:var(--ink);font-size:.88rem}
+.gate-slot>.card>p.acc-legal{order:1;padding:0 2px;border-radius:0;background:none;color:var(--muted);font-size:12px;line-height:1.5}.gate-slot>.card>.rp-ctl,.gate-slot>.card>.lang-row{order:2}
 .gate-slot .lang-row{margin-top:6px}
 body.gpeek .ob{display:none}
 .gate-back{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:210;box-shadow:0 18px 40px -18px rgba(0,0,0,.7)}
@@ -12691,7 +12692,9 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
           if (!ok){ accMsg = "Přihlášení přes Google ještě není v účtech zapnuté. Zatím použij e-mail a heslo."; return; }
           try { localStorage.setItem("tape-oauth", "1"); } catch(e){} location.href = SB.url + "/auth/v1/authorize?provider=google&redirect_to=" + encodeURIComponent(accBack()); await new Promise(() => {}); });
         or.appendChild(el("span", null, "nebo e-mailem")); accBox.appendChild(g); accBox.appendChild(or); }
-      if (accMode === "up"){ const nt = el("p","small muted acc-legal"); nt.appendChild(document.createTextNode("Založením účtu potvrzuješ, že ti je aspoň 18 let, a souhlasíš s ")); const a1 = el("a", null, "podmínkami"); a1.href = "#pravni"; a1.dataset.lt = "podminky"; nt.appendChild(a1); nt.appendChild(document.createTextNode(". Jak nakládáme s údaji: ")); const a2 = el("a", null, "ochrana osobních údajů"); a2.href = "#pravni"; a2.dataset.lt = "gdpr"; nt.appendChild(a2); nt.appendChild(document.createTextNode(".")); accBox.appendChild(nt); }
+      if (accMode === "up"){ const nt = el("p","small muted acc-legal"); nt.appendChild(document.createTextNode("Založením účtu potvrzuješ, že ti je aspoň 18 let, a souhlasíš s ")); const a1 = el("a", null, "podmínkami"); a1.href = "#pravni"; a1.dataset.lt = "podminky"; nt.appendChild(a1); nt.appendChild(document.createTextNode(". Jak nakládáme s údaji: ")); const a2 = el("a", null, "ochrana osobních údajů"); a2.href = "#pravni"; a2.dataset.lt = "gdpr"; nt.appendChild(a2); nt.appendChild(document.createTextNode("."));
+        // in the sign-up screen the links open the text with a Back to sign-in button, like the links under it, instead of dropping back to the welcome page
+        const gl = ev => { try { if (gateEl && !gateEl.hidden && gateEl.contains(nt)){ ev.preventDefault(); ev.stopPropagation(); gateLegal(ev.currentTarget.dataset.lt); } } catch(e){} }; a1.addEventListener("click", gl); a2.addEventListener("click", gl); accBox.appendChild(nt); }
       accBox.appendChild(f);
       const sw = (text, m) => { const a = btn("ck-del", text); a.dataset.m = m; a.addEventListener("click", () => { accMode = m; accMsg = ""; accRender(); }); links.appendChild(a); };
       if (accMode !== "in") sw("Mám účet, přihlásit se", "in"); if (accMode !== "up") sw("Založit účet", "up"); if (accMode === "in") sw("Zapomenuté heslo", "reset"); accBox.appendChild(links);
