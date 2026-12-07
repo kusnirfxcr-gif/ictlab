@@ -7,7 +7,7 @@
     "n": 1,
     "title": "Směr dne a cíl (draw on liquidity)",
     "text": "Než otevřeš minutový graf, řekni si na denním a hodinovém grafu, kam cena nejspíš míří. Cílem je vždy likvidita: staré high nebo low, stejně vysoké vrcholy, nevyplněný fair value gap na vyšším timeframu. Když směr neumíš říct jednou větou, ten den model neobchoduj.",
-    "topic": "struktura",
+    "topic": "ranni-priprava",
     "check": [
      "Vím, jestli je cena v premiu nebo discountu denního rozpětí",
      "Mám jeden konkrétní cíl nad nebo pod cenou"
@@ -48,7 +48,7 @@
     "n": 3,
     "title": "Počkej na správný čas",
     "text": "Setup se hledá jen v době, kdy je na trhu objem. Pro NQ a ES je to hlavně newyorské dopoledne, zhruba 8:30 až 11:00 newyorského času (14:30 až 17:00 našeho), s otevřením burzy v 9:30. Druhé okno je odpoledne od 13:30 do 16:00 newyorského času. Mimo okna stejný obrazec platí mnohem méně.",
-    "topic": "premium-discount",
+    "topic": "seance-cas",
     "check": [
      "Jsem v okně",
      "Vím, jestli dnes vychází důležitá zpráva"
@@ -168,7 +168,7 @@
     "n": 9,
     "title": "Cíl a řízení obchodu",
     "text": "Cíl je likvidita na opačné straně: nejbližší staré high nebo low a potom cíl z kroku 1. Běžný postup je část pozice vybrat na prvním cíli a zbytek nechat běžet se stopem na vstupu. Poměr zisku k riziku by měl vycházet aspoň 2 : 1, jinak setup nestojí za to.",
-    "topic": "dohromady",
+    "topic": "rizeni-obchodu",
     "check": [
      "První cíl je konkrétní úroveň",
      "Poměr aspoň 2 : 1"
@@ -235,7 +235,7 @@
      "Ztráta je náklad podnikání. Po ztrátě se riziko snižuje, ne zvyšuje.",
      "Falešné průrazy a učebnicové formace často slouží k nalákání do špatného směru."
     ],
-    "topic": "likvidita"
+    "topic": "psychologie"
    },
    {
     "n": 3,
