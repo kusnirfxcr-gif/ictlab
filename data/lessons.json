@@ -1,5 +1,64 @@
 [
   {
+    "id": "20261207-L28",
+    "ts": "2026-12-07T05:58:00Z",
+    "date": "2026-12-07",
+    "n": 28,
+    "week": 8,
+    "title": "Co je bias",
+    "body": [
+      "Začíná osmý týden a s ním otázka, kterou si klademe každé ráno: kam dnes cena spíš půjde? Odpověď se jmenuje bias. Je to tvůj pracovní předpoklad, jestli trh dnes půjde spíš nahoru, nebo dolů.",
+      "Bias není předpověď. Neříká, že cena určitě vyroste. Říká jen, kterým směrem dnes budeš hledat obchody. Když máš bias nahoru, shorty neotevíráš, i kdyby se v grafu objevil hezký setup dolů. Tím ti bias zúží rozhodování na polovinu.",
+      "Odkud se bere? Z vyššího timeframu. Na denním grafu se podíváš, kam se trh posledních dní posouvá a kde leží nejbližší nevybraná likvidita, tedy staré vrcholy nebo dna, na které cena ještě nesáhla. To je draw on liquidity, cíl, ke kterému trh nejspíš míří. Postup krok za krokem si projdeme zítra.",
+      "Bias navazuje na všechno z minulých lekcí. Power of three ti řekl, že manipulace jde nejdřív proti směru dne. Silver Bullet ti dal okno, ale ne směr. Ten máš právě z biasu: když bias míří nahoru a manipulace vybere likviditu dole, hledáš v okně vstup nahoru.",
+      "Stejně důležité je vědět, kdy bias neplatí. Urči si to ráno, ne během dne. Typicky je to úroveň, kterou by trh neměl prorazit, pokud máš pravdu. Když ji prorazí a uzavře za ní, bias padá a ten den už tím směrem neobchoduješ. Den bez jasného biasu je den bez obchodu."
+    ],
+    "example": "Zpátky k NQ z minulých lekcí. Ráno na denním grafu vidíš, že trh tři dny dělá vyšší low a nad ním zůstal nevybraný vrchol z minulého týdne nad 21 060. Bias je nahoru, cíl je likvidita nad tím vrcholem. Zneplatnění si napíšeš hned: kdyby cena udělala nižší low pod 20 990 a pětiminutová svíčka uzavřela pod ním, bias padá. Po datech v 8:30 newyorského času přijde výpad na 20 990, tedy manipulace dolů, ale cena pod ním neuzavře a otočí se. Bias drží, takže bereš longy: vstup z FVG na 21 011 v 9:50 a v okně Silver Bullet další vstup na 21 033 v 10:20 se stopem na 21 022. Cíl 21 060 je přesně ta likvidita z denního grafu. Kdyby se po datech svíčka zavřela na 20 980, žádný long by nebyl a den by skončil bez obchodu. Je to modelová ukázka, ne doporučení k obchodu.",
+    "remember": "Bias je pracovní předpoklad, jestli cena dnes půjde spíš nahoru, nebo dolů. Není to předpověď, jen filtr: obchoduješ jedním směrem. Bereš ho z vyššího timeframu a z likvidity, ke které trh míří. Ráno si urči, kdy neplatí; když se nepotvrdí nebo padne, neobchoduješ.",
+    "terms": [
+      "bias",
+      "htf",
+      "dol",
+      "sweep",
+      "po3",
+      "silver-bullet",
+      "fvg",
+      "mss"
+    ],
+    "quiz": [
+      {
+        "q": "Co je bias?",
+        "options": [
+          "Jistá předpověď, kam cena půjde",
+          "Pracovní předpoklad, kterým směrem dnes hledáš obchody",
+          "Indikátor, který ukáže vstup"
+        ],
+        "correct": 1,
+        "why": "Bias je hypotéza, podle které bereš obchody jen jedním směrem. Nic nezaručuje."
+      },
+      {
+        "q": "Máš bias nahoru a v grafu se objeví pěkný setup na short. Co uděláš?",
+        "options": [
+          "Vezmu ho, setup je setup",
+          "Nevezmu ho, obchoduju jen po směru biasu",
+          "Vezmu ho s dvojnásobnou pozicí"
+        ],
+        "correct": 1,
+        "why": "Bias ti zužuje rozhodování. Obchody proti němu nebereš."
+      },
+      {
+        "q": "Bias nahoru má zneplatnění pod 20 990. Svíčka uzavře na 20 980. Co dál?",
+        "options": [
+          "Bias padá, ten den longy neberu",
+          "Přidám do longu, je to sleva",
+          "Posunu zneplatnění níž"
+        ],
+        "correct": 0,
+        "why": "Zneplatnění si určuješ předem právě proto, abys ho během dne neposouval. Když padne, směr toho dne už neobchoduješ."
+      }
+    ]
+  },
+  {
     "id": "20261206-L27",
     "ts": "2026-12-06T05:58:00Z",
     "date": "2026-12-06",

@@ -1,9 +1,9 @@
 {
   "state": {
-    "lastRun": "2026-12-06T05:58:00Z",
+    "lastRun": "2026-12-07T05:58:00Z",
     "modelVersion": "1.0",
-    "runCount": 27,
-    "lastReport": "Skaut přidal poznatek, že Silver Bullet bez mezery v okně znamená žádný obchod. O Zeussym dnes nic nového a doloženého nenašel. Učitel napsal lekci 27 o Silver Bullet a přidal k ní dva poznatky. Vizionář navrhl odpočet do okna Silver Bullet v Hlídači. Zpravodaj kalendář zkontroloval, proběhlé události nebyly; Oracle datum prosincových výsledků formálně stále nepotvrdil."
+    "runCount": 28,
+    "lastReport": "Skaut přidal poznatek, že bias je plán na celý den i s úrovní, kde neplatí. O Zeussym dnes nic nového a doloženého nenašel. Učitel napsal lekci 28 Co je bias a přidal k ní dva poznatky. Vizionář navrhl zneplatnění biasu v denním plánu a v Hlídači. Zpravodaj kalendář zkontroloval, proběhlé události nebyly; Oracle datum prosincových výsledků formálně stále nepotvrdil."
   },
   "model": {
     "version": "1.0",
@@ -86,16 +86,16 @@
       "order": 1,
       "name": "Skaut",
       "role": "hledá nový ICT obsah",
-      "lastRun": "2026-12-06T05:58:00Z",
-      "lastReport": "Nový poznatek: Silver Bullet bez mezery v okně znamená žádný obchod."
+      "lastRun": "2026-12-07T05:58:00Z",
+      "lastReport": "Nový poznatek: bias je plán na celý den, i s úrovní, kde neplatí."
     },
     {
       "id": "gems",
       "order": 2,
       "name": "Gems",
       "role": "studuje kanál ICT Gems",
-      "lastRun": "2026-12-06T05:58:00Z",
-      "lastReport": "Dva poznatky k lekci 27 o Silver Bullet."
+      "lastRun": "2026-12-07T05:58:00Z",
+      "lastReport": "Dva poznatky k lekci 28 o biasu."
     },
     {
       "id": "architekt",
@@ -110,16 +110,16 @@
       "order": 4,
       "name": "Učitel",
       "role": "připravuje denní lekce pro Lauru",
-      "lastRun": "2026-12-06T05:58:00Z",
-      "lastReport": "Lekce 27: Silver Bullet."
+      "lastRun": "2026-12-07T05:58:00Z",
+      "lastReport": "Lekce 28: Co je bias."
     },
     {
       "id": "vizionar",
       "order": 5,
       "name": "Vizionář",
       "role": "navrhuje vylepšení aplikace",
-      "lastRun": "2026-12-06T05:58:00Z",
-      "lastReport": "Nápad: odpočet do okna Silver Bullet a značka u alertu v Hlídači."
+      "lastRun": "2026-12-07T05:58:00Z",
+      "lastReport": "Nápad: zneplatnění biasu v denním plánu a v Hlídači."
     }
   ],
   "versions": [

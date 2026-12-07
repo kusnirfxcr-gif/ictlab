@@ -1,5 +1,17 @@
 [
   {
+    "id": "denik-bias-zneplatneni",
+    "ts": "2026-12-07T05:58:00Z",
+    "date": "2026-12-07",
+    "title": "Denní plán: bias se zneplatněním a hlídáním v Hlídači",
+    "area": "denik",
+    "value": 3,
+    "effort": 2,
+    "status": "new",
+    "what": "V ranním plánu dne vedle biasu (nahoru, dolů, bez biasu) pole Neplatí pod/nad s cenou. Hlídač pak u alertu proti biasu ukáže varování a po proražení úrovně napíše, že bias padl. V deníku se obchody po zneplatnění označí štítkem Po zrušení biasu.",
+    "why": "Lekce 28 učí určit zneplatnění ráno a po něm neobchodovat. Štítek v deníku ukáže, kolik R stojí obchody, které vznikly až po zrušení biasu."
+  },
+  {
     "id": "hlidac-sb-okno",
     "ts": "2026-12-06T05:58:00Z",
     "date": "2026-12-06",

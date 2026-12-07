@@ -1,5 +1,18 @@
 [
   {
+    "id": "20261207-01",
+    "ts": "2026-12-07T05:58:00Z",
+    "date": "2026-12-07",
+    "bot": "skaut",
+    "concept": "bias",
+    "title": "Bias je plán na celý den: kde má vzniknout low a kdy z něj vystoupit",
+    "source": "LuxAlgo Library, heslo Session & Weekly Profiles (veřejný přehled ICT konceptu)",
+    "url": "https://www.luxalgo.com/library/concept/session-and-weekly-profiles/",
+    "simple": "Přehled skládá bias ze dvou věcí: ze struktury vyššího timeframu a z toho, ke které likviditě cena míří. Profil dne pak bias převede na plán. U biasu nahoru čekáš, že low dne vznikne v určitém okně, nejdřív přijde výběr stopů pod předchozí seancí a vstupuješ až potom, po směru. Klasický býčí den: Asie staví rozpětí, Londýn vybere stopy pod ním (Judas swing, low dne) a New York se rozjede nahoru. Profily jsou vzory, ne jízdní řád. Den, který nesedí na žádný z nich, je podle přehledu důvod zůstat stranou, ne porušené pravidlo, a kdy bias neplatí, si máš určit předem.",
+    "takeaway": "Ráno si k biasu napiš i úroveň, kde neplatí. Když ji trh prorazí a uzavře za ní, další obchody tím směrem už nebereš.",
+    "effect": "Model beze změny. Potvrzuje, že bias je filtr směru a že bez něj nebo po jeho zrušení se neobchoduje."
+  },
+  {
     "id": "20261206-01",
     "ts": "2026-12-06T05:58:00Z",
     "date": "2026-12-06",

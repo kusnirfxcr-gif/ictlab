@@ -342,6 +342,24 @@
 ]
 },
 "lesson": {
+"20261207-L28": [
+{
+"t": "bias",
+"te": "bias",
+"cs": "Bias se skládá z vyššího timeframu a z toho, kde leží nejbližší likvidita, ke které cena míří. Profil dne z něj udělá plán: u biasu nahoru čekáš low dne v určitém okně, nejdřív výběr stopů pod předchozí seancí a teprve potom vstup po směru.",
+"en": "A bias comes from the higher timeframe and from where the nearest liquidity that price is drawn to sits. A day profile turns it into a plan: with a bullish bias you expect the low of the day in a set window, first a stop run below the prior session, and only then an entry in the bias direction.",
+"src": "LuxAlgo Library · Session & Weekly Profiles",
+"url": "https://www.luxalgo.com/library/concept/session-and-weekly-profiles/"
+},
+{
+"t": "zrušení biasu",
+"te": "bias invalidation",
+"cs": "Kdy bias neplatí, si urči předem, ať ho neimprovizuješ během dne. Den, který nesedí na žádný profil, není porušené pravidlo, ale důvod zůstat stranou.",
+"en": "Decide in advance when the bias is invalid so you do not improvise it during the day. A day that fits no profile is not a broken rule but a reason to stand aside.",
+"src": "LuxAlgo Library · Session & Weekly Profiles",
+"url": "https://www.luxalgo.com/library/concept/session-and-weekly-profiles/"
+}
+],
 "20261206-L27": [
 {
 "t": "Silver Bullet",
