@@ -9437,7 +9437,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     const lab = t => { const v = q(t); return v == null ? null : v <= 1 ? L[0] : v <= 2 ? L[1] : v <= 5 ? L[2] : v <= 10 ? L[3] : L[4]; }, seen = {}; tr.forEach(t => { const k = lab(t); if (k) seen[k] = 1; }); if (Object.keys(seen).length < 2) return null;
     const box = groupTable(LT("Kontraktů", "Contracts"), tr, lab, L, unit); if (!box) return null;
     const qs = tr.map(q).filter(v => v != null).sort((a, b) => a - b), med = qs[(qs.length - 1) >> 1], big = tr.filter(t => q(t) != null && q(t) > med), usu = tr.filter(t => q(t) != null && q(t) <= med);
-    if (big.length >= 3 && usu.length >= 3){ const ab = jStats(big, "R").avg, au = jStats(usu, "R").avg, r1 = v => sgn(Math.round(v * 100) / 100), worse = ab < au;
+    if (big.length >= 3 && usu.length >= 3){ const ab = jStats(big, "R").avg, au = jStats(usu, "R").avg, r1 = v => Math.round(v * 100) ? (v > 0 ? "+" : "−") + r2f(Math.abs(v)) : "0", worse = ab < au;
       const p = el("p","small muted", LT("S větší pozicí než obvykle (nad " + fnum(med) + ") máš průměr " + r1(ab) + " R na obchod, s obvyklou " + r1(au) + " R." + (worse ? " Větší pozice ti zatím vychází hůř. Podívej se, kdy a proč ji zvyšuješ." : ""), "Sized above your usual (over " + fnum(med) + ") you average " + r1(ab).replace(",", ".") + " R per trade, at your usual size " + r1(au).replace(",", ".") + " R." + (worse ? " Larger size is doing worse so far. Look at when and why you size up." : "")));
       p.style.marginTop = "8px"; box.appendChild(p); }
     return box;
@@ -9452,7 +9452,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     const lab = t => { const d = sd(t), m = med[t.sym || "–"]; if (d == null || !m) return null; const x = d / m; return x < .75 ? L[0] : x > 1.33 ? L[2] : L[1]; }, seen = {}; let n = 0; tr.forEach(t => { const k = lab(t); if (k){ seen[k] = 1; n++; } }); if (n < 6 || Object.keys(seen).length < 2) return null;
     const box = groupTable(LT("Velikost stopu", "Stop size"), tr, lab, L, unit); if (!box) return null;
     const pt = v => fnum(Math.round(v * 100) / 100), ms = Object.keys(med).map(k => k + " " + (cfg.lang === "en" ? pt(med[k]).replace(",", ".") : pt(med[k])) + LT(" bodů", " pts")).join(", ");
-    const tg = jStats(tr.filter(t => lab(t) === L[0]), "R"), wd = jStats(tr.filter(t => lab(t) === L[2]), "R"), r1 = v => sgn(Math.round(v * 100) / 100), r1e = v => r1(v).replace(",", ".");
+    const tg = jStats(tr.filter(t => lab(t) === L[0]), "R"), wd = jStats(tr.filter(t => lab(t) === L[2]), "R"), r1 = v => Math.round(v * 100) ? (v > 0 ? "+" : "−") + r2f(Math.abs(v)) : "0", r1e = v => r1(v).replace(",", ".");
     let tx = LT("Obvyklý stop (medián): " + ms + ". Užší je pod 3/4 obvyklého, širší nad 4/3.", "Usual stop (median): " + ms + ". Tighter is under 3/4 of usual, wider over 4/3.");
     if (tg.n >= 3 && wd.n >= 3) tx += " " + LT("S užším stopem máš průměr " + r1(tg.avg) + " R na obchod, se širším " + r1(wd.avg) + " R. Srovnání je v R, takže velikost pozice ho nezkresluje.", "With a tighter stop you average " + r1e(tg.avg) + " R per trade, with a wider one " + r1e(wd.avg) + " R. The comparison is in R, so position size does not skew it.");
     const p = el("p","small muted", tx); p.style.marginTop = "8px"; box.appendChild(p);
@@ -9466,7 +9466,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     const lab = t => { const v = pr(t); return v == null ? null : v < 1.5 ? L[0] : v < 2.5 ? L[1] : v < 4 ? L[2] : L[3]; }, wt = tr.filter(t => pr(t) != null);
     if (wt.length < 3) return null; const box = groupTable(LT("Plánovaný cíl", "Planned target"), tr, lab, L, unit); if (!box) return null;
     const ex = wt.filter(t => t.exit != null), hit = ex.filter(t => t.dir === "short" ? +t.exit <= +t.tp : +t.exit >= +t.tp).length, avP = wt.reduce((s, t) => s + pr(t), 0) / wt.length, avG = wt.reduce((s, t) => s + (Number(t.r) || 0), 0) / wt.length, r1 = v => fnum(Math.round(v * 10) / 10);
-    const p = el("p","small muted", (ex.length ? LT("Cíl zasažen u " + hit + " z " + ex.length + " obchodů s cílem (" + Math.round(100 * hit / ex.length) + " %). ", "Target reached on " + hit + " of " + ex.length + " trades with a target (" + Math.round(100 * hit / ex.length) + " %). ") : "") + LT("V průměru plánuješ " + r1(avP) + " R a skutečně získáváš " + sgn(Math.round(avG * 10) / 10) + " R na obchod.", "On average you plan " + r1(avP).replace(",", ".") + " R and actually make " + sgn(Math.round(avG * 10) / 10).replace(",", ".") + " R per trade."));
+    const p = el("p","small muted", (ex.length ? LT("Cíl zasažen u " + hit + " z " + ex.length + " obchodů s cílem (" + Math.round(100 * hit / ex.length) + " %). ", "Target reached on " + hit + " of " + ex.length + " trades with a target (" + Math.round(100 * hit / ex.length) + " %). ") : "") + LT("V průměru plánuješ " + r1(avP) + " R a skutečně získáváš " + fmtU(avG, "R") + " na obchod.", "On average you plan " + r1(avP).replace(",", ".") + " R and actually make " + fmtU(avG, "R") + " per trade."));
     p.style.marginTop = "8px"; box.appendChild(p);
     return box;
   }
