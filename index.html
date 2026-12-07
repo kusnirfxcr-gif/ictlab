@@ -2282,7 +2282,7 @@ html[data-t="bubblegum"] body:not(.sakura) .orb::after,body.sakura.bubble .orb::
 .tks .pa{fill:none;stroke:var(--muted);stroke-width:1.2;opacity:.5;stroke-linejoin:round}
 .tks .pb{fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
 .tks .pb.w{stroke:var(--good)}.tks .pb.l{stroke:var(--bad)}
-.tks .dx{stroke:var(--bg);stroke-width:1.2}.tks .dx.w{fill:var(--good)}.tks .dx.l{fill:var(--bad)}
+.tks .dx{stroke:var(--bg);stroke-width:1.2}.tks .dx.w{fill:var(--good)}.tks .dx.l{fill:var(--bad)}.tks .zb{fill:none}.tks .pb.b{stroke:var(--muted)}.tks .dx.b{fill:var(--muted)}
 .tk.tk-j .tk-r{min-width:58px}
 .tk-j .tk-n{flex-wrap:nowrap;min-width:0}
 .tk-j .tk-flag{overflow:hidden}
@@ -2297,7 +2297,7 @@ html[data-t="bubblegum"] body:not(.sakura) .orb::after,body.sakura.bubble .orb::
 .tkc .le{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3;vector-effect:non-scaling-stroke;opacity:.7}.tkc .ls{stroke:var(--bad);stroke-width:1;stroke-dasharray:2 3;vector-effect:non-scaling-stroke;opacity:.8}
 .tkc .pa{fill:none;stroke:var(--muted);stroke-width:1.4;opacity:.55;vector-effect:non-scaling-stroke;stroke-linejoin:round}
 .tkc .pb{fill:none;stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}.tkc .pb.w{stroke:var(--good)}.tkc .pb.l{stroke:var(--bad)}
-.tkc .de{fill:var(--ink);stroke:var(--bg);stroke-width:1.5}.tkc .dx{stroke:var(--bg);stroke-width:1.5}.tkc .dx.w{fill:var(--good)}.tkc .dx.l{fill:var(--bad)}
+.tkc .de{fill:var(--ink);stroke:var(--bg);stroke-width:1.5}.tkc .dx{stroke:var(--bg);stroke-width:1.5}.tkc .dx.w{fill:var(--good)}.tkc .dx.l{fill:var(--bad)}.tkc .pb.b{stroke:var(--muted)}.tkc .dx.b{fill:var(--muted)}
 .tkc .tt{font-size:7.5px;font-weight:700;font-variant-numeric:tabular-nums}.tkc .te{fill:var(--muted)}.tkc .ts{fill:var(--bad)}.tkc .tw{fill:var(--good)}.tkc .tl{fill:var(--bad)}.tkc .tk-k{font-weight:800;opacity:.7;font-size:6.5px;letter-spacing:.06em}
 .mus-btn{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;flex-wrap:wrap}
 .mus-btn>button{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 9px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font-size:13.5px;font-weight:700;min-height:0}
@@ -14827,18 +14827,18 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
     const e = Number(t.entry), x = Number(t.exit); if (t.entry == null || t.exit == null || !isFinite(e) || !isFinite(x)) return null;
     let pts, iE, iX; if (t.px && t.px.b && t.px.b.length > 6 && t.px.sig === pxSig(t)){ const b = t.px.b; pts = b.map(c => c[4]); iE = Math.max(0, b.findIndex(c => c[0] >= t.px.em)); iX = t.px.xm != null ? Math.max(iE, b.findIndex(c => c[0] >= t.px.xm)) : Math.min(b.length - 1, iE + 8); pts[iE] = e; pts[iX] = x; }
     else { const P = cardPath(t); pts = P.pts; iE = P.iE; iX = P.iX; }
-    const st = t.stop != null && isFinite(t.stop) ? Number(t.stop) : null, W = 320, H = 92, win = x - e, d = t.dir === "short" ? -1 : 1, ok = d * win > 0;
+    const st = t.stop != null && isFinite(t.stop) ? Number(t.stop) : null, W = 320, H = 92, win = x - e, d = t.dir === "short" ? -1 : 1, ok = d * win > 0, be = Math.abs(win) < 1e-9, k = ok ? "w" : be ? "b" : "l";
     let lo = Math.min.apply(null, pts.concat(st != null ? [st] : [])), hi = Math.max.apply(null, pts.concat(st != null ? [st] : [])); const pad = (hi - lo) * .14 || 1; lo -= pad; hi += pad;
     const X = i => 6 + i / (pts.length - 1) * (W - 72), Y = v => 8 + (hi - v) / (hi - lo) * (H - 16), x0 = X(iE), x1 = Math.max(X(iX), x0 + 10), f = v => v.toLocaleString(NLOC(), {maximumFractionDigits: 2});
     const line = (a, z) => pts.slice(a, z + 1).map((v, k) => (k ? "L" : "M") + X(a + k).toFixed(1) + " " + Y(v).toFixed(1)).join("");
     let g = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="tkc">';
     const zone = (a, b, cls) => { const y1 = Y(Math.max(a, b)), y2 = Y(Math.min(a, b)); g += '<rect class="' + cls + '" x="' + x0.toFixed(1) + '" y="' + y1.toFixed(1) + '" width="' + (x1 - x0).toFixed(1) + '" height="' + Math.max(1.5, y2 - y1).toFixed(1) + '"/>'; };
-    if (ok) zone(e, x, "zw"); if (st != null) zone(e, ok ? st : (d * (x - st) < 0 ? x : st), "zl"); else if (!ok) zone(e, x, "zl");
+    if (ok) zone(e, x, "zw"); if (st != null) zone(e, ok ? st : (d * (x - st) < 0 ? x : st), "zl"); else if (!ok && !be) zone(e, x, "zl");
     g += '<line class="le" x1="0" x2="' + (W - 62) + '" y1="' + Y(e).toFixed(1) + '" y2="' + Y(e).toFixed(1) + '"/>';
     if (st != null) g += '<line class="ls" x1="' + x0.toFixed(1) + '" x2="' + (W - 62) + '" y1="' + Y(st).toFixed(1) + '" y2="' + Y(st).toFixed(1) + '"/>';
-    g += '<path class="pa" d="' + line(0, iE) + '"/><path class="pb ' + (ok ? "w" : "l") + '" d="' + line(iE, iX) + '"/><path class="pa" d="' + line(iX, pts.length - 1) + '"/>';
-    g += '<circle class="de" cx="' + x0.toFixed(1) + '" cy="' + Y(e).toFixed(1) + '" r="3.4"/><circle class="dx ' + (ok ? "w" : "l") + '" cx="' + X(iX).toFixed(1) + '" cy="' + Y(x).toFixed(1) + '" r="3.8"/>';
-    const lab = [[e, "te", "Vstup"], [x, ok ? "tw" : "tl", "Výstup"]].concat(st != null && Math.abs(st - x) > 1e-9 ? [[st, "ts", "Stop"]] : []).sort((p, q) => Y(p[0]) - Y(q[0])); let ly = -99;
+    g += '<path class="pa" d="' + line(0, iE) + '"/><path class="pb ' + k + '" d="' + line(iE, iX) + '"/><path class="pa" d="' + line(iX, pts.length - 1) + '"/>';
+    g += '<circle class="de" cx="' + x0.toFixed(1) + '" cy="' + Y(e).toFixed(1) + '" r="3.4"/><circle class="dx ' + k + '" cx="' + X(iX).toFixed(1) + '" cy="' + Y(x).toFixed(1) + '" r="3.8"/>';
+    const lab = [[e, "te", "Vstup"], [x, ok ? "tw" : be ? "te" : "tl", "Výstup"]].concat(st != null && Math.abs(st - x) > 1e-9 ? [[st, "ts", "Stop"]] : []).sort((p, q) => Y(p[0]) - Y(q[0])); let ly = -99;
     lab.forEach(l => { ly = Math.max(Y(l[0]) + 3, ly + 11); g += '<text class="tt ' + l[1] + '" x="' + (W - 58) + '" y="' + Math.min(H - 3, ly).toFixed(1) + '"><tspan class="tk-k">' + (l[2] === "Vstup" ? "E" : l[2] === "Stop" ? "SL" : "X") + '</tspan> ' + f(l[0]) + '</text>'; });
     return g + "</svg>";
   }
@@ -14851,14 +14851,14 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
     let pts, iE, iX; try { if (t.px && t.px.b && t.px.b.length > 6 && t.px.sig === pxSig(t)){ const b = t.px.b; pts = b.map(c => c[4]); iE = Math.max(0, b.findIndex(c => c[0] >= t.px.em)); iX = t.px.xm != null ? Math.max(iE, b.findIndex(c => c[0] >= t.px.xm)) : Math.min(b.length - 1, iE + 8); pts[iE] = e; pts[iX] = x; }
       else { const P = cardPath(t); pts = P.pts; iE = P.iE; iX = P.iX; } } catch(err){ return null; }
     if (!pts || pts.length < 3) return null;
-    const W = 76, H = 30, ok = (t.dir === "short" ? -1 : 1) * (x - e) > 0, st = t.stop != null && isFinite(t.stop) ? Number(t.stop) : null;
+    const W = 76, H = 30, ok = (t.dir === "short" ? -1 : 1) * (x - e) > 0, k = ok ? "w" : Math.abs(x - e) < 1e-9 ? "b" : "l", st = t.stop != null && isFinite(t.stop) ? Number(t.stop) : null;
     let lo = Math.min.apply(null, pts), hi = Math.max.apply(null, pts); const pad = (hi - lo) * .12 || 1; lo -= pad; hi += pad;
     const X = i => 2 + i / (pts.length - 1) * (W - 4), Y = v => 3 + (hi - v) / (hi - lo) * (H - 6), x0 = X(iE), x1 = Math.max(X(iX), x0 + 4);
     const line = (a, z) => pts.slice(a, z + 1).map((v, k) => (k ? "L" : "M") + X(a + k).toFixed(1) + " " + Y(v).toFixed(1)).join("");
     const y1 = Y(Math.max(e, x)), y2 = Y(Math.min(e, x));
-    return '<svg viewBox="0 0 ' + W + ' ' + H + '" class="tks" aria-hidden="true"><rect class="' + (ok ? "zw" : "zl") + '" x="' + x0.toFixed(1) + '" y="' + y1.toFixed(1) + '" width="' + (x1 - x0).toFixed(1) + '" height="' + Math.max(1.2, y2 - y1).toFixed(1) + '" rx="1.5"/>'
-      + '<path class="pa" d="' + line(0, iE) + '"/><path class="pb ' + (ok ? "w" : "l") + '" d="' + line(iE, iX) + '"/><path class="pa" d="' + line(iX, pts.length - 1) + '"/>'
-      + '<circle class="dx ' + (ok ? "w" : "l") + '" cx="' + X(iX).toFixed(1) + '" cy="' + Y(x).toFixed(1) + '" r="2.4"/></svg>';
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" class="tks" aria-hidden="true"><rect class="z' + k + '" x="' + x0.toFixed(1) + '" y="' + y1.toFixed(1) + '" width="' + (x1 - x0).toFixed(1) + '" height="' + Math.max(1.2, y2 - y1).toFixed(1) + '" rx="1.5"/>'
+      + '<path class="pa" d="' + line(0, iE) + '"/><path class="pb ' + k + '" d="' + line(iE, iX) + '"/><path class="pa" d="' + line(iX, pts.length - 1) + '"/>'
+      + '<circle class="dx ' + k + '" cx="' + X(iX).toFixed(1) + '" cy="' + Y(x).toFixed(1) + '" r="2.4"/></svg>';
   }
   tradeRow = function(t){
     const r = Number(t.r) || 0, b = tkRow(t), ch = b.querySelector(".tk-ch"); if (ch) ch.remove(); b.classList.remove("has-ch"); b.classList.add("tk-j", t.missed ? "miss" : r > 0 ? "w" : r < 0 ? "l" : "be");
