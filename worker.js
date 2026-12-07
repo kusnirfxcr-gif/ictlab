@@ -22,7 +22,7 @@ function nyMidnight(day) {
 
 function json(body, status, maxAge) {
   return new Response(JSON.stringify(body), { status, headers: {
-    "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=" + maxAge, "access-control-allow-origin": "*" } });
+    "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=" + maxAge, "access-control-allow-origin": "*", "x-content-type-options": "nosniff" } });
 }
 
 export function toBars(chart, start) {
@@ -98,7 +98,7 @@ export class HookRoom extends DurableObject {
 }
 
 function hjson(body, status) {
-  return new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
+  return new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff", "referrer-policy": "no-referrer" } });
 }
 async function hookOpen(request, env) {
   const tok = (request.headers.get("authorization") || "").replace(/^Bearer\s+/i, ""); let k = "";
