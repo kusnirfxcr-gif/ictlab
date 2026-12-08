@@ -11616,8 +11616,8 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
     let rt = 0; rng.addEventListener("input", () => { cfg.card.dim = Number(rng.value); clearTimeout(rt); rt = setTimeout(() => { cfgStore(); repaint(); }, 120); });
     file.type = "file"; file.accept = "image/*,video/*"; file.hidden = true;
     file.addEventListener("change", async () => { const f = file.files && file.files[0]; file.value = ""; if (!f) return; const vid = /^video\//.test(f.type);
-      if (!vid && !/^image\//.test(f.type)){ toast("Vyber obrázek, GIF nebo video."); return; } if (f.size > (vid ? 80 : 20) * 1048576){ toast(vid ? "Video je moc velké. Zkus kratší, do 80 MB." : "Obrázek je moc velký, max. 20 MB."); return; }
-      const id = "b" + Date.now().toString(36); try { await bgOwnPut({id: id, name: f.name.replace(/\.[^.]+$/, "").slice(0, 30) || "Moje", type: f.type, blob: f, ts: Date.now()}); cfg.card.bg = "u:" + id; cfgStore(); tab = "own"; repaint(); } catch(e){ toast("Soubor se nepodařilo uložit. Prohlížeč možná nemá místo."); } });
+      if (!vid && !/^image\//.test(f.type)){ toast("Vyber obrázek, GIF nebo video."); return; } if (f.size > (vid ? 80 : 20) * 1048576){ toast(vid ? LT("Video je moc velké. Zkus kratší, do 80 MB.", "The video is too big. Try a shorter one, up to 80 MB.") : LT("Obrázek je moc velký, max. 20 MB.", "The image is too big, max. 20 MB.")); return; }
+      const id = "b" + Date.now().toString(36); try { await bgOwnPut({id: id, name: f.name.replace(/\.[^.]+$/, "").slice(0, 30) || "Moje", type: f.type, blob: f, ts: Date.now()}); cfg.card.bg = "u:" + id; cfgStore(); tab = "own"; repaint(); } catch(e){ toast(LT("Soubor se nepodařilo uložit. Prohlížeč možná nemá místo.", "The file could not be saved. The browser may be out of space.")); } });
     const tile = (sel, label, thumb, del) => { const b = el("button","bgp-it" + (((cfg.card && cfg.card.bg) || "none") === sel ? " on" : "")), cap = el("span","bgp-cap", label); b.type = "button"; b.title = label; if (thumb) b.appendChild(thumb); b.appendChild(cap);
       b.addEventListener("click", () => { cfg.card.bg = sel; cfgStore(); repaint(); });
       if (del){ const x = el("i","bgp-del", "×"); x.setAttribute("role", "button"); x.setAttribute("aria-label", "Smazat"); x.addEventListener("click", async ev => { ev.stopPropagation(); await bgOwnDel(del); if (bgUrls[del]){ try { URL.revokeObjectURL(bgUrls[del]); } catch(e){} delete bgUrls[del]; } if (cfg.card.bg === "u:" + del) cfg.card.bg = "none"; cfgStore(); repaint(); }); b.appendChild(x); }
@@ -12545,7 +12545,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
     posts.unshift({id: "p" + Date.now().toString(36), author: name, ts: t.ts, tsx: t.tsx || "", tid: t.id, sym: t.sym, dir: t.dir, setup: t.setup, entry: t.entry, stop: t.stop, exit: t.exit, r: Number(t.r) || 0, usd: $("cm-usd").checked && net != null ? Math.round(net) : null, levels: t.levels || "",
       bias: $("cm-bias").value.trim().slice(0, 300), why: ($("cm-why").value.trim() || t.note || "").slice(0, 600), lesson: $("cm-lesson").value.trim().slice(0, 300)});
     postsStore(); { const pp = posts[0], body = [pp.bias, pp.why, pp.lesson].filter(Boolean).join("\n\n"); if (auth && SOC.ok !== false) socPublish(body, socTrade(t)).then(x => { if (x){ toast(LT("Zveřejněno ve feedu komunity.", "Posted to the community feed.")); SOC.tab = "all"; try { socRender(); } catch(e){} } }).catch(() => {}); }
-    ["cm-bias","cm-why","cm-lesson"].forEach(id => { $(id).value = ""; }); $("cm-msg").textContent = ""; cmPick = ""; toast("Příspěvek vytvořen."); renderCommunity();
+    ["cm-bias","cm-why","cm-lesson"].forEach(id => { $(id).value = ""; }); $("cm-msg").textContent = ""; cmPick = ""; toast(LT("Příspěvek vytvořen.", "Post created.")); renderCommunity();
   });
   function checkShared(){
     const m = /^#post=([A-Za-z0-9_-]+)$/.exec(location.hash || ""); if (!m) return;
