@@ -11244,7 +11244,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
           if (xEn && vp.firstChild) vp.firstChild.__en = vp.firstChild.nodeValue; box.appendChild(vp); } }
       // fees: total paid, result before fees and how much of the gross profit they took
       { const fT = tr.filter(t => tNet(t) != null), fF = fT.reduce((a, t) => a + (Number(t.fee) || 0), 0), fN = fT.reduce((a, t) => a + tNet(t), 0), fG = fN + fF;
-        if (fF > 0 && fT.length){ const g8 = el("div","tiles"), fPc = fG > 0 ? Math.round(100 * fF / fG) : null;
+        if (fF > 0 && fT.length){ const g8 = el("div","tiles"), fPr = fG > 0 ? 100 * fF / fG : null, fPc = fPr == null ? null : fPr < .05 ? (xEn ? "less than 0.1" : "méně než 0,1") : fPr < .95 ? fPr.toLocaleString(NLOC(), {minimumFractionDigits: 1, maximumFractionDigits: 1}) : Math.round(fPr); // a small share keeps one decimal instead of rounding to 0
           g8.appendChild(xT(xEn ? "Fees paid" : "Zaplacené poplatky", usd(-fF), "neg")); g8.appendChild(xT(xEn ? "Before fees" : "Před poplatky", usd(fG), fG >= 0 ? "pos" : "neg")); g8.appendChild(xT(xEn ? "After fees" : "Po poplatcích", usd(fN), fN >= 0 ? "pos" : "neg"));
           g8.appendChild(xT(xEn ? "Fees per trade" : "Poplatky na obchod", "$" + (fF / fT.length).toLocaleString(NLOC(), {minimumFractionDigits: 2, maximumFractionDigits: 2})));
           box.appendChild(g8); const fp = el("p","small muted", xEn ? (fG > 0 && fN <= 0 ? "Before fees the result is positive, after fees it is not, so the fees took the whole profit." : fPc != null ? "Fees took " + fPc + "% of the result before fees. Every extra trade adds to them." : "Fees made the loss bigger by " + usd(-fF).replace(/^−/, "") + ".")
