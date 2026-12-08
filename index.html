@@ -9641,6 +9641,21 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     return box;
   }
 
+  // setup split by direction: a setup can work long and fail short (shown once some setup has trades both ways)
+  function sdTable(tr, unit){
+    const oth = LT("Jiný", "Other"), sN = t => t.setup && t.setup !== "Jiný" ? t.setup : oth, dN = t => t.dir === "short" ? "Short" : "Long", lab = t => sN(t) + " · " + dN(t);
+    const cnt = {}, both = {}; tr.forEach(t => { const s = sN(t); cnt[s] = (cnt[s] || 0) + 1; (both[s] = both[s] || {})[dN(t)] = 1; });
+    if (!Object.keys(both).some(s => both[s].Long && both[s].Short)) return null;
+    const L = []; Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]).forEach(s => { L.push(s + " · Long", s + " · Short"); });
+    const box = groupTable(LT("Setup a směr", "Setup and direction"), tr, lab, L, unit); if (!box) return null;
+    let best = null; Object.keys(both).forEach(s => { const a = jStats(tr.filter(t => sN(t) === s && dN(t) === "Long"), unit), b = jStats(tr.filter(t => sN(t) === s && dN(t) === "Short"), unit);
+      if (a.n >= 5 && b.n >= 5 && (a.avg > 0) !== (b.avg > 0) && Math.min(a.avg, b.avg) < 0 && (!best || Math.abs(a.avg - b.avg) > best.d)) best = {s: s, a: a, b: b, d: Math.abs(a.avg - b.avg)}; });
+    if (best){ const up = best.a.avg > best.b.avg, w = up ? "long" : "short", l = up ? "short" : "long", aw = fmtU(up ? best.a.avg : best.b.avg, unit), al = fmtU(up ? best.b.avg : best.a.avg, unit);
+      const p = el("p","small muted", LT("Na setupu " + best.s + " máš u " + w + "ů průměr " + aw + " na obchod, u " + l + "ů " + al + ". Projdi si ty " + l + "y v seznamu obchodů a hledej, čím se liší.", "Your " + best.s + " setup averages " + aw + " per trade as a " + w + " and " + al + " as a " + l + ". Go through those " + l + "s in the trade list and look for what sets them apart."));
+      p.style.marginTop = "8px"; box.appendChild(p); }
+    return box;
+  }
+
   // trades per day: are days with many trades (overtrading) worse than quiet days?
   function cntTable(tr, unit){
     const cnt = {}; jSorted().forEach(t => { const d = tDay(t); if (d) cnt[d] = (cnt[d] || 0) + 1; });
@@ -11381,7 +11396,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
       const bias = t => { const p = jr.plans[tDay(t)]; if (!p || !p.bias || p.bias === "none") return "Bez plánu"; return (p.bias === "long") === (t.dir !== "short") ? "Ve směru plánu" : "Proti plánu"; };
       gtJ = true; try { [groupTable("Setup", tr, t => t.setup || "Jiný", null, unit), symsOf(tr) > 1 ? groupTable("Trh", tr, t => t.sym || "–", null, unit) : null, acctTable(tr, unit), monthTable(tr, unit), weekTable(tr, unit), groupTable("Den", tr, t => D[(new Date(t.ts).getDay() + 6) % 7], D, unit),
        groupTable("Hodina", tr, t => { const h = new Date(t.ts).getHours(); return isNaN(h) ? null : String(h).padStart(2, "0") + ":00"; }, Array.from({length: 24}, (x, i) => String(i).padStart(2, "0") + ":00"), unit), dayHourTable(jf.dh ? planTrim(jFiltered(true)) : tr, unit), rankTable(tr, unit), cntTable(tr, unit), prevTable(tr, unit), gapTable(tr, unit), prevDayTable(tr, unit), tgtTable(tr, unit), stopTable(tr, unit), qtyTable(tr, unit),
-       premOn() ? groupTable("Cyklus (New York)", tr, tradeCycle, CYCN.concat(["Londýn", "Asie", "Mimo cykly"]), unit) : null, groupTable("Směr", tr, t => t.dir === "short" ? "Short" : "Long", null, unit), groupTable("Plán dne", tr, bias, ["Ve směru plánu","Proti plánu","Bez plánu"], unit),
+       premOn() ? groupTable("Cyklus (New York)", tr, tradeCycle, CYCN.concat(["Londýn", "Asie", "Mimo cykly"]), unit) : null, groupTable("Směr", tr, t => t.dir === "short" ? "Short" : "Long", null, unit), sdTable(tr, unit), groupTable("Plán dne", tr, bias, ["Ve směru plánu","Proti plánu","Bez plánu"], unit),
        groupTable("Spánek (1–5)", tr, t => { const p = jr.plans[tDay(t)]; return p && p.sleep ? String(p.sleep) : null; }, ["1","2","3","4","5"], unit),
        groupTable("Jak jsem se cítil", tr, t => { const p = jr.plans[tDay(t)], m = {klid: "Klidný", fokus: "Soustředěný", nerv: "Nervózní", unav: "Unavený", vratit: "Chci to vrátit"}; return p && m[p.mood] || null; }, ["Klidný","Soustředěný","Nervózní","Unavený","Chci to vrátit"], unit),
        groupTable("Plán dne dodržen", tr, t => { const p = jr.plans[tDay(t)], m = {yes: "Ano", part: "Částečně", no: "Ne"}; return p && m[p.kept] || null; }, ["Ano","Částečně","Ne"], unit),
