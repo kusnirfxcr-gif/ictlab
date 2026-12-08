@@ -10981,7 +10981,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
   // ---------- statistics ----------
   // R buckets of the results chart; a tap on a bar shows those trades in the list (jf.rb holds the bucket index)
   const RB_EDGES = [-Infinity, -1.5, -0.75, -0.1, 0.1, 0.75, 1.5, 2.5, Infinity];
-  function rbOf(t){ const r = Number(t.r) || 0; for (let i = 0; i < RB_EDGES.length - 1; i++) if (r > RB_EDGES[i] && r <= RB_EDGES[i + 1]) return i; return -1; }
+  function rbOf(t){ const r = Number(t.r) || 0; if (r >= -0.1 && r <= 0.1) return 3; if (r >= 2.5) return RB_EDGES.length - 2; for (let i = 0; i < RB_EDGES.length - 1; i++) if (r > RB_EDGES[i] && r <= RB_EDGES[i + 1]) return i; return -1; }
   const rbNames = () => cfg.lang === "en" ? ["≤ −1.5", "−1", "−0.5", "0", "+0.5", "+1", "+2", "≥ +2.5"] : ["≤ −1,5", "−1", "−0,5", "0", "+0,5", "+1", "+2", "≥ +2,5"];
   const rbLabel = () => { const i = Number(jf.rb); return jf.rb === "" || !(i >= 0) ? "" : rbNames()[i] + " R"; };
   function histFig(tr){
