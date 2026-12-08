@@ -11013,7 +11013,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
     lab = lab.charAt(0).toUpperCase() + lab.slice(1);
     const h = el("div","j-dayh"), s = el("span","j-dayh-s"), cl = v => v > 0 ? "pos" : v < 0 ? "neg" : null;
     h.appendChild(el("span","j-dayh-d", lab)); s.appendChild(el("span", null, en ? o.n + (o.n === 1 ? " trade" : " trades") : pl(o.n, "obchod", "obchody", "obchodů")));
-    { const r2 = Math.round(o.r * 100) / 100 + 0; s.appendChild(el("b", cl(r2), r2 ? (r2 > 0 ? "+" : "−") + Math.abs(r2).toLocaleString(NLOC(), {minimumFractionDigits: 2, maximumFractionDigits: 2}) + " R" : "0 R")); } if (o.hu) s.appendChild(el("b", cl(o.u), usd(o.u))); h.appendChild(s);
+    { const r2 = Math.round(o.r * 100) / 100 + 0; s.appendChild(el("b", cl(r2), r2 ? (r2 > 0 ? "+" : "−") + Math.abs(r2).toLocaleString(NLOC(), {minimumFractionDigits: 2, maximumFractionDigits: 2}) + " R" : r2f(0) + " R")); } if (o.hu) s.appendChild(el("b", cl(o.u), usd(o.u))); h.appendChild(s);
     h.setAttribute("aria-label", lab + ": " + s.textContent);
     if (en){ const tw = document.createTreeWalker(h, NodeFilter.SHOW_TEXT); let x; while ((x = tw.nextNode())) x.__en = x.nodeValue; }
     return h;
@@ -14918,7 +14918,8 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
     (t.tags || []).slice(0, 2).forEach(x => meta.appendChild(el("span","tk-tag", x)));
     who.appendChild(symBadge(t.sym)); const tx = el("div","tk-t"); tx.appendChild(nm); tx.appendChild(meta); who.appendChild(tx);
     // the result always has two decimals (+2,00, −0,90), so the results line up under each other
-    const rv = el("b", r > 0 ? "pos" : r < 0 ? "neg" : "", (r > 0 ? "+" : r < 0 ? "−" : "") + Math.abs(r).toLocaleString(NLOC(), {minimumFractionDigits: Math.round(Math.abs(r) * 100) ? 2 : 0, maximumFractionDigits: 2})); rv.appendChild(el("small", null, " R")); res.appendChild(rv);
+    // a trade at breakeven reads 0,00 too (not a bare 0), and a result that rounds to zero gets no sign or colour
+    const rq = Math.round(r * 100) / 100 + 0, rv = el("b", rq > 0 ? "pos" : rq < 0 ? "neg" : "", (rq > 0 ? "+" : rq < 0 ? "−" : "") + Math.abs(rq).toLocaleString(NLOC(), {minimumFractionDigits: 2, maximumFractionDigits: 2})); rv.appendChild(el("small", null, " R")); res.appendChild(rv);
     if (net != null) res.appendChild(el("span", null, usd(net)));
     b.appendChild(who); b.appendChild(res); b.addEventListener("click", () => openTrade(t)); return b; };
   { const _rhT = renderHomeTrades; renderHomeTrades = function(){ _rhT(); const box = $("d-trades"); if (!box) return; const tr = jr.trades.filter(t => !t.missed).sort((a, b) => String(b.ts).localeCompare(String(a.ts))).slice(0, 6);
