@@ -9779,6 +9779,20 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     const note = box.querySelector("p"); if (note) note.style.marginTop = "8px";
     return box;
   }
+  // how deep the trade went against you (MAE in R of its own stop): do trades that went far against you still pay?
+  function maeTable(tr, unit){
+    const mr = t => { if (t.mae == null || t.mae === "" || t.entry == null || t.stop == null || t.entry === t.stop) return null; const v = Math.abs(Number(t.mae)) / Math.abs(t.entry - t.stop); return isFinite(v) ? v : null; };
+    const L = [LT("do 0,25 R", "up to 0.25 R"), LT("0,25–0,5 R", "0.25–0.5 R"), LT("0,5–1 R", "0.5–1 R"), LT("přes 1 R", "over 1 R")];
+    const lab = t => { const v = mr(t); return v == null ? null : v < .25 ? L[0] : v < .5 ? L[1] : v <= 1 ? L[2] : L[3]; };
+    if (tr.filter(t => mr(t) != null).length < 5) return null;
+    const box = groupTable(LT("MAE (pohyb proti tobě)", "MAE (move against you)"), tr, lab, L, unit); if (!box) return null;
+    const sh = jStats(tr.filter(t => { const v = mr(t); return v != null && v < .5; }), unit), dp = jStats(tr.filter(t => { const v = mr(t); return v != null && v >= .5; }), unit);
+    if (sh.n >= 5 && dp.n >= 5) box.appendChild(el("p","small muted", LT("Obchody, které šly proti tobě aspoň o 0,5 R, mají winrate " + Math.round(dp.winrate) + " % a průměr " + fmtU(dp.avg, unit) + ", mělčí obchody " + Math.round(sh.winrate) + " % a " + fmtU(sh.avg, unit) + ". " + (dp.winrate < sh.winrate - 15 ? "Hluboké obchody vycházejí výrazně méně často, tak sleduj, jestli je nedržíš jen z naděje." : "Hloubka pohybu proti tobě na výsledek zatím velký vliv nemá."),
+      "Trades that went at least 0.5 R against you have a " + Math.round(dp.winrate) + "% winrate and average " + fmtU(dp.avg, unit) + ", shallower trades " + Math.round(sh.winrate) + "% and " + fmtU(sh.avg, unit) + ". " + (dp.winrate < sh.winrate - 15 ? "Deep trades work out much less often, so check whether you hold them only on hope." : "So far, how deep a trade goes against you makes little difference to the result."))));
+    else box.appendChild(el("p","small muted", LT("MAE se počítá z vzdálenosti vstupu a stopu. Zapisuj MAE u obchodů a tabulka bude přesnější.", "MAE is measured against the distance from entry to stop. Log MAE on your trades and the table gets more precise.")));
+    const note = box.querySelector("p"); if (note) note.style.marginTop = "8px";
+    return box;
+  }
   function prevDayTable(tr, unit){
     const val = t => unit === "$" ? tNet(t) : Number(t.r) || 0, dS = {}; jSorted().forEach(t => { const d = tDay(t), v = val(t); if (!d || v == null) return; dS[d] = (dS[d] || 0) + v; });
     const dk = Object.keys(dS).sort(), prev = {}; dk.forEach((d, i) => { if (i) prev[d] = dS[dk[i - 1]]; });
@@ -11496,7 +11510,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
        groupTable("Draw on liquidity", tr, t => (t.dol && t.dol.length) ? t.dol : null, null, unit), groupTable("Confluence", tr, t => (t.conf && t.conf.length) ? t.conf : null, null, unit),
        groupTable("Potvrzení", tr, t => (t.cfm && t.cfm.length) ? t.cfm : null, null, unit), groupTable("Bonus", tr, t => (t.bonus && t.bonus.length) ? t.bonus : null, null, unit),
        groupTable("Co pomohlo", tr, t => (t.epos && t.epos.length) ? t.epos : null, null, unit), groupTable("Po ztrátě", tr, t => t.rev == null ? null : (t.rev ? "Revenge trade" : "Čistý vstup"), null, unit),
-       groupTable("Doba držení", tr, hold, ["do 5 min","5–15 min","15–60 min","přes hodinu"], unit)].forEach(x => { if (x) tb.appendChild(x); }); } finally { gtJ = false; } brkJump(tb); }
+       groupTable("Doba držení", tr, hold, ["do 5 min","5–15 min","15–60 min","přes hodinu"], unit), maeTable(tr, unit)].forEach(x => { if (x) tb.appendChild(x); }); } finally { gtJ = false; } brkJump(tb); }
     else tb.appendChild(el("p","small muted","Rozpady podle setupu, dne, hodiny, chyb a dalších údajů se ukážou s prvními obchody."));
     renderGoals();
     const mc = $("j-mc"), rs = tr.map(t => Number(t.r) || 0), sig = rs.length + ":" + rs.reduce((s, v) => s + v, 0).toFixed(2); clear(mc);
