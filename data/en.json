@@ -2557,5 +2557,13 @@
  ". Jak nakládáme s údaji: ": ". How we handle data: ",
  "ochrana osobních údajů": "privacy policy",
  "Založením účtu potvrzuješ, že ti je aspoň 18 let, a souhlasíš s": "By creating an account you confirm that you are at least 18 and agree to the",
- ". Jak nakládáme s údaji:": ". How we handle data:"
+ ". Jak nakládáme s údaji:": ". How we handle data:",
+ "Kurz 12 týdnů: okénka Vyzkoušej si v lekcích 1. až 7. týdne a nově u biasu, velikosti pozice, winrate a RR, denní stopky a toho, kolik obchodů je dost.": "12-week course: Try it boxes in the lessons of weeks 1 to 7 and new ones for bias, position size, win rate and RR, the daily stop and how many trades are enough.",
+ "Lekce: okénka Vyzkoušej si u likvidity a Silver Bulletu, pojmy v textu denních lekcí se otevřou klepnutím a Najdi to na grafu má úlohy i na opačný směr.": "Lessons: Try it boxes for liquidity and the Silver Bullet, terms in the text of daily lessons open with a tap and Find it on the chart has tasks in the opposite direction too.",
+ "Studium ICT: kroky Modelu 2022 vedou na téma v obrázcích, které k nim patří.": "ICT Study: the steps of Model 2022 lead to the picture topic that belongs to them.",
+ "Deník: zlato GC a MGC ve formuláři obchodu, výsledek v bodech a ticích v detailu obchodu a filtr Jen na nule pro obchody na breakevenu.": "Journal: gold GC and MGC in the trade form, the result in points and ticks in the trade detail and the filter Breakeven only for trades at 0 R.",
+ "Statistiky: výsledky v R všude na dvě desetinná místa, Největší zisk a Největší ztráta s datem a odkazem na obchod a Týdenní souhrn se ziskovými dny, nejlepším a nejhorším dnem.": "Statistics: results in R with two decimals everywhere, Largest win and Largest loss with the date and a link to the trade, and the Weekly summary with winning days, the best and the worst day.",
+ "Opravy v deníku: obchod na nule už nevypadá jako ztráta a smazaný výstup nebo stop už neuloží nesmyslný výsledek.": "Journal fixes: a breakeven trade no longer looks like a loss and a deleted exit or stop no longer saves a nonsense result.",
+ "Plány: nové časté otázky (kolik času učení zabere, rozdíl Pro a Smart Money, trhy, TradingView, Tradovate) a v tabulce Porovnat plány tlačítko pod každým plánem.": "Plans: new questions and answers (how much time learning takes, Pro versus Smart Money, markets, TradingView, Tradovate) and a button under each plan in the Compare plans table.",
+ "Anglická verze: Rozbor deníku u kouče je celý anglicky.": "English version: the journal review in the Coach is fully in English."
 }
