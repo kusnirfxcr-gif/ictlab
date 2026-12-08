@@ -1,5 +1,17 @@
 [
   {
+    "id": "plan-shora-dolu",
+    "ts": "2026-12-08T05:58:00Z",
+    "date": "2026-12-08",
+    "title": "Ranní plán jako postup shora dolů ve třech krocích",
+    "area": "denik",
+    "value": 3,
+    "effort": 2,
+    "status": "new",
+    "what": "Denní plán se vyplňuje v pořadí denní graf (cíl: likvidita nebo FVG s cenou), hodinový graf (souhlasí / korekce / odporuje) a teprve pak pole pro vstup. Když hodinový odporuje, plán sám nabídne Dnes bez obchodu. Ve statistikách pak jde porovnat obchody ze dnů, kdy oba grafy souhlasily, s ostatními.",
+    "why": "Lekce 29 učí jít vždy shora dolů. Plán v tomhle pořadí to udělá zvykem a statistiky ukážou, kolik stojí obchody proti hodinovému grafu."
+  },
+  {
     "id": "denik-bias-zneplatneni",
     "ts": "2026-12-07T05:58:00Z",
     "date": "2026-12-07",

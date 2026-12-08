@@ -342,6 +342,24 @@
 ]
 },
 "lesson": {
+"20261208-L29": [
+{
+"t": "postup shora dolů",
+"te": "top-down",
+"cs": "Vyšší timeframe tu nehlasuje jako jeden z několika, má právo veta: jeho směr rozhoduje, jestli signály z nižšího grafu vůbec bereš. Chrání to před klasickou chybou, kdy shortuješ obyčejný pokles uvnitř rostoucího trendu o stupeň výš.",
+"en": "The higher timeframe does not cast one vote among several here, it holds a veto: its direction decides whether lower-chart signals are taken at all. That guards against the classic error of shorting a routine dip inside an uptrend one degree higher.",
+"src": "LuxAlgo Library · Top-down Analysis",
+"url": "https://www.luxalgo.com/library/concept/top-down-analysis/"
+},
+{
+"t": "vstupní timeframe",
+"te": "execution timeframe",
+"cs": "Cíl dává vyšší timeframe, ale stop dává až graf, na kterém vstupuješ: malé místní zneplatnění, za které jde stop. Proto může mít obchod těsný stop a vzdálený cíl.",
+"en": "The higher timeframe gives the target, but the stop comes from the chart you enter on: a small local invalidation with the stop behind it. That is why a trade can have a tight stop and a distant target.",
+"src": "LuxAlgo Library · Top-down Analysis",
+"url": "https://www.luxalgo.com/library/concept/top-down-analysis/"
+}
+],
 "20261207-L28": [
 {
 "t": "bias",

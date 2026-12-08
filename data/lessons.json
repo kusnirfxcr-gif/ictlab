@@ -1,5 +1,64 @@
 [
   {
+    "id": "20261208-L29",
+    "ts": "2026-12-08T05:58:00Z",
+    "date": "2026-12-08",
+    "n": 29,
+    "week": 8,
+    "title": "Postup shora dolů",
+    "body": [
+      "Včera jsme si řekli, co je bias. Dnes si ukážeme, jak k němu každé ráno dojít, a to vždy ve stejném pořadí: od největšího grafu k nejmenšímu. Tomu se říká postup shora dolů.",
+      "Začínáš na denním grafu. Hledáš dvě věci: nejbližší nevybranou likviditu, tedy staré high nebo low, na které cena ještě nesáhla, a nevyplněný FVG. To je cíl, ke kterému trh nejspíš míří, a z něj máš směr dne.",
+      "Pak jdeš na hodinový graf a ptáš se: míří struktura stejným směrem? Když denní graf ukazuje nahoru, chceš na hodinovém vidět vyšší low a vyšší high. Když hodinový jde proti dennímu, je to signál počkat. Vyšší timeframe má právo veta, nižší ho nepřehlasuje.",
+      "Teprve potom sjedeš na 15 a 5 minut. Tam už nehledáš směr, ten máš. Hledáš vstup: manipulaci proti směru, výběr likvidity, MSS a FVG po směru. Stop dává tenhle malý graf, cíl ten velký. Proto má dobrý obchod těsný stop a vzdálený cíl.",
+      "Nejčastější chyba je jít opačně: na pětiminutovém grafu uvidíš pěkný setup a pak si k němu hledáš důvod na denním. Tím si bias jen vymýšlíš podle toho, co chceš vidět. Postup shora dolů tě nutí rozhodnout směr dřív, než uvidíš vstup."
+    ],
+    "example": "Stejný den na NQ jako v minulých lekcích, jen projitý shora dolů. Denní graf: tři dny vyšší low a nad 21 060 nevybraný vrchol z minulého týdne, nad ním ještě nevyplněný denní FVG. Cíl je nahoře, bias nahoru, zneplatnění pod 20 990. Hodinový graf: vyšší low a vyšší high, struktura jde stejným směrem, takže hodinový bias potvrzuje. 15 minut: po datech v 8:30 newyorského času výpad na 20 990, tedy manipulace dolů a výběr likvidity pod ranním pásmem. 5 minut: návrat nad pásmo, MSS nahoru a FVG, ze kterého je vstup na 21 011 v 9:50. Cíl 21 060 je ta likvidita z denního grafu. Kdyby hodinový graf ten den dělal nižší high, longy by se nebraly, i kdyby pětiminutový setup vypadal stejně. Je to modelová ukázka, ne doporučení k obchodu.",
+    "remember": "Postup shora dolů: denní graf dá cíl (nevybraná likvidita, nevyplněný FVG) a směr, hodinový musí jít stejným směrem, 15 a 5 minut slouží jen ke vstupu. Vyšší timeframe má právo veta. Stop dává malý graf, cíl velký. Nikdy nejdi zdola nahoru.",
+    "terms": [
+      "top-down",
+      "htf",
+      "ltf",
+      "dol",
+      "fvg",
+      "bias",
+      "mss",
+      "sweep"
+    ],
+    "quiz": [
+      {
+        "q": "Na kterém grafu začínáš postup shora dolů?",
+        "options": [
+          "Na pětiminutovém",
+          "Na denním",
+          "Na hodinovém"
+        ],
+        "correct": 1,
+        "why": "Denní graf ukáže, kde je nevybraná likvidita a nevyplněný FVG, a tím i cíl a směr dne."
+      },
+      {
+        "q": "Denní graf míří nahoru, ale hodinový dělá nižší high a nižší low. Co uděláš?",
+        "options": [
+          "Hledám longy na 5 minutách",
+          "Počkám nebo ten den neobchoduju",
+          "Vezmu short, hodinový je novější"
+        ],
+        "correct": 1,
+        "why": "Když nižší timeframe odporuje vyššímu, čekáš. Vyšší timeframe má právo veta, ale ani proti hodinovému se nevstupuje."
+      },
+      {
+        "q": "Odkud bereš stop a odkud cíl?",
+        "options": [
+          "Stop z denního, cíl z pětiminutového",
+          "Stop z pětiminutového, cíl z denního",
+          "Obojí z hodinového"
+        ],
+        "correct": 1,
+        "why": "Malý graf dá místní zneplatnění pro těsný stop, velký graf dá vzdálený cíl."
+      }
+    ]
+  },
+  {
     "id": "20261207-L28",
     "ts": "2026-12-07T05:58:00Z",
     "date": "2026-12-07",

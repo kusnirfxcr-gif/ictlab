@@ -1,5 +1,18 @@
 [
   {
+    "id": "20261208-01",
+    "ts": "2026-12-08T05:58:00Z",
+    "date": "2026-12-08",
+    "bot": "skaut",
+    "concept": "bias",
+    "title": "Postup shora dolů: vyšší timeframe má právo veta, ne jeden hlas",
+    "source": "LuxAlgo Library, heslo Top-down Analysis (veřejný přehled konceptu)",
+    "url": "https://www.luxalgo.com/library/concept/top-down-analysis/",
+    "simple": "Přehled popisuje postup ve čtyřech krocích. Na vyšším timeframu, aspoň dva stupně nad grafem pro vstup, si ujasníš směr, hranice rozpětí a kde v něm cena je. Označíš si klíčové úrovně: minulá high a low, netknutá pásma a swingy, jejichž prolomení by změnilo příběh. O stupeň níž zkontroluješ, jestli graf jde s biasem, dělá korekci, nebo mu odporuje; když odporuje, čekáš nebo zůstaneš stranou. Až nakonec na vstupním grafu hledáš spouštěč jen ve směru biasu a jen u označených úrovní. Vyšší timeframe přitom nehlasuje jako jeden z několika, má právo veta. Stop dává vstupní graf, cíl vyšší timeframe, proto může mít obchod těsný stop a vzdálený cíl.",
+    "takeaway": "Když hodinový graf odporuje dennímu, nehledej kompromis na pětiminutovém. Den si zapiš jako bez obchodu, nebo počkej, až se hodinový srovná.",
+    "effect": "Model beze změny. Potvrzuje pořadí denní graf, hodinový, pak 15 a 5 minut a pravidlo, že proti vyššímu timeframu se neobchoduje."
+  },
+  {
     "id": "20261207-01",
     "ts": "2026-12-07T05:58:00Z",
     "date": "2026-12-07",
