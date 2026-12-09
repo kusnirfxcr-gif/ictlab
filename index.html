@@ -3995,6 +3995,9 @@ html body .wel.wl2 .wel-ins h4{font-size:16.5px}
 .gate-head{grid-area:head;align-self:end;animation:gateUp .6s .05s cubic-bezier(.2,.8,.2,1) both}
 .gate-more{grid-area:more;align-self:start;animation:gateUp .6s .2s cubic-bezier(.2,.8,.2,1) both}
 .gate-card{grid-area:card;align-self:center;animation:gateUp .6s .12s cubic-bezier(.2,.8,.2,1) both}
+/* on a computer the sign-up card starts at the top, under the language button, so the form and its button are in view at once; on a tall enough screen it stays in view while you read the prices and questions beside it */
+@media (min-width:861px){.gate-card{align-self:start;margin-top:52px}}
+@media (min-width:861px) and (min-height:760px){.gate-card{position:sticky;top:24px}}
 /* the Tape mark: one wordmark and one candle everywhere (top bar, intro, plans); colours follow the theme */
 .brand .cd{display:block;flex:none;position:relative;isolation:isolate;width:.2em;height:.4em;margin:.09em 0 0 .1em;border-radius:.065em;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 55%,#fff) 0%,var(--accent) 55%,color-mix(in srgb,var(--accent) 80%,#000) 100%);box-shadow:0 0 .5em color-mix(in srgb,var(--accent) 50%,transparent),inset 0 .025em 0 rgba(255,255,255,.45);transition:height .35s cubic-bezier(.2,.8,.2,1),margin .35s cubic-bezier(.2,.8,.2,1)}
 .brand .cd::before{content:"";position:absolute;left:50%;width:.062em;margin-left:-.031em;top:-.15em;bottom:-.11em;border-radius:1em;background:var(--accent);opacity:.5;z-index:-1}
