@@ -42,9 +42,21 @@ return Promise.all([f0(u,o),f0("data/en/"+m[1]+".json").then(function(r){return 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Tape","alternateName":"Tape Lab","url":"https://gettapelab.com/","applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":["cs","en"],"description":"Tape is an ICT price action school and trading journal for NQ and ES futures. Step-by-step lessons, daily chart reading, replay and a review of your own mistakes. Education, not investment advice."}</script>
 <script>
 /* a first-time visitor sees the welcome page straight away: hide the app until the page script has drawn it */
-try { if (!/\.github\.io$/i.test(location.hostname) && location.hash !== "#prijem" && !/[?&]nowel\b/.test(location.search) && !localStorage.getItem("tape-auth") && !localStorage.getItem("tape-had-acct") && sessionStorage.getItem("tape-wel") !== "done"){ document.documentElement.classList.add("pre-wel"); setTimeout(function(){ document.documentElement.classList.remove("pre-wel"); }, 6000); } } catch(e){}
+try { if (!/\.github\.io$/i.test(location.hostname) && location.hash !== "#prijem" && !/[?&]nowel\b/.test(location.search) && !localStorage.getItem("tape-auth") && !localStorage.getItem("tape-had-acct") && sessionStorage.getItem("tape-wel") !== "done"){ document.documentElement.classList.add("pre-wel");
+  /* safety net if the page script never draws the welcome page: show the app 6 s after the document has arrived (on a slow connection the document itself can take longer than that, so the clock starts only then), and after 30 s at the latest */
+  var preOff = function(){ document.documentElement.classList.remove("pre-wel"); }; document.addEventListener("DOMContentLoaded", function(){ setTimeout(preOff, 6000); }); setTimeout(preOff, 30000); } } catch(e){}
 </script>
-<style>html.pre-wel,html.pre-wel body{background:#07070a!important}html.pre-wel body>*:not(.wel){visibility:hidden!important}</style>
+<style>html.pre-wel,html.pre-wel body{background:#07070a!important}html.pre-wel body>*:not(.wel):not(.wel-pre){visibility:hidden!important}
+/* while the rest of the page is still on its way, a first-time visitor already sees the brand where the welcome page will put it, instead of an empty dark screen */
+.wel-pre{display:none}
+html.pre-wel .wel-pre{display:block;position:fixed;inset:0;z-index:239;background:#07070a}
+.wel-pre .wp-n{display:flex;align-items:center;gap:8px;height:calc(60px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 22px 0;font:800 21px/1 Inter,system-ui,sans-serif;letter-spacing:-.045em;color:#f4f4f6}
+.wel-pre .wp-n i{width:20px;height:20px;margin-left:-2px;border-radius:6px;background:url(icon.svg) center/cover no-repeat;box-shadow:0 3px 12px -3px rgba(168,85,247,.6)}
+.wel-pre .wp-b{position:relative;height:2px;overflow:hidden;background:rgba(255,255,255,.06)}
+.wel-pre .wp-b::after{content:"";position:absolute;top:0;bottom:0;left:0;width:34%;background:linear-gradient(90deg,transparent,#a78bfa,transparent);animation:wpBar 1.15s linear infinite}
+@keyframes wpBar{from{transform:translateX(-100%)}to{transform:translateX(295%)}}
+@media (prefers-reduced-motion:reduce){.wel-pre .wp-b::after{animation:none;width:100%;opacity:.45}}
+</style>
 <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -5935,6 +5947,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
 </style>
 </head>
 <body>
+<div class="wel-pre" aria-hidden="true"><div class="wp-n">tape<i></i></div><div class="wp-b"></div></div>
 <noscript><div style="max-width:640px;margin:40px auto;padding:0 20px;font-family:system-ui,sans-serif;color:#f5f5f6"><h1>Tape: ICT price action school and trading journal</h1><p>Tape is an ICT price action school and trading journal for NQ and ES futures. Step-by-step lessons, daily chart reading, replay and a review of your own mistakes. Education, not investment advice.</p><p>Tape runs in the browser and needs JavaScript turned on.</p></div></noscript>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="figrb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff5fa2"/><stop offset=".25" stop-color="#ff9f5a"/><stop offset=".5" stop-color="#b98cff"/><stop offset=".75" stop-color="#5fb8ff"/><stop offset="1" stop-color="#3ed6c2"/></linearGradient></defs></svg>
 <header class="topbar">
