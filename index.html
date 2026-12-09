@@ -4031,6 +4031,15 @@ a.brand:hover .cd{height:.8em;margin-top:.04em;transform:rotate(-6deg) scale(1.0
 .gate-price .gp-pl li{margin:2px 0}
 .gate-price .gp-pl .gp-nt{margin:6px 0 0;font-size:.76rem;line-height:1.45;color:var(--muted)}
 .gate-go{display:none}
+.gate-faq{margin:14px 0 0;max-width:34em;padding:14px 16px 8px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.gate-faq .gp-h{display:block;margin-bottom:2px;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.gate-faq details{border-top:1px solid var(--line)}.gate-faq details:first-of-type{border-top:0}
+.gate-faq summary{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 0;cursor:pointer;list-style:none;font-size:.88rem;font-weight:600;line-height:1.35;color:var(--ink)}
+.gate-faq summary::-webkit-details-marker{display:none}
+.gate-faq summary::after{content:"";flex:none;margin-left:auto;width:6px;height:6px;border-right:1.6px solid var(--muted);border-bottom:1.6px solid var(--muted);transform:translateY(-2px) rotate(45deg)}
+.gate-faq details[open] summary::after{transform:translateY(1px) rotate(-135deg)}
+.gate-faq summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.gate-faq p{margin:0 0 10px;font-size:.84rem;line-height:1.5;color:var(--muted)}
 .gate-note{margin:22px 0 0;max-width:38em;font-size:.8rem;line-height:1.45;color:var(--muted)}
 .gate-note a{color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .gate-card{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:26px 24px 20px;box-shadow:0 34px 90px -46px rgba(0,0,0,.7)}
@@ -16204,6 +16213,15 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
           if (p.note) b.appendChild(gT("p", "gp-nt", p.note[0], p.note[1])); lst.appendChild(b); });
         dt.appendChild(lst); gp.appendChild(dt); }
       gp.appendChild(el("p", "gp-n")); more.appendChild(gp); g._gp = gp; gatePrice(g); }
+    // the doubts people have right before they make an account (who sees the journal, leaving with the data, cancelling, signals), answered as on the welcome page and folded, so the form stays first
+    { const fq = el("div", "gate-faq"); fq.appendChild(gT("span", "gp-h", "Než si založíš účet", "Before you sign up"));
+      [["Kdo uvidí můj deník?", "Who can see my journal?", "Jen ty. Deník se uloží k tvému účtu, aby se načetl i na jiném zařízení. Správce aplikace vidí jen souhrn učení, deník ani obchody ne. Údaje neprodáváme a nepoužíváme k reklamě.", "Only you. The journal is saved to your account so it loads on your other devices too. The app admin sees only a summary of your learning, never your journal or trades. We do not sell your data or use it for advertising."],
+       ["Můžu si data odnést nebo účet smazat?", "Can I take my data with me or delete my account?", "Ano. V Nastavení v části Záloha a data si kdykoli stáhneš zálohu s deníkem, obrázky, postupem v učení a nastavením. Tamtéž můžeš smazat účet i se vším, co je k němu uložené na serveru. Placené předplatné nejdřív zruš v profilu.", "Yes. In Settings, under Backup and data, you can download a backup of your journal, pictures, learning progress and settings at any time. There you can also delete your account together with everything stored with it on the server. Cancel a paid subscription in your profile first."],
+       ["Můžu předplatné zrušit?", "Can I cancel the subscription?", "Ano, kdykoli v profilu. První platbu ti do 14 dnů na požádání vrátíme.", "Yes, any time in your profile. We refund the first payment within 14 days on request."],
+       ["Co se stane s deníkem, když placený plán skončí?", "What happens to my journal when a paid plan ends?", "Obchody v deníku zůstanou a dál je můžeš zapisovat. V plánu Beginner ukazují statistiky posledních 30 dní. Zálohu deníku si můžeš kdykoli stáhnout.", "Your trades stay in the journal and you can keep logging. On Beginner the statistics show the last 30 days. You can download a backup of the journal at any time."],
+       ["Dává Tape obchodní signály?", "Does Tape give trade signals?", "Ne. Tape učí číst graf a vést poctivý deník. Nedává signály ani investiční doporučení a neslibuje zisk.", "No. Tape teaches you to read the chart and keep an honest journal. It gives no signals or investment recommendations and promises no profit."]]
+        .forEach(q => { const d = el("details"); d.appendChild(gT("summary", null, q[0], q[1])); d.appendChild(gT("p", null, q[2], q[3])); fq.appendChild(d); });
+      more.appendChild(fq); }
     // on a phone the form sits above the features and prices, so after reading them one tap goes back up to it
     { const go = el("button", "primary gate-go"); go.type = "button"; g._go = go;
       go.addEventListener("click", () => { const rm = matchMedia("(prefers-reduced-motion: reduce)").matches; try { card.scrollIntoView({block: "start", behavior: rm ? "auto" : "smooth"}); } catch(e){ card.scrollIntoView(); }
