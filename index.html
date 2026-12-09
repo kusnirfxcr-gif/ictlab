@@ -10136,6 +10136,23 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     return box;
   }
 
+  // weekday: the breakdown plus a sentence naming the best and the weakest weekday (only days with at least 5 trades count)
+  function dowTable(tr, unit){
+    const D = DAYS7(), dw = t => { const d = new Date(t.ts).getDay(); return isNaN(d) ? null : (d + 6) % 7; };
+    const box = groupTable("Den", tr, t => { const i = dw(t); return i == null ? null : D[i]; }, D, unit); if (!box) return null;
+    const NM = LT(["pondělí","úterý","středa","čtvrtek","pátek","sobota","neděle"], ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"]), IN = ["v pondělí","v úterý","ve středu","ve čtvrtek","v pátek","v sobotu","v neděli"];
+    const ds = []; for (let i = 0; i < 7; i++){ const s = jStats(tr.filter(t => dw(t) === i), unit); if (s.n >= 5) ds.push({i: i, s: s}); }
+    if (ds.length < 2){ if (tr.length >= 5){ const p = el("p","small muted", LT("Nejlepší a nejslabší den v týdnu se ukáže, až budou mít aspoň dva dny po pěti obchodech.", "Your best and weakest weekday will show once at least two days have five trades each.")); p.style.marginTop = "8px"; box.appendChild(p); } return box; }
+    ds.sort((a, b) => b.s.avg - a.s.avg); const bs = ds[0], wk = ds[ds.length - 1]; if (Math.round(bs.s.avg * 100) === Math.round(wk.s.avg * 100)) return box;
+    const wT = fmtU(wk.s.total, unit).replace(/^[−+-]\s*/, "");
+    let tx = LT("Nejlépe ti vychází " + NM[bs.i] + " (průměr " + fmtU(bs.s.avg, unit) + " na obchod z " + bs.s.n + " obchodů), nejhůř " + NM[wk.i] + " (" + fmtU(wk.s.avg, unit) + " z " + wk.s.n + " obchodů).", "Your best weekday is " + NM[bs.i] + " (average " + fmtU(bs.s.avg, unit) + " per trade from " + bs.s.n + " trades), your weakest " + NM[wk.i] + " (" + fmtU(wk.s.avg, unit) + " from " + wk.s.n + " trades).");
+    tx += " " + (wk.s.total < 0 ? LT("Obchody " + IN[wk.i] + " tě dohromady stály " + wT + ". Klepni na řádek " + D[wk.i] + " a projdi je v seznamu obchodů: hledej, jestli jde o trh, zprávy, nebo tebe.", NM[wk.i] + " trades cost you " + wT + " together. Tap the " + D[wk.i] + " row and go through them in the trade list: look for whether it is the market, the news or you.")
+      : LT("I nejslabší den je zatím v plusu.", "Even your weakest day is in profit so far."));
+    if (ds.reduce((x, d) => x + d.s.n, 0) < 30) tx += " " + LT("Na pevný závěr je to zatím málo obchodů.", "That is still too few trades for a firm conclusion.");
+    const p = el("p","small muted", tx); p.style.marginTop = "8px"; box.appendChild(p);
+    return box;
+  }
+
   // execution grade: the breakdown plus a sentence comparing well executed trades (A+, A) with weak ones (C, F)
   function gradeTable(tr, unit){
     const box = groupTable("Hodnocení", tr, t => t.grade ? gradeName(t.grade) : null, GRADES.map(x => x[1]), unit); if (!box) return null;
@@ -11801,7 +11818,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
     const tb = $("j-tables"); clear(tb);
     if (tr.length){ const D = DAYS7(), hold = t => { if (!t.tsx) return null; const m = (new Date(t.tsx) - new Date(t.ts)) / 60000; return m < 0 ? null : m < 5 ? "do 5 min" : m < 15 ? "5–15 min" : m < 60 ? "15–60 min" : "přes hodinu"; };
       const bias = t => { const p = jr.plans[tDay(t)]; if (!p || !p.bias || p.bias === "none") return "Bez plánu"; return (p.bias === "long") === (t.dir !== "short") ? "Ve směru plánu" : "Proti plánu"; };
-      gtJ = true; try { [groupTable("Setup", tr, t => t.setup || "Jiný", null, unit), symsOf(tr) > 1 ? groupTable("Trh", tr, t => t.sym || "–", null, unit) : null, acctTable(tr, unit), monthTable(tr, unit), weekTable(tr, unit), groupTable("Den", tr, t => D[(new Date(t.ts).getDay() + 6) % 7], D, unit),
+      gtJ = true; try { [groupTable("Setup", tr, t => t.setup || "Jiný", null, unit), symsOf(tr) > 1 ? groupTable("Trh", tr, t => t.sym || "–", null, unit) : null, acctTable(tr, unit), monthTable(tr, unit), weekTable(tr, unit), dowTable(tr, unit),
        groupTable("Hodina", tr, t => { const h = new Date(t.ts).getHours(); return isNaN(h) ? null : String(h).padStart(2, "0") + ":00"; }, Array.from({length: 24}, (x, i) => String(i).padStart(2, "0") + ":00"), unit), dayHourTable(jf.dh ? planTrim(jFiltered(true)) : tr, unit), rankTable(tr, unit), cntTable(tr, unit), prevTable(tr, unit), gapTable(tr, unit), prevDayTable(tr, unit), tgtTable(tr, unit), stopTable(tr, unit), qtyTable(tr, unit), riskTable(tr, unit),
        premOn() ? groupTable("Cyklus (New York)", tr, tradeCycle, CYCN.concat(["Londýn", "Asie", "Mimo cykly"]), unit) : null, groupTable("Směr", tr, t => t.dir === "short" ? "Short" : "Long", null, unit), sdTable(tr, unit), groupTable("Plán dne", tr, bias, ["Ve směru plánu","Proti plánu","Bez plánu"], unit),
        groupTable("Spánek (1–5)", tr, t => { const p = jr.plans[tDay(t)]; return p && p.sleep ? String(p.sleep) : null; }, ["1","2","3","4","5"], unit),
