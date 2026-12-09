@@ -16671,7 +16671,9 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
       // the price first, so the table answers what each plan costs without scrolling back up to the cards
       + '<tr class="cmp-pr"><th scope="row">' + L("Cena", "Price") + "</th>" + PLANS.map(p => { const kc = v => esc(v.toLocaleString(en ? "en-GB" : "cs-CZ") + (en ? " CZK" : "\u00a0Kč"));
         // on the welcome page the row follows the Monthly / Yearly switch above the cards
-        return p.price ? '<td><b data-m="' + kc(p.price) + '" data-y="' + kc(p.year || p.price * 12) + '">' + kc(p.price) + '</b><small data-m="' + L("měsíčně", "a month") + '" data-y="' + L("ročně", "a year") + '">' + L("měsíčně", "a month") + "</small></td>" : "<td><b>" + L("Zdarma", "Free") + "</b><small>" + L("napořád", "forever") + "</small></td>"; }).join("") + "</tr>"
+        // in English the euro estimate as on the cards (≈ €16), so the table does not fall back to crowns alone
+        const eu = v => en ? " (≈\u00a0€" + Math.round(v / 24.5) + ")" : "", sm = L("měsíčně", "a month") + esc(eu(p.price)), sy = L("ročně", "a year") + esc(eu(p.year || p.price * 12));
+        return p.price ? '<td><b data-m="' + kc(p.price) + '" data-y="' + kc(p.year || p.price * 12) + '">' + kc(p.price) + '</b><small data-m="' + sm + '" data-y="' + sy + '">' + sm + "</small></td>" : "<td><b>" + L("Zdarma", "Free") + "</b><small>" + L("napořád", "forever") + "</small></td>"; }).join("") + "</tr>"
       + rows.map(r => '<tr><th scope="row">' + L(r[0][0], r[0][1]) + "</th>" + r[1].map(cell).join("") + "</tr>").join("") + "</tbody>"
       // the plan names again under the last row: on a phone the header has scrolled away by the time you reach the bottom of the table
       + '<tfoot><tr aria-hidden="true"><th></th>' + PLANS.map(p => "<th" + (p.best ? ' class="best"' : "") + ">" + esc(p.name) + (p.soon ? "<small>" + L("Připravujeme", "Coming soon") + "</small>" : "") + "</th>").join("") + "</tr>"
