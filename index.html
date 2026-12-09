@@ -4029,6 +4029,7 @@ a.brand:hover .cd{height:.8em;margin-top:.04em;transform:rotate(-6deg) scale(1.0
 .gate-price .gp-pl b{display:block;font-size:.9rem;color:var(--ink)}
 .gate-price .gp-pl ul{margin:4px 0 0;padding:0 0 0 16px;color:var(--muted);line-height:1.4}
 .gate-price .gp-pl li{margin:2px 0}
+.gate-price .gp-pl .gp-nt{margin:6px 0 0;font-size:.76rem;line-height:1.45;color:var(--muted)}
 .gate-go{display:none}
 .gate-note{margin:22px 0 0;max-width:38em;font-size:.8rem;line-height:1.45;color:var(--muted)}
 .gate-note a{color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
@@ -16080,7 +16081,9 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
       gp.appendChild(row);
       // what each plan holds, folded under the prices, so the difference is clear before the account is made
       { const dt = el("details", "gp-more"), sm = gT("summary", null, "Co který plán obsahuje", "What each plan includes"), lst = el("div", "gp-list"); dt.appendChild(sm);
-        PLANS.forEach(p => { const b = el("div", "gp-pl"), nm = el("b", null, p.name), ul = el("ul"); nm.firstChild.__en = p.name; b.appendChild(nm); p.items.forEach(it => ul.appendChild(gT("li", null, it[0], it[1]))); b.appendChild(ul); lst.appendChild(b); });
+        PLANS.forEach(p => { const b = el("div", "gp-pl"), nm = el("b", null, p.name), ul = el("ul"); nm.firstChild.__en = p.name; b.appendChild(nm); p.items.forEach(it => ul.appendChild(gT("li", null, it[0], it[1]))); b.appendChild(ul);
+          // the plan's own caution (the watcher is not advice or a signal), as on the plan cards, so it is read before sign-up too
+          if (p.note) b.appendChild(gT("p", "gp-nt", p.note[0], p.note[1])); lst.appendChild(b); });
         dt.appendChild(lst); gp.appendChild(dt); }
       gp.appendChild(el("p", "gp-n")); more.appendChild(gp); g._gp = gp; gatePrice(g); }
     // on a phone the form sits above the features and prices, so after reading them one tap goes back up to it
