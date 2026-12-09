@@ -9941,6 +9941,18 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     return box;
   }
 
+  // trade plan kept or broken: the table plus a sentence on how often the plan was kept and what the off-plan trades did
+  function planTable(tr, unit){
+    const box = groupTable("Plán obchodu", tr, t => t.plan ? (t.plan === "yes" ? "Dodržen" : "Nedodržen") : null, ["Dodržen","Nedodržen"], unit); if (!box) return null;
+    const on = jStats(tr.filter(t => t.plan === "yes"), unit), off = jStats(tr.filter(t => t.plan === "no"), unit), n = on.n + off.n; if (n < 3) return box;
+    const pc = Math.round(100 * on.n / n), oT = fmtU(off.total, unit).replace(/^[−+-]\s*/, "");
+    let tx = LT("Plán obchodu jsi dodržel u " + on.n + " z " + n + " označených obchodů (" + pc + " %).", "You kept your trade plan on " + on.n + " of " + n + " marked trades (" + pc + "%).");
+    if (on.n >= 5 && off.n >= 5) tx += " " + (off.avg < on.avg ? LT("Podle plánu máš průměr " + fmtU(on.avg, unit) + " na obchod, mimo plán " + fmtU(off.avg, unit) + "." + (off.total < 0 ? " Obchody mimo plán tě dohromady stály " + oT + "." : "") + " Dodržet plán se ti zatím vyplácí.", "By the plan you average " + fmtU(on.avg, unit) + " per trade, off plan " + fmtU(off.avg, unit) + "." + (off.total < 0 ? " Off-plan trades cost you " + oT + " together." : "") + " Keeping the plan pays off for you so far.")
+      : LT("Obchody mimo plán ti zatím vycházejí stejně nebo lépe (průměr " + fmtU(off.avg, unit) + " proti " + fmtU(on.avg, unit) + "). Projdi je v seznamu obchodů: možná plán nepopisuje něco, co děláš dobře, a patří to do něj.", "Off-plan trades are doing as well as or better so far (average " + fmtU(off.avg, unit) + " against " + fmtU(on.avg, unit) + "). Go through them in the trade list: your plan may be missing something you do well, and it belongs in it."));
+    const p = el("p","small muted", tx); p.style.marginTop = "8px"; box.appendChild(p);
+    return box;
+  }
+
   // ---------- daily plan ----------
   const P_BIAS = [["long","Long"],["short","Short"],["none","Nevím"]], P_ACT = [["up","Nahoru"],["down","Dolů"],["flat","Do strany"]];
   function planToday(){ const k = dayKey(); return jr.plans[k] || (jr.plans[k] = {bias: null, levels: "", note: "", actual: null}); }
@@ -11600,7 +11612,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
        groupTable("Plán dne dodržen", tr, t => { const p = jr.plans[tDay(t)], m = {yes: "Ano", part: "Částečně", no: "Ne"}; return p && m[p.kept] || null; }, ["Ano","Částečně","Ne"], unit),
        groupTable("Seznam", tr, t => t.ck ? (t.ck.k === t.ck.n ? "Splněný" : "Nesplněný") : null, null, unit), groupTable("Chyba", tr, t => (t.tags && t.tags.length) ? t.tags : null, null, unit), mistakeMonthTable(tr, unit),
        groupTable("Před vstupem", tr, t => t.emo || null, EMO, unit), groupTable("Hodnocení", tr, t => t.grade ? gradeName(t.grade) : null, GRADES.map(x => x[1]), unit),
-       groupTable("Seance", tr, sessOfTrade, TF_SESS, unit), groupTable("Plán obchodu", tr, t => t.plan ? (t.plan === "yes" ? "Dodržen" : "Nedodržen") : null, ["Dodržen","Nedodržen"], unit),
+       groupTable("Seance", tr, sessOfTrade, TF_SESS, unit), planTable(tr, unit),
        groupTable("Draw on liquidity", tr, t => (t.dol && t.dol.length) ? t.dol : null, null, unit), groupTable("Confluence", tr, t => (t.conf && t.conf.length) ? t.conf : null, null, unit),
        groupTable("Potvrzení", tr, t => (t.cfm && t.cfm.length) ? t.cfm : null, null, unit), groupTable("Bonus", tr, t => (t.bonus && t.bonus.length) ? t.bonus : null, null, unit),
        groupTable("Co pomohlo", tr, t => (t.epos && t.epos.length) ? t.epos : null, null, unit), groupTable("Po ztrátě", tr, t => t.rev == null ? null : (t.rev ? "Revenge trade" : "Čistý vstup"), null, unit),
