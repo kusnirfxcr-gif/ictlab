@@ -342,6 +342,24 @@
 ]
 },
 "lesson": {
+"20261209-L30": [
+{
+"t": "bez biasu",
+"te": "no bias",
+"cs": "Když timeframy odporují, výklad doporučuje čekat nebo zůstat stranou. Signál proti vyššímu timeframu bere jako méně pravděpodobný a kompromis vidí jen v tom, vzít ho až po změně charakteru na vyšším grafu a s menší pozicí.",
+"en": "When timeframes contradict, the overview advises waiting or standing aside. It treats a signal against the higher timeframe as less likely and sees the only compromise in taking it after a change of character on the higher chart, and at a smaller size.",
+"src": "LuxAlgo Library · Top-down Analysis",
+"url": "https://www.luxalgo.com/library/concept/top-down-analysis/"
+},
+{
+"t": "SMT nahoře i dole",
+"te": "SMT at highs and lows",
+"cs": "Podle poznámek k přednášce platí: když je SMT divergence u vrcholů i u den zároveň, neobchoduje se. A když pod cenou chybí struktura pro levný stop, i pohyb ve správném směru není setup, jen se díváš a čteš trh.",
+"en": "According to the lecture notes: when there is SMT divergence at both the highs and the lows, you do not trade. And when there is no structure for a cheap stop, even a move in the right direction is not a setup; you just watch and read the tape.",
+"src": "Poznámky k ICT Mentorship 2023 · 5. 9. 2023 Live ES NQ Tape Reading",
+"url": "https://manage2damage.notion.site/ICT-Mentorship-2023-September-05-2023-Live-ES-NQ-Tape-Reading-45a6b2db88bf4a54903aad5a2b30b8c1"
+}
+],
 "20261208-L29": [
 {
 "t": "postup shora dolů",

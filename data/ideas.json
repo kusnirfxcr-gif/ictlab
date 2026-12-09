@@ -1,5 +1,17 @@
 [
   {
+    "id": "denik-den-bez-obchodu",
+    "ts": "2026-12-09T05:58:00Z",
+    "date": "2026-12-09",
+    "title": "Den bez obchodu jako plnohodnotný zápis v deníku",
+    "area": "denik",
+    "value": 3,
+    "effort": 2,
+    "status": "new",
+    "what": "V deníku jedno tlačítko Dnes bez obchodu s volbou důvodu (timeframy si odporují, cena uprostřed range, velká zpráva, není kam dát stop, SMT nahoře i dole) a polem pro úrovně. V kalendáři se takový den ukáže jinou značkou než den bez zápisu a statistiky spočítají, kolik dnů bez obchodu bylo a z jakých důvodů.",
+    "why": "Lekce 30 učí, že den bez obchodu není ztráta. Když ho jde zapsat stejně snadno jako obchod, stane se z něj návyk místo pocitu, že se nic nedělo."
+  },
+  {
     "id": "plan-shora-dolu",
     "ts": "2026-12-08T05:58:00Z",
     "date": "2026-12-08",

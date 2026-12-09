@@ -1,5 +1,18 @@
 [
   {
+    "id": "20261209-01",
+    "ts": "2026-12-09T05:58:00Z",
+    "date": "2026-12-09",
+    "bot": "skaut",
+    "concept": "bias",
+    "title": "Kdy neobchodovat: SMT nahoře i dole a chybějící struktura pro stop",
+    "source": "Veřejné poznámky posluchače k přednášce ICT Mentorship 2023 z 5. 9. 2023 (Live ES NQ Tape Reading), použitý jen úryvek z výsledků hledání",
+    "url": "https://manage2damage.notion.site/ICT-Mentorship-2023-September-05-2023-Live-ES-NQ-Tape-Reading-45a6b2db88bf4a54903aad5a2b30b8c1",
+    "simple": "Přednáška byla den po americkém svátku. Podle poznámek ICT radí v takový den hrát opatrně a nespěchat do velkého obchodu, protože trh může dělat nečekané věci. Uvádí dvě situace, kdy se neobchoduje: když je SMT divergence zároveň u vrcholů i u den, a když cena sice jde ve správném směru, ale chybí pod ní struktura, za kterou by šel levný stop. Tehdy se jen dívá a čte trh. Řeší také, který z trhů (ES, nebo NQ) je ten den lepší vybrat, a bez přípravy před seancí to nejde.",
+    "takeaway": "Den bez obchodu není jen o tom, že chybí bias. I s biasem se nevstupuje, když není kam dát stop, nebo když si trhy odporují na obou stranách.",
+    "effect": "Model beze změny. Doplňuje lekci 30 o dva konkrétní důvody, proč ten den zůstat stranou."
+  },
+  {
     "id": "20261208-01",
     "ts": "2026-12-08T05:58:00Z",
     "date": "2026-12-08",

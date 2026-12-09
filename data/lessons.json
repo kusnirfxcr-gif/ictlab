@@ -1,5 +1,64 @@
 [
   {
+    "id": "20261209-L30",
+    "ts": "2026-12-09T05:58:00Z",
+    "date": "2026-12-09",
+    "n": 30,
+    "week": 8,
+    "title": "Kdy bias nemít",
+    "body": [
+      "V lekci 28 jsme si řekli, že bias je pracovní předpoklad, a v lekci 29, jak k němu dojít shora dolů. Dnes ta nejtěžší část: přiznat si, že ho dnes nemáš. Poctivá odpověď zní dnes nevím a den bez obchodu není ztráta.",
+      "První situace: denní a hodinový graf ukazují každý jinam. Vyšší timeframe má právo veta, ale vstup proti hodinovému grafu taky nebereš. Když si odporují, čekáš, až se srovnají, nebo ten den zůstaneš stranou.",
+      "Druhá situace: cena je uprostřed denního rozpětí. Nahoře i dole je podobně daleko likvidita, není jasné, kam trh míří, a není ani logické místo pro stop. Uprostřed range se nedá rozhodnout, jestli kupuješ levně, nebo draze.",
+      "Třetí situace: velké zprávy. V den rozhodnutí o sazbách, inflace nebo zaměstnanosti může trh před zprávou chodit bez směru a po ní udělat prudký pohyb oběma směry. Ráno to nevíš, tak se nesnaž to uhodnout.",
+      "Co se dělá v den bez biasu? Nic neobchoduješ, ale pracuješ: do deníku zapíšeš, proč dnes bias nemáš, označíš si úrovně (vrchol a dno dne, nevybranou likviditu, nevyplněné FVG) a večer se podíváš, co trh udělal. Takový den tě naučí víc než vynucený obchod."
+    ],
+    "example": "Dnes 9. 12. rozhoduje Fed ve 20:00 našeho času a večer po zavření zveřejňuje výsledky Broadcom. Na NQ si představ tuhle situaci: denní graf míří nahoru, ale hodinový včera udělal nižší high a nižší low. Cena je zhruba uprostřed denního rozpětí, nevybraná likvidita je nahoře i dole podobně daleko. To jsou tři důvody najednou: hodinový odporuje dennímu, cena je uprostřed range a večer přijde velká zpráva. Zápis do deníku: Bias dnes nemám, čekám na rozhodnutí Fedu. Úrovně: vrchol a dno včerejška, nevybraná likvidita nahoře a dole. Zítra ráno znovu shora dolů. Je to modelová ukázka, ne doporučení k obchodu.",
+    "remember": "Bias nemáš, když denní a hodinový graf ukazují každý jinam, když je cena uprostřed range, nebo když ten den vychází velká zpráva. Pak neobchoduješ, ale zapíšeš důvod a připravíš úrovně. Den bez obchodu není ztráta.",
+    "terms": [
+      "bias",
+      "htf",
+      "ltf",
+      "top-down",
+      "range",
+      "equilibrium",
+      "news",
+      "dol"
+    ],
+    "quiz": [
+      {
+        "q": "Denní graf míří nahoru, hodinový dolů. Co je poctivá odpověď?",
+        "options": [
+          "Long, denní má právo veta",
+          "Dnes nevím, čekám nebo neobchoduju",
+          "Short, hodinový je blíž"
+        ],
+        "correct": 1,
+        "why": "Když si timeframy odporují, nevstupuješ ani po směru denního, ani proti němu. Čekáš, až se srovnají."
+      },
+      {
+        "q": "Proč je cena uprostřed denního rozpětí špatné místo pro rozhodnutí?",
+        "options": [
+          "Není jasné, kam míří, a chybí logické místo pro stop",
+          "Uprostřed je vždy nejvíc likvidity",
+          "Je to nejlevnější místo pro nákup"
+        ],
+        "correct": 0,
+        "why": "Likvidita je nahoře i dole podobně daleko a neví se, jestli kupuješ levně, nebo draze."
+      },
+      {
+        "q": "Co dělat v den bez biasu?",
+        "options": [
+          "Obchodovat menší pozicí",
+          "Nic, zavřít graf",
+          "Zapsat důvod, označit úrovně a večer porovnat"
+        ],
+        "correct": 2,
+        "why": "Den bez obchodu je pořád den práce: zápis do deníku a příprava úrovní tě posune víc než vynucený obchod."
+      }
+    ]
+  },
+  {
     "id": "20261208-L29",
     "ts": "2026-12-08T05:58:00Z",
     "date": "2026-12-08",

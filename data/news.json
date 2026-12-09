@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T05:58:00Z",
+  "updated": "2026-12-09T05:58:00Z",
   "events": [
     {
       "date": "2026-12-09",
@@ -21,6 +21,13 @@
       "title": "Inflace CPI (listopad) a žádosti o podporu",
       "impact": 3,
       "note": "Spotřebitelská inflace podle kalendáře BLS a týdenní data o trhu práce, obojí ve 14:30."
+    },
+    {
+      "date": "2026-12-14",
+      "time": "23:00",
+      "title": "Výsledky Oraclu (ORCL) za 2. fiskální čtvrtletí",
+      "impact": 2,
+      "note": "Oracle datum potvrdil tiskovou zprávou ze 7. 12.: výsledky zveřejní v pondělí 14. 12. po zavření trhu, konferenční hovor začíná ve 23:00 našeho času. Oracle je velká AI a cloudová firma, výsledky mohou pohnout technologiemi a NQ v noční seanci."
     },
     {
       "date": "2026-12-15",

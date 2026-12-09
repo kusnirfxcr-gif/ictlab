@@ -1,9 +1,9 @@
 {
   "state": {
-    "lastRun": "2026-12-08T05:58:00Z",
+    "lastRun": "2026-12-09T05:58:00Z",
     "modelVersion": "1.0",
-    "runCount": 29,
-    "lastReport": "Skaut přidal poznatek, že ve vyšším timeframu je právo veta, ne jeden hlas. O Zeussym dnes nic nového a doloženého nenašel. Učitel napsal lekci 29 Postup shora dolů a přidal k ní dva poznatky. Vizionář navrhl ranní plán jako postup shora dolů ve třech krocích. Zpravodaj kalendář zkontroloval, proběhlé události nebyly; Oracle datum prosincových výsledků formálně stále nepotvrdil."
+    "runCount": 30,
+    "lastReport": "Skaut přidal poznatek z poznámek k přednášce ICT o dvou důvodech neobchodovat: SMT nahoře i dole a chybějící struktura pro stop. O Zeussym dnes nic nového a doloženého nenašel. Učitel napsal lekci 30 Kdy bias nemít a přidal k ní dva poznatky. Vizionář navrhl den bez obchodu jako plnohodnotný zápis v deníku. Zpravodaj přidal výsledky Oraclu 14. 12., které firma potvrdila tiskovou zprávou."
   },
   "model": {
     "version": "1.0",
@@ -86,16 +86,16 @@
       "order": 1,
       "name": "Skaut",
       "role": "hledá nový ICT obsah",
-      "lastRun": "2026-12-08T05:58:00Z",
-      "lastReport": "Nový poznatek: vyšší timeframe má právo veta, ne jeden hlas."
+      "lastRun": "2026-12-09T05:58:00Z",
+      "lastReport": "Nový poznatek: kdy neobchodovat, SMT nahoře i dole a chybějící struktura pro stop."
     },
     {
       "id": "gems",
       "order": 2,
       "name": "Gems",
       "role": "studuje kanál ICT Gems",
-      "lastRun": "2026-12-08T05:58:00Z",
-      "lastReport": "Dva poznatky k lekci 29 o postupu shora dolů."
+      "lastRun": "2026-12-09T05:58:00Z",
+      "lastReport": "Dva poznatky k lekci 30 o dni bez biasu."
     },
     {
       "id": "architekt",
@@ -110,16 +110,16 @@
       "order": 4,
       "name": "Učitel",
       "role": "připravuje denní lekce pro Lauru",
-      "lastRun": "2026-12-08T05:58:00Z",
-      "lastReport": "Lekce 29: Postup shora dolů."
+      "lastRun": "2026-12-09T05:58:00Z",
+      "lastReport": "Lekce 30: Kdy bias nemít."
     },
     {
       "id": "vizionar",
       "order": 5,
       "name": "Vizionář",
       "role": "navrhuje vylepšení aplikace",
-      "lastRun": "2026-12-08T05:58:00Z",
-      "lastReport": "Nápad: ranní plán jako postup shora dolů ve třech krocích."
+      "lastRun": "2026-12-09T05:58:00Z",
+      "lastReport": "Nápad: den bez obchodu jako plnohodnotný zápis v deníku."
     }
   ],
   "versions": [
