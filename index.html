@@ -10080,6 +10080,20 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     return box;
   }
 
+  // execution grade: the breakdown plus a sentence comparing well executed trades (A+, A) with weak ones (C, F)
+  function gradeTable(tr, unit){
+    const box = groupTable("Hodnocení", tr, t => t.grade ? gradeName(t.grade) : null, GRADES.map(x => x[1]), unit); if (!box) return null;
+    const gd = tr.filter(t => Number(t.grade) >= 4), wk = tr.filter(t => Number(t.grade) === 1 || Number(t.grade) === 2), n = tr.filter(t => gradeName(t.grade)).length; if (n < 3) return box;
+    const on = jStats(gd, unit), off = jStats(wk, unit), pc = Math.round(100 * n / tr.length);
+    let tx = LT("Hodnocení provedení má " + n + " z " + tr.length + " obchodů (" + pc + " %).", "You graded the execution of " + n + " of " + tr.length + " trades (" + pc + "%).");
+    if (on.n >= 5 && off.n >= 5) tx += " " + LT("Dobře provedené obchody (A+ a A) mají průměr " + fmtU(on.avg, unit) + " na obchod, slabě provedené (C a F) " + fmtU(off.avg, unit) + ".", "Well executed trades (A+ and A) average " + fmtU(on.avg, unit) + " per trade, weak ones (C and F) " + fmtU(off.avg, unit) + ".") + " "
+      + (on.avg > off.avg ? LT("Dobré provedení se ti zatím vyplácí.", "Good execution pays off for you so far.")
+        : LT("Slabě provedené obchody ti zatím vycházejí stejně nebo lépe. Zisk ze slabého provedení se nemusí opakovat, tak je projdi v seznamu obchodů a zkontroluj, jestli hodnotíš podle svých pravidel.", "Weakly executed trades are doing as well or better so far. A profit from weak execution may not repeat, so go through them in the trade list and check that you grade by your own rules."));
+    else tx += " " + LT("Porovnání dobrého (A+ a A) a slabého provedení (C a F) se ukáže, až bude v obou skupinách aspoň 5 obchodů.", "A comparison of good (A+ and A) and weak execution (C and F) shows once each group has at least 5 trades.");
+    const p = el("p","small muted", tx); p.style.marginTop = "8px"; box.appendChild(p);
+    return box;
+  }
+
   // ---------- daily plan ----------
   const P_BIAS = [["long","Long"],["short","Short"],["none","Nevím"]], P_ACT = [["up","Nahoru"],["down","Dolů"],["flat","Do strany"]];
   function planToday(){ const k = dayKey(); return jr.plans[k] || (jr.plans[k] = {bias: null, levels: "", note: "", actual: null}); }
@@ -11738,7 +11752,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
        groupTable("Jak jsem se cítil", tr, t => { const p = jr.plans[tDay(t)], m = {klid: "Klidný", fokus: "Soustředěný", nerv: "Nervózní", unav: "Unavený", vratit: "Chci to vrátit"}; return p && m[p.mood] || null; }, ["Klidný","Soustředěný","Nervózní","Unavený","Chci to vrátit"], unit),
        groupTable("Plán dne dodržen", tr, t => { const p = jr.plans[tDay(t)], m = {yes: "Ano", part: "Částečně", no: "Ne"}; return p && m[p.kept] || null; }, ["Ano","Částečně","Ne"], unit),
        groupTable("Seznam", tr, t => t.ck ? (t.ck.k === t.ck.n ? "Splněný" : "Nesplněný") : null, null, unit), groupTable("Chyba", tr, t => (t.tags && t.tags.length) ? t.tags : null, null, unit), mistakeMonthTable(tr, unit),
-       groupTable("Před vstupem", tr, t => t.emo || null, EMO, unit), groupTable("Hodnocení", tr, t => t.grade ? gradeName(t.grade) : null, GRADES.map(x => x[1]), unit),
+       groupTable("Před vstupem", tr, t => t.emo || null, EMO, unit), gradeTable(tr, unit),
        groupTable("Seance", tr, sessOfTrade, TF_SESS, unit), planTable(tr, unit),
        groupTable("Draw on liquidity", tr, t => (t.dol && t.dol.length) ? t.dol : null, null, unit), groupTable("Confluence", tr, t => (t.conf && t.conf.length) ? t.conf : null, null, unit),
        groupTable("Potvrzení", tr, t => (t.cfm && t.cfm.length) ? t.cfm : null, null, unit), groupTable("Bonus", tr, t => (t.bonus && t.bonus.length) ? t.bonus : null, null, unit),
