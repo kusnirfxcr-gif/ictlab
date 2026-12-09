@@ -10213,6 +10213,24 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     return box;
   }
 
+  // emotion before entry: the breakdown plus a sentence comparing calm entries with the other emotions and naming the costliest one (5+ trades)
+  function emoTable(tr, unit){
+    const box = groupTable("Před vstupem", tr, t => t.emo || null, EMO, unit); if (!box) return null;
+    const n = tr.filter(t => EMO.indexOf(t.emo) >= 0).length; if (n < 3) return box;
+    const NM = LT(["klid","nejistota","netrpělivost","strach","euforie"], ["calm","uncertainty","impatience","fear","euphoria"]), calm = jStats(tr.filter(t => t.emo === EMO[0]), unit), oth = jStats(tr.filter(t => EMO.indexOf(t.emo) > 0), unit), pc = Math.round(100 * n / tr.length);
+    let tx = LT("Emoci před vstupem máš zapsanou u " + n + " z " + tr.length + " obchodů (" + pc + " %).", "You noted your emotion before entry on " + n + " of " + tr.length + " trades (" + pc + "%).");
+    if (calm.n >= 5 && oth.n >= 5){
+      tx += " " + LT("V klidu máš průměr " + fmtU(calm.avg, unit) + " na obchod, s jinou emocí (nejistota, netrpělivost, strach, euforie) " + fmtU(oth.avg, unit) + ".", "Calm entries average " + fmtU(calm.avg, unit) + " per trade, entries with another emotion (uncertainty, impatience, fear, euphoria) " + fmtU(oth.avg, unit) + ".");
+      if (oth.avg < calm.avg){ const es = []; for (let i = 1; i < EMO.length; i++){ const s = jStats(tr.filter(t => t.emo === EMO[i]), unit); if (s.n >= 5 && s.total < 0) es.push({i: i, s: s}); } es.sort((a, b) => a.s.total - b.s.total);
+        if (es.length){ const w = es[0], wT = fmtU(w.s.total, unit).replace(/^[−+-]\s*/, ""); tx += " " + LT("Nejdražší emoce je " + NM[w.i] + ": " + w.s.n + " obchodů tě dohromady stálo " + wT + ". Klepni na řádek " + EMO[w.i] + " a projdi je v seznamu obchodů.", "The costliest is " + NM[w.i] + ": " + w.s.n + " trades that cost you " + wT + " together. Tap the " + (function(){ try { return (EN && EN[EMO[w.i]]) || EMO[w.i]; } catch(e){ return EMO[w.i]; } })() + " row and go through them in the trade list."); }
+        tx += " " + LT("Vstupovat v klidu se ti zatím vyplácí.", "Entering calm pays off for you so far."); }
+      else tx += " " + LT("Obchody s jinou emocí než klid ti zatím vycházejí stejně nebo lépe. Zkontroluj, jestli emoci zapisuješ poctivě u každého vstupu.", "Trades with an emotion other than calm are doing as well or better so far. Check that you note the emotion honestly on every entry.");
+      if (calm.n + oth.n < 30) tx += " " + LT("Na pevný závěr je to zatím málo obchodů.", "That is still too few trades for a firm conclusion."); }
+    else tx += " " + LT("Porovnání vstupů v klidu a s jinou emocí se ukáže, až bude v obou skupinách aspoň 5 obchodů.", "A comparison of calm entries and entries with another emotion shows once each group has at least 5 trades.");
+    const p = el("p","small muted", tx); p.style.marginTop = "8px"; box.appendChild(p);
+    return box;
+  }
+
   // execution grade: the breakdown plus a sentence comparing well executed trades (A+, A) with weak ones (C, F)
   function gradeTable(tr, unit){
     const box = groupTable("Hodnocení", tr, t => t.grade ? gradeName(t.grade) : null, GRADES.map(x => x[1]), unit); if (!box) return null;
@@ -11885,7 +11903,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
        groupTable("Jak jsem se cítil", tr, t => { const p = jr.plans[tDay(t)], m = {klid: "Klidný", fokus: "Soustředěný", nerv: "Nervózní", unav: "Unavený", vratit: "Chci to vrátit"}; return p && m[p.mood] || null; }, ["Klidný","Soustředěný","Nervózní","Unavený","Chci to vrátit"], unit),
        groupTable("Plán dne dodržen", tr, t => { const p = jr.plans[tDay(t)], m = {yes: "Ano", part: "Částečně", no: "Ne"}; return p && m[p.kept] || null; }, ["Ano","Částečně","Ne"], unit),
        groupTable("Seznam", tr, t => t.ck ? (t.ck.k === t.ck.n ? "Splněný" : "Nesplněný") : null, null, unit), groupTable("Chyba", tr, t => (t.tags && t.tags.length) ? t.tags : null, null, unit), mistakeMonthTable(tr, unit),
-       groupTable("Před vstupem", tr, t => t.emo || null, EMO, unit), gradeTable(tr, unit),
+       emoTable(tr, unit), gradeTable(tr, unit),
        groupTable("Seance", tr, sessOfTrade, TF_SESS, unit), planTable(tr, unit),
        groupTable("Draw on liquidity", tr, t => (t.dol && t.dol.length) ? t.dol : null, null, unit), groupTable("Confluence", tr, t => (t.conf && t.conf.length) ? t.conf : null, null, unit),
        groupTable("Potvrzení", tr, t => (t.cfm && t.cfm.length) ? t.cfm : null, null, unit), groupTable("Bonus", tr, t => (t.bonus && t.bonus.length) ? t.bonus : null, null, unit),
