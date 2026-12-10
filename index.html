@@ -11935,7 +11935,14 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
         if (dV.length >= 3){ const dW = dV.filter(v => v > 0), dL = dV.filter(v => v < 0), dAv = a => a.reduce((x, y) => x + y, 0) / a.length, g4 = el("div","tiles");
           g4.appendChild(xT(xEn ? "Winning days" : "Ziskové dny", dW.length + (xEn ? " of " : " z ") + dV.length + " (" + Math.round(100 * dW.length / dV.length) + (xEn ? "%)" : " %)")));
           g4.appendChild(xT(xEn ? "Average winning day" : "Průměrný ziskový den", dW.length ? fmtU(dAv(dW), unit) : "–", dW.length ? "pos" : null)); g4.appendChild(xT(xEn ? "Average losing day" : "Průměrný ztrátový den", dL.length ? fmtU(dAv(dL), unit) : "–", dL.length ? "neg" : null));
-          g4.appendChild(xT(xEn ? "Best day" : "Nejlepší den", dW.length ? fmtU(Math.max.apply(null, dW), unit) : "–", dW.length ? "pos" : null)); g4.appendChild(xT(xEn ? "Worst day" : "Nejhorší den", dL.length ? fmtU(Math.min.apply(null, dL), unit) : "–", dL.length ? "neg" : null));
+          // best and worst day name their date and open that day in the calendar below on a tap
+          const dKs = Object.keys(dM), dBk = dW.length ? dKs.reduce((a, k) => dM[k] > dM[a] ? k : a) : null, dWk = dL.length ? dKs.reduce((a, k) => dM[k] < dM[a] ? k : a) : null;
+          const dGo = (x, k) => { const d = k ? new Date(k + "T12:00:00") : null; if (!d || isNaN(d)) return x; const w = d.toLocaleDateString(LOCD, {day: "numeric", month: xEn ? "short" : "numeric"}), go = () => { try { if (window.TapeCalGo) window.TapeCalGo(k); } catch(e){} };
+            { const sb = el("small","tile-sub", w); if (xEn && sb.firstChild) sb.firstChild.__en = w; x.appendChild(sb); }
+            x.classList.add("tile-go"); x.tabIndex = 0; x.setAttribute("role","button"); x.title = xEn ? "Show the day in the calendar" : "Ukázat den v kalendáři";
+            { const sr = el("span","sr-only", xEn ? ", show the day in the calendar" : ", ukázat den v kalendáři"); if (xEn && sr.firstChild) sr.firstChild.__en = sr.firstChild.nodeValue; x.appendChild(sr); }
+            x.addEventListener("click", go); x.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); go(); } }); return x; };
+          g4.appendChild(dW.length ? dGo(xT(xEn ? "Best day" : "Nejlepší den", fmtU(dM[dBk], unit), "pos"), dBk) : xT(xEn ? "Best day" : "Nejlepší den", "–", null)); g4.appendChild(dL.length ? dGo(xT(xEn ? "Worst day" : "Nejhorší den", fmtU(dM[dWk], unit), "neg"), dWk) : xT(xEn ? "Worst day" : "Nejhorší den", "–", null));
           box.appendChild(g4);
           // day streaks: winning and losing trading days in a row (days without a trade do not break a streak)
           { const sK = Object.keys(dM).sort(), sV = sK.map(k => Math.sign(dM[k])); let sW = 0, sL = 0, sR = 0, sP = 0; sV.forEach(v => { sR = v !== 0 && v === sP ? sR + 1 : v !== 0 ? 1 : 0; sP = v; if (v > 0) sW = Math.max(sW, sR); if (v < 0) sL = Math.max(sL, sR); });
@@ -14532,6 +14539,11 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
 
   // ---------- results calendar: units, week totals, month stats, day detail ----------
   { let calU = "r", calSel = null, calMan = false;
+    // opens one day in the journal calendar (statistics tab) and brings it into view
+    window.TapeCalGo = k => { if (!/^\d{4}-\d{2}-\d{2}$/.test(k)) return; calMan = true; calSel = k; calM.setFullYear(Number(k.slice(0, 4)), Number(k.slice(5, 7)) - 1, 1); renderCal();
+      const box = document.querySelector('.jtab[data-tab="statistiky"] .calbox'); if (!box) return; let rm = false; try { rm = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch(e){}
+      window.scrollTo({top: Math.max(0, box.getBoundingClientRect().top + window.scrollY - 84), behavior: rm ? "auto" : "smooth"});
+      const sc = box.querySelector(".dc.sel"); if (sc) try { sc.focus({preventScroll: true}); } catch(e){} };
     renderCal = function(){
       const byDay = {}; jSorted().forEach(t => { const k = tDay(t); (byDay[k] = byDay[k] || []).push(t); });
       if (!calMan){ const ks = Object.keys(byDay).sort(), last = ks[ks.length - 1], cur = dayKey().slice(0, 7), to = last && last.slice(0, 7) < cur ? last : dayKey(); calM.setFullYear(Number(to.slice(0, 4)), Number(to.slice(5, 7)) - 1, 1); }
