@@ -10323,6 +10323,23 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     return box;
   }
 
+  // hour of entry: the breakdown plus a sentence naming the best and weakest hour (5+ trades each) and what the weakest one cost
+  function hourTable(tr, unit){
+    const hr = t => { const h = new Date(t.ts).getHours(); return isNaN(h) ? null : h; }, HL = h => String(h).padStart(2, "0") + ":00", HR = h => HL(h) + "–" + HL((h + 1) % 24);
+    const box = groupTable("Hodina", tr, t => { const h = hr(t); return h == null ? null : HL(h); }, Array.from({length: 24}, (x, i) => HL(i)), unit); if (!box) return null;
+    const hs = []; for (let i = 0; i < 24; i++){ const s = jStats(tr.filter(t => hr(t) === i), unit); if (s.n >= 5) hs.push({i: i, s: s}); }
+    if (hs.length < 2){ if (tr.length >= 5){ const p = el("p","small muted", LT("Nejlepší a nejslabší hodina se ukáže, až budou mít aspoň dvě hodiny po pěti obchodech.", "Your best and weakest hour will show once at least two hours have five trades each.")); p.style.marginTop = "8px"; box.appendChild(p); } return box; }
+    hs.sort((a, b) => b.s.avg - a.s.avg); const bs = hs[0], wk = hs[hs.length - 1]; if (Math.round(bs.s.avg * 100) === Math.round(wk.s.avg * 100)) return box;
+    const wT = fmtU(wk.s.total, unit).replace(/^[−+-]\s*/, "");
+    let tx = LT("Nejlépe ti vycházejí vstupy v hodině " + HR(bs.i) + " (průměr " + fmtU(bs.s.avg, unit) + " na obchod z " + bs.s.n + " obchodů), nejhůř v hodině " + HR(wk.i) + " (" + fmtU(wk.s.avg, unit) + " z " + wk.s.n + " obchodů).", "Your best entries come in the " + HR(bs.i) + " hour (average " + fmtU(bs.s.avg, unit) + " per trade from " + bs.s.n + " trades), your weakest in the " + HR(wk.i) + " hour (" + fmtU(wk.s.avg, unit) + " from " + wk.s.n + " trades).");
+    tx += " " + (wk.s.total < 0 ? LT("Vstupy v té hodině tě dohromady stály " + wT + ". Klepni na řádek " + HL(wk.i) + " a projdi je v seznamu obchodů: hledej, jestli jde o čas mimo tvoje okno, zprávy, nebo únavu.", "Entries in that hour cost you " + wT + " together. Tap the " + HL(wk.i) + " row and go through them in the trade list: look for whether it is time outside your window, the news or fatigue.")
+      : LT("I nejslabší hodina je zatím v plusu.", "Even your weakest hour is in profit so far."));
+    tx += " " + LT("Hodiny jsou v čase tvého zařízení.", "Hours are in your device's time.");
+    if (hs.reduce((x, d) => x + d.s.n, 0) < 30) tx += " " + LT("Na pevný závěr je to zatím málo obchodů.", "That is still too few trades for a firm conclusion.");
+    const p = el("p","small muted", tx); p.style.marginTop = "8px"; box.appendChild(p);
+    return box;
+  }
+
   // emotion before entry: the breakdown plus a sentence comparing calm entries with the other emotions and naming the costliest one (5+ trades)
   function emoTable(tr, unit){
     const box = groupTable("Před vstupem", tr, t => t.emo || null, EMO, unit); if (!box) return null;
@@ -12007,7 +12024,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
     if (tr.length){ const D = DAYS7(), hold = t => { if (!t.tsx) return null; const m = (new Date(t.tsx) - new Date(t.ts)) / 60000; return m < 0 ? null : m < 5 ? "do 5 min" : m < 15 ? "5–15 min" : m < 60 ? "15–60 min" : "přes hodinu"; };
       const bias = t => { const p = jr.plans[tDay(t)]; if (!p || !p.bias || p.bias === "none") return "Bez plánu"; return (p.bias === "long") === (t.dir !== "short") ? "Ve směru plánu" : "Proti plánu"; };
       gtJ = true; try { [setupTable(tr, unit), symsOf(tr) > 1 ? groupTable("Trh", tr, t => t.sym || "–", null, unit) : null, acctTable(tr, unit), monthTable(tr, unit), weekTable(tr, unit), dowTable(tr, unit),
-       groupTable("Hodina", tr, t => { const h = new Date(t.ts).getHours(); return isNaN(h) ? null : String(h).padStart(2, "0") + ":00"; }, Array.from({length: 24}, (x, i) => String(i).padStart(2, "0") + ":00"), unit), dayHourTable(jf.dh ? planTrim(jFiltered(true)) : tr, unit), rankTable(tr, unit), cntTable(tr, unit), prevTable(tr, unit), gapTable(tr, unit), prevDayTable(tr, unit), tgtTable(tr, unit), stopTable(tr, unit), qtyTable(tr, unit), riskTable(tr, unit),
+       hourTable(tr, unit), dayHourTable(jf.dh ? planTrim(jFiltered(true)) : tr, unit), rankTable(tr, unit), cntTable(tr, unit), prevTable(tr, unit), gapTable(tr, unit), prevDayTable(tr, unit), tgtTable(tr, unit), stopTable(tr, unit), qtyTable(tr, unit), riskTable(tr, unit),
        premOn() ? groupTable("Cyklus (New York)", tr, tradeCycle, CYCN.concat(["Londýn", "Asie", "Mimo cykly"]), unit) : null, groupTable("Směr", tr, t => t.dir === "short" ? "Short" : "Long", null, unit), sdTable(tr, unit), groupTable("Plán dne", tr, bias, ["Ve směru plánu","Proti plánu","Bez plánu"], unit),
        groupTable("Spánek (1–5)", tr, t => { const p = jr.plans[tDay(t)]; return p && p.sleep ? String(p.sleep) : null; }, ["1","2","3","4","5"], unit),
        groupTable("Jak jsem se cítil", tr, t => { const p = jr.plans[tDay(t)], m = {klid: "Klidný", fokus: "Soustředěný", nerv: "Nervózní", unav: "Unavený", vratit: "Chci to vrátit"}; return p && m[p.mood] || null; }, ["Klidný","Soustředěný","Nervózní","Unavený","Chci to vrátit"], unit),
