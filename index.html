@@ -3732,6 +3732,8 @@ html body .wel.wl2 .wd-tabs span{padding:5px 11px;border-radius:7px;font:600 12.
 html body .wel.wl2 .wd-tabs span.on{color:#f4f4f6;background:rgba(255,255,255,.08)}
 html body .wel.wl2 .wd-sym{margin-left:auto;display:flex;align-items:center;gap:8px;font:600 12.5px/1 Inter;color:#c9c9d1;white-space:nowrap}
 html body .wel.wl2 .wd-sym em{font-style:normal;font-weight:500;color:#8d8d98}
+html body .wel.wl2 .wd-sym em.wd-ex{display:none}
+html body .wel.wl2 .wd-pw{display:inline-flex}
 html body .wel.wl2 .wd-px{min-width:76px;padding:5px 8px;border-radius:6px;background:rgba(255,255,255,.05);font:600 13px/1 Inter;font-variant-numeric:tabular-nums;text-align:right;transition:color .25s,background .25s}
 html body .wel.wl2 .wd-px.up{color:var(--weg);background:rgba(61,220,151,.1)}html body .wel.wl2 .wd-px.dn{color:var(--web);background:rgba(255,107,107,.1)}
 html body .wel.wl2 .wd-body{padding:6px 8px 4px}
@@ -3776,7 +3778,8 @@ html body .wel.wl2 .wd-toast .tags span.a{background:rgba(167,139,250,.16);color
   html body .wel.wl2 .wd-toast.on{opacity:1;transform:none;animation:none}
   html body .wel.wl2 .wd-app.done .wd-foot{padding-right:262px}html body .wel.wl2 .wd-app.done .wd-prog{display:none}
 }
-@media (max-width:699px){html body .wel.wl2 .wd-chart text{font-size:17px}html body .wel.wl2 .wd-chart text.wd-ay{font-size:16px}html body .wel.wl2 .wd-chart text.wd-ax{font-size:14px}html body .wel.wl2 .wd-sym em{display:none}html body .wel.wl2 .wd-prog{display:none}}
+@media (max-width:699px){html body .wel.wl2 .wd-chart text{font-size:17px}html body .wel.wl2 .wd-chart text.wd-ay{font-size:16px}html body .wel.wl2 .wd-chart text.wd-ax{font-size:14px}html body .wel.wl2 .wd-sym em{display:none}html body .wel.wl2 .wd-pw{flex-direction:column;align-items:flex-end;gap:3px}html body .wel.wl2 .wd-app .wd-sc{align-items:baseline}html body .wel.wl2 .wd-top .wd-sym{min-height:37px}html body .wel.wl2 .wd-sym em.wd-ex{display:block;font-size:10px;line-height:1;letter-spacing:.02em}html body .wel.wl2 .wd-tabs button[role=tab]{padding:5px 7px!important}html body .wel.wl2 .wd-px{min-width:0;padding:5px 6px}html body .wel.wl2 .wd-prog{display:none}}
+@media (max-width:374px){html body .wel.wl2 .wd-tabs button[role=tab]{padding:5px 6px!important}}
 /* bento of demos */
 html body .wel.wl2 .wd-bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:38px}
 html body .wel.wl2 .wd-card{position:relative;grid-column:span 6;padding:24px;border-radius:22px;border:1px solid var(--wel);background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));overflow:hidden;isolation:isolate}
@@ -16584,7 +16587,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
   // ---------- welcome page demos: the app window with a live sweep, the journal calculator, the course, the day in sessions ----------
   const WEL_D = {cs: {
       live: ["běží, ještě", "Víkend, futures stojí", "Trh je mezi seancemi"], sess: ["Asie", "Londýn", "NY ráno", "Oběd", "NY odpoledne", "Mimo seanci"],
-      tabs: ["Graf", "Deník", "Kurz"], sym: "5 min, ukázka", play: "Přehrát ukázku znovu", chartD: "Ukázka: cena vyjede nad dvě stejná maxima, sebere tam stop-lossy, otočí se, zlomí strukturu, nechá po sobě fair value gap a dojde k minimu předchozího dne.",
+      tabs: ["Graf", "Deník", "Kurz"], sym: "5 min, ukázka", symS: "ukázka", play: "Přehrát ukázku znovu", chartD: "Ukázka: cena vyjede nad dvě stejná maxima, sebere tam stop-lossy, otočí se, zlomí strukturu, nechá po sobě fair value gap a dojde k minimu předchozího dne.",
       steps: {0: "Sleduj, kde leží stopky.", 10: "Dvě stejná maxima. Nad nimi leží stop-lossy. Možná i tvoje.", 16: "Sweep. Cena vyjela nahoru jen pro ty stopky.", 19: "Zlom struktury dolů. Kdo dal stop nad maximum, už není ve hře.", 20: "Po prudkém pohybu zbyla mezera, fair value gap.", 22: "Návrat do mezery. Vstup, stop nad ní, cíl u minima předchozího dne.", 30: "Cíl. +2,1 R pro toho, kdo počkal. Nebyl likviditou."},
       stops: "Stopky. Možná i tvoje.", pdl: "Minimum předchozího dne", stop: "Stop", entry: "Vstup", target: "Cíl", exit: "Výstup",
       toast: ["Zapsáno do deníku", "Short NQ", "vstup"], tags: ["A setup", "Sweep", "FVG", "Podle plánu"],
@@ -16604,7 +16607,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
       eS: [["Založ si účet", "E-mailem nebo přes Google, bez karty."], ["Zapiš první týden obchodů", "Nebo projdi první lekce kurzu."], ["Napiš nám", "Co funguje, co chybí a co tě štve."]]},
     en: {
       live: ["is open,", "Weekend, futures are closed", "Between sessions"], sess: ["Asia", "London", "NY AM", "Lunch", "NY PM", "Off hours"],
-      tabs: ["Chart", "Journal", "Course"], sym: "5 min, example", play: "Replay the example", chartD: "Example: price runs above two equal highs, takes the stop-losses there, turns, breaks structure, leaves a fair value gap and reaches the previous day's low.",
+      tabs: ["Chart", "Journal", "Course"], sym: "5 min, example", symS: "demo", play: "Replay the example", chartD: "Example: price runs above two equal highs, takes the stop-losses there, turns, breaks structure, leaves a fair value gap and reaches the previous day's low.",
       steps: {0: "Watch where the stops sit.", 10: "Two equal highs. Stop-losses sit above them. Maybe yours.", 16: "Sweep. Price went up only for those stops.", 19: "Structure breaks down. Anyone with a stop above the high is out.", 20: "The sharp move left a gap, a fair value gap.", 22: "Back into the gap. Entry, stop above it, target at the previous day's low.", 30: "Target. +2.1 R for whoever waited. They weren't the liquidity."},
       stops: "Stops. Maybe yours.", pdl: "Previous day low", stop: "Stop", entry: "Entry", target: "Target", exit: "Exit",
       toast: ["Logged in the journal", "Short NQ", "entry"], tags: ["A setup", "Sweep", "FVG", "By the plan"],
@@ -16641,7 +16644,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
     const ids = ["c", "j", "k"];
     return '<div class="wd-stage rv"><div class="wd-app" data-tab="c"><div class="wd-top"><div class="wd-tabs" role="tablist" aria-label="Tape"><span class="wd-tpill" aria-hidden="true"></span>'
       + D.tabs.map((t, i) => '<button type="button" role="tab" data-t="' + ids[i] + '" aria-selected="' + !i + '"' + (i ? ' tabindex="-1"' : "") + ">" + esc(t) + "</button>").join("") + "</div>"
-      + '<div class="wd-sym"><span class="wd-sc">NQ <em>' + esc(D.sym) + '</em><span class="wd-px">21 402,00</span></span><span class="wd-sj">' + esc(D.symJ) + '</span><span class="wd-sk">' + esc(D.symC) + "</span></div></div>"
+      + '<div class="wd-sym"><span class="wd-sc">NQ <em>' + esc(D.sym) + '</em><span class="wd-pw"><span class="wd-px">21 402,00</span><em class="wd-ex">' + esc(D.symS) + '</em></span></span><span class="wd-sj">' + esc(D.symJ) + '</span><span class="wd-sk">' + esc(D.symC) + "</span></div></div>"
       + '<div class="wd-panes">'
       + '<div class="wd-pane on" data-p="c" role="tabpanel"><div class="wd-body"><svg class="wd-chart" viewBox="0 0 640 380" role="img" tabindex="0" aria-label="' + esc(D.chartD) + '"></svg></div>'
       + '<div class="wd-foot"><button type="button" class="wd-ib" aria-label="' + esc(D.play) + '"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg></button><span class="wd-cap" aria-live="polite"></span><span class="wd-prog" aria-hidden="true"><i></i></span></div></div>'
