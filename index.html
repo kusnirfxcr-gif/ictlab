@@ -10387,6 +10387,21 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     return box;
   }
 
+  // direction: the long / short breakdown plus a sentence comparing both sides (5+ trades each) and what the weaker side cost
+  function dirTable(tr, unit){
+    const dN = t => t.dir === "short" ? "Short" : "Long", box = groupTable("Směr", tr, dN, null, unit); if (!box) return null;
+    const a = jStats(tr.filter(t => dN(t) === "Long"), unit), b = jStats(tr.filter(t => dN(t) === "Short"), unit); if (!a.n || !b.n) return box;
+    if (a.n < 5 || b.n < 5){ if (tr.length >= 5){ const p = el("p","small muted", LT("Porovnání longů a shortů se ukáže, až bude mít každý směr aspoň pět obchodů.", "The long versus short comparison will show once each side has five trades.")); p.style.marginTop = "8px"; box.appendChild(p); } return box; }
+    if (Math.round(a.avg * 100) === Math.round(b.avg * 100)) return box;
+    const up = a.avg > b.avg, bs = up ? a : b, wk = up ? b : a, wN = up ? "Short" : "Long", wT = fmtU(wk.total, unit).replace(/^[−+-]\s*/, "");
+    let tx = LT("Longy mají průměr " + fmtU(a.avg, unit) + " na obchod z " + a.n + " obchodů, shorty " + fmtU(b.avg, unit) + " z " + b.n + " obchodů. Lépe ti teď vycházejí " + (up ? "longy" : "shorty") + ".", "Your longs average " + fmtU(a.avg, unit) + " per trade from " + a.n + " trades, your shorts " + fmtU(b.avg, unit) + " from " + b.n + " trades. Your " + (up ? "longs" : "shorts") + " are working better right now.");
+    tx += " " + (wk.total < 0 ? LT((up ? "Shorty" : "Longy") + " tě dohromady stály " + wT + ". Klepni na řádek " + wN + " a projdi je v seznamu obchodů: hledej, jestli šly proti směru vyššího timeframu nebo proti tvému plánu dne.", "Your " + (up ? "shorts" : "longs") + " cost you " + wT + " together. Tap the " + wN + " row and go through them in the trade list: look for whether they went against the higher timeframe or against your daily plan.")
+      : LT("I slabší směr je zatím v plusu.", "Even the weaker side is in profit so far."));
+    if (a.n + b.n < 30) tx += " " + LT("Na pevný závěr je to zatím málo obchodů.", "That is still too few trades for a firm conclusion.");
+    const p = el("p","small muted", tx); p.style.marginTop = "8px"; box.appendChild(p);
+    return box;
+  }
+
   // emotion before entry: the breakdown plus a sentence comparing calm entries with the other emotions and naming the costliest one (5+ trades)
   function emoTable(tr, unit){
     const box = groupTable("Před vstupem", tr, t => t.emo || null, EMO, unit); if (!box) return null;
@@ -12082,7 +12097,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
       const bias = t => { const p = jr.plans[tDay(t)]; if (!p || !p.bias || p.bias === "none") return "Bez plánu"; return (p.bias === "long") === (t.dir !== "short") ? "Ve směru plánu" : "Proti plánu"; };
       gtJ = true; try { [setupTable(tr, unit), symsOf(tr) > 1 ? groupTable("Trh", tr, t => t.sym || "–", null, unit) : null, acctTable(tr, unit), monthTable(tr, unit), weekTable(tr, unit), dowTable(tr, unit),
        hourTable(tr, unit), dayHourTable(jf.dh ? planTrim(jFiltered(true)) : tr, unit), rankTable(tr, unit), cntTable(tr, unit), prevTable(tr, unit), gapTable(tr, unit), prevDayTable(tr, unit), tgtTable(tr, unit), stopTable(tr, unit), qtyTable(tr, unit), riskTable(tr, unit),
-       premOn() ? groupTable("Cyklus (New York)", tr, tradeCycle, CYCN.concat(["Londýn", "Asie", "Mimo cykly"]), unit) : null, groupTable("Směr", tr, t => t.dir === "short" ? "Short" : "Long", null, unit), sdTable(tr, unit), groupTable("Plán dne", tr, bias, ["Ve směru plánu","Proti plánu","Bez plánu"], unit),
+       premOn() ? groupTable("Cyklus (New York)", tr, tradeCycle, CYCN.concat(["Londýn", "Asie", "Mimo cykly"]), unit) : null, dirTable(tr, unit), sdTable(tr, unit), groupTable("Plán dne", tr, bias, ["Ve směru plánu","Proti plánu","Bez plánu"], unit),
        groupTable("Spánek (1–5)", tr, t => { const p = jr.plans[tDay(t)]; return p && p.sleep ? String(p.sleep) : null; }, ["1","2","3","4","5"], unit),
        groupTable("Jak jsem se cítil", tr, t => { const p = jr.plans[tDay(t)], m = {klid: "Klidný", fokus: "Soustředěný", nerv: "Nervózní", unav: "Unavený", vratit: "Chci to vrátit"}; return p && m[p.mood] || null; }, ["Klidný","Soustředěný","Nervózní","Unavený","Chci to vrátit"], unit),
        groupTable("Plán dne dodržen", tr, t => { const p = jr.plans[tDay(t)], m = {yes: "Ano", part: "Částečně", no: "Ne"}; return p && m[p.kept] || null; }, ["Ano","Částečně","Ne"], unit),
