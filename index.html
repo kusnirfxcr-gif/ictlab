@@ -9776,7 +9776,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     rows.forEach(g => {
       const d = el("div"), dt = el("dt", null, g.term || g.id); d.dataset.g = g.id;
       if (g.en && g.en !== g.term) dt.appendChild(el("span", null, g.en));
-      d.appendChild(dt); d.appendChild(el("dd", null, g.def || "")); const tp = topicFor(g); if (tp){ const tb = el("button","ck-del","V obrázcích: " + tp.title); tb.type = "button"; tb.addEventListener("click", () => openTopic(tp.id)); d.appendChild(tb); } glLesson(g, d); box.appendChild(d);
+      d.appendChild(dt); d.appendChild(el("dd", null, g.def || "")); const tp = topicFor(g); if (tp){ const tb = el("button","ck-del","V obrázcích: " + tp.title); tb.type = "button"; tb.addEventListener("click", () => openTopic(tp.id)); d.appendChild(tb); } glLesson(g, d); glCourse(g, d); box.appendChild(d);
     });
   }
   $("g-q").addEventListener("input", renderGlossary);
@@ -9787,6 +9787,16 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     const lb = el("button","ck-del gl-les", (en ? "In lesson " : "V lekci ") + (fl.n ? fl.n + ": " : "") + (fl.title || "")); lb.type = "button"; if (en && lb.firstChild) lb.firstChild.__en = lb.firstChild.nodeValue;
     lb.setAttribute("aria-label", (en ? "Open lesson " : "Otevřít lekci ") + (fl.n || "") + ": " + (fl.title || ""));
     lb.addEventListener("click", () => { curLesson = fl.id; renderLesson(); const h = $("l-body"); if (h && h.scrollIntoView) h.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"}); }); d.appendChild(lb); } catch(e){ if (window.console) console.error(e); } }
+
+  // glossary: the lesson of the 12-week course that teaches the term (in the term's week: the lesson whose exercise works with it, else the one that names it in the title or text); no button when no lesson does
+  function glCourse(g, d){ try { if (!course || !g.week) return; const w = course.weeks.find(x => x.n === g.week); if (!w) return; const en = cfg.lang === "en";
+    const names = [g.term, g.en].filter(x => x && String(x).length >= 3).map(x => String(x).toLowerCase()), has = t => { const s = " " + String(t || "").toLowerCase() + " "; return names.some(nm => { const i = s.indexOf(nm); if (i < 0) return false; return !/[a-zá-ž0-9]/.test(s.charAt(i - 1)) && !/[a-zá-ž0-9]/.test(s.charAt(i + nm.length)); }); };
+    const l = w.lessons.find(x => LTRY[x.id] && LTRY[x.id].indexOf(g.id) >= 0) || w.lessons.find(x => has(x.title)) || w.lessons.find(x => has(x.text)); if (!l) return;
+    let tt = l.title || ""; if (en){ try { tt = trEn(tt) || tt; } catch(e){} }
+    const cb = el("button","ck-del gl-les gl-crs", (en ? "In the 12-week course: week " + w.n + ", " : "V kurzu 12 týdnů: " + w.n + ". týden, ") + tt); cb.type = "button"; if (en && cb.firstChild) cb.firstChild.__en = cb.firstChild.nodeValue;
+    cb.setAttribute("aria-label", (en ? "Open the course lesson " : "Otevřít lekci kurzu ") + tt);
+    cb.addEventListener("click", () => { const run = () => { lnCur = l.id; openWeek = w.n; renderCourse(); setTimeout(() => { const n = $("c-now"); if (n && n.scrollIntoView) n.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"}); }, 140); };
+      if (location.hash !== "#room"){ location.hash = "#room"; setTimeout(run, 80); } else run(); }); d.appendChild(cb); } catch(e){ if (window.console) console.error(e); } }
 
   async function syncLaura(db){
     const note = $("l-save");
