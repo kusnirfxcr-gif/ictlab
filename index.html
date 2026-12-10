@@ -495,6 +495,8 @@ body[data-view="prehled"] .rail{display:flex}
 .go i{font-style:normal;color:var(--muted);font-size:20px}
 .fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .fgrid .wide{grid-column:1/-1}
+/* when one label in a row wraps to two lines, the fields in that row still line up at the bottom */
+.fgrid>label>input:last-child,.fgrid>label>select:last-child,.fgrid>label>textarea:last-child{margin-top:auto}
 .tagx{color:var(--amber)}
 .item.bad::before{background:var(--bad)} .item.c-good::before{background:var(--good)} .item.c-bad::before{background:var(--bad)} .item.c-warn::before{background:var(--amber)}
 .fc-keys{display:none;margin:8px 0 0;text-align:center}
