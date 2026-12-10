@@ -2565,5 +2565,7 @@
  "Statistiky: výsledky v R všude na dvě desetinná místa, Největší zisk a Největší ztráta s datem a odkazem na obchod a Týdenní souhrn se ziskovými dny, nejlepším a nejhorším dnem.": "Statistics: results in R with two decimals everywhere, Largest win and Largest loss with the date and a link to the trade, and the Weekly summary with winning days, the best and the worst day.",
  "Opravy v deníku: obchod na nule už nevypadá jako ztráta a smazaný výstup nebo stop už neuloží nesmyslný výsledek.": "Journal fixes: a breakeven trade no longer looks like a loss and a deleted exit or stop no longer saves a nonsense result.",
  "Plány: nové časté otázky (kolik času učení zabere, rozdíl Pro a Smart Money, trhy, TradingView, Tradovate) a v tabulce Porovnat plány tlačítko pod každým plánem.": "Plans: new questions and answers (how much time learning takes, Pro versus Smart Money, markets, TradingView, Tradovate) and a button under each plan in the Compare plans table.",
- "Anglická verze: Rozbor deníku u kouče je celý anglicky.": "English version: the journal review in the Coach is fully in English."
+ "Anglická verze: Rozbor deníku u kouče je celý anglicky.": "English version: the journal review in the Coach is fully in English.",
+ "Bot Vizionář sem každý den přidává návrhy, co do aplikace doplnit nebo změnit. Nahoře jsou ty s největším přínosem za nejméně práce.": "The Visionary bot adds suggestions here every day for what to add or change in the app. On top are those with the biggest benefit for the least work.",
+ "Co chceš postavit, napiš Claudovi v chatu.": "Tell Claude in the chat what you want built."
 }

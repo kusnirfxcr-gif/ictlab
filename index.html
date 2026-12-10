@@ -6404,7 +6404,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
       <p class="small muted" id="tv-msg"></p>
       <div class="list" id="tv-out"></div>
     </div>
-    <div class="card">
+    <div class="card" data-own hidden>
       <h2>Jak sem přibývají výsledky</h2>
       <p class="small muted">Backtest běží na tvém počítači v programu ictlab_backtest.py. Soubor analyza.txt nebo vysledky.json pošli Claudovi v chatu, ten čísla zapíše sem a boti je použijí při ladění modelu.</p>
     </div>
@@ -6549,7 +6549,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
   <section class="view" id="v-napady">
     <div class="card">
       <div class="row"><h2>Nápady na vylepšení</h2><span class="small muted" id="i-count"></span></div>
-      <p class="small muted">Bot Vizionář sem každý den přidává návrhy, co do aplikace doplnit nebo změnit. Nahoře jsou ty s největším přínosem za nejméně práce. Co chceš postavit, napiš Claudovi v chatu.</p>
+      <p class="small muted">Bot Vizionář sem každý den přidává návrhy, co do aplikace doplnit nebo změnit. Nahoře jsou ty s největším přínosem za nejméně práce.<span data-own hidden> Co chceš postavit, napiš Claudovi v chatu.</span></p>
       <div class="chips" id="i-filters">
         <button class="chip" data-f="open" aria-pressed="true">Otevřené</button>
         <button class="chip" data-f="done" aria-pressed="false">Hotové</button>
@@ -14388,8 +14388,10 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
       if (!auth || !course) return; const p = progSnap(), sig = JSON.stringify(p); if (!force && (sig === lastSig || Date.now() - lastPush < 60000)) return;
       try { await rest("tape_progress?on_conflict=user_id", "POST", {user_id: auth.id, email: auth.email || "", data: p, updated_at: new Date().toISOString()}, "resolution=merge-duplicates,return=minimal"); lastSig = sig; lastPush = Date.now(); } catch(e){}
     }
-    async function checkAdmin(){ if (!auth){ isAdmin = false; $("pp-link").hidden = true; return; }
-      try { const r = await rest("tape_admins?select=user_id&user_id=eq." + encodeURIComponent(auth.id)); isAdmin = !!(r && r.length); } catch(e){ isAdmin = false; } $("pp-link").hidden = !isAdmin; if (document.body.dataset.view === "lide") renderPeople(); }
+    // notes for the app's operator (how results and ideas get into Tape) are shown only to admins, customers do not see instructions meant for someone else
+    const ownPaint = () => { try { document.querySelectorAll("[data-own]").forEach(n => { n.hidden = !isAdmin; }); } catch(e){} };
+    async function checkAdmin(){ if (!auth){ isAdmin = false; $("pp-link").hidden = true; ownPaint(); return; }
+      try { const r = await rest("tape_admins?select=user_id&user_id=eq." + encodeURIComponent(auth.id)); isAdmin = !!(r && r.length); } catch(e){ isAdmin = false; } $("pp-link").hidden = !isAdmin; ownPaint(); if (document.body.dataset.view === "lide") renderPeople(); }
     const agoD = iso => { if (!iso) return "nikdy"; const d = Math.floor((new Date().setHours(0,0,0,0) - new Date(iso).setHours(0,0,0,0)) / 864e5); return cfg.lang === "en" ? (d <= 0 ? "today" : d === 1 ? "yesterday" : d + " days ago") : d <= 0 ? "dnes" : d === 1 ? "včera" : "před " + d + " dny"; };
     const TPL = ["Dneska ještě žádná lekce. Pojď na to, stačí deset minut.", "Jedeš skvěle, drž sérii a dej dnes další lekci.", "Chybíš tu už pár dní. Vrať se, lekce na tebe čeká tam, kde jsi ji nechal.", "Dnes zkus dokončit celý týden a splnit úkol týdne."];
     async function renderPeople(){
