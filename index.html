@@ -3075,6 +3075,7 @@ html body .empty.es{flex-direction:row;align-items:center;gap:18px;padding:20px 
 .l-dp-b{grid-template-columns:70px minmax(0,1fr)} .l-dp-b svg{width:70px;height:127px;color:var(--muted)} .l-dp .l-fib-r{grid-template-columns:58px minmax(0,1fr) auto}
 .l-sg .l-fib-r{grid-template-columns:44px minmax(0,1fr) auto;gap:8px}
 .l-bias .l-fib-r{grid-template-columns:72px minmax(0,1fr) auto;gap:8px}
+.l-stp .l-fib-r{grid-template-columns:58px minmax(0,1fr) auto;gap:8px}
 .l-tr-b{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;align-items:center} .l-tr-b svg{width:120px;height:110px;display:block;color:var(--ink)} .l-tr .l-fib-r{grid-template-columns:44px minmax(0,1fr) auto;gap:8px}
 @media (max-width:480px){.l-tr-b{grid-template-columns:minmax(0,1fr)} .l-tr-b svg{margin:0 auto}}
 .l-im .l-fib-r{grid-template-columns:62px minmax(0,1fr) auto;gap:8px}
@@ -7552,7 +7553,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     w.appendChild(sg); w.appendChild(g); w.appendChild(out); fill(); calc(); return mk(w); }
   // the lesson with the stop: the reader types entry, stop and an optional target, picks a market and sees the risk in points, ticks and dollars and the reward in R
   function riskTry(l){
-    const tm = Array.isArray(l.terms) ? l.terms : []; if (!tm.includes("stop")) return null;
+    const tm = Array.isArray(l.terms) ? l.terms : []; if (!tm.includes("stop") || tm.includes("partial")) return null;
     const en = cfg.lang === "en", m = riskTry.m || (riskTry.m = {mk: "MNQ", en: "21059.5", st: "21004", tg: "", n: "1"}), VAL = {NQ: 20, MNQ: 2, ES: 50, MES: 5};
     const mk = n => { if (en){ const tw = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let x; while ((x = tw.nextNode())) x.__en = x.nodeValue; } return n; };
     const num = v => { const t = String(v).replace(/\s/g, "").replace(",", "."); return t === "" ? NaN : Number(t); };
@@ -7580,6 +7581,40 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
       if ((rp * 4) % 1) out.appendChild(mk(el("p","small muted", en ? "Prices move in steps of 0.25, so the stop distance gets rounded in practice." : "Cena se hýbe po 0,25 bodu, takže vzdálenost stopu se v praxi zaokrouhlí.")));
       out.appendChild(mk(el("p","small muted", en ? "Without fees and slippage. Just the arithmetic for practice, not a trade recommendation." : "Bez poplatků a skluzu. Jen výpočet pro procvičení, ne doporučení k obchodu."))); }
     w.appendChild(g); w.appendChild(sg); w.appendChild(out); calc(); return mk(w); }
+  // the course lesson about the stop and the target (9b): the reader types the sweep extreme, the entry and their stop, and sees whether the stop sits just past the sweep, where half closes at 1R and the rest aims at 2R, and what the three possible endings are worth
+  function stpTry(l){
+    const tm = Array.isArray(l.terms) ? l.terms : []; if (!tm.includes("partial")) return null;
+    const en = cfg.lang === "en", m = stpTry.m || (stpTry.m = {x: "20990", en: "21010", st: "20988"});
+    const mk = n => { if (en){ const tw = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let x; while ((x = tw.nextNode())) x.__en = x.nodeValue; } return n; };
+    const num = v => { const t = String(v).replace(/\s/g, "").replace(",", "."); return t === "" ? NaN : Number(t); };
+    const fmt = x => x.toLocaleString(en ? "en-US" : "cs-CZ", {maximumFractionDigits: 2}), pl = (x, a, b, c, d) => fmt(x) + " " + (x % 1 ? d : x === 1 ? a : x > 1 && x < 5 ? b : c);
+    const pt = x => en ? fmt(x) + (x === 1 ? " point" : " points") : pl(x, "bod", "body", "bodů", "bodu"), rr = x => (x > 0 ? "+" : x < 0 ? "−" : "") + fmt(Math.abs(x)) + " R";
+    const w = el("div","box l-fib l-stp"), g = el("div","fgrid"), out = el("div","l-fib-out");
+    w.setAttribute("role", "group"); w.setAttribute("aria-label", en ? "Try it: the stop and the targets" : "Vyzkoušej si: stop a cíle"); out.setAttribute("aria-live", "polite");
+    w.appendChild(el("b", null, en ? "Try it yourself" : "Vyzkoušej si"));
+    w.appendChild(el("span", null, en ? "Type the extreme of the sweep, your entry and where you would put the stop. You will see whether the stop sits just past the sweep, where half closes at 1R and the rest aims at 2R, and what each ending is worth." : "Zadej extrém sweepu, svůj vstup a kam bys dal stop. Uvidíš, jestli stop leží těsně za sweepem, kde se zavírá půlka na 1R a kam míří zbytek na 2R a kolik vynese každý konec obchodu."));
+    const fld = (cz, e, k) => { const lb = el("label", null, en ? e : cz), i = el("input"); i.setAttribute("inputmode", "decimal"); i.autocomplete = "off"; i.value = m[k]; i.addEventListener("input", () => { m[k] = i.value; calc(); }); lb.appendChild(i); g.appendChild(lb); return i; };
+    fld("Extrém sweepu", "Sweep extreme", "x"); fld("Vstup", "Entry", "en"); fld("Stop", "Stop", "st");
+    const row = (k, t, v, c) => { const r = el("div","l-fib-r" + (c ? " " + c : "")); r.appendChild(el("span","k", k)); r.appendChild(el("span", null, t)); r.appendChild(el("span","p", v)); out.appendChild(mk(r)); };
+    function calc(){ clear(out); const X = num(m.x), E = num(m.en), S = num(m.st);
+      if (![X, E, S].every(isFinite) || X <= 0 || E <= 0 || S <= 0 || E === S){ out.appendChild(mk(el("p","small muted", en ? "Enter the sweep extreme, the entry and a stop different from the entry, for example 20990, 21010 and 20988." : "Zadej extrém sweepu, vstup a stop jiný než vstup, třeba 20990, 21010 a 20988."))); return; }
+      const lg = S < E;
+      if (lg ? X >= E : X <= E){ out.appendChild(mk(el("p","small muted", lg ? (en ? "With the stop below the entry this is a long, so the sweep extreme (the low that took the stops) must be below the entry too." : "Se stopem pod vstupem jde o long, takže extrém sweepu (low, které vybralo stopy) musí být taky pod vstupem.") : (en ? "With the stop above the entry this is a short, so the sweep extreme (the high that took the stops) must be above the entry too." : "Se stopem nad vstupem jde o short, takže extrém sweepu (high, které vybralo stopy) musí být taky nad vstupem.")))); return; }
+      const rp = Math.abs(E - S), sw = Math.abs(E - X), past = lg ? X - S : S - X, sd = lg ? (en ? "below" : "pod") : (en ? "above" : "nad"), dir = lg ? 1 : -1, t1 = E + dir * rp, t2 = E + dir * 2 * rp;
+      let tx, cls;
+      if (past < 0){ cls = "neg"; tx = en ? "The stop is inside the sweep, " + pt(-past) + " short of its extreme. Price can take it while the idea of the trade still holds. The lesson puts it just " + sd + " the extreme." : "Stop je uvnitř sweepu, " + pt(-past) + " před jeho extrémem. Cena ho může vybrat, a přitom myšlenka obchodu pořád platí. Lekce ho dává těsně " + sd + " extrém."; }
+      else if (past === 0){ cls = "neg"; tx = en ? "The stop is right on the sweep extreme. A mere touch of the extreme would take it. The lesson puts it just " + sd + " it." : "Stop je přesně na extrému sweepu. Vybral by ho pouhý dotek extrému. Lekce ho dává těsně " + sd + " něj."; }
+      else if (past > sw / 2){ cls = "neg"; tx = en ? "The stop is " + pt(past) + " past the sweep extreme, far more than needed. The risk grows and both targets move further away." : "Stop je " + pt(past) + " za extrémem sweepu, mnohem dál, než je potřeba. Riziko roste a oba cíle se vzdalují."; }
+      else { cls = "pos"; tx = en ? "Just past the sweep, as in the lesson: " + pt(past) + " " + sd + " the extreme. If price came back there, the idea of the trade would no longer hold." : "Těsně za sweepem, jak říká lekce: " + pt(past) + " " + sd + " extrémem. Kdyby se cena vrátila až tam, myšlenka obchodu neplatí."; }
+      out.appendChild(mk(el("p", cls, tx)));
+      [[t2, "2R", en ? "the rest of the position closes here" : "tady se zavírá zbytek pozice", "ote"], [t1, "1R", en ? "half closes, the stop moves to the entry" : "zavře se půlka, stop jde na vstup", "ote"], [E, en ? "entry" : "vstup", (lg ? "long" : "short") + (en ? ", risk " : ", riziko ") + pt(rp), ""], [S, "stop", en ? "−1R if price gets here first" : "−1R, když sem cena dojde dřív", ""], [X, "sweep", en ? "the extreme of the sweep" : "extrém sweepu", ""]]
+        .sort((a, b) => b[0] - a[0]).forEach(x => row(x[1], x[2], fmt(x[0]), x[3]));
+      out.appendChild(mk(el("p","small", en ? "How the trade can end:" : "Jak může obchod skončit:")));
+      row(rr(-1), en ? "the stop is hit before 1R" : "stop padne dřív než 1R", "", "");
+      row(rr(0.5), en ? "half at 1R, the rest back at the entry" : "půlka na 1R, zbytek zpátky na vstupu", "", "");
+      row(rr(1.5), en ? "half at 1R, the rest at 2R" : "půlka na 1R, zbytek na 2R", "", "ote");
+      out.appendChild(mk(el("p","small muted", en ? "Without fees and slippage. Made-up prices for practising the lesson, not a trade recommendation." : "Bez poplatků a skluzu. Vymyšlené ceny na procvičení lekce, ne doporučení k obchodu."))); }
+    w.appendChild(g); w.appendChild(out); calc(); return mk(w); }
   // the course lesson about winrate and RR: the reader types a winrate and an average win in R and sees the break-even winrate and the average result per trade
   function winTry(l){
     const tm = Array.isArray(l.terms) ? l.terms : []; if (!tm.includes("winrate")) return null;
@@ -9220,7 +9255,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
       if (focus) try { (done ? nx : first).focus({preventScroll: true}); } catch(e){} }
     nx.addEventListener("click", () => { if (++m.i >= S.length) shuffle(); next(); draw(true); });
     w.appendChild(list); w.appendChild(ch); w.appendChild(out); draw(false); return mk(w); }
-  function lessonTries(l){ const out = []; [fibTry, tickTry, sessTry, fvgTry, kzTry, sbTry, pdTry, rangeTry, ifvgTry, riskTry, winTry, posTry, dsTry, smpTry, ovfTry, candleTry, swingTry, trendTry, impTry, bosTry, mssTry, zlomTry, obTry, brkTry, sweepTry, displTry, openTry, po3Try, dolTry, liqTry, lqTry, tfTry, tfzTry, biasTry, chkTry, nobTry, ordTry, headTry, planTry, jrnTry, preTry, rbtTry, demoTry, honTry].forEach(f => { try { const n = f(l); if (n) out.push(n); } catch(e){} }); return out; }
+  function lessonTries(l){ const out = []; [fibTry, tickTry, sessTry, fvgTry, kzTry, sbTry, pdTry, rangeTry, ifvgTry, stpTry, riskTry, winTry, posTry, dsTry, smpTry, ovfTry, candleTry, swingTry, trendTry, impTry, bosTry, mssTry, zlomTry, obTry, brkTry, sweepTry, displTry, openTry, po3Try, dolTry, liqTry, lqTry, tfTry, tfzTry, biasTry, chkTry, nobTry, ordTry, headTry, planTry, jrnTry, preTry, rbtTry, demoTry, honTry].forEach(f => { try { const n = f(l); if (n) out.push(n); } catch(e){} }); return out; }
   function renderLesson(){
     const box = $("l-body"), pick = $("l-pick");
     box.style.minHeight = box.offsetHeight + "px"; requestAnimationFrame(() => { box.style.minHeight = ""; });
