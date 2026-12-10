@@ -101,6 +101,8 @@ nav{display:flex;gap:6px;flex-wrap:wrap}
 nav a{padding:8px 13px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14.5px;font-weight:500;background:var(--surface)}
 nav a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.fpick{display:inline-flex;border-radius:999px} .fpick:focus-visible,.tvi-drop:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+@media (pointer:coarse){.fpick>.pill{display:inline-flex;align-items:center;min-height:40px;padding:0 16px}}
 section.view{display:none;flex-direction:column;gap:16px}
 section.view.on{display:flex}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px}
@@ -6392,7 +6394,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     <div class="card" id="tv-card">
       <h2>Rozbor strategie z TradingView</h2>
       <p class="small muted">V TradingView otevři Tester strategií, záložku Seznam obchodů, stáhni CSV a nahraj ho sem. Tape spočítá, jestli má strategie výhodu, kde vydělává a kde ztrácí. Soubor zůstává jen v tomto prohlížeči.</p>
-      <div class="row tv-ctl"><label for="tv-file" class="small" style="cursor:pointer"><span class="pill info">Vybrat CSV</span><input id="tv-file" type="file" accept=".csv,text/csv" multiple hidden></label>
+      <div class="row tv-ctl"><label for="tv-file" class="small fpick" style="cursor:pointer"><span class="pill info">Vybrat CSV</span><input id="tv-file" type="file" accept=".csv,text/csv" multiple hidden></label>
         <label for="tv-tz" class="small tv-tz">Časy v exportu<select id="tv-tz"><option value="America/New_York">New York</option><option value="Europe/Prague">Praha</option><option value="UTC">UTC</option></select></label></div>
       <p class="small muted" id="tv-msg"></p>
       <div class="list" id="tv-out"></div>
@@ -6404,7 +6406,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     <div class="card">
       <h2>Nahrát vlastní výsledky</h2>
       <p class="small muted">Vyber soubor vysledky.json z backtesteru. Zobrazí se jen tobě, nikam se neodesílá.</p>
-      <label for="bu-file" class="small" style="cursor:pointer"><span class="pill info">Vybrat vysledky.json</span><input id="bu-file" type="file" accept="application/json,.json" hidden></label>
+      <label for="bu-file" class="small fpick" style="cursor:pointer"><span class="pill info">Vybrat vysledky.json</span><input id="bu-file" type="file" accept="application/json,.json" hidden></label>
       <div class="list" id="bu-out"></div>
     </div>
     <div class="card">
@@ -6515,7 +6517,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
         <details class="ans tvi-other"><summary>Jiný broker: obecné CSV</summary>
           <p class="small muted">CSV s uzavřenými obchody a sloupcem se ziskem (NinjaTrader a podobné). V exportu není stop, R se proto počítá ze zisku v dolarech.</p>
           <label for="j-risk">Kolik dolarů je u tebe 1 R<input id="j-risk" inputmode="decimal" placeholder="například 100"></label>
-          <div class="row"><label for="j-csv" class="small" style="cursor:pointer"><span class="pill info">Vybrat CSV</span><input id="j-csv" type="file" accept=".csv,text/csv" hidden></label><span class="small muted" id="j-imp-msg"></span></div>
+          <div class="row"><label for="j-csv" class="small fpick" style="cursor:pointer"><span class="pill info">Vybrat CSV</span><input id="j-csv" type="file" accept=".csv,text/csv" hidden></label><span class="small muted" id="j-imp-msg"></span></div>
         </details>
       </div>
       <div class="card"><h2>Záloha</h2><p class="small muted">Bez přihlášení je deník jen v tomto prohlížeči, s účtem i v účtu. Obrázky zůstávají jen tady, zálohu včetně nich najdeš v <a href="#nastaveni">Nastavení</a>.</p><div class="rp-ctl"><button type="button" id="j-csv-exp">Stáhnout obchody (CSV)</button></div><p class="small muted">Tabulka obchodů pro Excel nebo Tabulky Google. Když máš nahoře zapnutý filtr, stáhnou se jen obchody, které mu odpovídají.</p></div>
@@ -10875,6 +10877,9 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     });
     return {add: add, skip: skip};
   }
+  // file pickers drawn as a label: reachable with Tab and opened with Enter or Space, like the upload buttons in replay
+  function fileKey(lab, fi){ if (!lab || !fi) return; lab.tabIndex = 0; lab.setAttribute("role", "button"); lab.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); fi.click(); } }); }
+  ["tv-file", "bu-file", "j-csv"].forEach(id => { const fi = $(id); if (fi) fileKey(fi.closest("label"), fi); });
   $("j-risk").value = jr.risk || "";
   $("j-csv").addEventListener("change", ev => {
     if (!planNeed("pro")){ ev.target.value = ""; return; }
@@ -16487,7 +16492,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
     function start(err){ clear(body);
       const dz = el("label","tvi-drop"), inp = el("input"); inp.type = "file"; inp.accept = ".csv,text/csv,text/plain"; inp.hidden = true; dz.appendChild(inp);
       dz.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.500V4.500M7.500 9 12 4.500 16.500 9"/><path d="M5 14.500v3A1.500 1.500 0 0 0 6.500 19h11a1.500 1.500 0 0 0 1.500-1.500v-3"/></svg>'); dz.appendChild(en(el("b", null, T2("Přetáhni sem export z Tradovate", "Drop your Tradovate export here")))); dz.appendChild(en(el("span", null, T2("nebo klikni a vyber soubor Orders.csv či Performance.csv", "or click and pick Orders.csv or Performance.csv"))));
-      inp.addEventListener("change", () => { if (inp.files && inp.files[0]) read(inp.files[0]); });
+      fileKey(dz, inp); inp.addEventListener("change", () => { if (inp.files && inp.files[0]) read(inp.files[0]); });
       ["dragenter", "dragover"].forEach(k => dz.addEventListener(k, ev => { ev.preventDefault(); dz.classList.add("over"); })); ["dragleave", "drop"].forEach(k => dz.addEventListener(k, ev => { ev.preventDefault(); dz.classList.remove("over"); })); dz.addEventListener("drop", ev => { const f = ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0]; if (f) read(f); });
       body.appendChild(dz); if (err) body.appendChild(en(el("p","tvi-err", err)));
       const how = el("div","tvi-how"); how.appendChild(en(el("b", null, T2("Kde export v Tradovate najdeš", "Where to find the export in Tradovate")))); const ol = el("ol");
@@ -18070,7 +18075,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
           const nm = b.classList.contains("lk") && b.classList.contains("soc-ab") ? (en() ? "Like" : "Líbí se") : b.classList.contains("soc-ab") ? (en() ? "Reply" : "Odpovědět") : b.classList.contains("lr-go") ? (en() ? "Start" : "Začít") : norm(b.title);
           if (nm) b.setAttribute("aria-label", nm); return; }
         if (lab && t && t.length <= 60){ const L = norm(lab).toLowerCase(), T = t.toLowerCase(), T2 = norm(b.textContent).toLowerCase(); if (L.indexOf(T) < 0 || (T2 && L.indexOf(T2) < 0)){ b.removeAttribute("aria-label"); let sr = b.querySelector(":scope > .sr-only.a11y-x"); if (!sr){ sr = document.createElement("span"); sr.className = "sr-only a11y-x"; b.appendChild(sr); } sr.textContent = " – " + norm(lab); } }
-        if (b.getAttribute("role") === "button" && b.querySelector("button, a[href], input, select, textarea")){ b.removeAttribute("role"); if (b.tabIndex === 0) b.removeAttribute("tabindex"); }
+        if (b.getAttribute("role") === "button" && b.querySelector("button, a[href], input:not([type='file'][hidden]), select, textarea")){ b.removeAttribute("role"); if (b.tabIndex === 0) b.removeAttribute("tabindex"); }
       });
     }
     let q = 0; const run = () => { q = 0; try { fix(document.body); } catch(e){} };
