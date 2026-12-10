@@ -10451,6 +10451,24 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     return box;
   }
 
+  // session: the breakdown plus a sentence naming the best and weakest trading session (5+ trades each) and what the weakest one cost
+  function sessTable(tr, unit){
+    const box = groupTable("Seance", tr, sessOfTrade, TF_SESS, unit); if (!box) return null;
+    // R figures rounded the same way as the table rows (−0,875 R reads −0,87 R in both places)
+    const NM = LT(TF_SESS, ["Asia", "London", "Pre-market", "NY AM", "Lunch", "NY PM", "After"]), ss = [], sF = v => { if (unit === "$") return fmtU(v, unit); const q = Math.round(v * 100) / 100 + 0; return (q > 0 ? "+" : q < 0 ? "−" : "") + Math.abs(q).toLocaleString(NLOC(), {minimumFractionDigits: 2, maximumFractionDigits: 2}) + " R"; };
+    TF_SESS.forEach((k, i) => { const s = jStats(tr.filter(t => sessOfTrade(t) === k), unit); if (s.n >= 5) ss.push({i: i, s: s}); });
+    if (ss.length < 2){ if (tr.length >= 5){ const p = el("p","small muted", LT("Nejlepší a nejslabší seance se ukáže, až budou mít aspoň dvě seance po pěti obchodech.", "Your best and weakest session will show once at least two sessions have five trades each.")); p.style.marginTop = "8px"; box.appendChild(p); } return box; }
+    ss.sort((a, b) => b.s.avg - a.s.avg); const bs = ss[0], wk = ss[ss.length - 1]; if (Math.round(bs.s.avg * 100) === Math.round(wk.s.avg * 100)) return box;
+    const wT = sF(wk.s.total).replace(/^[−+-]\s*/, "");
+    let tx = LT("Nejlépe ti vychází seance " + NM[bs.i] + " (průměr " + sF(bs.s.avg) + " na obchod z " + bs.s.n + " obchodů), nejhůř " + NM[wk.i] + " (" + sF(wk.s.avg) + " z " + wk.s.n + " obchodů).", "Your best session is " + NM[bs.i] + " (average " + sF(bs.s.avg) + " per trade from " + bs.s.n + " trades), your weakest " + NM[wk.i] + " (" + sF(wk.s.avg) + " from " + wk.s.n + " trades).");
+    tx += " " + (wk.s.total < 0 ? LT("Obchody v seanci " + NM[wk.i] + " tě dohromady stály " + wT + ". Klepni na řádek " + NM[wk.i] + " a projdi je v seznamu obchodů: hledej, jestli tam obchoduješ mimo své okno, ve slabém pohybu, nebo z nudy.", "Trades in the " + NM[wk.i] + " session cost you " + wT + " together. Tap the " + NM[wk.i] + " row and go through them in the trade list: look for whether you trade outside your window, in a slow market or out of boredom.")
+      : LT("I nejslabší seance je zatím v plusu.", "Even your weakest session is in profit so far."));
+    tx += " " + LT("Obchod bez zapsané seance se zařadí podle času vstupu v New Yorku.", "A trade without a session noted is placed by its entry time in New York.");
+    if (ss.reduce((x, d) => x + d.s.n, 0) < 30) tx += " " + LT("Na pevný závěr je to zatím málo obchodů.", "That is still too few trades for a firm conclusion.");
+    const p = el("p","small muted", tx); p.style.marginTop = "8px"; box.appendChild(p);
+    return box;
+  }
+
   // direction: the long / short breakdown plus a sentence comparing both sides (5+ trades each) and what the weaker side cost
   function dirTable(tr, unit){
     const dN = t => t.dir === "short" ? "Short" : "Long", box = groupTable("Směr", tr, dN, null, unit); if (!box) return null;
@@ -12167,7 +12185,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
        groupTable("Plán dne dodržen", tr, t => { const p = jr.plans[tDay(t)], m = {yes: "Ano", part: "Částečně", no: "Ne"}; return p && m[p.kept] || null; }, ["Ano","Částečně","Ne"], unit),
        groupTable("Seznam", tr, t => t.ck ? (t.ck.k === t.ck.n ? "Splněný" : "Nesplněný") : null, null, unit), groupTable("Chyba", tr, t => (t.tags && t.tags.length) ? t.tags : null, null, unit), mistakeMonthTable(tr, unit),
        emoTable(tr, unit), gradeTable(tr, unit),
-       groupTable("Seance", tr, sessOfTrade, TF_SESS, unit), planTable(tr, unit),
+       sessTable(tr, unit), planTable(tr, unit),
        groupTable("Draw on liquidity", tr, t => (t.dol && t.dol.length) ? t.dol : null, null, unit), groupTable("Confluence", tr, t => (t.conf && t.conf.length) ? t.conf : null, null, unit),
        groupTable("Potvrzení", tr, t => (t.cfm && t.cfm.length) ? t.cfm : null, null, unit), groupTable("Bonus", tr, t => (t.bonus && t.bonus.length) ? t.bonus : null, null, unit),
        groupTable("Co pomohlo", tr, t => (t.epos && t.epos.length) ? t.epos : null, null, unit), groupTable("Po ztrátě", tr, t => t.rev == null ? null : (t.rev ? "Revenge trade" : "Čistý vstup"), null, unit),
