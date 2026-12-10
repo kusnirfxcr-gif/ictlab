@@ -10341,6 +10341,22 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     return box;
   }
 
+  // daily plan bias: the breakdown plus a sentence on how many trades had a bias set and how trades with the bias compare with trades against it (5+ each)
+  function biasTable(tr, unit, bias){
+    const box = groupTable("Plán dne", tr, bias, ["Ve směru plánu","Proti plánu","Bez plánu"], unit); if (!box) return null;
+    const w = jStats(tr.filter(t => bias(t) === "Ve směru plánu"), unit), o = jStats(tr.filter(t => bias(t) === "Proti plánu"), unit), n = w.n + o.n; if (tr.length < 5) return box;
+    let tx = n ? LT("Bias v plánu dne máš u " + n + " z " + tr.length + " obchodů (" + Math.round(100 * n / tr.length) + " %).", "You had a daily plan bias on " + n + " of " + tr.length + " trades (" + Math.round(100 * n / tr.length) + "%).")
+      : LT("U žádného obchodu zatím nemáš v plánu dne bias. Zapiš ho před seancí v Plánu dne a tady uvidíš, jestli ti vychází obchodovat s ním.", "None of your trades has a daily plan bias yet. Set it before the session in the Daily plan and you will see here whether trading with it works for you.");
+    if (w.n >= 5 && o.n >= 5){
+      const oT = fmtU(o.total, unit).replace(/^[−+-]\s*/, "");
+      tx += " " + (Math.round(o.avg * 100) < Math.round(w.avg * 100) ? LT("Ve směru plánu máš průměr " + fmtU(w.avg, unit) + " na obchod z " + w.n + " obchodů, proti plánu " + fmtU(o.avg, unit) + " z " + o.n + "." + (o.total < 0 ? " Obchody proti vlastnímu biasu tě dohromady stály " + oT + ". Klepni na řádek Proti plánu a projdi, co tě k nim vedlo." : " Lépe ti teď vycházejí obchody ve směru plánu."), "With the plan you average " + fmtU(w.avg, unit) + " per trade from " + w.n + " trades, against the plan " + fmtU(o.avg, unit) + " from " + o.n + "." + (o.total < 0 ? " Trades against your own bias cost you " + oT + " together. Tap the Against the plan row and go through what led you to them." : " Trades with the plan are working better right now."))
+        : LT("Obchody proti plánu ti zatím vycházejí stejně nebo lépe (průměr " + fmtU(o.avg, unit) + " proti " + fmtU(w.avg, unit) + "). Projdi je v seznamu obchodů: možná ranní bias odhaduješ hůř, než reaguješ na to, co trh dělá.", "Trades against the plan are doing as well as or better so far (average " + fmtU(o.avg, unit) + " against " + fmtU(w.avg, unit) + "). Go through them in the trade list: your morning bias may be weaker than how you read what the market actually does."));
+      if (n < 30) tx += " " + LT("Na pevný závěr je to zatím málo obchodů.", "That is still too few trades for a firm conclusion.");
+    } else if (n) tx += " " + LT("Porovnání obchodů ve směru plánu a proti němu se ukáže, až bude mít každá skupina aspoň pět obchodů.", "The comparison of trades with and against the plan will show once each group has five trades.");
+    const p = el("p","small muted", tx); p.style.marginTop = "8px"; box.appendChild(p);
+    return box;
+  }
+
   // weekday: the breakdown plus a sentence naming the best and the weakest weekday (only days with at least 5 trades count)
   // setup table with a sentence under it: the best and the weakest setup by average (only setups with at least five trades), and what the weakest one cost
   function setupTable(tr, unit){
@@ -12101,7 +12117,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
       const bias = t => { const p = jr.plans[tDay(t)]; if (!p || !p.bias || p.bias === "none") return "Bez plánu"; return (p.bias === "long") === (t.dir !== "short") ? "Ve směru plánu" : "Proti plánu"; };
       gtJ = true; try { [setupTable(tr, unit), symsOf(tr) > 1 ? groupTable("Trh", tr, t => t.sym || "–", null, unit) : null, acctTable(tr, unit), monthTable(tr, unit), weekTable(tr, unit), dowTable(tr, unit),
        hourTable(tr, unit), dayHourTable(jf.dh ? planTrim(jFiltered(true)) : tr, unit), rankTable(tr, unit), cntTable(tr, unit), prevTable(tr, unit), gapTable(tr, unit), prevDayTable(tr, unit), tgtTable(tr, unit), stopTable(tr, unit), qtyTable(tr, unit), riskTable(tr, unit),
-       premOn() ? groupTable("Cyklus (New York)", tr, tradeCycle, CYCN.concat(["Londýn", "Asie", "Mimo cykly"]), unit) : null, dirTable(tr, unit), sdTable(tr, unit), groupTable("Plán dne", tr, bias, ["Ve směru plánu","Proti plánu","Bez plánu"], unit),
+       premOn() ? groupTable("Cyklus (New York)", tr, tradeCycle, CYCN.concat(["Londýn", "Asie", "Mimo cykly"]), unit) : null, dirTable(tr, unit), sdTable(tr, unit), biasTable(tr, unit, bias),
        groupTable("Spánek (1–5)", tr, t => { const p = jr.plans[tDay(t)]; return p && p.sleep ? String(p.sleep) : null; }, ["1","2","3","4","5"], unit),
        groupTable("Jak jsem se cítil", tr, t => { const p = jr.plans[tDay(t)], m = {klid: "Klidný", fokus: "Soustředěný", nerv: "Nervózní", unav: "Unavený", vratit: "Chci to vrátit"}; return p && m[p.mood] || null; }, ["Klidný","Soustředěný","Nervózní","Unavený","Chci to vrátit"], unit),
        groupTable("Plán dne dodržen", tr, t => { const p = jr.plans[tDay(t)], m = {yes: "Ano", part: "Částečně", no: "Ne"}; return p && m[p.kept] || null; }, ["Ano","Částečně","Ne"], unit),
