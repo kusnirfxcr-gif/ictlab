@@ -10244,6 +10244,22 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
   }
 
   // weekday: the breakdown plus a sentence naming the best and the weakest weekday (only days with at least 5 trades count)
+  // setup table with a sentence under it: the best and the weakest setup by average (only setups with at least five trades), and what the weakest one cost
+  function setupTable(tr, unit){
+    const key = t => t.setup || "Jiný", box = groupTable("Setup", tr, key, null, unit); if (!box) return null;
+    const g = {}; tr.forEach(t => { (g[key(t)] = g[key(t)] || []).push(t); }); const all = Object.keys(g); if (all.length < 2) return box;
+    const nm = k => k === "Jiný" ? LT("Jiný", "Other") : k, q = k => LT("„" + nm(k) + "“", "“" + nm(k) + "”");
+    const ss = all.map(k => ({k: k, s: jStats(g[k], unit)})).filter(x => x.s.n >= 5);
+    if (ss.length < 2){ if (tr.length >= 5){ const p = el("p","small muted", LT("Nejlepší a nejslabší setup se ukáže, až budou mít aspoň dva setupy po pěti obchodech.", "Your best and weakest setup will show once at least two setups have five trades each.")); p.style.marginTop = "8px"; box.appendChild(p); } return box; }
+    ss.sort((a, b) => b.s.avg - a.s.avg); const bs = ss[0], wk = ss[ss.length - 1]; if (Math.round(bs.s.avg * 100) === Math.round(wk.s.avg * 100)) return box;
+    const wT = fmtU(wk.s.total, unit).replace(/^[−+-]\s*/, "");
+    let tx = LT("Nejlépe ti vychází setup " + q(bs.k) + " (průměr " + fmtU(bs.s.avg, unit) + " na obchod z " + bs.s.n + " obchodů), nejhůř " + q(wk.k) + " (" + fmtU(wk.s.avg, unit) + " z " + wk.s.n + " obchodů).", "Your best setup is " + q(bs.k) + " (average " + fmtU(bs.s.avg, unit) + " per trade from " + bs.s.n + " trades), your weakest " + q(wk.k) + " (" + fmtU(wk.s.avg, unit) + " from " + wk.s.n + " trades).");
+    tx += " " + (wk.s.total < 0 ? LT("Setup " + q(wk.k) + " tě dohromady stál " + wT + ". Klepni na jeho řádek a projdi ty obchody v seznamu: hledej, jestli je slabý samotný setup, nebo jeho provedení (pozdní vstup, stop, čas).", "The " + q(wk.k) + " setup cost you " + wT + " together. Tap its row and go through those trades in the list: look for whether the setup itself is weak or the way you trade it (late entry, stop, timing).")
+      : LT("I nejslabší setup je zatím v plusu.", "Even your weakest setup is in profit so far."));
+    if (ss.reduce((x, d) => x + d.s.n, 0) < 30) tx += " " + LT("Na pevný závěr je to zatím málo obchodů.", "That is still too few trades for a firm conclusion.");
+    const p = el("p","small muted", tx); p.style.marginTop = "8px"; box.appendChild(p);
+    return box;
+  }
   function dowTable(tr, unit){
     const D = DAYS7(), dw = t => { const d = new Date(t.ts).getDay(); return isNaN(d) ? null : (d + 6) % 7; };
     const box = groupTable("Den", tr, t => { const i = dw(t); return i == null ? null : D[i]; }, D, unit); if (!box) return null;
@@ -11943,7 +11959,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
     const tb = $("j-tables"); clear(tb);
     if (tr.length){ const D = DAYS7(), hold = t => { if (!t.tsx) return null; const m = (new Date(t.tsx) - new Date(t.ts)) / 60000; return m < 0 ? null : m < 5 ? "do 5 min" : m < 15 ? "5–15 min" : m < 60 ? "15–60 min" : "přes hodinu"; };
       const bias = t => { const p = jr.plans[tDay(t)]; if (!p || !p.bias || p.bias === "none") return "Bez plánu"; return (p.bias === "long") === (t.dir !== "short") ? "Ve směru plánu" : "Proti plánu"; };
-      gtJ = true; try { [groupTable("Setup", tr, t => t.setup || "Jiný", null, unit), symsOf(tr) > 1 ? groupTable("Trh", tr, t => t.sym || "–", null, unit) : null, acctTable(tr, unit), monthTable(tr, unit), weekTable(tr, unit), dowTable(tr, unit),
+      gtJ = true; try { [setupTable(tr, unit), symsOf(tr) > 1 ? groupTable("Trh", tr, t => t.sym || "–", null, unit) : null, acctTable(tr, unit), monthTable(tr, unit), weekTable(tr, unit), dowTable(tr, unit),
        groupTable("Hodina", tr, t => { const h = new Date(t.ts).getHours(); return isNaN(h) ? null : String(h).padStart(2, "0") + ":00"; }, Array.from({length: 24}, (x, i) => String(i).padStart(2, "0") + ":00"), unit), dayHourTable(jf.dh ? planTrim(jFiltered(true)) : tr, unit), rankTable(tr, unit), cntTable(tr, unit), prevTable(tr, unit), gapTable(tr, unit), prevDayTable(tr, unit), tgtTable(tr, unit), stopTable(tr, unit), qtyTable(tr, unit), riskTable(tr, unit),
        premOn() ? groupTable("Cyklus (New York)", tr, tradeCycle, CYCN.concat(["Londýn", "Asie", "Mimo cykly"]), unit) : null, groupTable("Směr", tr, t => t.dir === "short" ? "Short" : "Long", null, unit), sdTable(tr, unit), groupTable("Plán dne", tr, bias, ["Ve směru plánu","Proti plánu","Bez plánu"], unit),
        groupTable("Spánek (1–5)", tr, t => { const p = jr.plans[tDay(t)]; return p && p.sleep ? String(p.sleep) : null; }, ["1","2","3","4","5"], unit),
