@@ -1,20 +1,6 @@
 {
-  "updated": "2026-12-09T05:58:00Z",
+  "updated": "2026-12-10T05:58:00Z",
   "events": [
-    {
-      "date": "2026-12-09",
-      "time": "20:00",
-      "title": "Rozhodnutí Fedu o sazbách",
-      "impact": 3,
-      "note": "Tisková konference začíná ve 20:30."
-    },
-    {
-      "date": "2026-12-09",
-      "time": "23:00",
-      "title": "Výsledky Broadcomu (AVGO) za 4. čtvrtletí",
-      "impact": 2,
-      "note": "Broadcom zveřejní výsledky po zavření trhu, konferenční hovor začíná ve 23:00 našeho času. Je to velká váha v Nasdaqu 100, takže může pohnout NQ v noční seanci. Ve stejný den rozhoduje Fed."
-    },
     {
       "date": "2026-12-10",
       "time": "14:30",
@@ -42,6 +28,13 @@
       "title": "Maloobchodní tržby (USA), listopad",
       "impact": 2,
       "note": "První odhad útraty domácností. Termín potvrzen v kalendáři Census Bureau."
+    },
+    {
+      "date": "2026-12-17",
+      "time": "22:30",
+      "title": "Výsledky Micronu (MU) za 1. fiskální čtvrtletí",
+      "impact": 2,
+      "note": "Micron datum potvrdil tiskovou zprávou z 19. 11.: konferenční hovor k výsledkům začíná ve čtvrtek 17. 12. ve 22:30 našeho času, výsledky vycházejí po zavření trhu. Micron je velký výrobce paměťových čipů pro AI, takže může pohnout polovodiči a NQ v noční seanci."
     },
     {
       "date": "2026-12-23",

@@ -1,5 +1,18 @@
 [
   {
+    "id": "20261210-01",
+    "ts": "2026-12-10T05:58:00Z",
+    "date": "2026-12-10",
+    "bot": "skaut",
+    "concept": "journal",
+    "title": "Zeussy: veřejná databáze, ve které si nejdřív definuješ vlastní model",
+    "source": "Zeussy, veřejná stránka The Database v Notionu (použitý jen úryvek z výsledků hledání, stránka se bez prohlížeče nenačte)",
+    "url": "https://zeussypublic.notion.site/The-Database-7bddfa78bef443048c53b76f1f2e960f",
+    "simple": "Zeussy má veřejnou stránku nazvanou The Database. Popisuje ji jako databázi pro ty, kdo jsou ochotní odvést práci, a píše, že je užitečná hlavně pro obchodníky, kteří přemýšlejí v ICT MMXM. Stránka začíná částí, kde si definuješ vlastní model, a pak vysvětluje jednotlivá pole. U pole Entry uvádí, že jde o to, jaké možné vstupy se v rámci MMXM nabízely. Další pole pracují s cykly. Víc z úryvku vyčíst nejde, takže podrobnosti polí nedoplňuju.",
+    "takeaway": "Deník nemá být jen seznam obchodů. Zapisuj i to, jaké vstupy tvůj model ten den nabízel, ať už jsi je vzal, nebo ne.",
+    "effect": "Model beze změny. Podporuje lekci 31: zápis před seancí a večerní porovnání jsou první krok k vlastní databázi dnů. Námět pro deník a Premium je v nápadech."
+  },
+  {
     "id": "20261209-01",
     "ts": "2026-12-09T05:58:00Z",
     "date": "2026-12-09",

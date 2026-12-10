@@ -1,5 +1,64 @@
 [
   {
+    "id": "20261210-L31",
+    "ts": "2026-12-10T05:58:00Z",
+    "date": "2026-12-10",
+    "n": 31,
+    "week": 8,
+    "title": "Zápis před seancí",
+    "body": [
+      "Tenhle týden jsme probrali, co je bias, jak k němu dojít shora dolů a kdy ho nemít. Dnes z toho uděláme návyk, který zabere pět minut: každý den před 15:30 našeho času si napiš tři věty.",
+      "První věta: kam cena podle mě míří. Ne pocit, ale konkrétní úroveň z denního grafu, tedy nevybraná likvidita nebo nevyplněný FVG. Když směr nemáš, napiš Dnes nevím a proč. I to je platný zápis.",
+      "Druhá věta: co by to potvrdilo. Co musíš na grafu vidět, než začneš hledat vstup. Typicky výběr likvidity proti směru a potom MSS po směru.",
+      "Třetí věta: co by mi ukázalo, že se pletu. Jedna cena a jedna podmínka, třeba pětiminutový close pod ranním dnem. Určíš ji teď, v klidu, ne až v otevřeném obchodě.",
+      "Večer zápis otevři a porovnej ho s tím, co se stalo. Nehodnoť, jestli jsi vydělal, ale jestli seděl směr, jestli přišlo potvrzení a jestli jsi dodržel, co sis napsal. Po pár týdnech uvidíš, kde se pleteš opakovaně. Tohle je nejdůležitější návyk celého kurzu."
+    ],
+    "example": "Dnes 10. 12. vychází ve 14:30 našeho času inflace CPI, takže zápis píšeš až po ní. Modelový den na NQ z minulých lekcí by vypadal takhle. Věta 1: Cena míří nahoru k nevybranému vrcholu nad 21 060, denní graf dělá tři dny vyšší low. Věta 2: Potvrdí to výpad pod ranní pásmo, který se vrátí zpět, a MSS nahoru na pěti minutách. Věta 3: Pletu se, když pětiminutová svíčka zavře pod 20 990. Večerní porovnání: směr seděl, výpad na 20 990 přišel po datech, MSS a FVG na 21 011 v 9:50 newyorského času, zneplatnění nenastalo. Kdybys ráno před daty směr neměl, správný zápis je Do 14:30 nevím, čekám na data. Je to modelová ukázka, ne doporučení k obchodu.",
+    "remember": "Před 15:30 tři věty: kam cena míří, co by to potvrdilo, co by ukázalo, že se pletu. Večer porovnej zápis se skutečností a hodnoť dodržení plánu, ne zisk. Dnes nevím je taky platný zápis.",
+    "terms": [
+      "plan",
+      "bias",
+      "dol",
+      "fvg",
+      "mss",
+      "sweep",
+      "news",
+      "top-down"
+    ],
+    "quiz": [
+      {
+        "q": "Které tři věty patří do zápisu před seancí?",
+        "options": [
+          "Kam cena míří, co by to potvrdilo, co by ukázalo, že se pletu",
+          "Kolik chci vydělat, kolik riskuju, kdy skončím",
+          "Co se stalo včera, co říkají zprávy, co si myslí ostatní"
+        ],
+        "correct": 0,
+        "why": "Směr, potvrzení a zneplatnění. Všechno ostatní je doplněk."
+      },
+      {
+        "q": "Kdy si určuješ, co ti ukáže, že se pleteš?",
+        "options": [
+          "Až když je obchod ve ztrátě",
+          "Před seancí, v klidu",
+          "Večer při porovnání"
+        ],
+        "correct": 1,
+        "why": "Zneplatnění se píše předem. V otevřeném obchodě už rozhodují emoce."
+      },
+      {
+        "q": "Co hodnotíš večer při porovnání?",
+        "options": [
+          "Jestli jsem vydělal",
+          "Jestli seděl směr, přišlo potvrzení a dodržel jsem zápis",
+          "Jestli jsem udělal dost obchodů"
+        ],
+        "correct": 1,
+        "why": "Večer se hodnotí úsudek a dodržení plánu. Výsledek jednoho dne o tobě říká málo."
+      }
+    ]
+  },
+  {
     "id": "20261209-L30",
     "ts": "2026-12-09T05:58:00Z",
     "date": "2026-12-09",

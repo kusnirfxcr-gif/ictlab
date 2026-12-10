@@ -342,6 +342,24 @@
 ]
 },
 "lesson": {
+"20261210-L31": [
+{
+"t": "databáze dnů",
+"te": "trade database",
+"cs": "Zeussy zveřejnil databázi pro obchodníky s ICT MMXM, kteří jsou ochotní odvést práci. Nejdřív si v ní definuješ vlastní model a u záznamu pak uvádíš, jaké vstupy se v rámci MMXM nabízely.",
+"en": "Zeussy published a database for ICT MMXM traders who are willing to put in the work. You first define your own model in it, and each record then notes which entries were on offer within the MMXM framework.",
+"src": "Zeussy · The Database (veřejná stránka v Notionu)",
+"url": "https://zeussypublic.notion.site/The-Database-7bddfa78bef443048c53b76f1f2e960f"
+},
+{
+"t": "osnova zápisu",
+"te": "outline for the note",
+"cs": "Přehled postupu shora dolů dává pořadí: směr a klíčové úrovně na vyšším grafu, o stupeň níž kontrola, jestli graf souhlasí, a spouštěč až nakonec jen u označených úrovní. Stejné pořadí se hodí jako osnova zápisu před seancí.",
+"en": "The top-down overview gives an order: direction and key levels on the higher chart, one degree lower a check that the chart agrees, and the trigger only at the end, near the marked levels. The same order works as an outline for the pre-session note.",
+"src": "LuxAlgo Library · Top-down Analysis",
+"url": "https://www.luxalgo.com/library/concept/top-down-analysis/"
+}
+],
 "20261209-L30": [
 {
 "t": "bez biasu",

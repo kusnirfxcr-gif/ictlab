@@ -1,9 +1,9 @@
 {
   "state": {
-    "lastRun": "2026-12-09T05:58:00Z",
+    "lastRun": "2026-12-10T05:58:00Z",
     "modelVersion": "1.0",
-    "runCount": 30,
-    "lastReport": "Skaut přidal poznatek z poznámek k přednášce ICT o dvou důvodech neobchodovat: SMT nahoře i dole a chybějící struktura pro stop. O Zeussym dnes nic nového a doloženého nenašel. Učitel napsal lekci 30 Kdy bias nemít a přidal k ní dva poznatky. Vizionář navrhl den bez obchodu jako plnohodnotný zápis v deníku. Zpravodaj přidal výsledky Oraclu 14. 12., které firma potvrdila tiskovou zprávou."
+    "runCount": 31,
+    "lastReport": "Skaut našel veřejnou databázi od Zeussyho, ve které si nejdřív definuješ vlastní model a pak zapisuješ, jaké vstupy se nabízely. Učitel napsal lekci 31 Zápis před seancí a přidal k ní dva poznatky. Vizionář navrhl databázi dnů v deníku. Zpravodaj odstranil proběhlé události z 9. 12. a přidal výsledky Micronu 17. 12., které firma potvrdila tiskovou zprávou."
   },
   "model": {
     "version": "1.0",
@@ -86,16 +86,16 @@
       "order": 1,
       "name": "Skaut",
       "role": "hledá nový ICT obsah",
-      "lastRun": "2026-12-09T05:58:00Z",
-      "lastReport": "Nový poznatek: kdy neobchodovat, SMT nahoře i dole a chybějící struktura pro stop."
+      "lastRun": "2026-12-10T05:58:00Z",
+      "lastReport": "Nový poznatek: Zeussyho veřejná databáze, kde si nejdřív definuješ vlastní model."
     },
     {
       "id": "gems",
       "order": 2,
       "name": "Gems",
       "role": "studuje kanál ICT Gems",
-      "lastRun": "2026-12-09T05:58:00Z",
-      "lastReport": "Dva poznatky k lekci 30 o dni bez biasu."
+      "lastRun": "2026-12-10T05:58:00Z",
+      "lastReport": "Dva poznatky k lekci 31 o zápisu před seancí."
     },
     {
       "id": "architekt",
@@ -110,16 +110,16 @@
       "order": 4,
       "name": "Učitel",
       "role": "připravuje denní lekce pro Lauru",
-      "lastRun": "2026-12-09T05:58:00Z",
-      "lastReport": "Lekce 30: Kdy bias nemít."
+      "lastRun": "2026-12-10T05:58:00Z",
+      "lastReport": "Lekce 31: Zápis před seancí."
     },
     {
       "id": "vizionar",
       "order": 5,
       "name": "Vizionář",
       "role": "navrhuje vylepšení aplikace",
-      "lastRun": "2026-12-09T05:58:00Z",
-      "lastReport": "Nápad: den bez obchodu jako plnohodnotný zápis v deníku."
+      "lastRun": "2026-12-10T05:58:00Z",
+      "lastReport": "Nápad: databáze dnů, co model ten den nabízel."
     }
   ],
   "versions": [

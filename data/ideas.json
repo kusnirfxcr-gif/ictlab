@@ -1,5 +1,17 @@
 [
   {
+    "id": "denik-databaze-dnu",
+    "ts": "2026-12-10T05:58:00Z",
+    "date": "2026-12-10",
+    "title": "Databáze dnů: co model ten den nabízel, i když jsi neobchodoval",
+    "area": "denik",
+    "value": 4,
+    "effort": 3,
+    "status": "new",
+    "what": "K zápisu před seancí přibude večerní část na tři klepnutí: seděl směr (ano, ne, neměl jsem ho), přišlo potvrzení (ano, ne) a jaký vstup model nabízel, i když jsi ho nevzal. Ze zápisů vznikne tabulka dnů, kterou jde filtrovat, a statistika, jak často ti sedí směr a kolik nabídnutých vstupů necháváš být. V Premium může stejná tabulka nést fázi cyklu.",
+    "why": "Lekce 31 učí tři věty a večerní porovnání. Zeussy má veřejnou databázi postavenou na stejné myšlence: nejdřív definuješ model, pak zapisuješ, jaké vstupy se nabízely. Bez téhle části deník ukazuje jen obchody, ne kvalitu úsudku."
+  },
+  {
     "id": "denik-den-bez-obchodu",
     "ts": "2026-12-09T05:58:00Z",
     "date": "2026-12-09",
