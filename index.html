@@ -12704,11 +12704,16 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
       else if (cur){ line = sesName(cur[0]); sub = (cfg.lang === "en" ? "Ends at " : "Končí v ") + hm(cur[2] + off) + (cfg.lang === "en" ? ", in " : ", za ") + dur(((cur[2] - ny.mins) % 1440 + 1440) % 1440) + "."; }
       else { const nx = SESS.map(s => [s, ((s[1] - ny.mins) % 1440 + 1440) % 1440]).sort((a, b) => a[1] - b[1])[0]; line = cfg.lang === "en" ? "Between sessions" : "Mezi seancemi"; sub = cfg.lang === "en" ? "Next is " + sesName(nx[0][0]) + " at " + hm(nx[0][1] + off) + ", in " + dur(nx[1]) + "." : "Další je " + nx[0][0] + " v " + hm(nx[0][1] + off) + ", za " + dur(nx[1]) + "."; } }
     const ev = soonEvent();
+    // the overview card shows session times on this device's clock next to the New York clock, so say which clock they are on
+    const dz = Math.round(((off + 720) % 1440 - 720) / 30) * 30, dza = Math.abs(dz), dzs = Math.floor(dza / 60) + " h" + (dza % 60 ? " " + (dza % 60) + " min" : "");
+    const tzNote = cfg.lang === "en" ? (dz ? "Times are in this device's time zone; New York is " + dzs + (dz > 0 ? " behind." : " ahead.") : "Times are in this device's time zone, the same as New York.")
+      : (dz ? "Časy jsou v čase tohoto zařízení, New York je o " + dzs + (dz > 0 ? " pozadu." : " napřed.") : "Časy jsou v čase tohoto zařízení, stejném jako v New Yorku.");
     boxes.forEach(box => { clear(box); const h = el("div","row"), bar = el("div","clkbar"), lg = el("div","clklg"), now = el("u");
       h.appendChild(el("b","clkl", line)); h.appendChild(el("span","small muted", ny ? "New York " + hm(ny.mins) : "")); box.appendChild(h); if (sub) box.appendChild(el("span","small muted", sub));
       SESS.forEach(s => { const a = ((s[1] + off) % 1440) / 14.4, w = sessLen(s) / 14.4, put = (l, ww) => { const sg = el("i","c-" + s[3]); sg.style.left = l + "%"; sg.style.width = ww + "%"; bar.appendChild(sg); };
         put(a, Math.min(w, 100 - a)); if (a + w > 100) put(0, a + w - 100); lg.appendChild(el("span","c-" + s[3], sesName(s[0]) + " " + hm(s[1] + off) + "–" + hm(s[2] + off))); });
       now.style.left = (lm / 14.4) + "%"; bar.appendChild(now); box.appendChild(bar); box.appendChild(lg);
+      if (ny && box.closest("[data-card]")) box.appendChild(el("span","small muted", tzNote));
       if (ev) box.appendChild(el("p","small neg", ev)); });
   }
   setInterval(renderClock, 30000);
