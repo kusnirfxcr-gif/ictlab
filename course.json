@@ -107,8 +107,8 @@
      "q": {
       "q": "Kterým grafem začínáš rozbor?",
       "o": [
-       "Minutovým",
-       "Pětiminutovým",
+       "Minutovým, ten je nejpřesnější",
+       "Tím, na kterém budu vstupovat",
        "Denním nebo jiným vyšším"
       ],
       "ok": 2,
@@ -177,9 +177,9 @@
      "q": {
       "q": "Co je swing high?",
       "o": [
-       "Nejvyšší cena celého dne",
+       "Nejvyšší bod celého dne, jiný se nepočítá",
        "Svíčka s vyšším high než svíčky vlevo i vpravo",
-       "Každá zelená svíčka"
+       "Zelená svíčka, která zavřela výš než předchozí"
       ],
       "ok": 1,
       "why": "Swing high je místní vrchol: sousední svíčky mají high níž."
@@ -305,9 +305,9 @@
      "q": {
       "q": "Co se počítá jako BOS?",
       "o": [
-       "Knot svíčky krátce přesáhne poslední swing",
+       "Knot svíčky přesáhne poslední swing ve směru trendu",
        "Tělo svíčky zavře za posledním swingem ve směru trendu",
-       "Cena se posledního swingu jen dotkne"
+       "Cena se posledního swingu dotkne a odrazí se od něj"
       ],
       "ok": 1,
       "why": "Počítá se zavření těla za úrovní. Samotný knot nestačí."
@@ -619,8 +619,8 @@
      "q": {
       "q": "Kdy FVG selhal?",
       "o": [
-       "Když se do něj cena vrátí",
-       "Když se cena dotkne jeho středu",
+       "Když se cena do mezery vrátí, místo aby odjela",
+       "Když se cena knotem dotkne jeho středu",
        "Když cena projde celou mezerou a zavře za ní"
       ],
       "ok": 2,
@@ -689,9 +689,9 @@
      "q": {
       "q": "Kdy má order block váhu?",
       "o": [
-       "Vždy, když je svíčka velká",
+       "Když je to největší svíčka v okolí",
        "Jen když po něm přišel displacement",
-       "Jen na denním grafu"
+       "Jen když leží na denním grafu"
       ],
       "ok": 1,
       "why": "Bez silného pohybu po něm je to obyčejná svíčka."
@@ -904,9 +904,9 @@
      "q": {
       "q": "Stačí k Silver Bullet obchodu samotné časové okno?",
       "o": [
-       "Ano, čas je hlavní výhoda",
+       "Ano, v okně je čas hlavní výhoda",
        "Ne, je potřeba i sweep a změna struktury",
-       "Ano, když je to okno v 10:00"
+       "Ano, když vstoupíš přesně v 10:00"
       ],
       "ok": 1,
       "why": "Čas je jen filtr. Testy ukazují, že sám výhodu nedává."
@@ -974,8 +974,8 @@
      "q": {
       "q": "V jakém pořadí procházíš grafy?",
       "o": [
-       "5 minut, hodina, den",
-       "Hodina, den, 5 minut",
+       "5 minut, potom 15 minut, hodina, den",
+       "Hodina, potom den, nakonec 5 minut",
        "Den, hodina, potom 15 a 5 minut"
       ],
       "ok": 2,
@@ -1032,9 +1032,9 @@
      "q": {
       "q": "Co si napíšeš před seancí?",
       "o": [
-       "Kolik chci dnes vydělat",
+       "Kolik chci dnes vydělat a kolik obchodů udělám",
        "Kam cena míří, co to potvrdí a co ukáže, že se pletu",
-       "Seznam všech včerejších svíček"
+       "Jen kam cena míří, nic dalšího není potřeba"
       ],
       "ok": 1,
       "why": "Tři věty, které večer porovnáš s tím, co se stalo."
@@ -1160,9 +1160,9 @@
      "q": {
       "q": "Co o modelu z Tape platí?",
       "o": [
-       "Je ověřené, že vydělává",
+       "Je ověřené backtestem, že dlouhodobě vydělává",
        "Je to hypotéza, kterou je potřeba testovat",
-       "Funguje jen v pondělí"
+       "Funguje, jen když ho obchoduješ každý den"
       ],
       "ok": 1,
       "why": "První backtest výhodu neprokázal. Cílem je umět model přesně poznat."
@@ -1259,8 +1259,8 @@
      "q": {
       "q": "Od čeho se počítá velikost pozice?",
       "o": [
-       "Od toho, kolik chci vydělat",
-       "Od včerejšího výsledku",
+       "Od toho, kolik chci na obchodu vydělat",
+       "Od velikosti účtu, stop na tom nic nemění",
        "Od vzdálenosti stopu a částky, kterou riskuju"
       ],
       "ok": 2,
@@ -1289,8 +1289,8 @@
       "q": "Proč je dobré mít denní stopku?",
       "o": [
        "Aby ses po ztrátě nesnažil vyhrát ji zpátky",
-       "Aby bylo víc obchodů",
-       "Kvůli poplatkům"
+       "Aby ses zítra mohl vsadit dvojnásobek",
+       "Kvůli poplatkům, ty jsou u futures vysoké"
       ],
       "ok": 0,
       "why": "Po ztrátě přicházejí nejhorší rozhodnutí. Stopka je zastaví předem."
@@ -1359,8 +1359,8 @@
       "q": "K čemu je deník obchodů?",
       "o": [
        "Aby bylo vidět, jestli chybuje model, nebo ty",
-       "Aby obchody vypadaly líp",
-       "K ničemu, stačí paměť"
+       "Hlavně aby bylo vidět, kolik jsem vydělal",
+       "K ničemu, důležité obchody si pamatuju"
       ],
       "ok": 0,
       "why": "Bez zápisů nerozlišíš špatná pravidla od špatného provedení."
@@ -1387,8 +1387,8 @@
      "q": {
       "q": "Kolik obchodů už o modelu něco říká?",
       "o": [
-       "Deset",
-       "Třicet",
+       "Deset dobrých za sebou",
+       "Třicet ze stejného týdne",
        "Stovka z různých měsíců"
       ],
       "ok": 2,
@@ -1544,9 +1544,9 @@
      "q": {
       "q": "Kdy má smysl uvažovat o skutečných penězích?",
       "o": [
-       "Hned po kurzu",
+       "Hned po kurzu, když umím všechny pojmy",
        "Když backtest i demo ukazují totéž",
-       "Po prvním ziskovém týdnu"
+       "Po prvním ziskovém týdnu na demu"
       ],
       "ok": 1,
       "why": "Nejdřív aspoň dva měsíce nebo padesát obchodů na demu. Většina začátečníků prodělává."
