@@ -8754,7 +8754,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     w.appendChild(g); w.appendChild(out); calc(); return mk(w); }
   // the lesson about killzones: the reader picks a day and a New York time and sees every killzone in their own time that day, so the weeks around the clock change are visible
   function kzTry(l){
-    const tm = Array.isArray(l.terms) ? l.terms : []; if (!tm.includes("killzone") || tm[0] === "silver-bullet") return null;
+    const tm = Array.isArray(l.terms) ? l.terms : []; if (!tm.includes("killzone") || ["silver-bullet", "midnight-open", "po3"].indexOf(tm[0]) >= 0) return null; // the killzone clock belongs to the killzones lesson; the opens, power of three and Silver Bullet lessons start with their own exercise
     const en = cfg.lang === "en", NY = "America/New_York", KZ = [["Asie", "Asia", 1200, 1320], ["Londýn", "London", 120, 300], ["NY AM", "NY AM", 510, 660], ["NY PM", "NY PM", 810, 960]];
     const mk = n => { if (en){ const tw = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let x; while ((x = tw.nextNode())) x.__en = x.nodeValue; } return n; };
     const parts = (t, tz) => { const p = {}; new Intl.DateTimeFormat("en-US", {timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23"}).formatToParts(new Date(t)).forEach(x => { p[x.type] = x.value; }); return p; };
