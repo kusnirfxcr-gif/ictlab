@@ -517,6 +517,8 @@ button.exo.ok{border-color:var(--good);color:var(--good)} button.exo.no{border-c
 .land h2{font-size:clamp(30px,6vw,46px);letter-spacing:-.03em;line-height:1.08}
 .land .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
 @media (min-width:560px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:560px){.tiles>.tile:nth-child(3n+1):last-child{grid-column:1/-1}}
+@media (min-width:900px){.tiles:has(>.tile:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}.tiles>.tile:nth-child(4):last-child{grid-column:auto}}
 @media (max-width:860px){.topbar{grid-template-columns:1fr auto;padding:8px 12px} .topbar nav{grid-column:1/-1;grid-row:2;justify-self:stretch}}
 @media (min-width:1180px){
   .app{grid-template-columns:270px minmax(0,1fr) 310px;align-items:start;gap:22px;padding:22px 22px 56px}
