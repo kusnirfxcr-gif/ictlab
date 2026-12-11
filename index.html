@@ -10611,6 +10611,23 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     return box;
   }
 
+  // plan kept, from the daily plan: the breakdown plus a sentence comparing days the plan was kept with days it was kept only partly or not at all, 5+ trades each, and what those days cost
+  function keptTable(tr, unit){
+    const kK = t => { const p = jr.plans[tDay(t)], m = {yes: "Ano", part: "Částečně", no: "Ne"}; return p && m[p.kept] || null; }, box = groupTable("Plán dne dodržen", tr, kK, ["Ano","Částečně","Ne"], unit); if (!box) return null;
+    const n = tr.filter(t => kK(t)).length; if (n < 3) return box;
+    const ys = jStats(tr.filter(t => kK(t) === "Ano"), unit), no = jStats(tr.filter(t => kK(t) === "Částečně" || kK(t) === "Ne"), unit), pc = Math.round(100 * n / tr.length), nT = fmtU(no.total, unit).replace(/^[−+-]\s*/, "");
+    let tx = LT("Dodržení plánu dne máš zapsané u " + n + " z " + tr.length + " obchodů (" + pc + " %).", "You noted whether you kept your daily plan for " + n + " of " + tr.length + " trades (" + pc + "%).");
+    if (ys.n >= 5 && no.n >= 5){
+      tx += " " + LT("Ve dnech, kdy jsi plán dodržel, máš průměr " + fmtU(ys.avg, unit) + " na obchod z " + ys.n + " obchodů, ve dnech, kdy jsi ho dodržel jen částečně nebo vůbec, " + fmtU(no.avg, unit) + " z " + no.n + " obchodů.", "On days you kept the plan you average " + fmtU(ys.avg, unit) + " per trade from " + ys.n + " trades, on days you kept it only partly or not at all " + fmtU(no.avg, unit) + " from " + no.n + " trades.");
+      if (Math.round(no.avg * 100) < Math.round(ys.avg * 100)) tx += " " + (no.total < 0 ? LT("Obchody ve dnech bez dodrženého plánu tě dohromady stály " + nT + ". Klepni na řádek Částečně nebo Ne a projdi je v seznamu obchodů: hledej, ve kterém bodě ses od plánu odchýlil.", "Trades on days you did not keep the plan cost you " + nT + " together. Tap the Partly or No row and go through them in the trade list: look for the point where you left the plan.")
+        : LT("Ve dnech bez dodrženého plánu ti obchody vycházejí hůř, ale zatím jsou v plusu.", "Your trades on days you did not keep the plan do worse, but they are still in profit so far."));
+      else tx += " " + LT("Ve dnech bez dodrženého plánu ti obchody zatím vycházejí stejně nebo lépe. Zisk mimo plán se nemusí opakovat, tak zkontroluj, jestli plán odpovídá tomu, jak opravdu obchoduješ.", "Your trades on days you did not keep the plan are doing as well or better so far. A profit outside your plan may not repeat, so check that the plan matches how you actually trade.");
+      if (ys.n + no.n < 30) tx += " " + LT("Na pevný závěr je to zatím málo obchodů.", "That is still too few trades for a firm conclusion."); }
+    else tx += " " + LT("Porovnání dnů s dodrženým plánem a dnů, kdy jsi ho dodržel jen částečně nebo vůbec, se ukáže, až bude v obou skupinách aspoň 5 obchodů.", "A comparison of days you kept the plan with days you kept it only partly or not at all shows once each group has at least 5 trades.");
+    const p = el("p","small muted", tx); p.style.marginTop = "8px"; box.appendChild(p);
+    return box;
+  }
+
   // mood from the daily plan: the breakdown plus a sentence comparing days you felt ready (calm, focused) with off days (nervous, tired, wanting a loss back), 5+ trades each, and what the off days cost
   function moodTable(tr, unit){
     const mK = t => { const p = jr.plans[tDay(t)], m = {klid: "Klidný", fokus: "Soustředěný", nerv: "Nervózní", unav: "Unavený", vratit: "Chci to vrátit"}; return p && m[p.mood] || null; };
@@ -12331,7 +12348,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
        premOn() ? groupTable("Cyklus (New York)", tr, tradeCycle, CYCN.concat(["Londýn", "Asie", "Mimo cykly"]), unit) : null, dirTable(tr, unit), sdTable(tr, unit), biasTable(tr, unit, bias),
        sleepTable(tr, unit),
        moodTable(tr, unit),
-       groupTable("Plán dne dodržen", tr, t => { const p = jr.plans[tDay(t)], m = {yes: "Ano", part: "Částečně", no: "Ne"}; return p && m[p.kept] || null; }, ["Ano","Částečně","Ne"], unit),
+       keptTable(tr, unit),
        ckTable(tr, unit), groupTable("Chyba", tr, t => (t.tags && t.tags.length) ? t.tags : null, null, unit), mistakeMonthTable(tr, unit),
        emoTable(tr, unit), gradeTable(tr, unit),
        sessTable(tr, unit), planTable(tr, unit),
