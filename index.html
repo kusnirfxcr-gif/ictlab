@@ -4727,6 +4727,9 @@ body.sync-wait .ob-first{visibility:hidden}
 /* the sticky Start button sits on a strip of the card's own background, so options scrolling under it are hidden cleanly instead of peeking half-covered */
 .ob-first>.card>.ob-go{position:sticky;bottom:0;z-index:2;margin:-8px -6px -12px;padding:8px 6px 12px;background:inherit;border-radius:0}
 .ob-first>.card>.ob-go>button.primary{width:100%;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+/* the strip reaches the very bottom of the screen: the overlay's own padding under it (16px, 10px on a phone) no longer shows a line of the questions scrolling past */
+.ob-first>.card>.ob-go{bottom:-16px;padding-bottom:14px;margin-bottom:-14px}
+@media (max-width:859px){.ob-first>.card>.ob-go{bottom:-10px}}
 /* source and "open" links stacked in cards: a taller tap area on touch screens */
 @media (pointer:coarse){.card>a.small{padding:7px 0;margin:-4px 0}.card>.row>a.small{padding:12px 0 12px 12px;margin:-12px 0 -12px -12px}}
 /* rail profile card: the moving line runs round the whole card, so the rounded corners never cut it */
