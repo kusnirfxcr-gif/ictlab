@@ -4673,6 +4673,7 @@ html body .pf-xp .lv-emb{flex:none;--sz:22px!important}html body .rw-mini .pf-xp
 .glt:hover,.glt[aria-expanded="true"]{color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
 /* a term link inside running text keeps the line's size: the app-wide button height and font do not apply to it */
 html body .glt:not(.l-tc){min-height:0;height:auto;font-size:inherit;font-weight:inherit;line-height:inherit;vertical-align:baseline}
+.glt-nw{white-space:nowrap}
 .glpop{position:fixed;z-index:300;width:min(340px,calc(100vw - 24px));box-sizing:border-box;padding:14px 16px 12px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);box-shadow:0 14px 40px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:8px;font-size:14.5px;line-height:1.5;animation:glpopIn .16s ease both}
 @keyframes glpopIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 .glpop .glp-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding-right:30px}
@@ -17665,7 +17666,8 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
       const hits = []; idx.forEach(x => { if (used[x.g.id]) return; const m = x.re.exec(txt); if (!m) return; const a = m.index + m[1].length, b = a + m[2].length; if (hits.some(h => a < h.b && b > h.a)) return; hits.push({a: a, b: b, g: x.g}); used[x.g.id] = 1; });
       if (!hits.length) return; hits.sort((p, q) => p.a - q.a); const f = document.createDocumentFragment(); let at = 0;
       const tx = v => { const t = document.createTextNode(v); t.__en = v; return t; };
-      hits.forEach(h => { if (h.a > at) f.appendChild(tx(txt.slice(at, h.a))); const bt = el("button", "glt"); bt.type = "button"; bt.appendChild(tx(txt.slice(h.a, h.b))); bt.dataset.g = h.g.id; bt.setAttribute("aria-haspopup", "dialog"); bt.setAttribute("aria-expanded", "false"); bt.title = LT("Co to znamená?", "What does it mean?"); f.appendChild(bt); at = h.b; });
+      hits.forEach(h => { if (h.a > at) f.appendChild(tx(txt.slice(at, h.a))); const bt = el("button", "glt"); bt.type = "button"; bt.appendChild(tx(txt.slice(h.a, h.b))); bt.dataset.g = h.g.id; bt.setAttribute("aria-haspopup", "dialog"); bt.setAttribute("aria-expanded", "false"); bt.title = LT("Co to znamená?", "What does it mean?"); at = h.b;
+        const pu = /^[,.:;!?)…“”"»]+/.exec(txt.slice(at)); if (pu){ const sp = el("span", "glt-nw"); sp.appendChild(bt); sp.appendChild(tx(pu[0])); f.appendChild(sp); at += pu[0].length; } else f.appendChild(bt); });
       if (at < txt.length) f.appendChild(tx(txt.slice(at))); node.replaceChild(f, tn); }); }
   function glClose(back){ if (!glPop) return; glPop.remove(); glPop = null; if (glFrom){ glFrom.setAttribute("aria-expanded", "false"); if (back) try { glFrom.focus(); } catch(e){} } glFrom = null; }
   function glOpen(bt){
