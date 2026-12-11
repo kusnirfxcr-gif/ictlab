@@ -10592,6 +10592,23 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     return box;
   }
 
+  // checklist before entry: how trades with a completed checklist compare with trades where a point was left out (each group at least 5 trades)
+  function ckTable(tr, unit){
+    const box = groupTable("Seznam", tr, t => t.ck ? (t.ck.k === t.ck.n ? "Splněný" : "Nesplněný") : null, null, unit); if (!box) return null;
+    const n = tr.filter(t => t.ck).length; if (n < 3) return box;
+    const fu = jStats(tr.filter(t => t.ck && t.ck.k === t.ck.n), unit), pa = jStats(tr.filter(t => t.ck && t.ck.k < t.ck.n), unit), pc = Math.round(100 * n / tr.length), fR = v => fmtU(v, unit).replace(/ R$/, "\u00a0R");
+    let tx = LT("Kontrolní seznam máš vyplněný u " + n + " z " + tr.length + " obchodů (" + pc + " %).", "You filled in the checklist for " + n + " of " + tr.length + " trades (" + pc + "%).");
+    if (fu.n >= 5 && pa.n >= 5){
+      tx += " " + LT("Se splněným seznamem máš průměr " + fR(fu.avg) + " na obchod z " + fu.n + " obchodů, s nesplněným " + fR(pa.avg) + " z " + pa.n + " obchodů.", "With the checklist completed you average " + fR(fu.avg) + " per trade from " + fu.n + " trades, with it not completed " + fR(pa.avg) + " from " + pa.n + " trades.");
+      if (Math.round(pa.avg * 100) < Math.round(fu.avg * 100)) tx += " " + (pa.total < 0 ? LT("Obchody s nesplněným seznamem tě dohromady stály " + fR(pa.total).replace(/^[−+-]\s*/, "") + ". Klepni na řádek Nesplněný a projdi je v seznamu obchodů. Do plánu dne si můžeš napsat pravidlo, že bez splněného seznamu nevstupuješ.", "Trades with the checklist not completed cost you " + fR(pa.total).replace(/^[−+-]\s*/, "") + " together. Tap the Not completed row and go through them in the trade list. You can write a rule into your daily plan that you do not enter without a completed checklist.")
+        : LT("S nesplněným seznamem ti obchody vycházejí hůř, ale zatím jsou v plusu.", "Your trades with the checklist not completed do worse, but they are still in profit so far."));
+      else tx += " " + LT("S nesplněným seznamem ti obchody zatím vycházejí stejně nebo lépe. Podívej se, jestli body seznamu opravdu rozhodují o tom, zda obchod vezmeš.", "Your trades with the checklist not completed are doing as well or better so far. Check whether the points on your checklist really decide whether you take a trade.");
+      if (fu.n + pa.n < 30) tx += " " + LT("Na pevný závěr je to zatím málo obchodů.", "That is still too few trades for a firm conclusion."); }
+    else tx += " " + LT("Porovnání obchodů se splněným a nesplněným seznamem se ukáže, až bude v obou skupinách aspoň 5 obchodů.", "A comparison of trades with the checklist completed and not completed shows once each group has at least 5 trades.");
+    const p = el("p","small muted", tx); p.style.marginTop = "8px"; box.appendChild(p);
+    return box;
+  }
+
   // ---------- daily plan ----------
   const P_BIAS = [["long","Long"],["short","Short"],["none","Nevím"]], P_ACT = [["up","Nahoru"],["down","Dolů"],["flat","Do strany"]];
   function planToday(){ const k = dayKey(); return jr.plans[k] || (jr.plans[k] = {bias: null, levels: "", note: "", actual: null}); }
@@ -12259,7 +12276,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
        sleepTable(tr, unit),
        groupTable("Jak jsem se cítil", tr, t => { const p = jr.plans[tDay(t)], m = {klid: "Klidný", fokus: "Soustředěný", nerv: "Nervózní", unav: "Unavený", vratit: "Chci to vrátit"}; return p && m[p.mood] || null; }, ["Klidný","Soustředěný","Nervózní","Unavený","Chci to vrátit"], unit),
        groupTable("Plán dne dodržen", tr, t => { const p = jr.plans[tDay(t)], m = {yes: "Ano", part: "Částečně", no: "Ne"}; return p && m[p.kept] || null; }, ["Ano","Částečně","Ne"], unit),
-       groupTable("Seznam", tr, t => t.ck ? (t.ck.k === t.ck.n ? "Splněný" : "Nesplněný") : null, null, unit), groupTable("Chyba", tr, t => (t.tags && t.tags.length) ? t.tags : null, null, unit), mistakeMonthTable(tr, unit),
+       ckTable(tr, unit), groupTable("Chyba", tr, t => (t.tags && t.tags.length) ? t.tags : null, null, unit), mistakeMonthTable(tr, unit),
        emoTable(tr, unit), gradeTable(tr, unit),
        sessTable(tr, unit), planTable(tr, unit),
        groupTable("Draw on liquidity", tr, t => (t.dol && t.dol.length) ? t.dol : null, null, unit), groupTable("Confluence", tr, t => (t.conf && t.conf.length) ? t.conf : null, null, unit),
