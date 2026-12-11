@@ -10611,6 +10611,24 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     return box;
   }
 
+  // mood from the daily plan: the breakdown plus a sentence comparing days you felt ready (calm, focused) with off days (nervous, tired, wanting a loss back), 5+ trades each, and what the off days cost
+  function moodTable(tr, unit){
+    const mK = t => { const p = jr.plans[tDay(t)], m = {klid: "Klidný", fokus: "Soustředěný", nerv: "Nervózní", unav: "Unavený", vratit: "Chci to vrátit"}; return p && m[p.mood] || null; };
+    const box = groupTable("Jak jsem se cítil", tr, mK, ["Klidný","Soustředěný","Nervózní","Unavený","Chci to vrátit"], unit); if (!box) return null;
+    const mo = t => { const p = jr.plans[tDay(t)]; return p && mK(t) ? p.mood : null; }, n = tr.filter(t => mo(t)).length; if (n < 3) return box;
+    const gd = jStats(tr.filter(t => mo(t) === "klid" || mo(t) === "fokus"), unit), bd = jStats(tr.filter(t => ["nerv","unav","vratit"].indexOf(mo(t)) >= 0), unit), pc = Math.round(100 * n / tr.length), aT = v => fmtU(v, unit).replace(/^[−+-]\s*/, "");
+    let tx = LT("Náladu máš v plánu dne zapsanou u " + n + " z " + tr.length + " obchodů (" + pc + " %).", "You noted your mood in the daily plan for " + n + " of " + tr.length + " trades (" + pc + "%).");
+    if (gd.n >= 5 && bd.n >= 5){
+      tx += " " + LT("Ve dnech, kdy ses cítil klidný nebo soustředěný, máš průměr " + fmtU(gd.avg, unit) + " na obchod z " + gd.n + " obchodů, ve dnech, kdy jsi byl nervózní, unavený nebo chtěl vrátit ztrátu, " + fmtU(bd.avg, unit) + " z " + bd.n + " obchodů.", "On days you felt calm or focused you average " + fmtU(gd.avg, unit) + " per trade from " + gd.n + " trades, on days you were nervous, tired or wanted a loss back " + fmtU(bd.avg, unit) + " from " + bd.n + " trades.");
+      if (Math.round(bd.avg * 100) < Math.round(gd.avg * 100)) tx += " " + (bd.total < 0 ? LT("Obchody v takových dnech tě dohromady stály " + aT(bd.total) + ". Klepni na řádek Nervózní, Unavený nebo Chci to vrátit a projdi je v seznamu obchodů. Když se ráno necítíš dobře, můžeš si v plánu dne předem dát přísnější pravidla, třeba méně obchodů nebo jen sledovat.", "Trades on those days cost you " + aT(bd.total) + " together. Tap the Nervous, Tired or I want it back row and go through them in the trade list. When you do not feel right in the morning, you can set stricter rules in your daily plan in advance, such as fewer trades or just watching.")
+        : LT("V takových dnech ti obchody vycházejí hůř, ale zatím jsou v plusu.", "Your trades on those days do worse, but they are still in profit so far."));
+      else tx += " " + LT("V takových dnech ti obchody zatím vycházejí stejně nebo lépe, takže se ti nálada na výsledku zatím neprojevuje.", "Your trades on those days are doing as well or better so far, so your mood does not show in your results yet.");
+      if (gd.n + bd.n < 30) tx += " " + LT("Na pevný závěr je to zatím málo obchodů.", "That is still too few trades for a firm conclusion."); }
+    else tx += " " + LT("Porovnání dnů, kdy ses cítil klidný nebo soustředěný, se dny, kdy jsi byl nervózní, unavený nebo chtěl vrátit ztrátu, se ukáže, až bude v obou skupinách aspoň 5 obchodů.", "A comparison of days you felt calm or focused with days you were nervous, tired or wanted a loss back shows once each group has at least 5 trades.");
+    const p = el("p","small muted", tx); p.style.marginTop = "8px"; box.appendChild(p);
+    return box;
+  }
+
   // hold time: the breakdown plus a sentence comparing how long winners and losers are typically held (median, 5+ trades with an exit time each)
   function holdTable(tr, unit, hold){
     const box = groupTable("Doba držení", tr, hold, ["do 5 min","5–15 min","15–60 min","přes hodinu"], unit); if (!box) return null;
@@ -12312,7 +12330,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
        hourTable(tr, unit), dayHourTable(jf.dh ? planTrim(jFiltered(true)) : tr, unit), rankTable(tr, unit), cntTable(tr, unit), prevTable(tr, unit), gapTable(tr, unit), prevDayTable(tr, unit), tgtTable(tr, unit), stopTable(tr, unit), qtyTable(tr, unit), riskTable(tr, unit),
        premOn() ? groupTable("Cyklus (New York)", tr, tradeCycle, CYCN.concat(["Londýn", "Asie", "Mimo cykly"]), unit) : null, dirTable(tr, unit), sdTable(tr, unit), biasTable(tr, unit, bias),
        sleepTable(tr, unit),
-       groupTable("Jak jsem se cítil", tr, t => { const p = jr.plans[tDay(t)], m = {klid: "Klidný", fokus: "Soustředěný", nerv: "Nervózní", unav: "Unavený", vratit: "Chci to vrátit"}; return p && m[p.mood] || null; }, ["Klidný","Soustředěný","Nervózní","Unavený","Chci to vrátit"], unit),
+       moodTable(tr, unit),
        groupTable("Plán dne dodržen", tr, t => { const p = jr.plans[tDay(t)], m = {yes: "Ano", part: "Částečně", no: "Ne"}; return p && m[p.kept] || null; }, ["Ano","Částečně","Ne"], unit),
        ckTable(tr, unit), groupTable("Chyba", tr, t => (t.tags && t.tags.length) ? t.tags : null, null, unit), mistakeMonthTable(tr, unit),
        emoTable(tr, unit), gradeTable(tr, unit),
