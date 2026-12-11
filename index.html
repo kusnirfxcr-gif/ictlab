@@ -17326,6 +17326,9 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
       + '<footer class="wel-ft"><div class="ww"><b>Tape</b> ' + esc(T.ft) + '<div class="wel-lk"><a href="#plany" data-a="plans">' + esc(T.plans) + '</a><a href="#otazky" data-a="faq">' + esc(T.nq2) + '</a>' + T.lk.map(l => '<a href="#" data-legal="' + l[1] + '">' + esc(l[0]) + '</a>').join("") + '<a class="wel-ct" hidden>' + esc(en ? "Contact" : "Kontakt") + '</a></div></div></footer>';
     // headings: every word blurs in on its own, one after another
     w.querySelectorAll(".ws").forEach(h => { let k = 0; const walk = n => { [...n.childNodes].forEach(c => { if (c.nodeType === 3 && c.textContent.trim()){ const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (!t.trim()){ f.appendChild(document.createTextNode(t)); return; } const sp = document.createElement("span"); sp.className = "w"; sp.style.transitionDelay = Math.min(k++ * 80, 1000) + "ms"; sp.textContent = t; f.appendChild(sp); }); c.replaceWith(f); } else if (c.nodeType === 1 && !c.classList.contains("sf") && c.tagName !== "BR") walk(c); }); }; walk(h); });
+    // Czech typography: a one-letter word (v, s, k, z, o, u, a, i) never ends a line and a number stays with the word after it (30 dní, 6 témat); headings keep their word-by-word spans
+    if (cfg.lang !== "en"){ const tw = document.createTreeWalker(w, NodeFilter.SHOW_TEXT, {acceptNode: n => n.parentNode.closest(".ws,svg,script,style") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT});
+      for (let n = tw.nextNode(); n; n = tw.nextNode()){ const t = n.nodeValue, v = t.replace(/(^|[\s(„])([kKsSvVzZoOuUaAiI]) +(?=\S)/g, "$1$2\u00a0").replace(/(^|[\s(„])([kKsSvVzZoOuUaAiI]) +(?=\S)/g, "$1$2\u00a0").replace(/(\d) +(?=[a-zá-žA-ZÁ-Ž])/g, "$1\u00a0"); if (v !== t) n.nodeValue = v; } }
     return w;
   }
   function welOpen(force){
