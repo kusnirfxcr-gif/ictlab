@@ -10228,7 +10228,17 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     const mk = t => { const d = new Date(t.ts); return isNaN(d) ? null : d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0"); }, ks = {};
     tr.forEach(t => { const k = mk(t); if (k) ks[k] = 1; }); const keys = Object.keys(ks).sort().reverse(); if (keys.length < 2) return null;
     const nm = {}; keys.forEach(k => { const v = new Date(Number(k.slice(0, 4)), Number(k.slice(5)) - 1, 1).toLocaleDateString(LOCD, {month: "long", year: "numeric"}); nm[k] = v.charAt(0).toUpperCase() + v.slice(1); });
-    return groupTable(LT("Měsíc", "Month"), tr, t => { const k = mk(t); return k ? nm[k] : null; }, keys.map(k => nm[k]), unit);
+    const box = groupTable(LT("Měsíc", "Month"), tr, t => { const k = mk(t); return k ? nm[k] : null; }, keys.map(k => nm[k]), unit); if (!box) return null;
+    // a sentence under the table: how many months ended in profit, the best and the weakest month, and that the current month is still running
+    const en = cfg.lang === "en", sum = {}; tr.forEach(t => { const k = mk(t), v = unit === "$" ? tNet(t) : Number(t.r) || 0; if (!k || v == null) return; sum[k] = (sum[k] || 0) + v; });
+    const ms = Object.keys(sum), g = ms.filter(k => sum[k] > 0).length, n = ms.length, now = new Date(), cur = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
+    const done = ms.filter(k => k !== cur), by = done.slice().sort((a, b) => sum[b] - sum[a]), mn = k => en ? nm[k] : nm[k].toLowerCase();
+    let tx = en ? "Profitable months: " + g + " of " + n + "." : "Ziskových měsíců: " + g + " z " + n + ".";
+    if (done.length >= 2 && sum[by[0]] !== sum[by[by.length - 1]]) tx += en ? " Your best finished month was " + mn(by[0]) + " (" + fmtU(sum[by[0]], unit) + "), the weakest " + mn(by[by.length - 1]) + " (" + fmtU(sum[by[by.length - 1]], unit) + ")." : " Nejlepší uzavřený měsíc byl " + mn(by[0]) + " (" + fmtU(sum[by[0]], unit) + "), nejslabší " + mn(by[by.length - 1]) + " (" + fmtU(sum[by[by.length - 1]], unit) + ").";
+    if (sum[cur] != null) tx += en ? " " + nm[cur] + " is still running, so it is not compared yet." : " " + nm[cur] + " ještě běží, proto se zatím neporovnává.";
+    tx += en ? " Tap a month to see its trades." : " Klepnutím na měsíc uvidíš jeho obchody.";
+    const p = el("p","small muted", tx); if (en && p.firstChild) p.firstChild.__en = p.firstChild.nodeValue; p.style.marginTop = "8px"; box.appendChild(p);
+    return box;
   }
 
   // result per calendar week (Monday to Sunday), the last 8 weeks with a trade, newest first: is the result steady week to week?
