@@ -7065,7 +7065,12 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     [[0, 8.5, "Asie", "accent"], [8.5, 13, "Londýn", "amber"], [13, 18, "NY AM", "good"], [18, 19, "", "muted"], [19, 22, "NY PM", "good"]].forEach((b, i) => { s += tBlk(p(b[0]), p(b[1]), 48, b[3], i) + T((p(b[0]) + p(b[1])) / 2, 42, b[2], b[3], "middle", "tl") + '<rect x="' + p(b[0]).toFixed(1) + '" y="66" width="' + (p(b[1]) - p(b[0])).toFixed(1) + '" height="' + (B - 66) + '" class="tz f-' + b[3] + '"/>'; });
     s += '<path d="' + d + " L" + p(24).toFixed(1) + " " + B + " L" + p(0).toFixed(1) + " " + B + 'Z" class="area f-accent"/><path d="' + d + '" pathLength="1" class="dr rb"/>';
     s += L(p(0), B, p(24), B, "muted"); ["18:00","21:00","0:00","3:00","6:00","9:00","12:00","15:00","18:00"].forEach((t, i) => { s += L(p(i * 3), B - 3, p(i * 3), B + 3, "muted") + T(p(i * 3), B + 16, t, null, "middle", "axt"); });
-    s += tFlag(p(15.5), 14, B, "9:30 v New Yorku = 15:30 u nás", "good", "middle", H, 1300) + '<g class="mk" style="--d:1700"><circle cx="' + lv[10][0].toFixed(1) + '" cy="' + lv[10][1].toFixed(1) + '" r="7" class="pulse f-bad" opacity=".35"/><circle cx="' + lv[10][0].toFixed(1) + '" cy="' + lv[10][1].toFixed(1) + '" r="3.4" class="f-bad"/>' + tag(lv[10][0] + 10, lv[10][1] - 2, "nejvíc pohybu", "bad", "start", H, FW - 2) + "</g>";
+    // the flag says what 9:30 in New York is on this device's clock today (DST weeks and other time zones included)
+    let fl = "9:30 v New Yorku = 15:30 u nás";
+    try { const now = new Date(), f = new Intl.DateTimeFormat("en-US", {timeZone: "America/New_York", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", hourCycle: "h23"}).formatToParts(now), g = k => +f.find(x => x.type === k).value;
+      const off = Date.UTC(g("year"), g("month") - 1, g("day"), g("hour") % 24, g("minute")) - Math.floor(now.getTime() / 60000) * 60000, t = new Date(Date.UTC(g("year"), g("month") - 1, g("day"), 9, 30) - off);
+      if (!isNaN(t.getTime())){ const lt = t.getHours() + ":" + (t.getMinutes() < 10 ? "0" : "") + t.getMinutes(); fl = cfg.lang === "en" ? "9:30 in New York = " + lt + " on your clock" : "9:30 v New Yorku = " + lt + " u tebe"; } } catch(e){}
+    s += tFlag(p(15.5), 14, B, fl, "good", "middle", H, 1300) + '<g class="mk" style="--d:1700"><circle cx="' + lv[10][0].toFixed(1) + '" cy="' + lv[10][1].toFixed(1) + '" r="7" class="pulse f-bad" opacity=".35"/><circle cx="' + lv[10][0].toFixed(1) + '" cy="' + lv[10][1].toFixed(1) + '" r="3.4" class="f-bad"/>' + tag(lv[10][0] + 10, lv[10][1] - 2, "nejvíc pohybu", "bad", "start", H, FW - 2) + "</g>";
     return svgWrap(H, s);
   }
   function figR(){
