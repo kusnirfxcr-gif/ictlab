@@ -10608,6 +10608,25 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     return box;
   }
 
+  // hold time: the breakdown plus a sentence comparing how long winners and losers are typically held (median, 5+ trades with an exit time each)
+  function holdTable(tr, unit, hold){
+    const box = groupTable("Doba držení", tr, hold, ["do 5 min","5–15 min","15–60 min","přes hodinu"], unit); if (!box) return null;
+    const hM = t => { if (!t.tsx) return null; const m = (new Date(t.tsx) - new Date(t.ts)) / 60000; return isFinite(m) && m >= 0 ? m : null; }, hV = t => unit === "$" ? tNet(t) : Number(t.r) || 0;
+    const n = tr.filter(t => hM(t) != null).length; if (n < 3) return box;
+    const med = a => { a.sort((x, y) => x - y); const k = a.length >> 1; return a.length % 2 ? a[k] : (a[k - 1] + a[k]) / 2; }, fD = m => m < 1 ? LT("pod 1 min", "under 1 min") : m < 60 ? Math.round(m) + " min" : Math.floor(Math.round(m) / 60) + " h " + (Math.round(m) % 60) + " min";
+    const W = tr.filter(t => hM(t) != null && hV(t) != null && hV(t) > 0).map(hM), L = tr.filter(t => hM(t) != null && hV(t) != null && hV(t) < 0).map(hM), pc = Math.round(100 * n / tr.length);
+    let tx = LT("Čas výstupu máš zapsaný u " + n + " z " + tr.length + " obchodů (" + pc + " %).", "You have an exit time for " + n + " of " + tr.length + " trades (" + pc + "%).");
+    if (W.length >= 5 && L.length >= 5){ const mW = med(W), mL = med(L);
+      tx += " " + LT("Ziskové obchody držíš obvykle " + fD(mW) + " (medián z " + W.length + " obchodů), ztrátové " + fD(mL) + " (z " + L.length + " obchodů).", "You typically hold winners for " + fD(mW) + " (median of " + W.length + " trades) and losers for " + fD(mL) + " (of " + L.length + " trades).");
+      if (mL >= 1.5 * mW && mL - mW >= 2) tx += " " + LT("Ztrátové obchody držíš déle než ziskové. Často to znamená, že u ztráty čekáš, jestli se cena vrátí, a zisk vybíráš brzy. Projdi ztrátové obchody v seznamu a zkontroluj, jestli jsi stop neposouval a jestli jsi u ziskových nezavíral dřív než u cíle z plánu.", "You hold losers longer than winners. This often means you wait for price to come back on a loss and take profit early. Go through your losing trades in the list and check whether you moved your stop, and whether you closed winners before the target in your plan.");
+      else if (mW >= 1.5 * mL && mW - mL >= 2) tx += " " + LT("Ziskové obchody držíš déle než ztrátové: ztráty ukončuješ rychle a ziskům necháváš čas.", "You hold winners longer than losers: you cut losses quickly and give winners time.");
+      else tx += " " + LT("Ziskové i ztrátové obchody držíš podobně dlouho.", "You hold winners and losers for a similar time.");
+      if (W.length + L.length < 30) tx += " " + LT("Na pevný závěr je to zatím málo obchodů.", "That is still too few trades for a firm conclusion."); }
+    else tx += " " + LT("Porovnání doby držení ziskových a ztrátových obchodů se ukáže, až bude v obou skupinách aspoň 5 obchodů s časem výstupu.", "A comparison of how long you hold winners and losers shows once each group has at least 5 trades with an exit time.");
+    const p = el("p","small muted", tx); p.style.marginTop = "8px"; box.appendChild(p);
+    return box;
+  }
+
   // checklist before entry: how trades with a completed checklist compare with trades where a point was left out (each group at least 5 trades)
   function ckTable(tr, unit){
     const box = groupTable("Seznam", tr, t => t.ck ? (t.ck.k === t.ck.n ? "Splněný" : "Nesplněný") : null, null, unit); if (!box) return null;
@@ -12298,7 +12317,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
        groupTable("Draw on liquidity", tr, t => (t.dol && t.dol.length) ? t.dol : null, null, unit), groupTable("Confluence", tr, t => (t.conf && t.conf.length) ? t.conf : null, null, unit),
        groupTable("Potvrzení", tr, t => (t.cfm && t.cfm.length) ? t.cfm : null, null, unit), groupTable("Bonus", tr, t => (t.bonus && t.bonus.length) ? t.bonus : null, null, unit),
        groupTable("Co pomohlo", tr, t => (t.epos && t.epos.length) ? t.epos : null, null, unit), groupTable("Po ztrátě", tr, t => t.rev == null ? null : (t.rev ? "Revenge trade" : "Čistý vstup"), null, unit),
-       groupTable("Doba držení", tr, hold, ["do 5 min","5–15 min","15–60 min","přes hodinu"], unit), maeTable(tr, unit)].forEach(x => { if (x) tb.appendChild(x); }); } finally { gtJ = false; } brkJump(tb); }
+       holdTable(tr, unit, hold), maeTable(tr, unit)].forEach(x => { if (x) tb.appendChild(x); }); } finally { gtJ = false; } brkJump(tb); }
     else tb.appendChild(el("p","small muted","Rozpady podle setupu, dne, hodiny, chyb a dalších údajů se ukážou s prvními obchody."));
     renderGoals();
     const mc = $("j-mc"), rs = tr.map(t => Number(t.r) || 0), sig = rs.length + ":" + rs.reduce((s, v) => s + v, 0).toFixed(2); clear(mc);
