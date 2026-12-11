@@ -1,13 +1,6 @@
 {
-  "updated": "2026-12-10T05:58:00Z",
+  "updated": "2026-12-11T05:58:00Z",
   "events": [
-    {
-      "date": "2026-12-10",
-      "time": "14:30",
-      "title": "Inflace CPI (listopad) a žádosti o podporu",
-      "impact": 3,
-      "note": "Spotřebitelská inflace podle kalendáře BLS a týdenní data o trhu práce, obojí ve 14:30."
-    },
     {
       "date": "2026-12-14",
       "time": "23:00",
@@ -28,6 +21,13 @@
       "title": "Maloobchodní tržby (USA), listopad",
       "impact": 2,
       "note": "První odhad útraty domácností. Termín potvrzen v kalendáři Census Bureau."
+    },
+    {
+      "date": "2026-12-17",
+      "time": "14:15",
+      "title": "Rozhodnutí ECB o sazbách",
+      "impact": 2,
+      "note": "Podle oficiálního kalendáře ECB končí 17. 12. dvoudenní měnověpolitické zasedání Rady guvernérů a následuje tisková konference. Rozhodnutí ECB obvykle zveřejňuje ve 14:15 a konference začíná ve 14:45 našeho času. Na NQ působí hlavně přes euro a výnosy, pohyb bývá menší než u Fedu, ale spadá těsně před americké otevření."
     },
     {
       "date": "2026-12-17",

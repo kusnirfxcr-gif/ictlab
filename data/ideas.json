@@ -1,5 +1,17 @@
 [
   {
+    "id": "denik-chybejici-krok",
+    "ts": "2026-12-11T05:58:00Z",
+    "date": "2026-12-11",
+    "title": "Který z pěti kroků ti v obchodech nejčastěji chybí",
+    "area": "denik",
+    "value": 4,
+    "effort": 2,
+    "status": "new",
+    "what": "U uloženého obchodu pět přepínačů podle modelu: čas v okně, úroveň likvidity, sweep, MSS s displacementem a FVG, limitní vstup ve středu. Statistiky pak ukážou výsledek obchodů se všemi pěti kroky proti obchodům, kde některý chyběl, a který krok vynecháváš nejčastěji.",
+    "why": "Lekce 32 říká, že když chybí jeden krok, obchod není. Deník to umí doložit na tvých vlastních obchodech a ukáže konkrétní slabé místo místo obecné rady být disciplinovaný."
+  },
+  {
     "id": "denik-databaze-dnu",
     "ts": "2026-12-10T05:58:00Z",
     "date": "2026-12-10",

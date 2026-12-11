@@ -342,6 +342,24 @@
 ]
 },
 "lesson": {
+"20261211-L32": [
+{
+"t": "displacement",
+"te": "displacement",
+"cs": "Displacement nemá pevnou hranici, posuzuje se proti okolním svíčkám: velká těla, malé knoty, zavírání jedním směrem. Dlouhé knoty ukazují spíš přetahovanou. Když musíš mhouřit oči, displacement to nejspíš není.",
+"en": "Displacement has no fixed threshold; it is judged against the surrounding candles: large bodies, small wicks, closes in one direction. Long wicks point to a contested market instead. If you have to squint, it probably is not displacement.",
+"src": "LuxAlgo Library · Displacement",
+"url": "https://www.luxalgo.com/library/concept/displacement/"
+},
+{
+"t": "sweep a potvrzení",
+"te": "sweep and confirmation",
+"cs": "Výklad čte sweep a displacement jako dvě po sobě jdoucí fáze: nejdřív výběr likvidity, hned po něm prudký pohyb opačným směrem. Zlom úrovně říká, co se stalo, displacement říká, jak se to stalo.",
+"en": "The overview reads the sweep and displacement as two consecutive stages: first the liquidity raid, then right after it a sharp move the other way. A break of a level says what happened; displacement says how it happened.",
+"src": "LuxAlgo Library · Displacement",
+"url": "https://www.luxalgo.com/library/concept/displacement/"
+}
+],
 "20261210-L31": [
 {
 "t": "databáze dnů",

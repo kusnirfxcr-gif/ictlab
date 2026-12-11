@@ -1,5 +1,65 @@
 [
   {
+    "id": "20261211-L32",
+    "ts": "2026-12-11T05:58:00Z",
+    "date": "2026-12-11",
+    "n": 32,
+    "week": 9,
+    "title": "Pět kroků",
+    "body": [
+      "Minulý týden sis zvykl psát před seancí tři věty. Druhá z nich zní: co by můj směr potvrdilo. Model z Tape je přesně tahle věta rozepsaná do pěti kroků. Neučíš se nic nového, jen skládáš to, co už znáš.",
+      "Krok 1, čas. Setup hledáš jen v okně 9:30 až 11:00 newyorského času, u nás 15:30 až 17:00. Mimo okno se nedíváš po vstupu, i kdyby graf vypadal sebelíp.",
+      "Krok 2, likvidita. Před oknem si označíš, kde leží stopy: high a low předchozího dne a high a low noční seance. To jsou úrovně, na které si trh nejspíš sáhne.",
+      "Krok 3, sweep. Cena jednu z těch úrovní vybere a vrátí se zpět. Tím je manipulace hotová. Bez sweepu se dál nepokračuje.",
+      "Krok 4, potvrzení. Po sweepu přijde MSS opačným směrem, a to s displacementem: rychlý pohyb s velkými těly svíček, který za sebou nechá FVG. Pomalý zlom bez FVG se nepočítá.",
+      "Krok 5, vstup. Do středu toho FVG dáš limitní příkaz a čekáš, až se cena vrátí. Nehoníš ji. Když se nevrátí, obchod není. Kam patří stop a cíl, je téma příští lekce."
+    ],
+    "example": "Stejný modelový den na NQ jako v týdnu 8, tentokrát po krocích. Bias z ranního zápisu je nahoru, cíl nevybraný vrchol nad 21 060. Čas: díváš se až od 9:30 newyorského času. Likvidita: pod ranním pásmem leží stopy kupců. Sweep: po datech v 8:30 cena spadne na 20 990, stopy pod pásmem vybere a vrátí se nad něj. Potvrzení: na pěti minutách přijde MSS nahoru s displacementem a nechá FVG. Vstup: limitní příkaz ve středu FVG na 21 011 se vyplní v 9:50, tedy uvnitř okna. Kdyby pětiminutová svíčka zavřela pod 20 990, myšlenka neplatí. Kdyby některý z pěti kroků chyběl, obchod by nebyl. Je to modelová ukázka, ne doporučení k obchodu.",
+    "remember": "Pět kroků: čas (okno 9:30 až 11:00 NY), likvidita (high a low předchozího dne a noční seance), sweep (cena jednu úroveň vybere), potvrzení (MSS s displacementem, který nechá FVG), vstup (limitní příkaz ve středu FVG). Chybí jeden krok, není obchod.",
+    "terms": [
+      "killzone",
+      "likvidita",
+      "sweep",
+      "mss",
+      "displacement",
+      "fvg",
+      "ce",
+      "plan"
+    ],
+    "quiz": [
+      {
+        "q": "Cena vybrala low noční seance a vrátila se. Co ještě musí přijít, než zadáš příkaz?",
+        "options": [
+          "Nic, sweep stačí",
+          "MSS s displacementem, který nechá FVG",
+          "Další sweep na druhé straně"
+        ],
+        "correct": 1,
+        "why": "Sweep je jen třetí krok. Vstup přichází až po potvrzení, tedy po MSS s displacementem a FVG."
+      },
+      {
+        "q": "Kam patří vstupní příkaz?",
+        "options": [
+          "Tržně hned po MSS",
+          "Limitně do středu FVG",
+          "Na vrchol displacementu"
+        ],
+        "correct": 1,
+        "why": "Na cenu se čeká limitním příkazem ve středu FVG. Když se nevrátí, obchod není."
+      },
+      {
+        "q": "Všech pět kroků sedí, ale je 11:40 newyorského času. Co uděláš?",
+        "options": [
+          "Vezmu obchod, setup je kompletní",
+          "Vezmu ho s poloviční pozicí",
+          "Nevezmu ho, okno skončilo"
+        ],
+        "correct": 2,
+        "why": "Čas je první krok. Mimo okno 9:30 až 11:00 se setup nebere."
+      }
+    ]
+  },
+  {
     "id": "20261210-L31",
     "ts": "2026-12-10T05:58:00Z",
     "date": "2026-12-10",

@@ -1,5 +1,18 @@
 [
   {
+    "id": "20261211-01",
+    "ts": "2026-12-11T05:58:00Z",
+    "date": "2026-12-11",
+    "bot": "skaut",
+    "concept": "struktura",
+    "title": "Displacement: zlom říká, co se stalo, displacement říká, jak",
+    "source": "LuxAlgo Library, heslo Displacement (veřejný přehled konceptu)",
+    "url": "https://www.luxalgo.com/library/concept/displacement/",
+    "simple": "Přehled popisuje displacement jako rychlý jednostranný pohyb: řada svíček s velkými těly, které zavírají stejným směrem a obvykle za sebou nechají FVG. Pevná hranice neexistuje, posuzuje se proti okolním svíčkám. Zlom swingu s displacementem se bere vážně, pomalé prosáknutí přes stejnou úroveň ne. Často přichází hned po sweepu, takže se obě věci čtou jako dvě fáze po sobě. FVG uvnitř toho pohybu se pak stávají místem pro vstup při návratu. Přehled přidává i varování: dlouhé knoty znamenají spíš přetahovanou, FVG je silná podpora, ale ne nutná podmínka, a pohybům mimo killzony se věří méně.",
+    "takeaway": "U MSS se neptej jen, jestli cena úroveň prorazila, ale jak. Když musíš mhouřit oči, abys displacement viděl, nejspíš tam není a setup neplatí.",
+    "effect": "Model beze změny. Potvrzuje čtvrtý krok modelu: MSS se počítá jen s displacementem, který nechá FVG."
+  },
+  {
     "id": "20261210-01",
     "ts": "2026-12-10T05:58:00Z",
     "date": "2026-12-10",
