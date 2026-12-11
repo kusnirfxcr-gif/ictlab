@@ -488,8 +488,8 @@ body[data-view="prehled"] .rail{display:flex}
 .rt2 .symb{width:20px;height:20px;font-size:7.5px}
 .rt2 .rt-val{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
 .rt2.l .rt-val{color:var(--muted)}
-.rt2 .rt-set{display:flex;flex-direction:row;gap:4px;min-width:0;font-size:12px;color:var(--muted)}.rt2 .rt-sn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:inherit}.rt2 .rt-set em{flex:none;white-space:nowrap}.rt2 .rt-set em{font-style:normal;font-weight:700;color:var(--ink)}.rt2.l .rt-set em{color:var(--muted)}
-.rt2 .rt-when{flex:none;font-size:12px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.rt2 .rt-set{display:flex;flex-direction:row;flex-wrap:wrap;column-gap:4px;row-gap:1px;min-width:0;font-size:12px;line-height:1.35;color:var(--muted)}.rt2 .rt-sn{min-width:0;overflow-wrap:anywhere;font-size:inherit}.rt2 .rt-set em{flex:none;white-space:nowrap}.rt2 .rt-set em{font-style:normal;font-weight:700;color:var(--ink)}.rt2.l .rt-set em{color:var(--muted)}
+.rt2 .rt-bot{align-items:flex-start}.rt2 .rt-when{flex:none;line-height:1.35;font-size:12px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
 .go{display:flex;justify-content:space-between;align-items:center;gap:12px;text-decoration:none;color:var(--ink);padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--surface2);transition:border-color .2s,transform .2s}
 .go:hover{transform:translateY(-1px)}
 .go div{display:flex;flex-direction:column;gap:2px;min-width:0}
