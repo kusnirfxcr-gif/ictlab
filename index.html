@@ -7368,7 +7368,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     try {
       const r = await fetch("course.json", {cache: "no-store"});
       if (!r.ok) throw new Error("http");
-      course = await r.json(); await fontGate; renderCourse();
+      course = await r.json(); await fontGate; renderCourse(); if (lessons.length && !dayCrs) dayCrsLoad();
     } catch(e){ $("c-intro").textContent = "Kurz se nepodařilo načíst."; }
   })();
   async function syncCourse(db){
@@ -9367,7 +9367,20 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
       if (focus) try { (done ? nx : first).focus({preventScroll: true}); } catch(e){} }
     nx.addEventListener("click", () => { gen(); draw(true); });
     w.appendChild(list); w.appendChild(ch); w.appendChild(out); draw(false); return mk(w); }
-  function lessonTries(l){ const out = []; [fibTry, tickTry, sessTry, fvgTry, kzTry, sbTry, pdTry, rangeTry, ifvgTry, stpTry, rTry, riskTry, winTry, posTry, dsTry, smpTry, ovfTry, candleTry, swingTry, trendTry, impTry, bosTry, mssTry, zlomTry, obTry, brkTry, sweepTry, displTry, openTry, po3Try, dolTry, liqTry, lqTry, tfTry, tfzTry, biasTry, chkTry, nobTry, ordTry, headTry, planTry, jrnTry, preTry, rbtTry, demoTry, honTry, voidTry].forEach(f => { try { const n = f(l); if (n) out.push(n); } catch(e){} }); return out; }
+  function lessonTries(l, ex){ const out = []; [fibTry, tickTry, sessTry, fvgTry, kzTry, sbTry, pdTry, rangeTry, ifvgTry, stpTry, rTry, riskTry, winTry, posTry, dsTry, smpTry, ovfTry, candleTry, swingTry, trendTry, impTry, bosTry, mssTry, zlomTry, obTry, brkTry, sweepTry, displTry, openTry, po3Try, dolTry, liqTry, lqTry, tfTry, tfzTry, biasTry, chkTry, nobTry, ordTry, headTry, planTry, jrnTry, preTry, rbtTry, demoTry, honTry, voidTry].forEach(f => { try { const n = f(l) || (ex ? f({terms: ex}) : null); if (n) out.push(n); } catch(e){} }); return out; }
+  // daily lesson -> the lesson of the 12-week course with the same week and title (the part before a colon), so the daily lesson also gets the course's "Try it yourself" box; matched on the Czech titles, which English replaces
+  let dayCrs = null;
+  function dayCrsLoad(){
+    if (dayCrs) return; dayCrs = {};
+    const raw = (u, v) => cfg.lang === "en" ? fetch(u + "?cz").then(r => r.ok ? r.json() : null).catch(() => null) : Promise.resolve(v);
+    Promise.all([raw("data/lessons.json", lessons), raw("course.json", course)]).then(([ls, cs]) => {
+      if (!Array.isArray(ls) || !cs || !Array.isArray(cs.weeks)){ dayCrs = null; return; }
+      const k = (w, t) => w + "|" + String(t || "").split(":")[0].trim().toLowerCase(), by = {}, m = {};
+      cs.weeks.forEach(w => (w.lessons || []).forEach(x => { if (LTRY[x.id]) by[k(w.n, x.title)] = x.id; }));
+      ls.forEach(x => { const c = x && by[k(Number(x.week), x.title)]; if (c) m[x.id] = c; });
+      dayCrs = m; if (lessons.length && lessons.some(x => m[x.id])) renderLesson();
+    }).catch(() => { dayCrs = null; });
+  }
   function renderLesson(){
     const box = $("l-body"), pick = $("l-pick");
     box.style.minHeight = box.offsetHeight + "px"; requestAnimationFrame(() => { box.style.minHeight = ""; });
@@ -9410,7 +9423,7 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     if (l.example){ const ex = el("div","box"); ex.appendChild(el("b", null, "Příklad")); ex.appendChild(el("span", null, l.example)); box.appendChild(ex); }
     if (l.remember){ const rm = el("div","box"); rm.appendChild(el("b", null, "Zapamatuj si")); rm.appendChild(el("span", null, l.remember)); box.appendChild(rm); }
     { const gb = gemBox(GEMS && GEMS.lesson && GEMS.lesson[l.id]); if (gb) box.appendChild(gb); }
-    lessonTries(l).forEach(n => box.appendChild(n));
+    dayCrsLoad(); lessonTries(l, dayCrs && dayCrs[l.id] ? LTRY[dayCrs[l.id]] : null).forEach(n => box.appendChild(n));
     const qz = quizOf(l);
     if (!qz.length){
       const b = el("button", lp.read[l.id] ? "" : "primary", lp.read[l.id] ? "Přečteno" : "Mám přečteno");
