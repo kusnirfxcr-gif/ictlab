@@ -10562,6 +10562,23 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     return box;
   }
 
+  // sleep from the daily plan: the breakdown plus a sentence comparing trades after a good night (4–5) with a bad one (1–2), 5+ trades each, and what the bad nights cost
+  function sleepTable(tr, unit){
+    const sK = t => { const p = jr.plans[tDay(t)]; return p && p.sleep ? String(p.sleep) : null; }, box = groupTable("Spánek (1–5)", tr, sK, ["1","2","3","4","5"], unit); if (!box) return null;
+    const n = tr.filter(t => sK(t)).length; if (n < 3) return box;
+    const gd = jStats(tr.filter(t => Number(sK(t)) >= 4), unit), bd = jStats(tr.filter(t => { const v = Number(sK(t)); return v >= 1 && v <= 2; }), unit), pc = Math.round(100 * n / tr.length);
+    let tx = LT("Spánek máš v plánu dne zapsaný u " + n + " z " + tr.length + " obchodů (" + pc + " %).", "You noted your sleep in the daily plan for " + n + " of " + tr.length + " trades (" + pc + "%).");
+    if (gd.n >= 5 && bd.n >= 5){
+      tx += " " + LT("Po dobré noci (4–5) máš průměr " + fmtU(gd.avg, unit) + " na obchod z " + gd.n + " obchodů, po špatné noci (1–2) " + fmtU(bd.avg, unit) + " z " + bd.n + " obchodů.", "After a good night (4–5) you average " + fmtU(gd.avg, unit) + " per trade from " + gd.n + " trades, after a bad night (1–2) " + fmtU(bd.avg, unit) + " from " + bd.n + " trades.");
+      if (Math.round(bd.avg * 100) < Math.round(gd.avg * 100)) tx += " " + (bd.total < 0 ? LT("Obchody po špatné noci tě dohromady stály " + fmtU(bd.total, unit).replace(/^[−+-]\s*/, "") + ". Klepni na řádek 1 nebo 2 a projdi je v seznamu obchodů. Po špatné noci si můžeš v plánu dne předem dát přísnější pravidla, třeba méně obchodů nebo menší riziko.", "Trades after a bad night cost you " + fmtU(bd.total, unit).replace(/^[−+-]\s*/, "") + " together. Tap the 1 or 2 row and go through them in the trade list. After a bad night you can set stricter rules in your daily plan in advance, such as fewer trades or smaller risk.")
+        : LT("Po špatné noci ti obchody vycházejí hůř, ale zatím jsou v plusu.", "Your trades after a bad night do worse, but they are still in profit so far."));
+      else tx += " " + LT("Po špatné noci ti obchody zatím vycházejí stejně nebo lépe, takže se ti spánek na výsledku zatím neprojevuje.", "Your trades after a bad night are doing as well or better so far, so sleep does not show in your results yet.");
+      if (gd.n + bd.n < 30) tx += " " + LT("Na pevný závěr je to zatím málo obchodů.", "That is still too few trades for a firm conclusion."); }
+    else tx += " " + LT("Porovnání obchodů po dobré (4–5) a špatné noci (1–2) se ukáže, až bude v obou skupinách aspoň 5 obchodů.", "A comparison of trades after a good night (4–5) and a bad night (1–2) shows once each group has at least 5 trades.");
+    const p = el("p","small muted", tx); p.style.marginTop = "8px"; box.appendChild(p);
+    return box;
+  }
+
   // ---------- daily plan ----------
   const P_BIAS = [["long","Long"],["short","Short"],["none","Nevím"]], P_ACT = [["up","Nahoru"],["down","Dolů"],["flat","Do strany"]];
   function planToday(){ const k = dayKey(); return jr.plans[k] || (jr.plans[k] = {bias: null, levels: "", note: "", actual: null}); }
@@ -12226,7 +12243,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
       gtJ = true; try { [setupTable(tr, unit), symsOf(tr) > 1 ? groupTable("Trh", tr, t => t.sym || "–", null, unit) : null, acctTable(tr, unit), monthTable(tr, unit), weekTable(tr, unit), dowTable(tr, unit),
        hourTable(tr, unit), dayHourTable(jf.dh ? planTrim(jFiltered(true)) : tr, unit), rankTable(tr, unit), cntTable(tr, unit), prevTable(tr, unit), gapTable(tr, unit), prevDayTable(tr, unit), tgtTable(tr, unit), stopTable(tr, unit), qtyTable(tr, unit), riskTable(tr, unit),
        premOn() ? groupTable("Cyklus (New York)", tr, tradeCycle, CYCN.concat(["Londýn", "Asie", "Mimo cykly"]), unit) : null, dirTable(tr, unit), sdTable(tr, unit), biasTable(tr, unit, bias),
-       groupTable("Spánek (1–5)", tr, t => { const p = jr.plans[tDay(t)]; return p && p.sleep ? String(p.sleep) : null; }, ["1","2","3","4","5"], unit),
+       sleepTable(tr, unit),
        groupTable("Jak jsem se cítil", tr, t => { const p = jr.plans[tDay(t)], m = {klid: "Klidný", fokus: "Soustředěný", nerv: "Nervózní", unav: "Unavený", vratit: "Chci to vrátit"}; return p && m[p.mood] || null; }, ["Klidný","Soustředěný","Nervózní","Unavený","Chci to vrátit"], unit),
        groupTable("Plán dne dodržen", tr, t => { const p = jr.plans[tDay(t)], m = {yes: "Ano", part: "Částečně", no: "Ne"}; return p && m[p.kept] || null; }, ["Ano","Částečně","Ne"], unit),
        groupTable("Seznam", tr, t => t.ck ? (t.ck.k === t.ck.n ? "Splněný" : "Nesplněný") : null, null, unit), groupTable("Chyba", tr, t => (t.tags && t.tags.length) ? t.tags : null, null, unit), mistakeMonthTable(tr, unit),
