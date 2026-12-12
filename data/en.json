@@ -2573,5 +2573,10 @@
  "horní hranice: vrcholy ve stejné výšce": "upper edge: highs at the same height",
  "dolní hranice: dna ve stejné výšce": "lower edge: lows at the same height",
  "střed": "middle",
- "Range: vrcholy i dna se zastavují zhruba ve stejné výšce, takže nevznikají ani vyšší vrcholy, ani nižší dna. Cena jen přechází mezi horní a dolní hranicí. Takové pásmo se nejdřív nauč poznat a nech ho být.": "Range: highs and lows stop at about the same height, so there are neither higher highs nor lower lows. Price just travels between the upper and lower edge. First learn to recognise such a band and leave it alone."
+ "Range: vrcholy i dna se zastavují zhruba ve stejné výšce, takže nevznikají ani vyšší vrcholy, ani nižší dna. Cena jen přechází mezi horní a dolní hranicí. Takové pásmo se nejdřív nauč poznat a nech ho být.": "Range: highs and lows stop at about the same height, so there are neither higher highs nor lower lows. Price just travels between the upper and lower edge. First learn to recognise such a band and leave it alone.",
+ "impuls": "impulse",
+ "korekce": "correction",
+ "konec impulsu: draho": "impulse end: pricey",
+ "Impuls a korekce: trend jde rychlými svíčkami ve svém směru a pak se pomaleji, menšími svíčkami vrací. Kdo kupuje na konci impulsu, platí nejvíc a stop má daleko. V korekci je cena lepší a stop blíž.": "Impulse and correction: the trend moves in its direction with fast candles and then comes back more slowly, with smaller candles. Whoever buys at the end of the impulse pays the most and has a far stop. In the correction the price is better and the stop is closer.",
+ "korekce: lepší cena": "correction: cheaper"
 }
