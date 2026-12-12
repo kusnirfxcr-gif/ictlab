@@ -15815,7 +15815,10 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
     const sched = c => { if (c._raf) return; c._raf = requestAnimationFrame(() => { c._raf = 0; draw(c); }); };
     document.addEventListener("mousemove", ev => { if (drag) return; const c = clipOf(ev); if (!c) return; const g = geo(c); if (!g) return; const ta = ev.clientY > g.r.top + g.r.height * (1 - 30 / zmH(g.q.e)); c.style.cursor = ev.clientX > g.right ? "ns-resize" : ta ? "ew-resize" : isOne(c._s) ? "" : "grab"; });
     function ui(c){ const st = c._s, ch = !!entry(c); c.classList.toggle("zoomed", ch ? !isOne(st) : st.z > 1); c.classList.toggle("zm-chart", ch);
-      const pt = Math.round((ch ? st.zx : st.z) * 100) + " %"; if (c._pct.textContent !== pt) c._pct.textContent = pt; c._pct.hidden = pt === "100 %"; c._rs.hidden = ch ? isOne(st) : st.z <= 1; c._out.disabled = ch ? st.zx <= .4 : st.z <= 1; c._in.disabled = ch ? st.zx >= 10 : st.z >= MAXZ; }
+      const pt = Math.round((ch ? st.zx : st.z) * 100) + " %"; if (c._pct.textContent !== pt) c._pct.textContent = pt; c._pct.hidden = pt === "100 %"; c._rs.hidden = ch ? isOne(st) : st.z <= 1; c._out.disabled = ch ? st.zx <= .4 : st.z <= 1; c._in.disabled = ch ? st.zx >= 10 : st.z >= MAXZ;
+      // only a candle chart changes candle width; other pictures (journal curves, bars) are just magnified
+      const lo = ch ? LT("Oddálit (užší svíčky)", "Zoom out (narrower candles)") : LT("Oddálit", "Zoom out"), li = ch ? LT("Přiblížit (širší svíčky)", "Zoom in (wider candles)") : LT("Přiblížit", "Zoom in");
+      if (c._out.title !== lo){ c._out.title = lo; c._out.setAttribute("aria-label", lo); } if (c._in.title !== li){ c._in.title = li; c._in.setAttribute("aria-label", li); } }
     // magnify (non-chart pictures)
     const apply = c => { const t = c._t, st = c._s; if (!t || !t.isConnected) return; const w = c.clientWidth, h = c.clientHeight; st.z = Math.max(1, Math.min(MAXZ, st.z));
       st.x = Math.min(0, Math.max(w - w * st.z, st.x)); st.y = Math.min(0, Math.max(h - h * st.z, st.y)); if (st.z === 1){ st.x = 0; st.y = 0; }
