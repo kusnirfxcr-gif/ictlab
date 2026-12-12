@@ -10518,6 +10518,25 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     const p = el("p","small muted", tx); p.style.marginTop = "8px"; box.appendChild(p);
     return box;
   }
+  // multi-pick fields (draw on liquidity, confluence, confirmation): the breakdown plus a sentence naming the best and weakest item (5+ trades each) and what the weakest cost
+  function tagTable(title, tEn, tr, fld, unit){
+    const vals = t => { const v = t[fld]; return v == null || v === "" ? null : Array.isArray(v) ? (v.length ? v : null) : [v]; }, box = groupTable(title, tr, vals, null, unit); if (!box) return null;
+    const n = tr.filter(t => vals(t)).length; if (n < 3) return box;
+    const en = cfg.lang === "en", g = {}; tr.forEach(t => { const v = vals(t); if (v) v.forEach(k => { (g[k] = g[k] || []).push(t); }); });
+    const nm = k => { try { return (en && EN && EN[k]) || k; } catch(e){ return k; } }, q = k => en ? "“" + nm(k) + "”" : "„" + k + "“", pc = Math.round(100 * n / tr.length);
+    let tx = en ? "You filled in " + tEn + " on " + n + " of " + tr.length + " trades (" + pc + "%)." : "Údaj " + title + " máš vyplněný u " + n + " z " + tr.length + " obchodů (" + pc + " %).";
+    const ss = Object.keys(g).map(k => ({k: k, s: jStats(g[k], unit)})).filter(x => x.s.n >= 5); ss.sort((a, b) => b.s.avg - a.s.avg);
+    const bs = ss[0], wk = ss[ss.length - 1];
+    if (ss.length < 2) tx += " " + (en ? "Your best and weakest item will show once at least two items have five trades each." : "Nejlepší a nejslabší položka se ukáže, až budou mít aspoň dvě položky po pěti obchodech.");
+    else if (Math.round(bs.s.avg * 100) !== Math.round(wk.s.avg * 100)){ const wT = fmtU(wk.s.total, unit).replace(/^[−+-]\s*/, "");
+      tx += " " + (en ? "Trades with " + q(bs.k) + " do best (average " + fmtU(bs.s.avg, unit) + " per trade from " + bs.s.n + " trades), trades with " + q(wk.k) + " do worst (" + fmtU(wk.s.avg, unit) + " from " + wk.s.n + " trades)." : "Nejlépe ti vycházejí obchody s " + q(bs.k) + " (průměr " + fmtU(bs.s.avg, unit) + " na obchod z " + bs.s.n + " obchodů), nejhůř s " + q(wk.k) + " (" + fmtU(wk.s.avg, unit) + " z " + wk.s.n + " obchodů).");
+      tx += " " + (wk.s.total < 0 ? (en ? "Trades with " + q(wk.k) + " cost you " + wT + " together. Tap its row and go through them in the trade list: check whether you read it the same way every time." : "Obchody s " + q(wk.k) + " tě dohromady stály " + wT + ". Klepni na jeho řádek a projdi je v seznamu obchodů: zkontroluj, jestli ho pokaždé čteš stejně.")
+        : (en ? "Even the weakest item is in profit so far." : "I nejslabší položka je zatím v plusu."));
+      if (n < 30) tx += " " + (en ? "That is still too few trades for a firm conclusion." : "Na pevný závěr je to zatím málo obchodů."); }
+    tx += " " + (en ? "A trade with several items counts in each of their rows." : "Obchod s více položkami se počítá v řádku každé z nich.");
+    const p = el("p","small muted", tx); if (en && p.firstChild) p.firstChild.__en = p.firstChild.nodeValue; p.style.marginTop = "8px"; box.appendChild(p);
+    return box;
+  }
   function dowTable(tr, unit){
     const D = DAYS7(), dw = t => { const d = new Date(t.ts).getDay(); return isNaN(d) ? null : (d + 6) % 7; };
     const box = groupTable("Den", tr, t => { const i = dw(t); return i == null ? null : D[i]; }, D, unit); if (!box) return null;
@@ -12392,8 +12411,8 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
        ckTable(tr, unit), groupTable("Chyba", tr, t => (t.tags && t.tags.length) ? t.tags : null, null, unit), mistakeMonthTable(tr, unit),
        emoTable(tr, unit), gradeTable(tr, unit),
        sessTable(tr, unit), planTable(tr, unit),
-       groupTable("Draw on liquidity", tr, t => (t.dol && t.dol.length) ? t.dol : null, null, unit), groupTable("Confluence", tr, t => (t.conf && t.conf.length) ? t.conf : null, null, unit),
-       groupTable("Potvrzení", tr, t => (t.cfm && t.cfm.length) ? t.cfm : null, null, unit), groupTable("Bonus", tr, t => (t.bonus && t.bonus.length) ? t.bonus : null, null, unit),
+       tagTable("Draw on liquidity", "Draw on liquidity", tr, "dol", unit), tagTable("Confluence", "Confluence", tr, "conf", unit),
+       tagTable("Potvrzení", "Confirmations", tr, "cfm", unit), groupTable("Bonus", tr, t => (t.bonus && t.bonus.length) ? t.bonus : null, null, unit),
        groupTable("Co pomohlo", tr, t => (t.epos && t.epos.length) ? t.epos : null, null, unit), groupTable("Po ztrátě", tr, t => t.rev == null ? null : (t.rev ? "Revenge trade" : "Čistý vstup"), null, unit),
        holdTable(tr, unit, hold), maeTable(tr, unit)].forEach(x => { if (x) tb.appendChild(x); }); } finally { gtJ = false; } brkJump(tb); }
     else tb.appendChild(el("p","small muted","Rozpady podle setupu, dne, hodiny, chyb a dalších údajů se ukážou s prvními obchody."));
