@@ -171,6 +171,16 @@ details.ans summary{cursor:pointer;color:var(--accent);font-size:14px;font-weigh
 .wsum.quiz li:not(.shown) span{filter:blur(6px);opacity:.6;user-select:none;-webkit-user-select:none}
 .wsum.quiz li:not(.shown):focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}
 @media (prefers-reduced-motion:reduce){.wsum li span{transition:none}}
+#st-body .myth .pill{align-self:flex-start}
+#st-body .myth-t{margin-top:12px;font:600 12.5px/1 var(--body);min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;align-self:flex-start}
+#st-body .myth-t[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+@media (pointer:coarse){#st-body .myth-t{min-height:44px}}
+#st-body .myth-n{margin:8px 0 0}
+#st-body .myth>p{transition:filter .25s ease,opacity .25s ease}
+#st-body.mquiz .myth:not(.shown){cursor:pointer}
+#st-body.mquiz .myth:not(.shown)>p{filter:blur(6px);opacity:.6;user-select:none;-webkit-user-select:none}
+#st-body.mquiz .myth:not(.shown):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){#st-body .myth>p{transition:none}}
 .ckq-self{margin-top:10px;display:flex;flex-direction:column;gap:8px}
 .ckq-self p{margin:0}
 .ckq-sb{display:flex;gap:8px;flex-wrap:wrap}
@@ -13065,7 +13075,17 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
         if (b.hash){ const a = el("a","small", "Otevřít: " + b.label); a.href = "#" + b.hash; c.appendChild(a); } box.appendChild(c); });
     } else if (study.myths){
       const m = study.myths, head = el("div","card"); head.appendChild(el("h2", null, m.title)); head.appendChild(el("p", null, m.intro)); box.appendChild(head);
-      m.items.forEach(x => { const c = el("div","card"); c.appendChild(el("span","pill bad","Omyl")); c.appendChild(el("h3", null, x[0])); c.appendChild(el("p", null, x[1])); box.appendChild(c); });
+      // self-test: before reading why a myth is wrong, say it in your own words; the explanation is blurred until a tap
+      box.classList.remove("mquiz"); const en = cfg.lang === "en", tq = el("button","myth-t", en ? "Test yourself" : "Vyzkoušej se"), hint = el("p","small muted myth-n"), cards = [];
+      const H0 = en ? "First say to yourself why each claim is wrong, then tap the card to check." : "U každého omylu si nejdřív sám řekni, proč neplatí, pak klepnutím na kartu zkontroluj.";
+      tq.type = "button"; tq.setAttribute("aria-pressed", "false"); hint.hidden = true; head.appendChild(tq); head.appendChild(hint);
+      const lock = (c, on) => { const p = c.querySelector("p"); if (on){ c.tabIndex = 0; c.setAttribute("role", "button"); p.setAttribute("aria-hidden", "true"); } else { c.removeAttribute("tabindex"); c.removeAttribute("role"); p.removeAttribute("aria-hidden"); } };
+      m.items.forEach(x => { const c = el("div","card myth"); c.appendChild(el("span","pill bad","Omyl")); c.appendChild(el("h3", null, x[0])); c.appendChild(el("p", null, x[1])); box.appendChild(c); cards.push(c);
+        const show = () => { if (!box.classList.contains("mquiz") || c.classList.contains("shown")) return; c.classList.add("shown"); lock(c, false);
+          if (cards.every(k => k.classList.contains("shown"))) hint.textContent = en ? "All checked. Whatever you did not explain yourself, read once more." : "Hotovo. U čeho jsi důvod nevěděl, si vysvětlení přečti ještě jednou."; };
+        c.addEventListener("click", show); c.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); show(); } }); });
+      tq.addEventListener("click", () => { const on = !box.classList.contains("mquiz"); box.classList.toggle("mquiz", on); tq.setAttribute("aria-pressed", String(on)); tq.textContent = on ? (en ? "Show all" : "Ukázat vše") : (en ? "Test yourself" : "Vyzkoušej se");
+        hint.hidden = !on; hint.textContent = H0; cards.forEach(c => { c.classList.remove("shown"); lock(c, on); }); });
     }
   };
 
