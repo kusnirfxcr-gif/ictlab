@@ -10264,7 +10264,12 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     const lab = t => { const k = wk(t); return k && nm[k] ? nm[k] : null; }, box = groupTable(LT("Týden", "Week"), tr, lab, keys.map(k => nm[k]), unit); if (!box) return null;
     const sum = {}; tr.forEach(t => { const k = wk(t), v = unit === "$" ? tNet(t) : Number(t.r) || 0; if (!k || !nm[k] || v == null) return; sum[k] = (sum[k] || 0) + v; });
     const n = Object.keys(sum).length, g = Object.keys(sum).filter(k => sum[k] > 0).length;
-    const p = el("p","small muted", en ? "The last " + n + " weeks with a trade, Monday to Sunday. Profitable weeks: " + g + " of " + n + ". Tap a week to see its trades." : (n < 5 ? "Poslední " + n + " týdny" : "Posledních " + n + " týdnů") + " s obchodem, od pondělí do neděle. Ziskových týdnů: " + g + " z " + n + ". Klepnutím na týden uvidíš jeho obchody.");
+    // the best and the weakest finished week; the current week is still running, so it is left out of the comparison
+    const cur = wk({ts: new Date().toISOString()}), done = Object.keys(sum).filter(k => k !== cur).sort((a, b) => sum[b] - sum[a]), hiK = done[0], loK = done[done.length - 1];
+    const nb = k => nm[k].replace(/ /g, "\u00a0").replace("–", "–\u2060"); // a date range in the sentence stays on one line
+    let wx = ""; if (done.length >= 2 && Math.round(sum[hiK] * 100) !== Math.round(sum[loK] * 100)) wx = en ? " Your best finished week was " + nb(hiK) + " (" + fmtU(sum[hiK], unit) + "), the weakest " + nb(loK) + " (" + fmtU(sum[loK], unit) + ")." : " Nejlepší uzavřený týden byl " + nb(hiK) + " (" + fmtU(sum[hiK], unit) + "), nejslabší " + nb(loK) + " (" + fmtU(sum[loK], unit) + ").";
+    if (sum[cur] != null) wx += en ? " The week of " + nb(cur) + " is still running, so it is not compared yet." : " Týden " + nb(cur) + " ještě běží, proto se zatím neporovnává.";
+    const p = el("p","small muted", en ? "The last " + n + " weeks with a trade, Monday to Sunday. Profitable weeks: " + g + " of " + n + "." + wx + " Tap a week to see its trades." : (n < 5 ? "Poslední " + n + " týdny" : "Posledních " + n + " týdnů") + " s obchodem, od pondělí do neděle. Ziskových týdnů: " + g + " z " + n + "." + wx + " Klepnutím na týden uvidíš jeho obchody.");
     if (en && p.firstChild) p.firstChild.__en = p.firstChild.nodeValue; p.style.marginTop = "8px"; box.appendChild(p);
     return box;
   }
