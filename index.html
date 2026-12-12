@@ -17383,8 +17383,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
     // headings: every word blurs in on its own, one after another
     w.querySelectorAll(".ws").forEach(h => { let k = 0; const walk = n => { [...n.childNodes].forEach(c => { if (c.nodeType === 3 && c.textContent.trim()){ const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (!t.trim()){ f.appendChild(document.createTextNode(t)); return; } const sp = document.createElement("span"); sp.className = "w"; sp.style.transitionDelay = Math.min(k++ * 80, 1000) + "ms"; sp.textContent = t; f.appendChild(sp); }); c.replaceWith(f); } else if (c.nodeType === 1 && !c.classList.contains("sf") && c.tagName !== "BR") walk(c); }); }; walk(h); });
     // Czech typography: a one-letter word (v, s, k, z, o, u, a, i) never ends a line and a number stays with the word after it (30 dní, 6 témat); headings keep their word-by-word spans
-    if (cfg.lang !== "en"){ const tw = document.createTreeWalker(w, NodeFilter.SHOW_TEXT, {acceptNode: n => n.parentNode.closest(".ws,svg,script,style") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT});
-      for (let n = tw.nextNode(); n; n = tw.nextNode()){ const t = n.nodeValue, v = t.replace(/(^|[\s(„])([kKsSvVzZoOuUaAiI]) +(?=\S)/g, "$1$2\u00a0").replace(/(^|[\s(„])([kKsSvVzZoOuUaAiI]) +(?=\S)/g, "$1$2\u00a0").replace(/(\d) +(?=[a-zá-žA-ZÁ-Ž])/g, "$1\u00a0"); if (v !== t) n.nodeValue = v; } }
+    welCz(w);
     return w;
   }
   function welOpen(force){
@@ -17513,6 +17512,10 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
       box.innerHTML = (list.length ? '<details><summary><i aria-hidden="true"></i>' + esc(head) + '</summary><ul>' + list.map(t => "<li>" + esc(t) + "</li>").join("") + "</ul></details>" : '<p><i aria-hidden="true"></i>' + esc(head) + "</p>");
       box.hidden = false; };
     if (cfg.lang === "en"){ draw(null); try { enLoad().then(m => { if (w.isConnected && cfg.lang === "en") draw(m); }); } catch(e){} } else draw(); }
+  // Czech typography on the welcome page (see welBuild); run again after texts are swapped in, so the plan intro, footnote and prices keep it too
+  function welCz(w){ if (!w) return;
+    if (cfg.lang !== "en"){ const tw = document.createTreeWalker(w, NodeFilter.SHOW_TEXT, {acceptNode: n => n.parentNode.closest(".ws,svg,script,style") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT});
+      for (let n = tw.nextNode(); n; n = tw.nextNode()){ const t = n.nodeValue, v = t.replace(/(^|[\s(„])([kKsSvVzZoOuUaAiI]) +(?=\S)/g, "$1$2\u00a0").replace(/(^|[\s(„])([kKsSvVzZoOuUaAiI]) +(?=\S)/g, "$1$2\u00a0").replace(/(\d) +(?=[a-zá-žA-ZÁ-Ž])/g, "$1\u00a0"); if (v !== t) n.nodeValue = v; } } }
   function welPlanPaint(w){ w = w || welEl; if (!w) return; const T = WEL_TX[cfg.lang === "en" ? "en" : "cs"], st = siteNow(), pay = (st && st.pay) || {}, ok = v => /^https:\/\//.test(v || ""), on = !!planLock;
     // a way to reach a person, shown once the operator e-mail is filled in data/site.json ("op": {"email"})
     try { const ct = w.querySelector(".wel-ct"), em = st && st.op && st.op.email; if (ct){ const good = typeof em === "string" && /^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(em); ct.hidden = !good; if (good) ct.href = "mailto:" + em; } } catch(e){}
@@ -17525,7 +17528,8 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
     // the heading and intro promise payment only while paid plans can really be bought
     try { const hm = w.querySelector(".wel-pls h2 .m"), hp = w.querySelector(".wel-pls .ww > .wel-p"); if (hm) hm.textContent = sell ? T.h5b : T.h5bOff; if (hp) hp.textContent = sell ? T.p5 : T.p5Off; } catch(e){}
     // the question about tying a bought plan to the account talks about paying only while it can be done; until then it says paid plans are not on sale yet
-    try { const fb = w.querySelector('.wel-fq [data-k="buy"]'), x = sell ? T.fq.find(q => q[2] === "buy") : T.fqBuyOff; if (fb && x){ fb.querySelector("summary").textContent = x[0]; fb.querySelector("p").textContent = x[1]; } } catch(e){} }
+    try { const fb = w.querySelector('.wel-fq [data-k="buy"]'), x = sell ? T.fq.find(q => q[2] === "buy") : T.fqBuyOff; if (fb && x){ fb.querySelector("summary").textContent = x[0]; fb.querySelector("p").textContent = x[1]; } } catch(e){}
+    try { welCz(w); } catch(e){} }
   // the plan picked before the account exists: kept in this browser for a day, so it survives the Google redirect and the e-mail confirmation
   // site.json is declared further down; reading it before that line throws, so ask through this
   function siteNow(){ try { return site; } catch(e){ return null; } }
