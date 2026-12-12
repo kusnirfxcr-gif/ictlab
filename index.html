@@ -10582,6 +10582,24 @@ html[data-ui="v2"] body:not(.sakura) .nav1 a[aria-current="page"]:not(.brand) sp
     return box;
   }
 
+  // market: the breakdown plus a sentence naming the best and the weakest market (5+ trades each) and what the weakest one cost
+  function mktTable(tr, unit){
+    const key = t => t.sym || "–", box = groupTable("Trh", tr, key, null, unit); if (!box) return null;
+    const g = {}; tr.forEach(t => { (g[key(t)] = g[key(t)] || []).push(t); }); const ss = Object.keys(g).filter(k => k !== "–").map(k => ({k: k, s: jStats(g[k], unit)})).filter(x => x.s.n >= 5);
+    let tx = "";
+    if (ss.length < 2){ if (tr.length >= 5) tx = LT("Nejlepší a nejslabší trh se ukáže, až budou mít aspoň dva trhy po pěti obchodech.", "Your best and weakest market will show once at least two markets have five trades each."); }
+    else { ss.sort((a, b) => b.s.avg - a.s.avg); const bs = ss[0], wk = ss[ss.length - 1];
+      if (Math.round(bs.s.avg * 100) !== Math.round(wk.s.avg * 100)){ const wT = fmtU(wk.s.total, unit).replace(/^[−+-]\s*/, "");
+        tx = LT("Nejlépe ti vychází " + bs.k + " (průměr " + fmtU(bs.s.avg, unit) + " na obchod z " + bs.s.n + " obchodů), nejhůř " + wk.k + " (" + fmtU(wk.s.avg, unit) + " z " + wk.s.n + " obchodů).", "Your best market is " + bs.k + " (average " + fmtU(bs.s.avg, unit) + " per trade from " + bs.s.n + " trades), your weakest " + wk.k + " (" + fmtU(wk.s.avg, unit) + " from " + wk.s.n + " trades).");
+        tx += " " + (wk.s.total < 0 ? LT(wk.k + " tě dohromady stál " + wT + ". Klepni na jeho řádek a projdi ty obchody v seznamu: hledej, jestli ten trh obchoduješ stejně pečlivě jako " + bs.k + ".", wk.k + " cost you " + wT + " together. Tap its row and go through those trades in the list: look for whether you trade that market as carefully as " + bs.k + ".")
+          : LT("I nejslabší trh je zatím v plusu.", "Even your weakest market is in profit so far."));
+        if (bs.s.n + wk.s.n < 30) tx += " " + LT("Na pevný závěr je to zatím málo obchodů.", "That is still too few trades for a firm conclusion."); } }
+    const mic = k => /^M(NQ|ES|GC)/i.test(k), ks = Object.keys(g).filter(k => k !== "–");
+    if (unit === "$" && ks.some(mic) && ks.some(k => !mic(k))) tx += (tx ? " " : "") + LT("Mikro kontrakty (MNQ, MES, MGC) mají desetinu hodnoty bodu velkých, takže trhy porovnáš férověji v R, přepni jednotku nahoře.", "Micro contracts (MNQ, MES, MGC) have a tenth of the point value of the full ones, so markets compare more fairly in R, switch the unit at the top.");
+    if (tx){ const p = el("p","small muted", tx); p.style.marginTop = "8px"; box.appendChild(p); }
+    return box;
+  }
+
   // emotion before entry: the breakdown plus a sentence comparing calm entries with the other emotions and naming the costliest one (5+ trades)
   function emoTable(tr, unit){
     const box = groupTable("Před vstupem", tr, t => t.emo || null, EMO, unit); if (!box) return null;
@@ -12363,7 +12381,7 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
     const tb = $("j-tables"); clear(tb);
     if (tr.length){ const D = DAYS7(), hold = t => { if (!t.tsx) return null; const m = (new Date(t.tsx) - new Date(t.ts)) / 60000; return m < 0 ? null : m < 5 ? "do 5 min" : m < 15 ? "5–15 min" : m < 60 ? "15–60 min" : "přes hodinu"; };
       const bias = t => { const p = jr.plans[tDay(t)]; if (!p || !p.bias || p.bias === "none") return "Bez plánu"; return (p.bias === "long") === (t.dir !== "short") ? "Ve směru plánu" : "Proti plánu"; };
-      gtJ = true; try { [setupTable(tr, unit), symsOf(tr) > 1 ? groupTable("Trh", tr, t => t.sym || "–", null, unit) : null, acctTable(tr, unit), monthTable(tr, unit), weekTable(tr, unit), dowTable(tr, unit),
+      gtJ = true; try { [setupTable(tr, unit), symsOf(tr) > 1 ? mktTable(tr, unit) : null, acctTable(tr, unit), monthTable(tr, unit), weekTable(tr, unit), dowTable(tr, unit),
        hourTable(tr, unit), dayHourTable(jf.dh ? planTrim(jFiltered(true)) : tr, unit), rankTable(tr, unit), cntTable(tr, unit), prevTable(tr, unit), gapTable(tr, unit), prevDayTable(tr, unit), tgtTable(tr, unit), stopTable(tr, unit), qtyTable(tr, unit), riskTable(tr, unit),
        premOn() ? groupTable("Cyklus (New York)", tr, tradeCycle, CYCN.concat(["Londýn", "Asie", "Mimo cykly"]), unit) : null, dirTable(tr, unit), sdTable(tr, unit), biasTable(tr, unit, bias),
        sleepTable(tr, unit),
