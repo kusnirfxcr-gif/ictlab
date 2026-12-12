@@ -3607,6 +3607,7 @@ html body .wel-cmp td.n i{font-style:normal;color:#55555e}
 html body .wel-cmp .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){html body .wel-cmp summary::after{transition:none}}
 html body .wel-cmp tr.cmp-pr b{display:block;font:650 13.5px/1.25 Inter;color:#f4f4f6;white-space:nowrap}html body .wel-cmp tr.cmp-pr small{display:block;margin-top:2px;font:500 11px/1.2 Inter;color:var(--wem)}
+html body .wel-cmp tr.cmp-pr small.cmp-ym{color:var(--weg);word-break:normal;overflow-wrap:normal}html body .wel-cmp tr.cmp-pr small.cmp-ym:empty{display:none}
 @media (max-width:559px){html body .wel-cmp tr.cmp-pr b{white-space:normal;font-size:12px;word-break:normal;overflow-wrap:normal}html body .wel-cmp tr.cmp-pr small{font-size:10.5px}}
 .gate-buy{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:11px 12px 11px 14px;border-radius:14px;border:1px solid rgba(167,139,250,.5);background:rgba(167,139,250,.1);font-size:.86rem;line-height:1.4;color:var(--ink)}
 .gate-buy[hidden]{display:none}
@@ -17514,7 +17515,9 @@ tsBox.addEventListener("input", () => { paintAlt(); paintKz(); }); tsBox.addEven
         // on the welcome page the row follows the Monthly / Yearly switch above the cards
         // in English the euro estimate as on the cards (≈ €16), so the table does not fall back to crowns alone
         const eu = v => en ? " (≈\u00a0€" + Math.round(v / 24.5) + ")" : "", sm = L("měsíčně", "a month") + esc(eu(p.price)), sy = L("ročně", "a year") + esc(eu(p.year || p.price * 12));
-        return p.price ? '<td><b data-m="' + kc(p.price) + '" data-y="' + kc(p.year || p.price * 12) + '">' + kc(p.price) + '</b><small data-m="' + sm + '" data-y="' + sy + '">' + sm + "</small></td>" : "<td><b>" + L("Zdarma", "Free") + "</b><small>" + L("napořád", "forever") + "</small></td>"; }).join("") + "</tr>"
+        return p.price ? '<td><b data-m="' + kc(p.price) + '" data-y="' + kc(p.year || p.price * 12) + '">' + kc(p.price) + '</b><small data-m="' + sm + '" data-y="' + sy + '">' + sm + "</small>"
+          // with the yearly price, what it comes to a month (≈ 658 Kč/měs.), as on the cards, so the yearly column compares at a glance
+          + (p.year ? '<small class="cmp-ym" data-m="" data-y="' + esc(((p.year % 12) ? "≈\u00a0" : "") + Math.round(p.year / 12).toLocaleString(en ? "en-GB" : "cs-CZ") + (en ? " CZK\u200b/mo" : " Kč\u200b/měs.")) + '"></small>' : "") + "</td>" : "<td><b>" + L("Zdarma", "Free") + "</b><small>" + L("napořád", "forever") + "</small></td>"; }).join("") + "</tr>"
       + rows.map(r => '<tr><th scope="row">' + L(r[0][0], r[0][1]) + "</th>" + r[1].map(cell).join("") + "</tr>").join("") + "</tbody>"
       // the plan names again under the last row: on a phone the header has scrolled away by the time you reach the bottom of the table
       + '<tfoot><tr aria-hidden="true"><th></th>' + PLANS.map(p => "<th" + (p.best ? ' class="best"' : "") + ">" + esc(p.name) + (p.soon ? "<small>" + L("Připravujeme", "Coming soon") + "</small>" : "") + "</th>").join("") + "</tr>"
