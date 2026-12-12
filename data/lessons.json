@@ -1,5 +1,64 @@
 [
   {
+    "id": "20261212-L33",
+    "ts": "2026-12-12T05:58:00Z",
+    "date": "2026-12-12",
+    "n": 33,
+    "week": 9,
+    "title": "Stop a cíl",
+    "body": [
+      "Včera jsi prošel pět kroků až po limitní příkaz ve středu FVG. Dnes k němu přidáš dvě čísla, bez kterých se příkaz nezadává: stop-loss a cíl. Obě znáš dřív, než vstoupíš.",
+      "Stop-loss patří těsně za extrém sweepu, tedy pár bodů za knot, kterým cena vybrala likviditu. Důvod je jednoduchý: kdyby se cena vrátila až tam, sweep nebyl sweep a myšlenka obchodu neplatí. Je to třetí věta tvého ranního zápisu převedená na příkaz.",
+      "Vzdálenost od vstupu ke stopu je tvoje riziko, 1R. Velikost pozice se počítá od ní, nikdy naopak. Nejdřív najdeš místo pro stop na grafu, pak spočítáš, kolik kontraktů si při něm můžeš dovolit. Stop se nepřibližuje jen proto, aby vyšla větší pozice.",
+      "Cíl má model dva. Když zisk dosáhne velikosti rizika, tedy 1R, zavřeš polovinu pozice a stop u zbytku posuneš na vstup. Zbytek míří na dvojnásobek rizika, 2R. Od té chvíle už obchod nemůže skončit ztrátou.",
+      "Obchod tak může skončit třemi způsoby: stop hned, tedy minus 1R; půlka na 1R a zbytek na vstupu, tedy plus 0,5R; půlka na 1R a zbytek na 2R, tedy plus 1,5R. Nic z toho není slib. Jestli model vydělává, ukáže až test, o tom je konec tohohle týdne."
+    ],
+    "example": "Stejný modelový den na NQ. Sweep udělal dno na 20 990, limitní příkaz ve středu FVG je na 21 011. Stop dáš pár bodů za extrém sweepu, na 20 986. Riziko je 25 bodů: na jednom kontraktu MNQ to dělá 50 USD, na jednom NQ 500 USD. První cíl 1R je o 25 bodů výš, na 21 036: tam se zavře polovina a stop jde na vstup 21 011. Druhý cíl 2R je na 21 061, u nevybraného vrcholu nad 21 060, který ráno určil denní graf. Aby šla zavřít polovina, potřebuješ sudý počet kontraktů, nejméně dva MNQ, tedy riziko 100 USD. Kdyby stop vycházel tak daleko, že by ti riziko nesedělo ani s nejmenší pozicí, obchod nebereš. Je to modelová ukázka, ne doporučení k obchodu.",
+    "remember": "Stop těsně za extrém sweepu. Vzdálenost vstupu od stopu je 1R a velikost pozice se počítá od ní. Na 1R zavřeš polovinu a stop posuneš na vstup, zbytek míří na 2R. Stop i oba cíle znáš před vstupem.",
+    "terms": [
+      "stop",
+      "sweep",
+      "partial",
+      "break-even",
+      "rr",
+      "fvg",
+      "ce",
+      "likvidita"
+    ],
+    "quiz": [
+      {
+        "q": "Kam patří stop-loss v modelu?",
+        "options": [
+          "Do středu FVG",
+          "Těsně za extrém sweepu",
+          "Tam, kde vyjde ztráta 20 bodů"
+        ],
+        "correct": 1,
+        "why": "Kdyby se cena vrátila za extrém sweepu, myšlenka obchodu neplatí. Proto je stop právě tam."
+      },
+      {
+        "q": "Vstup 21 011, stop 20 986. Kde je první cíl 1R?",
+        "options": [
+          "21 036",
+          "21 061",
+          "21 025"
+        ],
+        "correct": 0,
+        "why": "Riziko je 25 bodů. První cíl leží stejně daleko nad vstupem: 21 011 plus 25 je 21 036."
+      },
+      {
+        "q": "Co uděláš, když cena dojde na 1R?",
+        "options": [
+          "Zavřu všechno",
+          "Zavřu polovinu a stop posunu na vstup",
+          "Přidám do pozice"
+        ],
+        "correct": 1,
+        "why": "Polovina se zavírá na 1R, stop u zbytku jde na vstup a zbytek míří na 2R."
+      }
+    ]
+  },
+  {
     "id": "20261211-L32",
     "ts": "2026-12-11T05:58:00Z",
     "date": "2026-12-11",

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11T05:58:00Z",
+  "updated": "2026-12-12T05:58:00Z",
   "events": [
     {
       "date": "2026-12-14",
@@ -35,6 +35,13 @@
       "title": "Výsledky Micronu (MU) za 1. fiskální čtvrtletí",
       "impact": 2,
       "note": "Micron datum potvrdil tiskovou zprávou z 19. 11.: konferenční hovor k výsledkům začíná ve čtvrtek 17. 12. ve 22:30 našeho času, výsledky vycházejí po zavření trhu. Micron je velký výrobce paměťových čipů pro AI, takže může pohnout polovodiči a NQ v noční seanci."
+    },
+    {
+      "date": "2026-12-18",
+      "time": "15:30",
+      "title": "Čtvrtletní expirace futures a opcí (prosincové NQ a ES)",
+      "impact": 2,
+      "note": "Třetí pátek v prosinci vyprší prosincové kontrakty NQ a ES; CME uvádí u prosincových kontraktů datum 18. 12. 2026. Konečné vypořádání vychází z otevíracích cen akcií v 15:30 našeho času. Objem se do březnového kontraktu přesouvá už v týdnu předtím, tak si zkontroluj, že máš v grafu správný kontrakt. Kolem expirace bývá pohyb kolem otevření neklidnější."
     },
     {
       "date": "2026-12-23",

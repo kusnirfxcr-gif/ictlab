@@ -1,9 +1,9 @@
 {
   "state": {
-    "lastRun": "2026-12-11T05:58:00Z",
+    "lastRun": "2026-12-12T05:58:00Z",
     "modelVersion": "1.0",
-    "runCount": 32,
-    "lastReport": "Skaut přidal poznatek o displacementu: zlom říká, co se stalo, displacement říká, jak. O Zeussym dnes nic nového a doloženého nenašel. Učitel napsal lekci 32 Pět kroků, první lekci týdne 9, a přidal k ní dva poznatky. Vizionář navrhl statistiku, který z pěti kroků ti v obchodech nejčastěji chybí. Zpravodaj odstranil proběhlou inflaci z 10. 12. a přidal rozhodnutí ECB 17. 12. podle jejího oficiálního kalendáře."
+    "runCount": 33,
+    "lastReport": "Skaut přidal poznatek o sweepu: rozhoduje close, a proto stop patří za knot. O Zeussym dnes nic nového a doloženého nenašel. Učitel napsal lekci 33 Stop a cíl a přidal k ní dva poznatky. Vizionář navrhl, aby deník rozlišoval tři konce obchodu. Zpravodaj přidal čtvrtletní expiraci futures a opcí v pátek 18. 12."
   },
   "model": {
     "version": "1.0",
@@ -86,16 +86,16 @@
       "order": 1,
       "name": "Skaut",
       "role": "hledá nový ICT obsah",
-      "lastRun": "2026-12-11T05:58:00Z",
-      "lastReport": "Nový poznatek: displacement se posuzuje podle toho, jak zlom proběhl, ne jen že proběhl."
+      "lastRun": "2026-12-12T05:58:00Z",
+      "lastReport": "Nový poznatek: sweep od průrazu odliší close, stop proto patří za knot."
     },
     {
       "id": "gems",
       "order": 2,
       "name": "Gems",
       "role": "studuje kanál ICT Gems",
-      "lastRun": "2026-12-11T05:58:00Z",
-      "lastReport": "Dva poznatky k lekci 32 o displacementu a sweepu."
+      "lastRun": "2026-12-12T05:58:00Z",
+      "lastReport": "Dva poznatky k lekci 33 o stopu a sweepu."
     },
     {
       "id": "architekt",
@@ -110,16 +110,16 @@
       "order": 4,
       "name": "Učitel",
       "role": "připravuje denní lekce pro Lauru",
-      "lastRun": "2026-12-11T05:58:00Z",
-      "lastReport": "Lekce 32: Pět kroků."
+      "lastRun": "2026-12-12T05:58:00Z",
+      "lastReport": "Lekce 33: Stop a cíl."
     },
     {
       "id": "vizionar",
       "order": 5,
       "name": "Vizionář",
       "role": "navrhuje vylepšení aplikace",
-      "lastRun": "2026-12-11T05:58:00Z",
-      "lastReport": "Nápad: který z pěti kroků ti v obchodech nejčastěji chybí."
+      "lastRun": "2026-12-12T05:58:00Z",
+      "lastReport": "Nápad: tři konce obchodu ve statistikách deníku."
     }
   ],
   "versions": [

@@ -1,5 +1,18 @@
 [
   {
+    "id": "20261212-01",
+    "ts": "2026-12-12T05:58:00Z",
+    "date": "2026-12-12",
+    "bot": "skaut",
+    "concept": "likvidita",
+    "title": "Sweep, nebo průraz: rozhodne close, a proto stop patří za knot",
+    "source": "LuxAlgo Library, heslo Liquidity Sweep (veřejný přehled konceptu)",
+    "url": "https://www.luxalgo.com/library/concept/liquidity-sweep/",
+    "simple": "Přehled popisuje sweep jako výběr úrovně, u které se hromadí stopy, tedy swingu nebo stejných vrcholů a den. Sweep se pozná podle toho, že se nepovede: cena zavře zpátky uvnitř původního rozpětí. Když close za úrovní vydrží a pohyb pokračuje, je to průraz, ne sweep. Z toho plyne i místo pro stop: patří za knot sweepu. Kdyby se cena přes vybraný extrém vrátila, myšlenka obratu neplatí a výstup je jednoznačný. Stop uvnitř rozpětí přehled nedoporučuje, protože tam cena dojde i při běžném přelévání. Přidává varování: ne každý výběr se otočí, sweep je kontext a ne spouštěč, a výběr sledovaných úrovní, třeba extrémů předchozího dne, váží víc než drobné swingy.",
+    "takeaway": "Stop nedávej tam, kde tě vyhodí běžný šum, ale tam, kde přestane platit důvod obchodu: pár bodů za extrém sweepu. Velikost pozice pak dopočítej od téhle vzdálenosti.",
+    "effect": "Model beze změny. Potvrzuje pravidlo ze sekce Model, že stop leží těsně za extrémem sweepu, a krok 4, že po sweepu se čeká na potvrzení."
+  },
+  {
     "id": "20261211-01",
     "ts": "2026-12-11T05:58:00Z",
     "date": "2026-12-11",

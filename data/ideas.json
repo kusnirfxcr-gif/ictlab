@@ -1,5 +1,17 @@
 [
   {
+    "id": "denik-tri-konce",
+    "ts": "2026-12-12T05:58:00Z",
+    "date": "2026-12-12",
+    "title": "Tři konce obchodu: stop, nula po 1R, nebo plný cíl",
+    "area": "denik",
+    "value": 3,
+    "effort": 2,
+    "status": "new",
+    "what": "Deník u obchodů podle modelu sám pozná, jak skončily: stop na minus 1R, polovina na 1R a zbytek na vstupu, nebo polovina na 1R a zbytek na 2R. Ve statistikách ukáže podíl každého konce a k tomu, kolikrát jsi výstup udělal jinak, než říká pravidlo, třeba zavřel všechno na 1R nebo stop neposunul.",
+    "why": "Lekce 33 říká, že obchod má tři možné konce. Když je deník počítá zvlášť, uvidíš, jestli pravidlo pro výstup opravdu dodržuješ a kolik tě stojí odchylky od něj."
+  },
+  {
     "id": "denik-chybejici-krok",
     "ts": "2026-12-11T05:58:00Z",
     "date": "2026-12-11",

@@ -342,6 +342,24 @@
 ]
 },
 "lesson": {
+"20261212-L33": [
+{
+"t": "stop za knotem",
+"te": "stop beyond the wick",
+"cs": "Výklad dává stop za knot sweepu: kdyby cena prošla zpět přes vybraný extrém, myšlenka obratu neplatí a výstup je jednoznačný. Stop uvnitř rozpětí zasáhne i běžné přelévání ceny.",
+"en": "The overview puts the stop beyond the sweep's wick: if price traded back through the swept extreme, the reversal idea is invalid and the exit is unambiguous. A stop inside the range gets hit by ordinary rotation too.",
+"src": "LuxAlgo Library · Liquidity Sweep",
+"url": "https://www.luxalgo.com/library/concept/liquidity-sweep/"
+},
+{
+"t": "sweep",
+"te": "sweep",
+"cs": "Sweep se pozná podle nezdaru: cena zavře zpátky uvnitř původního rozpětí. Když close za úrovní vydrží a pohyb pokračuje, je to průraz. Ne každý výběr se otočí, proto je sweep kontext a čeká se na potvrzení.",
+"en": "A sweep is recognised by its failure: price closes back inside the prior range. When the close holds beyond the level and the move continues, it is a breakout. Not every run reverses, which is why a sweep is context and you wait for confirmation.",
+"src": "LuxAlgo Library · Liquidity Sweep",
+"url": "https://www.luxalgo.com/library/concept/liquidity-sweep/"
+}
+],
 "20261211-L32": [
 {
 "t": "displacement",
